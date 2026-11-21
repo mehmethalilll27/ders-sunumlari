@@ -1,0 +1,2313 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<!-- ders-sunumu:hata-yakala --><script>window.__dsHash=location.hash;window.__errs=window.__errs||[];window.addEventListener('error',function(e){window.__errs.push('JS '+e.message+' @'+e.lineno+':'+e.colno);});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilgisayar Mimarisi Vize</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f8f6f0; --grid:rgba(43,86,201,.07);
+  --ink:#1c2230; --soft:#4a5263; --muted:#7d8597; --line:#e3dfd4; --card:#fffefb;
+  --blue:#2b56c9; --blue-bg:#e8eefc; --red:#cf3f2c; --red-bg:#fbebe7;
+  --green:#23805a; --green-bg:#e2f3ea; --amber:#a86a12; --amber-bg:#fcf1dc;
+  --violet:#6b4fb3; --violet-bg:#efebf8;
+  --mono:'JetBrains Mono',Consolas,'Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#1b1e26;color:var(--ink);font-family:'Inter',system-ui,'Segoe UI',Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:700}
+button,input,select{font:inherit}
+code,.mono,kbd{font-family:var(--mono)}
+code{font-size:.92em;background:rgba(28,34,48,.07);padding:1px 6px;border-radius:5px}
+kbd{display:inline-block;font-size:14px;background:#fff;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:2px 8px;margin-right:6px;color:var(--ink)}
+
+/* ---------- sahne ---------- */
+.deck{position:fixed;left:0;right:0;top:0;bottom:56px}
+.slide{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.5);
+  padding:44px 72px 60px 104px;display:flex;flex-direction:column;gap:20px;overflow:hidden;
+  opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.slide.active{opacity:1;visibility:visible}
+.slide::before{content:"";position:absolute;left:72px;top:0;bottom:0;border-left:2px solid rgba(207,63,44,.25)}
+.pg{position:absolute;right:72px;bottom:22px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.foot{position:absolute;left:104px;bottom:22px;font-size:14px;color:var(--muted)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:12px;color:#c9cfdb;font-size:14px}
+.bar button{background:#2a2f3a;border:1px solid #3a4150;color:#e8ecf4;min-width:42px;height:36px;padding:0 12px;border-radius:8px;cursor:pointer;font-size:15px}
+.bar button:hover{background:#353b48}
+.bar .count{min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.bar .more{color:#f0a35b;font-weight:700;font-size:13px;min-width:110px}
+.progress{position:fixed;top:0;left:0;height:3px;background:#e0533f;transition:width .3s;z-index:5}
+
+/* ---------- konu listesi ---------- */
+.toc{position:fixed;inset:0;background:rgba(15,17,23,.82);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px}
+.toc[hidden]{display:none}
+.toc-in{background:var(--paper);border-radius:14px;width:min(1100px,100%);max-height:90vh;overflow:auto;padding:24px 28px}
+.toc-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.toc-hd button{background:var(--ink);color:#fff;border:none;border-radius:8px;width:36px;height:36px;cursor:pointer}
+.toc-list{columns:3 280px;column-gap:28px}
+.toc-sec{break-inside:avoid;margin-bottom:14px}
+.toc-sec h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.toc-sec button{display:block;width:100%;text-align:left;background:none;border:none;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:14px;color:var(--ink)}
+.toc-sec button:hover,.toc-sec button.cur{background:var(--blue-bg)}
+.toc-sec button span{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+
+/* ---------- tipografi ---------- */
+.hd{display:flex;flex-direction:column;gap:8px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+h1{font-size:58px;font-weight:800;line-height:1.06;letter-spacing:-.03em}
+h2{font-size:40px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+h3{font-size:20px;font-weight:700;line-height:1.25}
+p{font-size:18px;line-height:1.5}
+.lead{font-size:22px;line-height:1.4;max-width:1000px}
+.soft{color:var(--soft)} .muted{color:var(--muted)} .small{font-size:16px}
+.cap{font-size:14px;color:var(--soft);line-height:1.4}
+
+/* ---------- bileşenler ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(28,34,48,.05)}
+.card p{color:var(--soft);font-size:17px}
+.card h3+p{margin-top:4px}
+.note,.tip,.warn,.sol{border-radius:12px;padding:12px 16px;font-size:17px;line-height:1.45}
+.note{background:var(--red-bg);border-left:4px solid var(--red)}
+.tip{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.warn{background:var(--amber-bg);border-left:4px solid var(--amber)}
+.sol{background:var(--green-bg);border-left:5px solid var(--green)}
+.lbl{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-right:8px}
+.note .lbl{color:var(--red)} .tip .lbl{color:var(--blue)} .warn .lbl{color:var(--amber)} .sol .lbl{color:var(--green)}
+.star{color:var(--red)}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:none;border-radius:999px;padding:2px 9px;vertical-align:middle}
+.pill.w{background:var(--amber-bg);color:var(--amber);border:1px solid #efd7a8}
+.pill.g{background:#eef1f6;color:var(--soft)}
+.pill.i{background:var(--violet-bg);color:var(--violet);border:1px solid #d6cdef}
+.pill.ok{background:var(--green-bg);color:var(--green)}
+.pill.no{background:var(--red-bg);color:var(--red)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.col{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.split{display:grid;grid-template-columns:1fr 400px;gap:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px}
+.arr{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:24px}
+ul.pl{list-style:none;display:flex;flex-direction:column;gap:6px}
+ul.pl li{position:relative;padding-left:20px;font-size:17px;line-height:1.4}
+ul.pl li::before{content:"";position:absolute;left:3px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--muted)}
+
+pre.code{background:#1f2433;color:#e6e9f0;border-radius:12px;padding:14px 20px;font:16px/1.6 var(--mono);white-space:pre;overflow:hidden}
+.code .k{color:#8fb3ff;font-weight:600}.code .r{color:#f2a7cb}.code .n{color:#f5c26b}.code .c{color:#8792a8}.code .d{color:#7dd3c0}
+
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:16px}
+.t th{background:#eef1f6;color:var(--soft);text-align:left;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px}
+.t td{padding:8px 14px;border-top:1px solid var(--line);vertical-align:middle;line-height:1.4}
+.t td.m{font-family:var(--mono);font-weight:600}
+.t tr.faded td{opacity:.55}
+.t.asm1 td{padding:6px 14px}
+.asm1c .chips{gap:6px} .asm1c .chip{font-size:14px;padding:4px 10px}
+.op{color:var(--red)}.rg{color:var(--blue)}.ad{color:var(--green)}
+
+/* ---------- adım adım açılma ---------- */
+.frag{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
+.frag.on{opacity:1;transform:none}
+svg .frag,.frag.fade{transform:none}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.5}}
+@keyframes dash{to{stroke-dashoffset:-24}}
+
+/* ---------- kapak ---------- */
+.cover{flex-direction:row;align-items:center;gap:72px}
+.cover-text{flex:1;display:flex;flex-direction:column;gap:22px}
+.cover .lead{color:var(--soft)}
+.kh{display:flex;flex-wrap:wrap;gap:16px;font-size:15px;color:var(--soft)}
+.cover-mem{width:300px;display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff;font-family:var(--mono);transform:rotate(2deg);box-shadow:8px 10px 0 rgba(28,34,48,.08)}
+.cover-mem div{display:grid;grid-template-columns:36px 1fr 60px;align-items:center;padding:9px 16px;border-top:1px solid var(--line)}
+.cover-mem div:first-child{border-top:none}
+.cover-mem span{font-size:14px;color:var(--muted)}
+.cover-mem em{font-style:normal;font-size:14px;color:var(--soft)}
+.cover-mem b{font-size:20px;text-align:right}
+.cover-mem .sep{display:block;padding:4px 16px;font-size:12px;letter-spacing:.12em;color:var(--muted);background:#f3f1ea;text-align:center}
+.cover-mem .cb{background:var(--blue-bg)} .cover-mem .cw{background:var(--green-bg)}
+.cover-mem .cc{background:var(--amber-bg)} .cover-mem .cc b{color:var(--red);font-size:16px}
+
+/* ---------- yol haritası ---------- */
+.ag{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:3px}
+.ag .num{font:700 14px var(--mono);color:var(--red)}
+.ag h3{font-size:17px}
+.ag p{font-size:14px;color:var(--soft);line-height:1.35}
+.ag.q{background:var(--ink);border-color:var(--ink)} .ag.q h3{color:#fff} .ag.q p{color:#c9cfdb} .ag.q .num{color:#f0a35b}
+.legend{display:flex;flex-wrap:wrap;gap:10px}
+.lg{font-size:14px;padding:6px 12px;border-radius:999px}
+.lg.s{background:var(--red-bg);color:#9b2d1f} .lg.e{background:var(--blue-bg);color:#1f449f}
+.lg.w{background:var(--amber-bg);color:#80500b} .lg.x{background:var(--violet-bg);color:var(--violet)}
+
+/* ---------- clock ---------- */
+.bars{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.br{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;align-items:center}
+.br span{font-size:15px;font-weight:600}
+.trk{height:22px;background:#ece9e0;border-radius:6px}
+.trk i{display:block;height:100%;border-radius:6px;background:#9aa1b0;transform-origin:left}
+.br.max .trk i{background:var(--red)}
+.br em{grid-column:2;font-style:normal;font-size:13px;font-weight:700;color:var(--red)}
+.slide.active .trk i{animation:growX .9s ease both}
+.stg-row{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr;align-items:stretch}
+.stg{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:5px;animation:stg 10s infinite}
+.stg .n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.stg h3{font-size:17px}
+.stg p{font-size:15px;color:var(--soft);line-height:1.3}
+.stg small{font-size:12.5px;font-weight:700;color:var(--violet)}
+.stg code{font-size:13px;align-self:flex-start}
+@keyframes stg{0%,17%{background:var(--blue-bg);border-color:var(--blue);box-shadow:0 8px 18px rgba(43,86,201,.18);transform:translateY(-6px)}20%,100%{background:var(--card);border-color:var(--line);box-shadow:none;transform:none}}
+
+/* ---------- akış kutuları ---------- */
+.xl{display:grid;grid-template-columns:1fr 40px 1.3fr 40px 1fr;align-items:stretch}
+.xl-b{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:4px}
+.xl-b small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.xl-b code{background:none;padding:0;font-size:15px;line-height:1.5}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.mini h3{font-size:16px} .mini p{font-size:14px;color:var(--soft);line-height:1.35}
+.pipe{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr 36px 1fr;align-items:stretch}
+.pp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pp .n,.s4 .n{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.pp p{font-size:16px;color:var(--soft);line-height:1.4}
+
+/* ---------- register ---------- */
+.regx{display:grid;grid-template-columns:110px repeat(4,150px) 110px;gap:10px 8px;align-items:center}
+.bh{font:600 13px var(--mono);color:var(--muted);text-align:center}
+.rn{font:800 18px var(--mono)}
+.rs{font-size:14px;color:var(--soft)}
+.rb{height:54px;border:2px solid var(--ink);border-radius:10px;display:flex;align-items:center;font:800 24px var(--mono)}
+.rb span{flex:1;text-align:center}
+.r32{background:var(--blue-bg)} .r16{background:var(--green-bg)}
+.r8{background:var(--amber-bg);flex-direction:column;justify-content:center}
+.r8 small{font:700 11px 'Inter',sans-serif;color:var(--soft)} .r8 b{font-size:22px;line-height:1.1}
+.hexin,.numin,.sel{font:700 19px var(--mono);padding:6px 10px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
+.hexin{width:150px;text-transform:uppercase} .numin{width:110px} .sel{padding:6px 8px}
+.wl{font:700 18px var(--mono);display:inline-flex;align-items:center;gap:8px}
+.btn{background:var(--ink);color:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:7px 13px;font-weight:700;font-size:15px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.ghost.sel-on{background:var(--red);color:#fff;border-color:var(--red)}
+.regt{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rgc{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.rgc .rgn{font:800 40px var(--mono);line-height:1}
+.rgc .rga{font-size:18px;font-weight:700}
+.rgc p{font-size:16px;color:var(--soft)}
+.rgc:nth-child(2){border-top-color:var(--green)} .rgc:nth-child(3){border-top-color:var(--amber)} .rgc:nth-child(4){border-top-color:var(--violet)}
+.cr{border-top:5px solid var(--amber)} .cr.ris{border-top-color:var(--violet)}
+
+/* ---------- modlar, paging ---------- */
+.mode{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.mode b{font-size:18px} .mode span{font-size:14px;color:var(--soft)}
+.mdl{display:flex;align-items:center;gap:14px}
+.ps{display:flex;flex-direction:column;gap:6px}
+.ps i,.ps em{font-style:normal;font:700 14px var(--mono);border:2px solid var(--ink);border-radius:6px;padding:4px 12px;background:#fff}
+.ps em{background:var(--amber-bg)}
+.tb{border:2px solid var(--ink);border-radius:8px;background:var(--amber-bg);padding:30px 18px;font-weight:700}
+.pgv{position:relative;width:520px;height:210px;align-self:center}
+.pbox{position:absolute;top:0;width:200px;height:200px;border:2px solid var(--ink);border-radius:12px;padding:14px}
+.pbox.ram{left:0;background:var(--blue-bg)} .pbox.disk{left:320px;background:#f3f1ea}
+.pbox h4{font-size:14px;height:20px;margin-bottom:10px;white-space:nowrap}
+.slots{display:grid;grid-template-columns:76px 76px;gap:12px}
+.slots i,.mover{font-style:normal;height:60px;border-radius:8px;background:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:700 18px var(--mono)}
+.slots i.empty{border-style:dashed;border-color:var(--muted);background:transparent}
+.mover{position:absolute;left:424px;top:46px;width:76px;background:var(--amber-bg);border-color:var(--amber);animation:pmove 6s ease-in-out infinite}
+@keyframes pmove{0%,18%{transform:none}42%,62%{transform:translate(-320px,72px)}86%,100%{transform:none}}
+.vmm{position:absolute;left:206px;top:70px;width:108px;text-align:center;font:800 17px var(--mono);color:var(--violet)}
+.vmm small{display:block;font:600 12px 'Inter',sans-serif;color:var(--soft);margin-top:4px}
+ul.pl.big li{font-size:19px}
+
+/* ---------- komut formatı ---------- */
+.ifmt{display:grid;grid-template-columns:200px 170px 220px 1fr;gap:8px}
+.if{border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line)}
+.if small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.if code{background:none;padding:0;font-size:20px;font-weight:700}
+.if.lab{border-top-color:var(--violet)} .if.lab code{color:var(--violet)}
+.if.mn{border-top-color:var(--red)} .if.mn code{color:var(--red)}
+.if.opd{border-top-color:var(--blue)} .if.opd code{color:var(--blue)}
+.if.cm{border-top-color:var(--muted)} .if.cm code{color:var(--muted)}
+
+/* ---------- NOP ---------- */
+.nrow{display:grid;grid-template-columns:repeat(8,62px);gap:4px}
+.nrow .ix{font:600 12px var(--mono);color:var(--muted);text-align:center}
+.nc{font-style:normal;height:52px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 15px var(--mono);border:2px solid transparent}
+.nc.a{background:var(--blue-bg)} .nc.b{background:var(--green-bg)} .nc.c{background:var(--violet-bg)}
+.nc.nop{background:#ece9e0;color:var(--soft);border:2px dashed var(--muted);font-size:13px}
+.nc.bad{border-color:var(--red)} .nc.good{border-color:var(--green)}
+
+/* ---------- hex dönüşüm ---------- */
+.cv{display:grid;grid-template-columns:64px 24px 150px 24px 1fr;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.cv code{background:none;padding:0;font-size:17px;font-weight:600}
+.cv span{color:var(--muted)}
+.cv b{font:800 24px var(--mono);color:var(--blue)}
+
+/* ---------- bellek ızgarası ---------- */
+.mg{display:grid;gap:6px}
+.mc{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:8px;height:56px;display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s}
+.mc small{position:absolute;left:5px;top:3px;font:600 11px var(--mono);color:var(--muted)}
+.mc i{position:absolute;right:5px;top:3px;font-style:normal;font-size:11px;font-weight:700;color:var(--soft)}
+.mc b{font:700 19px var(--mono);margin-top:8px}
+.mc.vb{background:var(--blue-bg);border-color:#c9d6f5}
+.mc.vw{background:var(--green-bg);border-color:#bfe0cf}
+.mc.vd{background:var(--amber-bg);border-color:#efd7a8}
+.mc.hit{box-shadow:0 0 0 3px var(--red);transform:translateY(-4px)}
+.mc.mk{box-shadow:0 0 0 3px var(--red)}
+.lec{display:flex;gap:6px;flex-wrap:wrap}
+.lc{width:66px;height:62px;border:2px solid var(--ink);border-radius:8px;background:var(--blue-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fadeIn .35s both}
+.lc small{font:600 12px var(--mono);color:var(--muted)}
+.lc b{font:800 22px var(--mono)}
+.lc.lo{background:var(--amber-bg)}
+
+/* ---------- MOV ---------- */
+.mr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:12px 16px}
+.mr.no{border-left-color:var(--red)}
+.mr code{background:none;padding:0;font-size:22px;font-weight:700}
+.mr p{grid-column:1/-1;font-size:16px;color:var(--soft)}
+.mq{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:118px;transition:background .25s,border-color .25s;user-select:none}
+.mq:hover{border-color:var(--ink)}
+.mq code{font-size:18px;background:none;padding:0;font-weight:700}
+.mq .tap{font-size:13px;color:var(--muted)}
+.mq .ans{display:none;font-size:15px;line-height:1.4}
+.mq.open .ans{display:block;animation:fadeIn .3s}
+.mq.open .tap{display:none}
+.mq.open.ok{background:var(--green-bg);border-color:var(--green)}
+.mq.open.no{background:var(--red-bg);border-color:var(--red)}
+.ins{display:flex;flex-direction:column;gap:6px}
+.ins .btn{text-align:left;font-family:var(--mono);font-size:15px}
+
+/* ---------- NEG, bayraklar, PTR ---------- */
+.ng{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}
+.ng span{font-size:15px;color:var(--soft)}
+.ng code{font-size:20px;font-weight:700;background:#fff;border:1px solid var(--line);padding:4px 10px}
+.fd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.fd b{font:800 30px var(--mono);color:var(--blue)}
+.fd p{font-size:15px;color:var(--soft);line-height:1.4}
+.fres{font:700 24px var(--mono);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:14px 20px}
+.fres small{font:500 15px 'Inter',sans-serif;color:var(--soft);margin-left:10px}
+.flags{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fl{border-radius:12px;padding:12px 16px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;gap:2px;transition:background .25s,border-color .25s}
+.fl .fn{font:800 15px var(--mono);color:var(--soft)}
+.fl .fv{font:800 40px var(--mono);line-height:1.1}
+.fl p{font-size:14px;line-height:1.35;color:var(--soft)}
+.fl.on{border-color:var(--blue);background:var(--blue-bg)} .fl.on .fv{color:var(--blue)}
+.ptrv{display:flex;align-items:center;gap:14px}
+.regbox{font:800 26px var(--mono);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 16px}
+.regbox .lo{color:var(--amber)}
+
+/* ---------- offset, boyutlar ---------- */
+.ofs{display:grid;grid-template-columns:110px repeat(8,104px);row-gap:8px;align-items:center}
+.ofs .rl{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ofs .idx{font:600 14px var(--mono);color:var(--muted);text-align:center}
+.ofs .cell{height:58px;display:flex;align-items:center;justify-content:center;font:700 21px var(--mono);border:2px solid var(--ink);border-left-width:0}
+.ofs .cell.first{border-left-width:2px;border-radius:8px 0 0 8px;box-shadow:-6px 0 0 var(--red)}
+.ofs .cell.last{border-radius:0 8px 8px 0}
+.ofs .va{background:var(--blue-bg)} .ofs .vb{background:var(--green-bg)} .ofs .vc{background:var(--amber-bg)} .ofs .vd{background:var(--violet-bg)}
+.ofs .lab{grid-column:span 2;text-align:center;font-size:15px;color:var(--soft);line-height:1.35}
+.ofs .lab b{font-family:var(--mono);color:var(--ink)}
+.meas{grid-column:span 4;position:relative;height:30px;border-bottom:2px solid var(--red);text-align:center;font-size:15px;font-weight:700;color:var(--red)}
+.meas::before,.meas::after{content:"";position:absolute;bottom:-8px;width:2px;height:16px;background:var(--red)}
+.meas::before{left:0}.meas::after{right:0}
+.bits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.bits span{font:600 19px var(--mono);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 0}
+.bits .hx{font:800 30px var(--mono);color:var(--blue);background:var(--blue-bg);border-color:#c9d6f5}
+.bits .ar2{color:var(--muted);font-size:18px;background:none;border:none;padding:0}
+.sizes{display:flex;flex-direction:column;gap:10px}
+.sz{display:grid;grid-template-columns:70px 1fr 70px;align-items:center;gap:12px}
+.sz .nm{font:700 17px var(--mono)}
+.sz .ct{font-size:16px;color:var(--soft);text-align:right}
+.sz .cells{display:flex}
+.sz .cells i{width:58px;height:38px;border:2px solid var(--ink);border-left-width:0;background:var(--green-bg)}
+.sz .cells i:first-child{border-left-width:2px;background:#bfe3cf}
+.addr-tag{font:600 14px var(--mono);color:var(--green);padding-left:82px}
+
+/* ---------- katmanlar, RAM ---------- */
+.lv{display:flex;gap:14px}
+.lv-groups{display:flex;flex-direction:column;gap:6px;width:110px}
+.lv-g{border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.lv-g.sw{height:202px;background:var(--blue-bg);color:var(--blue)}
+.lv-g.is{height:46px;background:var(--red-bg);color:var(--red)}
+.lv-g.hw{height:202px;background:var(--green-bg);color:var(--green)}
+.lv-rows{flex:1;display:flex;flex-direction:column;gap:6px}
+.lv-r{height:46px;display:grid;grid-template-columns:220px 1fr;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px}
+.lv-r b{font-size:18px}
+.lv-r span{font-size:16px;color:var(--soft)}
+.lv-r.sw{border-left:4px solid var(--blue)}
+.lv-r.is{border-left:4px solid var(--red);background:var(--red-bg)}
+.lv-r.hw{border-left:4px solid var(--green)}
+.lv-big{width:70px;border:2px solid var(--ink);border-left:none;border-radius:0 22px 22px 0;display:flex;align-items:center;justify-content:center}
+.lv-big span{writing-mode:vertical-rl;font-weight:800;font-size:19px;letter-spacing:.16em;text-transform:uppercase}
+.speed{display:flex;flex-direction:column;gap:14px}
+.sp{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.sp b{font:700 20px var(--mono)}
+.sp .track{height:16px;background:#ece9e0;border-radius:999px;overflow:hidden}
+.sp .fill{height:100%;border-radius:999px;transform-origin:left}
+.slide.active .sp .fill{animation:growX 1s ease both}
+.sp small{grid-column:2;font-size:15px;color:var(--soft);margin-top:-6px}
+
+/* ---------- C → makine ---------- */
+.steps4{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr 36px 1fr;align-items:stretch}
+.s4{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.s4.ex{background:var(--blue-bg);border-color:#c9d6f5} .s4.ex .n{background:var(--blue)}
+.s4 p{font-size:16px;color:var(--soft);line-height:1.4}
+.fde{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr;align-items:stretch}
+.fde .f{border-radius:12px;padding:14px 18px;background:#fff;border:2px solid var(--blue)}
+.fde .f b{font-size:19px;color:var(--blue)}
+.fde .f p{font-size:16px;color:var(--soft);margin-top:4px;line-height:1.35}
+.fmt{display:grid;grid-template-columns:1fr 1fr 4fr;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.fmt div{padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-left:2px solid var(--ink)}
+.fmt div:first-child{border-left:none}
+.fmt b{font-size:17px} .fmt span{font:600 14px var(--mono);color:var(--soft)}
+.fmt .op{background:var(--red-bg)} .fmt .rg{background:var(--blue-bg)} .fmt .ad{background:var(--green-bg)}
+table.mem{border-collapse:separate;border-spacing:0;font-family:var(--mono);font-size:15px;background:#fff;border:2px solid var(--ink);border-radius:10px;overflow:hidden;width:100%}
+.mem th{font:700 12px 'Inter',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);background:#eef1f6;padding:7px 12px;text-align:left}
+.mem td{height:28px;padding:0 12px;border-top:1px solid var(--line)}
+.mem td.a{color:var(--muted);width:76px;border-right:1px solid var(--line)}
+.mem td.v{font-weight:700;text-align:center;width:120px;border-right:1px solid var(--line)}
+.mem td.l{font-family:'Inter',sans-serif;font-size:14.5px;color:var(--soft)}
+.mem tr.d td.v{background:var(--blue-bg)}
+.mem tr.c td.v{background:var(--amber-bg);color:var(--red)}
+.mem tr.fd td{opacity:.5}
+.mem.k5 td{height:23px}
+.mem tr.border td{border-top:2px solid var(--ink)}
+.pcflag{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:6px;padding:1px 7px}
+ol.steps{list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:11px}
+ol.steps li{counter-increment:s;position:relative;padding-left:44px;font-size:17px;line-height:1.45}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+
+/* ---------- control / data flow ---------- */
+.fc{display:flex;flex-direction:column;gap:10px}
+.fc.ctl{border-top:5px solid var(--red)} .fc.dat{border-top:5px solid var(--blue)}
+.ctl ul.pl li::before{background:var(--red)} .dat ul.pl li::before{background:var(--blue)}
+.tl{display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:#f3f1ea;border-radius:10px}
+.tl .tr{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:10px}
+.tl .tr span{font:600 13.5px var(--mono)}
+.tl .tk{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(33.333% - 1px),#d6d1c4 calc(33.333% - 1px),#d6d1c4 33.333%)}
+.tl .tk i{position:absolute;top:2px;bottom:2px;left:calc(var(--x) * 33.333%);width:calc(33.333% - 6px);border-radius:6px;transform-origin:left}
+.slide.active .tl .tk i{animation:growX .5s ease both;animation-delay:var(--d)}
+.ctl .tl .tk i{background:var(--red)} .dat .tl .tk i{background:var(--blue)}
+.tl .tt{display:grid;grid-template-columns:100px repeat(3,1fr);gap:10px;font-size:12.5px;color:var(--muted)}
+
+/* ---------- dikkat, tekrar, sorular ---------- */
+.wg2{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.wg2 .warn{font-size:15.5px;line-height:1.42}
+.wg2 .warn b{display:block;margin-bottom:2px;font-size:16.5px}
+.recap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.rc h3{font-size:13px;color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
+.rc p{font-size:15px;line-height:1.42}
+.qtext{font-size:25px;line-height:1.4;font-weight:600;max-width:1080px}
+.qhint{position:absolute;right:72px;top:46px;font-size:13px;font-weight:700;color:var(--amber);background:var(--amber-bg);border:1px solid #efd7a8;border-radius:999px;padding:6px 14px;animation:pulse 1.6s ease-in-out infinite}
+.slide.done .qhint{display:none}
+.sol ul.pl li{font-size:17px}
+.sol ul.pl li::before{background:var(--green)}
+.sol .t{margin-top:6px;font-size:15px}
+.qs pre.code{font-size:17px}
+tr.frag,span.frag{transform:none}
+
+/* ---------- yazdırma (PDF) ---------- */
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{height:auto;overflow:visible;background:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .deck{position:static}
+  .bar,.progress,.toc,.qhint{display:none!important}
+  .slide{position:relative;left:auto;top:auto;transform:none;opacity:1;visibility:visible;box-shadow:none;border-radius:0;break-after:page;page-break-after:always}
+  .frag{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck">
+
+<!-- 1 · KAPAK -->
+<section data-exam="vize" class="slide cover" data-sec="Giriş" data-title="Kapak">
+  <div class="cover-text">
+    <p class="eyebrow">Bilgisayar Mimarisi · Vize Hazırlık</p>
+    <h1>Clock’tan bayraklara, bellekten Von Neumann’a</h1>
+    <p class="lead">Defterdeki notların baştan sona sıralı anlatımı, etkileşimli örnekler ve sonda çözümü adım adım açılan vize soruları.</p>
+    <div class="kh">
+      <span><kbd>→</kbd>ilerlet / sonraki adım</span><span><kbd>←</kbd>geri</span><span><kbd>M</kbd>konu listesi</span><span><kbd>F</kbd>tam ekran</span>
+    </div>
+  </div>
+  <div class="cover-mem" aria-hidden="true">
+    <div class="sep">.DATA</div>
+    <div class="cb"><span>0</span><em>varb</em><b>0A</b></div>
+    <div class="cb"><span>1</span><em></em><b>14</b></div>
+    <div class="cb"><span>2</span><em></em><b>1E</b></div>
+    <div class="cb"><span>3</span><em></em><b>50</b></div>
+    <div class="cw"><span>4</span><em>varw</em><b>14</b></div>
+    <div class="cw"><span>5</span><em></em><b>00</b></div>
+    <div class="sep">.CODE</div>
+    <div class="cc"><span></span><em>MOV</em><b>ax,varw</b></div>
+  </div>
+</section>
+
+<!-- 2 · YOL HARİTASI -->
+<section class="slide" data-title="Yol haritası">
+  <div class="hd"><p class="eyebrow">Yol haritası</p><h2>Defterdeki sırayla 13 bölüm + vize soruları</h2></div>
+  <div class="g4" style="gap:12px">
+    <div class="ag"><span class="num">01</span><h3>Clock</h3><p>Senkronizasyon, wait state, komut döngüsü</p></div>
+    <div class="ag"><span class="num">02</span><h3>Neden ASM?</h3><p>Dönüşüm, 4 temel adım</p></div>
+    <div class="ag"><span class="num">03</span><h3>Register’lar</h3><p>EAX, AX, AH, AL ve görevleri</p></div>
+    <div class="ag"><span class="num">04</span><h3>CISC / RISC</h3><p>Intel ve ARM</p></div>
+    <div class="ag"><span class="num">05</span><h3>x86 bellek yönetimi</h3><p>Real, protected, paging</p></div>
+    <div class="ag"><span class="num">06</span><h3>ASM temelleri</h3><p>Mnemonic, directive, komut formatı</p></div>
+    <div class="ag"><span class="num">07</span><h3>NOP ve değişkenler</h3><p>Hizalama, hex, little endian</p></div>
+    <div class="ag"><span class="num">08</span><h3>MOV kuralları</h3><p>Geçerli / geçersiz, boyutlar</p></div>
+    <div class="ag"><span class="num">09</span><h3>Aritmetik ve bayraklar</h3><p>INC, NEG, ZF, SF, CF, OF</p></div>
+    <div class="ag"><span class="num">10</span><h3>ALIGN ve PTR</h3><p>Hizalama, parçalı erişim</p></div>
+    <div class="ag"><span class="num">11</span><h3>Adresleme ve RAM</h3><p>OFFSET, katmanlar, DRAM</p></div>
+    <div class="ag"><span class="num">12</span><h3>C’den makine diline</h3><p>ASM, makine kodu, loading, execute</p></div>
+    <div class="ag"><span class="num">13</span><h3>Bellek ve Von Neumann</h3><p>Cache, refresh, control / data flow</p></div>
+    <div class="ag q"><span class="num">✎</span><h3>Vize soruları</h3><p>19 soru, çözüm → ile açılır</p></div>
+  </div>
+  <div class="legend">
+    <span class="lg s">★ Defterdeki yıldızlı not</span>
+    <span class="lg e">Ek bilgi: notu anlamak için eklenen açıklama</span>
+    <span class="lg w">Dikkat: notta kontrol edilmesi gereken yer</span>
+    <span class="lg x">Etkileşimli: kutulara yazıp tıklayabilirsin</span>
+  </div>
+</section>
+
+<!-- 3 · CLOCK NEDİR -->
+<section class="slide" data-sec="01 · Clock" data-title="Clock nedir?">
+  <div class="hd"><p class="eyebrow">01 · Clock</p><h2>Clock nedir, ne işe yarar?</h2></div>
+  <p class="lead"><span class="star">★</span> <i>“Synchronizes all CPU and bus operations.”</i> Clock, tüm CPU ve veri yolu (bus) işlemlerini <b>senkronize eden</b> sinyaldir. Her işlem clock’un vuruşlarına göre yapılır.</p>
+  <div class="split" style="grid-template-columns:700px 1fr">
+    <svg viewBox="0 0 700 250" width="700" height="250" role="img" aria-label="Kare dalga: yükselen ve düşen kenarlar, periyot T">
+      <text x="4" y="75" font-size="14" fill="#7d8597">1</text>
+      <text x="4" y="195" font-size="14" fill="#7d8597">0</text>
+      <path d="M20 190 H120 V70 H240 V190 H360 V70 H480 V190 H600 V70 H690" fill="none" stroke="#1c2230" stroke-width="3"/>
+      <g stroke="#23805a" stroke-width="6" opacity=".8"><line x1="120" y1="186" x2="120" y2="74"/><line x1="360" y1="186" x2="360" y2="74"/><line x1="600" y1="186" x2="600" y2="74"/></g>
+      <g stroke="#cf3f2c" stroke-width="6" opacity=".8"><line x1="240" y1="74" x2="240" y2="186"/><line x1="480" y1="74" x2="480" y2="186"/></g>
+      <text x="120" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#23805a">Rising ↑</text>
+      <text x="240" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#cf3f2c">Falling ↓</text>
+      <text x="480" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#cf3f2c">okuma (genelde)</text>
+      <line x1="120" y1="42" x2="360" y2="42" stroke="#2b56c9" stroke-width="2"/>
+      <line x1="120" y1="34" x2="120" y2="50" stroke="#2b56c9" stroke-width="2"/><line x1="360" y1="34" x2="360" y2="50" stroke="#2b56c9" stroke-width="2"/>
+      <text x="240" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#2b56c9">T (periyot) = 1 clock</text>
+      <circle r="8" fill="#e0533f"><animateMotion dur="6s" repeatCount="indefinite" path="M20 190 H120 V70 H240 V190 H360 V70 H480 V190 H600 V70 H690"/></circle>
+    </svg>
+    <div class="col">
+      <div class="note"><span class="star">★</span> Okuma işlemi genelde <b>falling</b> (düşen kenar, 1 → 0) anında yapılır.</div>
+      <div class="note"><span class="star">★</span> T (clock süresi) <b>en uzun süreye</b> göre belirlenir.</div>
+      <div class="tip"><span class="lbl">Ek bilgi</span>Rising = 0 → 1 geçişi. Bir periyot, bir yükselen kenardan sonrakine kadar geçen süredir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · CLOCK SÜRESİ -->
+<section class="slide" data-title="Clock süresi neye göre?">
+  <div class="hd"><p class="eyebrow">01 · Clock</p><h2>Clock süresi neye göre belirlenir?</h2></div>
+  <div class="g2">
+    <div class="card col">
+      <h3><span class="star">★</span> İşlemcide</h3>
+      <p>Komutların <b>en uzun</b> süresine göre belirlenir (okuma, yazma, ALU).</p>
+      <div class="bars">
+        <div class="br"><span>Okuma</span><div class="trk"><i style="width:62%"></i></div></div>
+        <div class="br"><span>Yazma</span><div class="trk"><i style="width:48%"></i></div></div>
+        <div class="br max"><span>ALU</span><div class="trk"><i style="width:88%"></i></div><em>→ en uzunu bu, T buna göre</em></div>
+      </div>
+    </div>
+    <div class="card col">
+      <h3><span class="star">★</span> ALU’da</h3>
+      <p>Aritmetik işlemlerin <b>en uzun</b> süresine göre belirlenir (toplama, çıkarma, compare).</p>
+      <div class="bars">
+        <div class="br"><span>Toplama</span><div class="trk"><i style="width:56%"></i></div></div>
+        <div class="br max"><span>Çıkarma</span><div class="trk"><i style="width:80%"></i></div><em>→ en uzunu bu, T buna göre</em></div>
+        <div class="br"><span>Compare</span><div class="trk"><i style="width:42%"></i></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="cap">Çubuk uzunlukları temsilidir. Kısa işlem de bir clock sürer, çünkü clock en yavaş işe göre ayarlanır.</p>
+  <div class="note frag"><b>Soru: Neden her bir komutun çalışması için bir clock’a ihtiyaç var?</b><br>Bir önceki komutun ne zaman bittiğini öğrenmek için. Clock olmazsa karışıklık olur, hiçbir şey yapılamaz.</div>
+</section>
+
+<!-- 5 · WAIT STATE -->
+<section class="slide" data-title="Wait state">
+  <div class="hd"><p class="eyebrow">01 · Clock</p><h2>Boş clock’lar: wait state</h2></div>
+  <p class="lead"><span class="star">★</span> <i>“Instructions requiring memory access often have empty clock cycles.”</i> Bellek erişimi gerektiren komutlar çoğu zaman boş clock’lara sahiptir.</p>
+  <svg viewBox="0 0 1010 210" width="1010" height="210" role="img" aria-label="Zaman çizelgesi: CPU okuma isteği yapıyor, bellek hazır olana kadar iki clock bekliyor">
+    <defs><pattern id="hatch5" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fcf1dc"/><line x1="0" y1="0" x2="0" y2="10" stroke="#a86a12" stroke-width="4"/></pattern></defs>
+    <g font-size="14" font-weight="700" fill="#4a5263"><text x="0" y="45">Clock</text><text x="0" y="123">B1 · CPU</text><text x="0" y="183">B2 · RAM</text></g>
+    <path d="M100 60 V20 H175 V60 H250 V20 H325 V60 H400 V20 H475 V60 H550 V20 H625 V60 H700 V20 H775 V60 H850 V20 H925 V60 H1000" fill="none" stroke="#1c2230" stroke-width="2.5"/>
+    <g font-size="12" fill="#7d8597" text-anchor="middle"><text x="175" y="80">T1</text><text x="325" y="80">T2</text><text x="475" y="80">T3</text><text x="625" y="80">T4</text><text x="775" y="80">T5</text><text x="925" y="80">T6</text></g>
+    <rect x="100" y="98" width="148" height="40" rx="6" fill="#e8eefc" stroke="#2b56c9"/>
+    <text x="174" y="123" text-anchor="middle" font-size="14" font-weight="600" fill="#2b56c9">okuma isteği</text>
+    <rect x="250" y="98" width="298" height="40" rx="6" fill="url(#hatch5)" stroke="#a86a12"/>
+    <rect x="344" y="106" width="110" height="24" rx="6" fill="#fffefb"/>
+    <text x="399" y="123" text-anchor="middle" font-size="14" font-weight="800" fill="#a86a12">wait state</text>
+    <rect x="550" y="98" width="148" height="40" rx="6" fill="#e2f3ea" stroke="#23805a"/>
+    <text x="624" y="123" text-anchor="middle" font-size="14" font-weight="600" fill="#23805a">veri geldi</text>
+    <rect x="700" y="98" width="298" height="40" rx="6" fill="#f3f1ea" stroke="#e3dfd4"/>
+    <text x="849" y="123" text-anchor="middle" font-size="14" fill="#4a5263">sonraki komut</text>
+    <rect x="100" y="158" width="448" height="40" rx="6" fill="#ece9e0" stroke="#9aa1b0"/>
+    <text x="324" y="183" text-anchor="middle" font-size="14" fill="#4a5263">bellek veriyi hazırlıyor (yavaş)</text>
+    <rect x="550" y="158" width="148" height="40" rx="6" fill="#e2f3ea" stroke="#23805a"/>
+    <text x="624" y="183" text-anchor="middle" font-size="14" font-weight="600" fill="#23805a">hazır</text>
+  </svg>
+  <div class="g3">
+    <div class="note"><b><span class="star">★</span> B1, B2’den hızlıysa</b><br>B1’de wait state olur: hızlı olan, yavaş olanı bekler.</div>
+    <div class="note"><b><span class="star">★</span> Sadece okumada</b><br>Wait state sadece okuma işlemlerinde çıkar.</div>
+    <div class="note frag"><b>Soru: Read’de oluyor da write’ta neden olmasın?</b><br>Write’ta bekleme işlemi olmadığı için yaşanmaz. CPU veriyi gönderir ve devam eder.</div>
+  </div>
+</section>
+
+<!-- 6 · KOMUT DÖNGÜSÜ -->
+<section class="slide" data-title="Komutun çalışma işleyişi">
+  <div class="hd"><p class="eyebrow">01 · Clock</p><h2>Komutun çalışma işleyişi</h2></div>
+  <div class="stg-row">
+    <div class="stg"><span class="n">1</span><h3>Fetch instruction</h3><p>Komut geldi</p><small>RAM → Control Unit</small><code>ADD ax, var+2</code></div>
+    <div class="arr">→</div>
+    <div class="stg" style="animation-delay:2s"><span class="n">2</span><h3>Decode</h3><p>Analiz: ne yapılacak?</p><small>Control Unit</small><code>toplama, var+2</code></div>
+    <div class="arr">→</div>
+    <div class="stg" style="animation-delay:4s"><span class="n">3</span><h3>Fetch operands</h3><p>Memory → register (internal)</p><small>RAM → register</small><code>var+2’deki 20</code></div>
+    <div class="arr">→</div>
+    <div class="stg" style="animation-delay:6s"><span class="n">4</span><h3>Execute</h3><p>İşlem yapılır</p><small>ALU</small><code>ax + 20</code></div>
+    <div class="arr">→</div>
+    <div class="stg" style="animation-delay:8s"><span class="n">5</span><h3>Store output</h3><p>Sonuç yazılır</p><small>register / RAM</small><code>sonuç → ax</code></div>
+  </div>
+  <svg viewBox="0 0 1000 190" width="1000" height="190" role="img" aria-label="Control Unit, ALU ve RAM arasında komutun yolu" style="align-self:center">
+    <defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1c2230"/></marker></defs>
+    <rect x="130" y="8" width="270" height="70" rx="12" fill="#e8eefc" stroke="#2b56c9" stroke-width="2"/>
+    <text x="265" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="#2b56c9">Control Unit</text>
+    <text x="265" y="62" text-anchor="middle" font-size="14" fill="#1c2230">Decode</text>
+    <rect x="600" y="8" width="270" height="70" rx="12" fill="#efebf8" stroke="#6b4fb3" stroke-width="2"/>
+    <text x="735" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="#6b4fb3">ALU</text>
+    <text x="735" y="62" text-anchor="middle" font-size="14" fill="#1c2230">Execute</text>
+    <rect x="130" y="126" width="740" height="58" rx="12" fill="#e2f3ea" stroke="#23805a" stroke-width="2"/>
+    <text x="500" y="161" text-anchor="middle" font-size="16" font-weight="800" fill="#23805a">RAM</text>
+    <line x1="230" y1="124" x2="230" y2="82" stroke="#1c2230" stroke-width="2.5" marker-end="url(#m6)"/>
+    <text x="240" y="108" font-size="13" font-weight="700" fill="#1c2230">Fetch</text>
+    <line x1="404" y1="43" x2="594" y2="43" stroke="#1c2230" stroke-width="2.5" marker-end="url(#m6)"/>
+    <text x="499" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2230">ne yapılacağı</text>
+    <line x1="420" y1="124" x2="600" y2="72" stroke="#1c2230" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m6)"/>
+    <text x="470" y="110" font-size="13" font-weight="700" fill="#1c2230">Fetch operands</text>
+    <line x1="770" y1="82" x2="770" y2="124" stroke="#1c2230" stroke-width="2.5" marker-end="url(#m6)"/>
+    <text x="780" y="108" font-size="13" font-weight="700" fill="#1c2230">Store</text>
+  </svg>
+  <p class="cap">Vurgulanan kutu sırayla ilerler: her komut bu beş aşamadan geçer. Örnek komut: <code>ADD ax, var+2</code>.</p>
+</section>
+
+<!-- 7 · NEDEN ASM -->
+<section class="slide" data-sec="02 · Neden ASM?" data-title="Neden önce ASM?">
+  <div class="hd"><p class="eyebrow">02 · Neden ASM?</p><h2>Neden önce ASM, sonra makine dili?</h2></div>
+  <div class="note"><b>Soru: Günümüze kadar yüksek seviyeli diller neden önce ASM’ye, sonra makine diline çevrildi?</b><br>Çünkü CPU sabit bir zaman biriminde <b>bir işlem</b> yapabilir. Kod, CPU’nun tek tek yapabileceği komutlara bölünmelidir.</div>
+  <div class="xl">
+    <div class="xl-b"><small>C</small><code>c = a + b;</code></div>
+    <div class="arr">→</div>
+    <div class="xl-b"><small>ASM</small><code>MOV ax, var<br>ADD ax, var+2<br>MOV var+4, ax</code></div>
+    <div class="arr">→</div>
+    <div class="xl-b"><small>Makine dili</small><code>DF0F0A<br>AF0F0C<br>DF0F0E</code></div>
+  </div>
+  <h3><span class="star">★</span> Neden ASM?</h3>
+  <div class="g5">
+    <div class="mini frag"><h3>Donanımla iletişim</h3><p>Drivers, embedded systems</p></div>
+    <div class="mini frag with"><h3>Games, graphics</h3><p>Hızın önemli olduğu yerler</p></div>
+    <div class="mini frag with"><h3>High level’ın yapamadığı</h3><p>Context switch</p></div>
+    <div class="mini frag with"><h3>Programlamayı anlamak</h3><p>Reverse engineering</p></div>
+    <div class="mini frag with"><h3>Multitasking</h3><p>Birden fazla görevi işleyebilir</p></div>
+  </div>
+</section>
+
+<!-- 8 · 4 TEMEL ADIM -->
+<section class="slide" data-title="Programın çalışması: 4 adım">
+  <div class="hd"><p class="eyebrow">02 · Neden ASM?</p><h2>Bir programın çalışması için 4 temel adım</h2></div>
+  <p class="lead"><span class="star">★</span> Notta “en az 4 temel komut var” diye geçiyor. Bunlar sırayla:</p>
+  <div class="pipe">
+    <div class="pp frag"><span class="n">1</span><h3>Assembling</h3><p>Kod binary’ye çevrilir.</p></div>
+    <div class="arr frag with">→</div>
+    <div class="pp frag"><span class="n">2</span><h3>Linking</h3><p>Kütüphane varsa bağlanır.</p></div>
+    <div class="arr frag with">→</div>
+    <div class="pp frag"><span class="n">3</span><h3>Loading</h3><p>Program belleğe (MM, RAM) yüklenir.</p></div>
+    <div class="arr frag with">→</div>
+    <div class="pp frag"><span class="n">4</span><h3>Execution</h3><p>Program çalıştırılır.</p></div>
+  </div>
+  <div class="g3">
+    <div class="note"><span class="star">★</span> Bir derleyici platformdan bağımsız çalışıyorsa güvenlidir.</div>
+    <div class="note"><span class="star">★</span> Virtual machine, kendi kendine işleyen (sanal) bir makinedir. <span class="pill g">notta zor okunuyor</span></div>
+    <div class="note"><span class="star">★</span> Decoder, MUX ve FF’ler (flip-flop) bilinmeli.</div>
+  </div>
+</section>
+
+<!-- 9 · REGISTER PARÇALARI -->
+<section class="slide" data-sec="03 · Register’lar" data-title="EAX, AX, AH, AL">
+  <div class="hd"><p class="eyebrow">03 · General Purpose Registers <span class="pill i">Etkileşimli</span></p><h2>Bir register’ın parçaları</h2></div>
+  <p class="lead"><span class="star">★</span> <i>“These registers are primarily used for arithmetic and data movement.”</i> Genel amaçlı register’lar en çok <b>aritmetik</b> ve <b>veri taşıma</b> için kullanılır.</p>
+  <div class="regx">
+    <span></span><span class="bh">byte 3</span><span class="bh">byte 2</span><span class="bh">byte 1</span><span class="bh">byte 0</span><span></span>
+    <span class="rn">EAX</span><div class="rb r32" style="grid-column:2/6" id="rEAX"></div><span class="rs">32 bit</span>
+    <span class="rn">AX</span><div class="rb r16" style="grid-column:4/6" id="rAX"></div><span class="rs">16 bit</span>
+    <span class="rn">AH · AL</span><div class="rb r8" style="grid-column:4/5"><small>AH</small><b id="rAH"></b></div><div class="rb r8" style="grid-column:5/6"><small>AL</small><b id="rAL"></b></div><span class="rs">8 + 8 bit</span>
+  </div>
+  <div class="row">
+    <label class="wl">EAX = <input id="rIn" class="hexin" value="A1B2C3D4" maxlength="9" spellcheck="false" autocomplete="off"> h</label>
+    <span class="cap">Değeri değiştir; AX, AH ve AL anında güncellenir.</span>
+  </div>
+  <div class="tip"><span class="lbl">Ek bilgi</span>EAX’in üst 16 bitinin ayrı bir adı yoktur. <span class="star">★</span> 32 bitlik register’ı 8 ya da 16 bit olarak okuma şansımız var: AX alt 16 bit, AH onun üst byte’ı, AL alt byte’ı.</div>
+</section>
+
+<!-- 10 · DÖRT REGISTER -->
+<section class="slide" data-title="eax, ebx, ecx, edx">
+  <div class="hd"><p class="eyebrow">03 · General Purpose Registers</p><h2>Dört genel amaçlı register</h2></div>
+  <div class="regt">
+    <div class="rgc frag"><b class="rgn">eax</b><span class="rga">Accumulator</span><code>ax · ah · al</code><p>ALU, aritmetik işlemler</p></div>
+    <div class="rgc frag"><b class="rgn">ebx</b><span class="rga">Base</span><code>bx · bh · bl</code><p>Diziler (arrays)</p></div>
+    <div class="rgc frag"><b class="rgn">ecx</b><span class="rga">Counter</span><code>cx · ch · cl</code><p>Döngüler (loops)</p></div>
+    <div class="rgc frag"><b class="rgn">edx</b><span class="rga">Data</span><code>dx · dh · dl</code><p>Aritmetik</p></div>
+  </div>
+  <div class="tip" style="font-size:19px"><span class="lbl">Ezber ipucu</span>A-B-C-D → <b>A</b>ccumulator, <b>B</b>ase, <b>C</b>ounter, <b>D</b>ata. Hepsinin 16 bitlik (ax) ve 8 bitlik (ah, al) parçaları var.</div>
+  <div class="tip"><span class="lbl">Ek bilgi</span>LOOP komutu sayaç olarak ecx’i kullanır. Çarpma ve bölmede sonucun bir kısmı edx’e yazılır.</div>
+</section>
+
+<!-- 11 · CISC RISC -->
+<section class="slide" data-sec="04 · CISC / RISC" data-title="CISC ve RISC">
+  <div class="hd"><p class="eyebrow">04 · CISC / RISC</p><h2>CISC ve RISC</h2></div>
+  <div class="g2">
+    <div class="card col cr">
+      <div><h3>CISC</h3><p class="cap">Complex Instruction Set Computing</p></div>
+      <span class="pill w" style="align-self:flex-start">Intel</span>
+      <ul class="pl"><li>Large instruction set (büyük komut seti)</li><li>High-level, complex operations: daha az talimat</li><li>Requires microcode interpreter (yorumlayıcı)</li><li>Komut boyutları farklı → NOP ile hizalama</li></ul>
+      <pre class="code"><span class="k">add</span> var, <span class="r">ax</span>        <span class="c">; tek karmaşık komut</span></pre>
+    </div>
+    <div class="card col cr ris">
+      <div><h3>RISC</h3><p class="cap">Reduced Instruction Set Computing</p></div>
+      <span class="pill i" style="align-self:flex-start">ARM · Advanced RISC Machines</span>
+      <ul class="pl"><li>Simple, atomic instructions: donanımda doğrudan çalışır</li><li>Small instruction set (küçük komut seti)</li><li>Komut boyutu sabit (en büyüğe göre) → NOP yok</li></ul>
+      <pre class="code"><span class="k">load</span>  r1, var
+<span class="k">add</span>   r1, r1, r2
+<span class="k">store</span> var, r1      <span class="c">; 3 basit komut</span></pre>
+    </div>
+  </div>
+  <div class="tip"><span class="lbl">Ek bilgi</span>Kod örnekleri temsilidir: aynı işi CISC tek karmaşık komutla, RISC birkaç basit komutla yapar. NOP konusu bölüm 07’de.</div>
+</section>
+
+<!-- 12 · REAL / PROTECTED -->
+<section class="slide" data-sec="05 · x86 bellek yönetimi" data-title="Real mode ve protected mode">
+  <div class="hd"><p class="eyebrow">05 · x86 Memory Management</p><h2>Real mode ve protected mode</h2></div>
+  <table class="t" style="font-size:17px">
+    <tr><th style="width:180px"></th><th>Real mode</th><th>Protected mode</th></tr>
+    <tr><td><b>Bellekte yer</b></td><td><span class="star">★</span> Her program MM’de istediği yere oturur</td><td><span class="star">★</span> Hiçbir program MM’de istediği yere oturamaz</td></tr>
+    <tr><td><b>İşletim sistemi</b></td><td>Text / kod tabanlı (MS-DOS)</td><td>Görsel işletim sistemleri (Windows)</td></tr>
+    <tr><td><b>Segment</b></td><td>Segment olayı yok <span class="pill w">Dikkat</span></td><td>Segment olayı var</td></tr>
+    <tr><td><b>Görev</b></td><td>Single task (tek görev)</td><td>Birden fazla program <span class="pill g">Ek bilgi</span></td></tr>
+    <tr><td><b>Tablo</b></td><td>—</td><td>Her program için bir tablo var; tüm programlar için tek bir tablo da olabilir</td></tr>
+  </table>
+  <div class="g2">
+    <div class="note"><span class="star">★</span> System management → sadece protected modda var. <span class="pill w">Dikkat</span></div>
+    <div class="tip"><span class="lbl">Neden önemli?</span>Protected modda programlar birbirinin alanına giremez; real modda bir program belleğin her yerine yazabilir.</div>
+  </div>
+</section>
+
+<!-- 13 · MODLAR VE MODELLER -->
+<section class="slide" data-title="Modlar ve bellek modelleri">
+  <div class="hd"><p class="eyebrow">05 · x86 Memory Management</p><h2>Modlar ve bellek modelleri</h2></div>
+  <div class="note"><b>Soru: Kullanmış olduğumuz bilgisayarlarda hangi modlar var?</b></div>
+  <div class="g4">
+    <div class="mode frag"><b>Protected</b><span>Windows gibi görsel sistemler</span></div>
+    <div class="mode frag with"><b>Real</b><span>MS-DOS, tek görev</span></div>
+    <div class="mode frag with"><b>System Management</b><span>Notta sadece adı geçiyor</span></div>
+    <div class="mode frag with"><b>Virtual-8086</b><span>Notta altına paging yazılmış</span></div>
+  </div>
+  <div class="g2">
+    <div class="card col">
+      <h3>Flat model <span class="pill g">Ek bilgi: adı</span></h3>
+      <p><span class="star">★</span> Programların tüm adresleri <b>tek bir tabloda</b> kaydedilir.</p>
+      <div class="mdl"><div class="ps"><i>P1</i><i>P2</i><i>P3</i></div><span class="arr">→</span><div class="tb">Tek tablo</div></div>
+    </div>
+    <div class="card col">
+      <h3>MS (multi-segment) model</h3>
+      <p>Her programın <b>kendine has tablosu</b> var.</p>
+      <div class="mdl"><div class="ps"><i>P1</i><i>P2</i><i>P3</i></div><span class="arr">→</span><div class="ps"><em>T1</em><em>T2</em><em>T3</em></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · PAGING -->
+<section class="slide" data-title="Paging ve VMM">
+  <div class="hd"><p class="eyebrow">05 · x86 Memory Management</p><h2>Paging (sayfalama) ve VMM</h2></div>
+  <div class="split" style="grid-template-columns:1fr 520px">
+    <div class="col">
+      <ul class="pl big">
+        <li>CPU tarafından <b>doğrudan desteklenir</b>.</li>
+        <li>Tüm programların toplamı <b>fiziksel bellekten büyük</b> olabilir.</li>
+        <li>Çalışan programın bir kısmı bellekte, bir kısmı <b>diskte</b> bulunur.</li>
+        <li>Sabit diskin bir parçasını MM gibi kullanmak: bir nevi <b>sanal bellek</b>.</li>
+      </ul>
+      <div class="note"><b>VMM (Virtual Memory Manager):</b> sayfaların yüklenmesini ve boşaltılmasını yöneten işletim sistemi aracı.</div>
+      <div class="tip"><span class="lbl">Ek bilgi</span>Bellekte olmayan bir sayfa istenince CPU <b>page fault</b> verir; VMM o sayfayı diskten belleğe getirir.</div>
+    </div>
+    <div class="col" style="justify-content:center">
+      <div class="pgv" aria-hidden="true">
+        <div class="pbox ram"><h4>RAM (fiziksel)</h4><div class="slots"><i>P1</i><i>P2</i><i>P3</i><i class="empty"></i></div></div>
+        <div class="pbox disk"><h4>Disk</h4><div class="slots"><i>P4</i><i class="empty"></i><i>P6</i><i>P7</i></div></div>
+        <div class="vmm">VMM<small>yükle ⇄ boşalt</small></div>
+        <i class="mover">P5</i>
+      </div>
+      <p class="cap" style="text-align:center">P5 sayfası diskten belleğe yüklenip geri boşaltılıyor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · MNEMONIC / DIRECTIVE -->
+<section class="slide" data-sec="06 · ASM temelleri" data-title="Mnemonic, sayılar, directives">
+  <div class="hd"><p class="eyebrow">06 · ASM temelleri</p><h2>Mnemonic, sayı yazımı ve directives</h2></div>
+  <div class="g3">
+    <div class="card col"><h3><span class="star">★</span> Mnemonic</h3><p>Mnemonic = <b>operation</b>, yani işlem.</p>
+      <div class="chips"><span class="chip mono">MOV</span><span class="chip mono">ADD</span><span class="chip mono">SUB</span><span class="chip mono">INC</span><span class="chip mono">NEG</span></div></div>
+    <div class="card col"><h3><span class="star">★</span> Harfle başlayan sayı</h3><p>Sayı harfle başlıyorsa önüne <b>0</b> eklenir (16 tabanında). Neden: değişkenlerle karışmasın.</p>
+      <div class="chips"><span class="chip mono"><span class="pill no">✗</span> A3h</span><span class="chip mono"><span class="pill ok">✓</span> 0A3h</span></div>
+      <p class="cap">Sonekler: h = hex, b = binary, sonek yok = decimal <span class="pill g">Ek bilgi</span></p></div>
+    <div class="card col"><h3><span class="star">★</span> Directives</h3><p>Template, “yönlendirici”. Programın MM’de nasıl saklanacağını söyler.</p>
+<pre class="code"><span class="d">.data</span>   <span class="c">; değişkenler</span>
+<span class="d">.code</span>   <span class="c">; komutlar</span>
+<span class="d">.stack</span>  <span class="c">; yığın</span></pre>
+      <p class="cap">Üçü birlikte ASM’nin template’i.</p></div>
+  </div>
+  <div class="note" style="font-size:19px"><span class="star">★</span> ASM dilinde <b>memory organizasyonu sana aittir</b>, derleyiciye değil. Değişkenin nerede, kaç byte duracağına sen karar verirsin.</div>
+</section>
+
+<!-- 16 · KOMUT FORMATI -->
+<section class="slide" data-title="Komut formatı">
+  <div class="hd"><p class="eyebrow">06 · ASM temelleri</p><h2>Bir ASM satırının formatı</h2></div>
+  <div class="ifmt">
+    <div class="if lab"><small>label</small><code>[label:]</code></div>
+    <div class="if mn"><small>mnemonic</small><code>mnemonic</code></div>
+    <div class="if opd"><small>operands</small><code>[operands]</code></div>
+    <div class="if cm"><small>comment</small><code>[;comment]</code></div>
+    <div class="if lab frag"><code>loop1:</code></div>
+    <div class="if mn frag with"><code>mov</code></div>
+    <div class="if opd frag with"><code>eax, 32</code></div>
+    <div class="if cm frag with"><code>; count of array elements</code></div>
+  </div>
+  <div class="g2">
+    <table class="t">
+      <tr><th>Kısım</th><th>Durum</th></tr>
+      <tr><td class="m">Label</td><td>Optional (isteğe bağlı)</td></tr>
+      <tr><td class="m">Mnemonic</td><td><b>Required (zorunlu)</b></td></tr>
+      <tr><td class="m">Operands</td><td>Depends on the instruction (komuta bağlı)</td></tr>
+      <tr><td class="m">Comment</td><td>Optional, <code>;</code> ile başlar</td></tr>
+    </table>
+    <div class="col">
+      <div class="note"><b>Labels:</b> code ve data’nın adresini (<b>offset</b>) işaretler.</div>
+      <div class="note"><span class="star">★</span> Intel mikroişlemcilerde bir mnemonic (MOV, ADD…) en fazla <b>2 operand</b> alabilir, çünkü Intel işlemcilerin çoğu CISC mimarisine sahiptir. <span class="pill w">Dikkat</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · NOP -->
+<section class="slide" data-sec="07 · NOP ve değişkenler" data-title="NOP komutu">
+  <div class="hd"><p class="eyebrow">07 · NOP ve değişkenler</p><h2>NOP komutu ve hizalama</h2></div>
+  <div class="split" style="grid-template-columns:1fr 540px">
+    <div class="col">
+      <div class="card"><h3>NOP instruction</h3><p>Main memory’de <b>1 byte’ı boşu boşuna</b> harcar.</p>
+        <ul class="pl" style="margin-top:6px"><li>CPU: reads it, decodes it, <b>ignores it</b></li><li>Kodları MM’de <b>hizalamak</b> için kullanılır</li></ul></div>
+      <div class="note"><span class="star">★</span> Her komutun MM’de bir boyutu var ve bu boyutlar farklı.</div>
+      <div class="note"><span class="star">★</span> Fetch’te okuma devresi tek adresten okurken karışıyor. Çözüm: tek boyutlu komutlara NOP eklenir, <b>çiftten</b> okunur.</div>
+      <div class="note"><span class="star">★</span> RISC bunu en büyük boyuta göre çözmüş: <b>RISC’te NOP yok</b>. <span class="star">★</span> CISC’te ASM kodlarımızın hızlı olmasının nedenlerinden biri de NOP.</div>
+    </div>
+    <div class="col" style="justify-content:center;gap:10px">
+      <p class="cap"><b>NOP yok:</b> 2. komut (K2) tek adreste, 3’te başlıyor <span class="pill no">✗</span></p>
+      <div class="nrow">
+        <span class="ix">0</span><span class="ix">1</span><span class="ix">2</span><span class="ix">3</span><span class="ix">4</span><span class="ix">5</span><span class="ix">6</span><span class="ix">7</span>
+        <i class="nc a">K1</i><i class="nc a">·</i><i class="nc a">·</i><i class="nc b bad">K2</i><i class="nc b">·</i><i class="nc c">K3</i><i class="nc c">·</i><i class="nc c">·</i>
+      </div>
+      <p class="cap frag"><b>NOP ile:</b> K2 çift adrese, 4’e kayıyor <span class="pill ok">✓</span></p>
+      <div class="nrow frag with">
+        <span class="ix">0</span><span class="ix">1</span><span class="ix">2</span><span class="ix">3</span><span class="ix">4</span><span class="ix">5</span><span class="ix">6</span><span class="ix">7</span>
+        <i class="nc a">K1</i><i class="nc a">·</i><i class="nc a">·</i><i class="nc nop">NOP</i><i class="nc b good">K2</i><i class="nc b">·</i><i class="nc c">K3</i><i class="nc c">·</i>
+      </div>
+      <p class="cap">K1 = 3 byte, K2 = 2 byte, K3 = 3 byte (örnek).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 · DEĞİŞKENLER VE HEX -->
+<section class="slide" data-title="Değişkenler ve hex">
+  <div class="hd"><p class="eyebrow">07 · NOP ve değişkenler</p><h2>Değişken tanımlama ve 16’lık gösterim</h2></div>
+  <div class="split" style="grid-template-columns:1fr 470px">
+    <div class="col">
+<pre class="code" style="font-size:18px"><span class="c">; label  boyut   değerler</span>
+varb   <span class="k">byte</span>    <span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>, <span class="n">50h</span>
+varw   <span class="k">word</span>    <span class="n">20</span>, <span class="n">10h</span>, <span class="n">10b</span>
+vardw  <span class="k">dword</span>   <span class="n">30</span>, <span class="n">0AFDh</span></pre>
+      <div class="note"><b>Not:</b> Değişkenin boyutuna göre tüm değerleri boyutlandır; hepsini <b>16 tabanında</b> temsil et. byte = 8 bit = 2 hex hane.</div>
+      <div class="note"><b>Not:</b> Sayıların sonuna dikkat: <code>50h</code> zaten hex (= 80), <code>50</code> ise decimal (= 32h). <code>10b</code> binary’dir (= 2).</div>
+    </div>
+    <div class="col">
+      <h3>varb’ın değerleri</h3>
+      <div class="cv frag"><code>10</code><span>→</span><code>0000 1010</code><span>→</span><b>0A</b></div>
+      <div class="cv frag"><code>20</code><span>→</span><code>0001 0100</code><span>→</span><b>14</b></div>
+      <div class="cv frag"><code>30</code><span>→</span><code>0001 1110</code><span>→</span><b>1E <span class="pill w">notta 1D</span></b></div>
+      <div class="cv frag"><code>50h</code><span>→</span><code>zaten hex</code><span>→</span><b>50</b></div>
+      <div class="mg frag" style="grid-template-columns:repeat(4,1fr)">
+        <div class="mc vb"><small>0</small><i>varb</i><b>0A</b></div><div class="mc vb"><small>1</small><b>14</b></div><div class="mc vb"><small>2</small><b>1E</b></div><div class="mc vb"><small>3</small><b>50</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 · LABEL + OFFSET -->
+<section class="slide" data-title="Label + sayı ile erişim">
+  <div class="hd"><p class="eyebrow">07 · NOP ve değişkenler <span class="pill i">Etkileşimli</span></p><h2>Label + sayı ile değere ulaşmak</h2></div>
+  <div class="note"><span class="star">★</span> <code>varb</code> MM’de 10 değerini gösterir. 20’ye ulaşmak için boyutuna bak: <code>varb+1</code>; 30 için <code>varb+2</code>. Label yoksa bir önceki adreslerden ulaşılır.</div>
+  <div class="mg" id="lbGrid" style="grid-template-columns:repeat(9,1fr)"></div>
+  <div class="row" id="lbBtns">
+    <button class="btn ghost mono" data-off="0" data-size="1">varb</button>
+    <button class="btn ghost mono" data-off="1" data-size="1">varb+1</button>
+    <button class="btn ghost mono" data-off="2" data-size="1">varb+2</button>
+    <button class="btn ghost mono" data-off="3" data-size="1">varb+3</button>
+    <button class="btn ghost mono" data-off="4" data-size="2">varw</button>
+    <button class="btn ghost mono" data-off="6" data-size="2">varw+2</button>
+    <button class="btn ghost mono" data-off="8" data-size="2">varw+4</button>
+    <button class="btn ghost mono" data-off="10" data-size="4">vardw</button>
+    <button class="btn ghost mono" data-off="14" data-size="4">vardw+4</button>
+  </div>
+  <div class="sol" id="lbOut">Bir butona tıkla: hangi byte’ların okunduğunu ve değeri gör.</div>
+  <div class="tip"><span class="lbl">Kural</span>byte’ta her eleman +1, word’de +2, dword’de +4 ilerler. Label’a eklenen sayı = kaç <b>byte</b> ileri gidileceği.</div>
+</section>
+
+<!-- 20 · LITTLE ENDIAN -->
+<section class="slide" data-title="Little endian">
+  <div class="hd"><p class="eyebrow">07 · NOP ve değişkenler <span class="pill i">Etkileşimli</span></p><h2>Little endian: düşük byte, düşük adrese</h2></div>
+  <div class="split" style="grid-template-columns:1fr 410px">
+    <div class="col">
+      <div class="note"><b>Not:</b> .data’daki değişkenin boyutu 1 byte’tan fazlaysa, MM’ye kaydederken <b>en küçük adres LSB’yi</b> (en düşük byte’ı) temsil eder. <span class="star">★</span> Bunu CISC (Intel) kullanır.</div>
+<pre class="code">varw  <span class="k">word</span>  <span class="n">10h</span>, <span class="n">20h</span>, <span class="n">30h</span>    <span class="c">; 0010 0020 0030</span>
+vard  <span class="k">dword</span> <span class="n">40h</span>, <span class="n">50h</span>, <span class="n">60h</span>    <span class="c">; 00000040 …</span>
+varb  <span class="k">byte</span>  <span class="n">70h</span>, <span class="n">80h</span>, <span class="n">90h</span></pre>
+      <div class="mg" id="leGrid" style="grid-template-columns:repeat(7,1fr)"></div>
+      <p class="cap"><span class="star">★</span> Byte değerler zaten 1 byte olduğu için sırayla tek tek yazılır (70, 80, 90).</p>
+    </div>
+    <div class="card col">
+      <h3>Kendin dene</h3>
+      <div class="row"><input id="leVal" class="hexin" value="1234" maxlength="9" spellcheck="false" autocomplete="off"><b>h</b>
+        <select id="leSize" class="sel"><option value="1">byte</option><option value="2" selected>word</option><option value="4">dword</option></select></div>
+      <div class="lec" id="leCells"></div>
+      <p class="cap" id="leMsg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · MOV KURALLARI -->
+<section class="slide" data-sec="08 · MOV kuralları" data-title="MOV kuralları">
+  <div class="hd"><p class="eyebrow">08 · MOV kuralları</p><h2>MOV kuralları</h2></div>
+  <div class="g2">
+    <div class="col">
+      <div class="mr no"><code>MOV mem, mem</code><span class="pill no">✗ yapılamaz</span><p>Bellekten belleğe doğrudan taşıma yok; önce register’a alınır.</p></div>
+      <div class="mr"><code>MOV reg, mem</code><span class="pill ok">✓ okuma</span><p><span class="star">★</span> Read’de destination her zaman register.</p></div>
+      <div class="mr"><code>MOV mem, reg</code><span class="pill ok">✓ yazma</span><p><span class="star">★</span> Write’ta source her zaman register.</p></div>
+      <div class="note"><span class="star">★</span> Destination’da hiçbir zaman <b>sabit (constant)</b> değer olmaz: <code>MOV 5, ax</code> ✗</div>
+    </div>
+    <div class="col">
+      <div class="card col">
+        <h3><span class="star">★</span> İki operandın boyutu aynı olmak zorunda</h3>
+        <table class="t">
+          <tr><th>Değişken</th><th>Boyut</th><th>Register</th></tr>
+          <tr><td class="m">varb byte</td><td>8 bit</td><td class="m">ah, al</td></tr>
+          <tr><td class="m">varw word</td><td>16 bit</td><td class="m">ax, bx</td></tr>
+          <tr><td class="m">vard dword</td><td>32 bit</td><td class="m">eax, ebx</td></tr>
+        </table>
+      </div>
+      <div class="note"><span class="star">★</span> <code>MOV ax, bl</code> hata verir; <b>zero extension</b> ile hata vermez: <code>MOVZX ax, bl</code></div>
+      <div class="tip"><span class="lbl">Ek bilgi</span>MOVZX boş kalan üst bitleri 0 ile doldurur. İşaretli sayılar için MOVSX işaret bitiyle doldurur.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 · MOV QUIZ -->
+<section class="slide" data-title="Bu MOV geçerli mi?">
+  <div class="hd"><p class="eyebrow">08 · MOV kuralları <span class="pill i">Etkileşimli</span></p><h2>Bu MOV geçerli mi? Kartlara tıkla</h2></div>
+  <p class="soft">Önce kendin karar ver, sonra karta tıklayıp cevaba bak. <code>varb</code> byte, <code>varw</code> word.</p>
+  <div class="g4" id="mq">
+    <div class="mq ok"><code>MOV ax, bx</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✓ Geçerli.</b> İkisi de 16 bit register.</p></div>
+    <div class="mq no"><code>MOV varb, varb+1</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✗ Geçersiz.</b> Bellekten belleğe MOV yok.</p></div>
+    <div class="mq no"><code>MOV 10h, al</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✗ Geçersiz.</b> Destination sabit olamaz.</p></div>
+    <div class="mq ok"><code>MOV al, 10h</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✓ Geçerli.</b> Sabit kaynak olabilir; 10h 1 byte’a sığar.</p></div>
+    <div class="mq no"><code>MOV ax, bl</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✗ Geçersiz.</b> Boyutlar farklı (16 ← 8).</p></div>
+    <div class="mq ok"><code>MOVZX ax, bl</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✓ Geçerli.</b> Zero extension: ah = 0 olur.</p></div>
+    <div class="mq no"><code>MOV al, varw</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✗ Geçersiz.</b> Boyut farklı; <code>byte ptr varw</code> gerekir.</p></div>
+    <div class="mq ok"><code>MOV varb, al</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✓ Geçerli.</b> mem, reg: yazma; ikisi de 8 bit.</p></div>
+  </div>
+  <button class="btn ghost" id="mqAll" style="align-self:flex-start">Hepsini aç / kapat</button>
+</section>
+
+<!-- 23 · NOTTA ÖRNEK -->
+<section class="slide" data-title="Örnek: varw+2, vardw+4">
+  <div class="hd"><p class="eyebrow">08 · MOV kuralları</p><h2>Defterdeki örnek: ah = ?, al = ?</h2></div>
+  <div class="split" style="grid-template-columns:1fr 460px">
+    <div class="col">
+<pre class="code" style="font-size:18px">varw  <span class="k">word</span>  <span class="n">10h</span>, <span class="n">20h</span>
+vardw <span class="k">dword</span> <span class="n">30h</span>, <span class="n">40h</span>
+
+<span class="k">mov</span> <span class="r">ax</span>, varw+2     <span class="c">; ah = ?</span>
+<span class="k">mov</span> <span class="r">al</span>, vardw+4    <span class="c">; al = ?</span></pre>
+      <p class="soft">Önce kendin bul, sonra → ile çözüm.</p>
+      <div class="sol frag"><span class="lbl">1. satır</span>varw+2 → offset 2 → bellekte <b>20 00</b> → ax = <b>0020h</b> → ah = <b>00h</b> (high), al = 20h</div>
+      <div class="sol frag"><span class="lbl">2. satır</span>al 1 byte, vardw 4 byte → <b>boyut farklı, hata</b>. Düzeltilmiş hali: <code>mov al, byte ptr vardw+4</code> → offset 8 → al = <b>40h</b></div>
+    </div>
+    <div class="col">
+      <h3>Bellek</h3>
+      <div class="mg" id="exGrid" style="grid-template-columns:repeat(6,1fr)"></div>
+      <p class="cap">varw offset 0’dan, vardw offset 4’ten başlıyor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 24 · BÜYÜK ÖRNEK -->
+<section class="slide" data-title="Defterdeki büyük örnek">
+  <div class="hd"><p class="eyebrow">08 · MOV kuralları <span class="pill i">Etkileşimli</span></p><h2>Defterdeki büyük örnek: komuta tıkla</h2></div>
+  <div class="split" style="grid-template-columns:420px 1fr">
+    <div class="col">
+<pre class="code" style="font-size:15px"><span class="d">.data</span>
+varb  <span class="k">byte</span>  <span class="n">23h</span>, <span class="n">25h</span>, <span class="n">46h</span>
+varw  <span class="k">word</span>  <span class="n">234h</span>, <span class="n">876h</span>, <span class="n">954h</span>
+vardw <span class="k">dword</span> <span class="n">98765h</span>, <span class="n">5h</span>, <span class="n">12h</span></pre>
+      <div class="ins" id="bigBtns"></div>
+    </div>
+    <div class="col">
+      <div class="mg" id="bigGrid" style="grid-template-columns:repeat(7,1fr)"></div>
+      <div class="sol" id="bigOut" style="min-height:124px">Soldan bir komut seç. Her satırı ayrı düşün: register’ın bilinmeyen kısmı <b>?</b> ile gösterilir.</div>
+      <p class="cap"><span class="pill w">Dikkat</span> Notta 1. satır <code>MOV varb, al</code>, 5. satır “vardw+4 → al = 87h” gibi okunuyor. Cevaplarla uyumlu düzeltilmiş hali burada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 25 · ARİTMETİK -->
+<section class="slide" data-sec="09 · Aritmetik ve bayraklar" data-title="INC, DEC, ADD, SUB, NEG">
+  <div class="hd"><p class="eyebrow">09 · Aritmetik ve bayraklar <span class="pill i">Etkileşimli</span></p><h2>INC, DEC, ADD, SUB ve NEG</h2></div>
+  <div class="split" style="grid-template-columns:1fr 450px">
+    <div class="col">
+      <table class="t">
+        <tr><th>Komut</th><th>Ne yapar</th><th>Örnek</th></tr>
+        <tr><td class="m">INC</td><td><span class="star">★</span> Arttırma (+1)</td><td class="m">inc ax</td></tr>
+        <tr><td class="m">DEC</td><td><span class="star">★</span> Azaltma (−1)</td><td class="m">dec cx</td></tr>
+        <tr><td class="m">ADD</td><td><span class="star">★</span> Toplama</td><td class="m">add ax, bx</td></tr>
+        <tr><td class="m">SUB</td><td><span class="star">★</span> Çıkarma</td><td class="m">sub ax, 5</td></tr>
+        <tr><td class="m">NEG</td><td><span class="star">★</span> 2’ye tümleyen (2’s complement): işaret değiştirir</td><td class="m">neg bl</td></tr>
+      </table>
+      <div class="note">⇒ <code>int c = a − b;</code> işleminde <b>−b</b>, NEG ile b’nin 2’ye tümleyeni alınarak bulunur: c = a + (−b).</div>
+<pre class="code"><span class="k">mov</span> <span class="r">al</span>, a
+<span class="k">mov</span> <span class="r">bl</span>, b
+<span class="k">neg</span> <span class="r">bl</span>        <span class="c">; bl = −b</span>
+<span class="k">add</span> <span class="r">al</span>, <span class="r">bl</span>    <span class="c">; al = a + (−b) = a − b</span></pre>
+    </div>
+    <div class="card col">
+      <h3>2’ye tümleyen hesaplayıcı (8 bit)</h3>
+      <label class="wl">b = <input id="negIn" class="numin" type="number" value="5" min="-128" max="255"></label>
+      <div class="ng">
+        <span>b (8 bit)</span><code id="negB"></code>
+        <span>1. Bitleri ters çevir</span><code id="negInv"></code>
+        <span>2. +1 ekle</span><code id="negRes"></code>
+      </div>
+      <div class="sol" id="negHex"></div>
+      <p class="cap" id="negCF"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 26 · BAYRAKLAR -->
+<section class="slide" data-title="Bayraklar (flags)">
+  <div class="hd"><p class="eyebrow">09 · Aritmetik ve bayraklar</p><h2>Bayraklar (flags)</h2></div>
+  <p class="lead"><span class="star">★</span> Hangi komutta şart varsa, o şartı <b>bayrak bitiyle</b> belirleriz.</p>
+  <div class="g4">
+    <div class="fd frag"><b>ZF</b><h3>Zero Flag</h3><p>İşlem sonucu <b>sıfır</b> ise ZF = 1.</p></div>
+    <div class="fd frag with"><b>SF</b><h3>Sign Flag</h3><p>Set when destination is <b>negative</b>: sonuç negatifse 1.</p></div>
+    <div class="fd frag with"><b>CF</b><h3>Carry Flag</h3><p>Taşıma biti; <b>boyutla</b> ilgili (işaretsiz taşma).</p></div>
+    <div class="fd frag with"><b>OF</b><h3>Overflow Flag</h3><p><b>İşaretle</b> ilgili; genelde aynı işaretli sayılar toplanınca çıkar.</p></div>
+  </div>
+  <div class="g2">
+    <div class="col">
+      <div class="note"><span class="star">★</span> Bayrak bitleri <b>MOV</b> komutundan etkilenmez, çünkü bayraklar <b>ALU sonucunda</b> etkilenir.</div>
+      <div class="tip"><span class="lbl">Ek bilgi</span>INC ve DEC, Carry bayrağını etkilemez.</div>
+    </div>
+    <div class="card col" style="gap:6px">
+      <h3>OF ne zaman 1 olur?</h3>
+      <ul class="pl"><li><span class="star">★</span> İki <b>pozitif</b> toplanır, sonuç <b>negatif</b> çıkar</li><li><span class="star">★</span> İki <b>negatif</b> toplanır, sonuç <b>pozitif</b> çıkar</li></ul>
+      <h3 style="margin-top:6px">CF ve NEG</h3>
+      <ul class="pl"><li><span class="star">★</span> NEG sıfır olmayan bir sayıya uygulanırsa… (notta yarım) → <b>CF = 1</b> <span class="pill g">Ek bilgi</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 27 · BAYRAK SİMÜLATÖRÜ -->
+<section class="slide" data-title="Bayrak simülatörü">
+  <div class="hd"><p class="eyebrow">09 · Aritmetik ve bayraklar <span class="pill i">Etkileşimli</span></p><h2>Bayrak simülatörü (8 bit)</h2></div>
+  <div class="row">
+    <label class="wl">AL = <input id="fA" class="hexin" value="7F" maxlength="3" style="width:90px" spellcheck="false" autocomplete="off">h</label>
+    <select id="fOp" class="sel"><option value="ADD">ADD</option><option value="SUB">SUB</option><option value="NEG">NEG</option></select>
+    <label class="wl" id="fBl"><input id="fB" class="hexin" value="01" maxlength="3" style="width:90px" spellcheck="false" autocomplete="off">h</label>
+  </div>
+  <div class="row" id="fPre">
+    <span class="cap">Hazır örnekler:</span>
+    <button class="btn ghost mono" data-a="7F" data-op="ADD" data-b="01">7Fh + 01h</button>
+    <button class="btn ghost mono" data-a="FF" data-op="ADD" data-b="01">FFh + 01h</button>
+    <button class="btn ghost mono" data-a="05" data-op="SUB" data-b="05">05h − 05h</button>
+    <button class="btn ghost mono" data-a="00" data-op="SUB" data-b="01">00h − 01h</button>
+    <button class="btn ghost mono" data-a="80" data-op="NEG" data-b="00">NEG 80h</button>
+  </div>
+  <div class="fres" id="fRes"></div>
+  <div class="flags">
+    <div class="fl" id="fZF"><span class="fn">ZF · Zero</span><b class="fv">0</b><p></p></div>
+    <div class="fl" id="fSF"><span class="fn">SF · Sign</span><b class="fv">0</b><p></p></div>
+    <div class="fl" id="fCF"><span class="fn">CF · Carry</span><b class="fv">0</b><p></p></div>
+    <div class="fl" id="fOF"><span class="fn">OF · Overflow</span><b class="fv">0</b><p></p></div>
+  </div>
+  <p class="cap">Hex değer yaz, işlemi seç; sonuç ve dört bayrak anında güncellenir. İşaretli yorumda 80h–FFh negatiftir (−128…−1).</p>
+</section>
+
+<!-- 28 · ALIGN VE PTR -->
+<section class="slide" data-sec="10 · ALIGN ve PTR" data-title="ALIGN ve PTR">
+  <div class="hd"><p class="eyebrow">10 · ALIGN ve PTR</p><h2>ALIGN directive ve PTR operator</h2></div>
+  <div class="g2">
+    <div class="col">
+      <div class="card"><h3>Align directive</h3><p>Değişkenleri MM’de <b>hizalamak</b> için kullanılır.</p>
+        <p class="cap" style="margin-top:6px"><span class="pill g">Ek bilgi</span> <code>ALIGN 2</code> / <code>ALIGN 4</code> sonraki değişkeni 2’nin / 4’ün katı olan adrese koyar; araya boş byte ekler.</p></div>
+      <div class="card"><h3>PTR operator</h3><p><i>“Provides the flexibility to access part of a variable.”</i> Bir değişkene <b>farklı boyutta</b> erişmeyi sağlar: parçasını ya da birden fazla elemanını birlikte okuyabilirsin.</p></div>
+      <div class="warn"><b>Defterdeki “çöz sonra” örneği</b> (vard+3, varw+7) vize soruları bölümünde: Soru 12.</div>
+    </div>
+    <div class="col">
+<pre class="code"><span class="d">.data</span>
+var  <span class="k">byte</span> <span class="n">40h</span>, <span class="n">20h</span>
+varw <span class="k">word</span> <span class="n">30h</span>, <span class="n">40h</span>
+<span class="d">.code</span>
+<span class="k">mov</span> <span class="r">ax</span>, var              <span class="c">; ✗ boyut farklı</span>
+<span class="k">mov</span> <span class="r">ax</span>, word ptr var     <span class="c">; ✓</span>
+<span class="k">mov</span> <span class="r">eax</span>, varw            <span class="c">; ✗</span>
+<span class="k">mov</span> <span class="r">eax</span>, dword ptr varw  <span class="c">; ✓</span></pre>
+      <div class="ptrv frag">
+        <div class="mg" style="grid-template-columns:repeat(2,70px)"><div class="mc vb"><small>0</small><i>var</i><b>40</b></div><div class="mc vb"><small>1</small><b>20</b></div></div>
+        <span class="arr">→</span>
+        <div class="regbox">ax = 20<span class="lo">40</span>h</div>
+      </div>
+      <div class="sol frag with">word ptr var → 2 byte okunur: 40, 20 → ters çevir → <b>ax = 2040h</b></div>
+      <div class="sol frag">dword ptr varw → 30 00 40 00 → <b>eax = 00400030h</b> <span class="pill g">Ek bilgi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 29 · OFFSET -->
+<section class="slide" data-sec="11 · Adresleme ve RAM" data-title="OFFSET">
+  <div class="hd"><p class="eyebrow">11 · Adresleme ve RAM</p><h2>OFFSET nedir?</h2></div>
+  <p class="lead">Label’ı çevreleyen <b>segmentin başı ile label arasındaki mesafe</b> (byte tipinde).</p>
+  <div class="ofs">
+    <div></div><div class="meas">c’nin offset’i = 4 byte</div><div style="grid-column:span 4"></div>
+    <div class="rl">Byte</div>
+    <div class="idx">+0</div><div class="idx">+1</div><div class="idx">+2</div><div class="idx">+3</div><div class="idx">+4</div><div class="idx">+5</div><div class="idx">+6</div><div class="idx">+7</div>
+    <div class="rl">Bellek</div>
+    <div class="cell va first">09</div><div class="cell va">00</div><div class="cell vb">14</div><div class="cell vb">00</div><div class="cell vc">00</div><div class="cell vc">00</div><div class="cell vd">??</div><div class="cell vd last">??</div>
+    <div class="rl">Label</div>
+    <div class="lab">a → <b>var</b><br>offset 0</div><div class="lab">b → <b>var+2</b><br>offset 2</div><div class="lab">c → <b>var+4</b><br>offset 4</div><div class="lab">d → <b>var+6</b><br>offset 6</div>
+  </div>
+  <div class="g3">
+    <div class="card"><h3>Birimi byte</h3><p>Mesafe byte cinsinden sayılır. Kırmızı çizgi segmentin başı.</p></div>
+    <div class="card"><h3>Protected mod → 32 bit</h3><p>OFFSET 32 bitlik değer döndürür.</p></div>
+    <div class="card"><h3>Real mod → 16 bit</h3><p>OFFSET 16 bitlik değer döndürür.</p></div>
+  </div>
+</section>
+
+<!-- 30 · BOYUTLAR -->
+<section class="slide" data-title="AX ve adres boyutları">
+  <div class="hd"><p class="eyebrow">11 · Adresleme ve RAM</p><h2>AX ve adres boyutları</h2></div>
+  <div class="g2" style="flex:1">
+    <div class="card col" style="gap:14px">
+      <h3><span class="star">★</span> AX 16’lık tabanda 4 haneyle yazılır</h3>
+      <p>Her hex hane 4 bit tutar. 16 bit ÷ 4 = <b>4 hane</b>.</p>
+      <div class="bits">
+        <span>0000</span><span>0000</span><span>0001</span><span>1101</span>
+        <span class="ar2">↓</span><span class="ar2">↓</span><span class="ar2">↓</span><span class="ar2">↓</span>
+        <span class="hx">0</span><span class="hx">0</span><span class="hx">1</span><span class="hx">D</span>
+      </div>
+      <p class="soft small">Örnek: ax = <b class="mono">001D</b> = 29</p>
+    </div>
+    <div class="card col" style="gap:14px">
+      <h3><span class="star">★</span> Byte, word, dword: adres boyutu aynı</h3>
+      <p>Main memory’de her adres <b>tek bir byte’ı</b> gösterir. Tip sadece o adresten itibaren kaç byte okunacağını belirler.</p>
+      <div class="addr-tag">↓ 0F0A</div>
+      <div class="sizes">
+        <div class="sz"><span class="nm">byte</span><div class="cells"><i></i></div><span class="ct">1 byte</span></div>
+        <div class="sz"><span class="nm">word</span><div class="cells"><i></i><i></i></div><span class="ct">2 byte</span></div>
+        <div class="sz"><span class="nm">dword</span><div class="cells"><i></i><i></i><i></i><i></i></div><span class="ct">4 byte</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 31 · INDIRECT -->
+<section class="slide" data-title="Indirect operand">
+  <div class="hd"><p class="eyebrow">11 · Adresleme ve RAM</p><h2>Indirect operand</h2></div>
+  <p class="lead"><span class="star">★</span> Bir değişkenin <b>adresini tutan register</b>’dır (pointer register).</p>
+  <div class="g2">
+    <div class="col" style="gap:14px">
+      <div class="card" style="display:grid;grid-template-columns:110px 1fr;gap:12px 16px;align-items:center">
+        <b class="mono" style="font-size:24px;color:var(--green)">[esi]</b><p>Köşeli parantez <b>var</b> → adresteki <b>değer</b></p>
+        <b class="mono" style="font-size:24px;color:var(--blue)">esi</b><p>Köşeli parantez <b>yok</b> → <b>adresin kendisi</b></p>
+      </div>
+      <div class="note"><b>Kısaca:</b> <code>[ ]</code> varsa değer, yoksa adres.</div>
+      <div class="note">OFFSET protected modda 32 bit, real modda 16 bit döner. <b>Offset ve indirect operand birlikte çalışabilir.</b></div>
+    </div>
+    <div class="col">
+<pre class="code"><span class="d">.data</span>
+var  <span class="k">word</span> <span class="n">9</span>, <span class="n">20</span>, <span class="n">0</span>, ?
+<span class="d">.code</span>
+<span class="k">mov</span> <span class="r">esi</span>, OFFSET var  <span class="c">; esi = var’ın adresi</span>
+<span class="k">mov</span> <span class="r">ax</span>,  [<span class="r">esi</span>]       <span class="c">; ax = 9</span>
+<span class="k">add</span> <span class="r">esi</span>, <span class="n">2</span>           <span class="c">; sonraki word</span>
+<span class="k">mov</span> <span class="r">bx</span>,  [<span class="r">esi</span>]       <span class="c">; bx = 20</span></pre>
+      <div class="tip"><span class="lbl">Ek bilgi</span>Örnek kod notlarda yok; offset ile indirect operand’ın birlikte kullanımını göstermek için eklendi.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 32 · LEVELS -->
+<section class="slide" data-title="Levels of Transformation">
+  <div class="hd"><p class="eyebrow">11 · Adresleme ve RAM</p><h2>Levels of Transformation</h2></div>
+  <div class="lv">
+    <div class="lv-groups">
+      <div class="lv-g sw">Yazılım</div>
+      <div class="lv-g is">Arayüz</div>
+      <div class="lv-g hw">Donanım</div>
+    </div>
+    <div class="lv-rows">
+      <div class="lv-r sw"><b>Problem</b><span>Çözmek istediğimiz iş</span></div>
+      <div class="lv-r sw"><b>Algorithm</b><span>Adım adım çözüm yolu</span></div>
+      <div class="lv-r sw"><b>Program</b><span>Algoritmanın bir dille yazılmış hali (C, ASM…)</span></div>
+      <div class="lv-r sw"><b>Runtime System</b><span>İşletim sistemi, derleyici, çalışma ortamı</span></div>
+      <div class="lv-r is"><b>ISA</b><span>Komut seti (MOV, ADD, INC…): yazılımın donanımla konuştuğu dil</span></div>
+      <div class="lv-r hw"><b>Microarchitecture</b><span>ISA’nın donanımda nasıl kurulduğu (pipeline, cache…)</span></div>
+      <div class="lv-r hw"><b>Logic</b><span>Mantık kapıları (AND, OR, NOT)</span></div>
+      <div class="lv-r hw"><b>Circuits</b><span>Transistörlerden oluşan devreler</span></div>
+      <div class="lv-r hw"><b>Electrons</b><span>Fiziksel seviye: elektronların hareketi</span></div>
+    </div>
+    <div class="lv-big"><span>Bilgisayarımız</span></div>
+  </div>
+</section>
+
+<!-- 33 · RAM -->
+<section class="slide" data-title="DRAM interface, SRAM ve DRAM">
+  <div class="hd"><p class="eyebrow">11 · Adresleme ve RAM</p><h2>DRAM interface ve RAM türleri</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:40px">
+    <div class="col">
+      <svg viewBox="0 0 600 320" width="600" height="320" role="img" aria-label="İşlemci ile RAM arasında DRAM interface: veri, adres, komut ve kontrol yolları">
+        <defs><marker id="m33" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1c2230"/></marker></defs>
+        <text x="300" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="#7d8597" letter-spacing="1.5">DRAM INTERFACE</text>
+        <rect x="160" y="30" width="280" height="280" rx="14" fill="rgba(255,255,255,.6)" stroke="#7d8597" stroke-width="2" stroke-dasharray="7 5"/>
+        <rect x="2" y="50" width="140" height="240" rx="14" fill="#e8eefc" stroke="#2b56c9" stroke-width="2.5"/>
+        <text x="72" y="176" text-anchor="middle" font-size="20" font-weight="800" fill="#2b56c9">İşlemci</text>
+        <rect x="458" y="50" width="140" height="240" rx="14" fill="#e2f3ea" stroke="#23805a" stroke-width="2.5"/>
+        <text x="528" y="176" text-anchor="middle" font-size="20" font-weight="800" fill="#23805a">RAM</text>
+        <g stroke="#1c2230" stroke-width="2.5" marker-start="url(#m33)" marker-end="url(#m33)">
+          <line x1="148" y1="100" x2="452" y2="100"/><line x1="148" y1="155" x2="452" y2="155"/><line x1="148" y1="210" x2="452" y2="210"/><line x1="148" y1="265" x2="452" y2="265"/>
+        </g>
+        <g font-size="16" font-weight="600" fill="#1c2230" text-anchor="middle">
+          <text x="300" y="90">Veri (data)</text><text x="300" y="145">Adres</text><text x="300" y="200">Komut</text><text x="300" y="255">Kontrol</text>
+        </g>
+      </svg>
+      <p class="soft" style="font-size:17px">RAM ile işlemci arasındaki arayüzdür; <b>veri, adres, komut, kontrol</b> yollarını yönetir. Notta: “bu ikisi CISC ve Von Neumann’da aynı (kişisel bilgisayarlar)”.</p>
+    </div>
+    <div class="col" style="gap:18px">
+      <h3><span class="star">★</span> İki tür RAM vardır</h3>
+      <div class="card speed">
+        <div class="sp"><b>SRAM</b><div class="track"><div class="fill" style="width:92%;background:var(--blue)"></div></div><small>Static RAM · daha hızlı</small></div>
+        <div class="sp"><b>DRAM</b><div class="track"><div class="fill" style="width:45%;background:var(--muted)"></div></div><small>Dynamic RAM · daha yavaş</small></div>
+      </div>
+      <div class="note" style="font-size:22px;text-align:center"><b>DRAM hızı &lt; SRAM hızı</b></div>
+      <div class="tip"><span class="lbl">Ek bilgi</span>SRAM genelde cache’te, DRAM ana bellekte kullanılır. DRAM verisini korumak için sürekli <b>refresh</b> ister (bölüm 13).</div>
+    </div>
+  </div>
+</section>
+
+<!-- 34 · ÖRNEK SORU -->
+<section class="slide" data-sec="12 · C’den makine diline" data-title="Örnek: C kodundan belleğe">
+  <div class="hd"><p class="eyebrow">12 · C’den makine diline</p><h2>Örnek soru: C kodundan belleğe</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 470px;gap:36px">
+    <div class="col" style="gap:18px">
+<pre class="code" style="font-size:22px;padding:24px 28px"><span class="c">// Başlangıç adresi: 0F0A</span>
+<span class="k">int</span> a = <span class="n">9</span>, b = <span class="n">20</span>, c = <span class="n">0</span>;
+c = a + b;
+c++;
+<span class="k">int</span> d = a + b;</pre>
+      <p class="soft">Bu kod dört adımda çalışır hale gelir: ASM → makine dili → belleğe yükleme → çalıştırma.</p>
+    </div>
+    <div class="card col" style="gap:14px">
+      <h3>Verilenler</h3>
+      <div class="chips"><span class="chip">Komut boyutu: <b>2 byte</b></span><span class="chip">int: <b>2 byte</b></span></div>
+      <table class="t">
+        <tr><th>Komut</th><th>İkilik</th><th>Hex</th></tr>
+        <tr><td class="m">ADD</td><td class="m">1010</td><td class="m op">A</td></tr>
+        <tr><td class="m">MOV</td><td class="m">1101</td><td class="m op">D</td></tr>
+        <tr><td class="m">INC</td><td class="m">1110</td><td class="m op">E</td></tr>
+        <tr><td class="m">ax</td><td class="m">1111</td><td class="m rg">F</td></tr>
+      </table>
+      <div class="note"><span class="star">★</span> Sınavda bu kodlar verilmezse <b>kendin oluşturup yaz.</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 35 · 4 ADIM -->
+<section class="slide" data-title="Control Flow ile 4 adım">
+  <div class="hd"><p class="eyebrow">12 · C’den makine diline</p><h2>Control Flow ile 4 adım</h2></div>
+  <div class="steps4">
+    <div class="s4"><span class="n">1</span><h3>ASM</h3><p>C kodu <code>.data</code> ve <code>.code</code> olarak assembly’ye çevrilir.</p></div>
+    <div class="arr">→</div>
+    <div class="s4"><span class="n">2</span><h3>Makine dili</h3><p>Her komut istenen formatta, verilen kodlarla yazılır.</p></div>
+    <div class="arr">→</div>
+    <div class="s4"><span class="n">3</span><h3>Loading</h3><p>Önce <code>.data</code>, sonra <code>.code</code> belleğe (memory) yerleşir.</p></div>
+    <div class="arr">→</div>
+    <div class="s4 ex"><span class="n">4</span><h3>Execute</h3><p>Komutlar sırayla çalıştırılır.</p></div>
+  </div>
+  <div class="col" style="gap:12px;margin-top:8px">
+    <p class="eyebrow" style="color:var(--soft)">Execute = Fetch, Decode, Execute</p>
+    <div class="fde">
+      <div class="f frag"><b>Fetch</b><p>Komut, PC’nin gösterdiği adresten bellekten alınır.</p></div>
+      <div class="arr frag with">→</div>
+      <div class="f frag"><b>Decode</b><p>Komut çözülür: ne yapılacak, hangi adres gerekiyor?</p></div>
+      <div class="arr frag with">→</div>
+      <div class="f frag"><b>Execute</b><p>İşlem yapılır, sonuç register’a ya da belleğe yazılır.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 36 · ASM -->
+<section class="slide" data-title="Adım 1: ASM dönüşümü">
+  <div class="hd"><p class="eyebrow">12 · C’den makine diline — Adım 1</p><h2>ASM dönüşümü</h2></div>
+  <div class="split">
+    <div class="col">
+      <div class="g2 asm1c" style="grid-template-columns:auto 1fr;gap:14px;align-items:center">
+<pre class="code" style="font-size:14.5px;padding:12px 18px"><span class="d">.data</span>
+var  <span class="k">word</span>  <span class="n">9</span>, <span class="n">20</span>, <span class="n">0</span>, ?      <span class="c">; int 2 byte → word</span></pre>
+        <div class="chips">
+          <span class="chip"><b class="mono">var</b> = a</span><span class="chip"><b class="mono">var+2</b> = b</span><span class="chip"><b class="mono">var+4</b> = c</span><span class="chip"><b class="mono">var+6</b> = d</span>
+        </div>
+      </div>
+      <table class="t asm1">
+        <tr><th style="width:40px">#</th><th style="width:186px">.code</th><th>Ne yapar?</th><th style="width:56px">ax</th><th style="width:52px">c</th><th style="width:52px">d</th></tr>
+        <tr class="frag"><td>1</td><td class="m">MOV ax, var</td><td>a’yı ax’e al</td><td class="m">9</td><td class="m">0</td><td class="m">?</td></tr>
+        <tr class="frag"><td>2</td><td class="m">ADD ax, var+2</td><td>b’yi ekle → a + b</td><td class="m">29</td><td class="m">0</td><td class="m">?</td></tr>
+        <tr class="frag"><td>3</td><td class="m">MOV var+4, ax</td><td>sonucu c’ye yaz</td><td class="m">29</td><td class="m">29</td><td class="m">?</td></tr>
+        <tr class="frag"><td>4</td><td class="m">INC var+4</td><td>c++ (bellekte artır)</td><td class="m">29</td><td class="m">30</td><td class="m">?</td></tr>
+        <tr class="frag"><td>5</td><td class="m">MOV var+6, ax</td><td>d = a + b (ax’te hazır)</td><td class="m">29</td><td class="m">30</td><td class="m">29</td></tr>
+      </table>
+      <div class="g2" style="grid-template-columns:auto 1fr;gap:14px;align-items:start">
+        <div class="col" style="gap:6px">
+          <span class="lbl soft">C kodu</span>
+<pre class="code" style="font-size:13.5px;line-height:1.5;padding:10px 16px"><span class="k">int</span> a = <span class="n">9</span>, b = <span class="n">20</span>, c = <span class="n">0</span>, d;
+c = a + b;
+c++;
+d = a + b;
+<span class="c">// sonuç: c = 30, d = 29</span></pre>
+        </div>
+        <div class="col frag" style="gap:6px">
+          <span class="lbl soft">Alternatif (INC register’da)</span>
+<pre class="code" style="font-size:13.5px;line-height:1.5;padding:10px 16px"><span class="k">MOV</span> <span class="r">ax</span>, var
+<span class="k">ADD</span> <span class="r">ax</span>, var+2
+<span class="k">INC</span> <span class="r">ax</span>
+<span class="k">MOV</span> var+4, <span class="r">ax</span>      <span class="c">; c = 30</span>
+<span class="k">MOV</span> <span class="r">ax</span>, var        <span class="c">; a + b yeniden hesaplanır</span>
+<span class="k">ADD</span> <span class="r">ax</span>, var+2
+<span class="k">MOV</span> var+6, <span class="r">ax</span>      <span class="c">; d = 29</span></pre>
+        </div>      </div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="note" style="font-size:15.5px"><b><span class="star">★</span> Bellekten belleğe işlem yok</b><br>İki operand birden bellek olamaz; değer önce ax’e alınır. INC’in tek operandı olduğu için doğrudan bellekte çalışabilir (<code>INC var+4</code> geçerlidir).</div>
+      <div class="note" style="font-size:15.5px"><b><span class="star">★</span> Sonuç register’da kalır</b><br>ADD sonucu ax’te durur; belleğe MOV ile yazılmazsa değişken güncellenmez.</div>
+      <div class="note" style="font-size:15.5px"><b><span class="star">★</span> INC ax belleği değiştirmez</b><br>Register’ı artırmak bellekteki c’yi artırmaz. c++ için ya <code>INC var+4</code> kullanılır ya da <code>INC ax</code>’ten sonra <code>MOV var+4, ax</code> yazılır.</div>
+      <div class="note" style="font-size:15.5px"><b><span class="star">★</span> a + b ax’te korunur</b><br>c bellekte artırıldığı için ax = 29 olarak kalır, d için yeniden toplamaya gerek yoktur.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 37 · MAKİNE DİLİ -->
+<section class="slide" data-title="Adım 2: Makine dili">
+  <div class="hd"><p class="eyebrow">12 · C’den makine diline — Adım 2</p><h2>Makine diline çevirme</h2></div>
+  <div class="col" style="gap:12px">
+    <div class="fmt">
+      <div class="op"><b>Komut</b><span>4 bit</span></div>
+      <div class="rg"><b>Register</b><span>4 bit</span></div>
+      <div class="ad"><b>Bellek adresi</b><span>16 bit</span></div>
+    </div>
+    <div class="chips">
+      <span class="chip"><span class="star">★</span> Bütün kodlar 16’lık formatta yazılabilir:</span>
+      <span class="chip mono">MOV 1101 → <b class="op">D</b></span><span class="chip mono">ADD 1010 → <b class="op">A</b></span>
+      <span class="chip mono">INC 1110 → <b class="op">E</b></span><span class="chip mono">ax 1111 → <b class="rg">F</b></span>
+    </div>
+  </div>
+  <table class="t">
+    <tr><th style="width:40px">#</th><th style="width:220px">ASM</th><th style="width:220px">Makine kodu</th><th>Not</th></tr>
+    <tr class="frag"><td>1</td><td class="m">MOV ax, var</td><td class="m"><span class="op">D</span> <span class="rg">F</span> <span class="ad">0F0A</span></td><td></td></tr>
+    <tr class="frag"><td>2</td><td class="m">ADD ax, var+2</td><td class="m"><span class="op">A</span> <span class="rg">F</span> <span class="ad">0F0C</span></td><td></td></tr>
+    <tr class="frag"><td>3</td><td class="m">MOV var+4, ax</td><td class="m"><span class="op">D</span> <span class="rg">F</span> <span class="ad">0F0E</span></td><td>Formata uyması gerektiği için önce register yazıldı</td></tr>
+    <tr class="frag"><td>4</td><td class="m">INC var+4</td><td class="m"><span class="op">E</span> <span class="rg" style="opacity:.45">0</span> <span class="ad">0F0E</span></td><td>Tek operand bellek: register alanı boş kalır (0) <span class="pill w">Varsayım</span> derste bu durum yok</td></tr>
+    <tr class="frag"><td>5</td><td class="m">MOV var+6, ax</td><td class="m"><span class="op">D</span> <span class="rg">F</span> <span class="ad">0F10</span></td><td>d’nin adresi: 0F0A + 6 = 0F10</td></tr>
+  </table>
+  <div class="tip frag"><span class="lbl">Alternatif</span><code>INC ax</code> → <b class="mono"><span class="rg">F</span> <span class="op">E</span></b>. Tek operand register olunca format 2 operanda göre değişir: <b>Register, Komut</b> (nottaki kural).</div>
+</section>
+
+<!-- 38 · LOADING -->
+<section class="slide" data-title="Adım 3: Loading">
+  <div class="hd"><p class="eyebrow">12 · C’den makine diline — Adım 3</p><h2>Loading: belleğe yerleştirme</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 470px;gap:40px">
+    <div class="col" style="gap:14px">
+      <div class="card col" style="gap:6px">
+        <h3>① Önce <code>.data</code> yerleşir</h3>
+        <p class="mono" style="font-size:18px">a → 0009 · b → 0014 · c → 0000 · d → ?</p>
+        <p class="soft small">20 = 14h. d’nin değeri yok, sadece yeri ayrılır.</p>
+      </div>
+      <div class="card col" style="gap:6px">
+        <h3>② Sırada <code>.code</code></h3>
+        <p class="mono" style="font-size:17px;line-height:1.6">DF0F0A · AF0F0C · DF0F0E · E00F0E · DF0F10</p>
+        <p class="soft small">Program counter: <b class="mono">0F12 → 0F14 → 0F16 → 0F18 → 0F1A</b>. Her komut 2 adres ilerler.</p>
+      </div>
+      <div class="note"><span class="star">★</span> Komutlar kaç byte tanımlandıysa o kadar yer kaplar.</div>
+      <div class="tip"><span class="lbl">Ek bilgi</span>Önce küçük byte yazılır: 0009 → <b class="mono">09, 00</b> (little endian, bölüm 07).</div>
+    </div>
+    <table class="mem k5">
+      <tr><th>Adres</th><th style="text-align:center">İçerik</th><th></th></tr>
+      <tr class="d"><td class="a">0F0A</td><td class="v">09</td><td class="l" rowspan="2"><b>a</b> = 0009</td></tr>
+      <tr class="d"><td class="a">0F0B</td><td class="v">00</td></tr>
+      <tr class="d"><td class="a">0F0C</td><td class="v">14</td><td class="l" rowspan="2"><b>b</b> = 0014</td></tr>
+      <tr class="d"><td class="a">0F0D</td><td class="v">00</td></tr>
+      <tr class="d"><td class="a">0F0E</td><td class="v">00</td><td class="l" rowspan="2"><b>c</b> = 0000</td></tr>
+      <tr class="d"><td class="a">0F0F</td><td class="v">00</td></tr>
+      <tr class="d"><td class="a">0F10</td><td class="v">?</td><td class="l" rowspan="2"><b>d</b> = ?</td></tr>
+      <tr class="d"><td class="a">0F11</td><td class="v">?</td></tr>
+      <tr class="c border"><td class="a">0F12</td><td class="v" rowspan="2">DF0F0A</td><td class="l" rowspan="2">1. komut <span class="pcflag">PC ilk</span></td></tr>
+      <tr class="c"><td class="a">0F13</td></tr>
+      <tr class="c"><td class="a">0F14</td><td class="v" rowspan="2">AF0F0C</td><td class="l" rowspan="2">2. komut <span class="pcflag">PC 2.</span></td></tr>
+      <tr class="c"><td class="a">0F15</td></tr>
+      <tr class="c"><td class="a">0F16</td><td class="v" rowspan="2">DF0F0E</td><td class="l" rowspan="2">3. komut</td></tr>
+      <tr class="c"><td class="a">0F17</td></tr>
+      <tr class="c"><td class="a">0F18</td><td class="v" rowspan="2">E00F0E</td><td class="l" rowspan="2">4. komut · INC var+4</td></tr>
+      <tr class="c"><td class="a">0F19</td></tr>
+      <tr class="c"><td class="a">0F1A</td><td class="v" rowspan="2">DF0F10</td><td class="l" rowspan="2">5. komut</td></tr>
+      <tr class="c"><td class="a">0F1B</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 39 · EXECUTE -->
+<section class="slide" data-title="Adım 4: Execute">
+  <div class="hd"><p class="eyebrow">12 · C’den makine diline — Adım 4</p><h2>Execute: 1. komut nasıl çalışır?</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 560px;gap:40px">
+    <div class="col" style="gap:14px">
+      <ol class="steps">
+        <li class="frag"><b>Fetch:</b> PC = <span class="mono">0F12</span> → komut <span class="mono">DF0F0A</span> önce RAM’den alınır.</li>
+        <li class="frag">PC, komut boyutu kadar (2 byte) artar → <span class="mono">0F14</span>.</li>
+        <li class="frag"><b>Decode:</b> Komut analiz edilir. MOV olduğu için ALU’ya uğranmaz.</li>
+        <li class="frag">Gerekli adres (<span class="mono">0F0A</span>) <b>adres yoluna</b> eklenir.</li>
+        <li class="frag"><b>Execute:</b> Adresteki değer (<span class="mono">0009</span>) <b>veri yoluna</b> gelir → ax = 9.</li>
+      </ol>
+      <div class="note"><span class="star">★</span> Program counter <b>sadece komutun adresini</b> tutar.</div>
+      <div class="note"><span class="star">★</span> INC, MOV ALU’da yapılmaz; komut decode edilirken ALU’ya uğranmaz. <span class="pill w">Dikkat</span></div>
+      <div class="sol frag"><span class="lbl">Program bitince</span>ax = <b class="mono">001D</b> · c: <span class="mono">0F0E → <b>1E 00</b></span> (30) · d: <span class="mono">0F10 → <b>1D 00</b></span> (29)</div>
+    </div>
+    <svg viewBox="0 0 560 400" width="560" height="400" role="img" aria-label="İşlemci adres yoluna 0F0A koyuyor, RAM veri yolundan 0009 gönderiyor">
+      <defs>
+        <marker id="m39b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b56c9"/></marker>
+        <marker id="m39g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#23805a"/></marker>
+      </defs>
+      <rect x="2" y="2" width="236" height="396" rx="16" fill="#fffefb" stroke="#1c2230" stroke-width="2"/>
+      <text x="120" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#1c2230">İşlemci</text>
+      <rect x="22" y="56" width="196" height="64" rx="10" fill="#fbebe7" stroke="#cf3f2c" stroke-width="1.5"/>
+      <text x="36" y="80" font-size="12" font-weight="800" fill="#cf3f2c">PC</text>
+      <text x="36" y="106" font-size="18" font-weight="700" fill="#1c2230" font-family="JetBrains Mono, Consolas, monospace">0F12 → 0F14</text>
+      <rect x="22" y="136" width="196" height="64" rx="10" fill="#fcf1dc" stroke="#a86a12" stroke-width="1.5"/>
+      <text x="36" y="160" font-size="12" font-weight="800" fill="#a86a12">KOMUT</text>
+      <text x="36" y="186" font-size="18" font-weight="700" fill="#1c2230" font-family="JetBrains Mono, Consolas, monospace">DF0F0A</text>
+      <rect x="22" y="216" width="196" height="64" rx="10" fill="#e2f3ea" stroke="#23805a" stroke-width="1.5"/>
+      <text x="36" y="240" font-size="12" font-weight="800" fill="#23805a">AX</text>
+      <text x="36" y="266" font-size="18" font-weight="700" fill="#1c2230" font-family="JetBrains Mono, Consolas, monospace">0009</text>
+      <rect x="22" y="296" width="196" height="64" rx="10" fill="none" stroke="#9aa1b0" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="36" y="320" font-size="12" font-weight="800" fill="#7d8597">ALU</text>
+      <text x="36" y="344" font-size="14" fill="#7d8597">MOV’da kullanılmaz</text>
+      <rect x="378" y="2" width="180" height="396" rx="16" fill="#fffefb" stroke="#1c2230" stroke-width="2"/>
+      <text x="468" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#1c2230">RAM</text>
+      <g font-family="JetBrains Mono, Consolas, monospace">
+        <rect x="392" y="56" width="152" height="44" rx="8" fill="#e8eefc" stroke="#2b56c9" stroke-width="1.5"/>
+        <text x="404" y="84" font-size="14" fill="#7d8597">0F0A</text><text x="532" y="84" font-size="16" font-weight="700" text-anchor="end" fill="#1c2230">09 00</text>
+        <rect x="392" y="106" width="152" height="44" rx="8" fill="#f6f4ee"/>
+        <text x="404" y="134" font-size="14" fill="#7d8597">0F0C</text><text x="532" y="134" font-size="16" font-weight="700" text-anchor="end" fill="#1c2230">14 00</text>
+        <rect x="392" y="156" width="152" height="44" rx="8" fill="#f6f4ee"/>
+        <text x="404" y="184" font-size="14" fill="#7d8597">0F0E</text><text x="532" y="184" font-size="16" font-weight="700" text-anchor="end" fill="#1c2230">00 00</text>
+        <rect x="392" y="206" width="152" height="44" rx="8" fill="#f6f4ee"/>
+        <text x="404" y="234" font-size="14" fill="#7d8597">0F10</text><text x="532" y="234" font-size="16" font-weight="700" text-anchor="end" fill="#1c2230">? ?</text>
+        <rect x="392" y="256" width="152" height="44" rx="8" fill="#fcf1dc" stroke="#a86a12" stroke-width="1.5"/>
+        <text x="404" y="284" font-size="14" fill="#7d8597">0F12</text><text x="532" y="284" font-size="16" font-weight="700" text-anchor="end" fill="#cf3f2c">DF0F0A</text>
+        <rect x="392" y="306" width="152" height="44" rx="8" fill="#f6f4ee"/>
+        <text x="404" y="334" font-size="14" fill="#7d8597">0F14</text><text x="532" y="334" font-size="16" font-weight="700" text-anchor="end" fill="#1c2230">AF0F0C</text>
+      </g>
+      <line x1="242" y1="168" x2="372" y2="168" stroke="#2b56c9" stroke-width="3" marker-end="url(#m39b)" stroke-dasharray="8 4" style="animation:dash 1s linear infinite"/>
+      <text x="307" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="#2b56c9">Adres yolu</text>
+      <text x="307" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2230" font-family="JetBrains Mono, Consolas, monospace">0F0A</text>
+      <line x1="374" y1="250" x2="244" y2="250" stroke="#23805a" stroke-width="3" marker-end="url(#m39g)" stroke-dasharray="8 4" style="animation:dash 1s linear infinite"/>
+      <text x="309" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="#23805a">Veri yolu</text>
+      <text x="309" y="274" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2230" font-family="JetBrains Mono, Consolas, monospace">0009</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 40 · CACHE -->
+<section class="slide" data-sec="13 · Bellek ve Von Neumann" data-title="Core, cache, RAM">
+  <div class="hd"><p class="eyebrow">13 · Bellek ve Von Neumann</p><h2>Core, Cache ve RAM</h2></div>
+  <svg viewBox="0 0 1000 240" width="1000" height="240" role="img" aria-label="Veri RAM’den cache’e, cache’ten çekirdeğe gelir" style="align-self:center">
+    <defs><marker id="m40" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#cf3f2c"/></marker></defs>
+    <circle cx="120" cy="100" r="82" fill="#e8eefc" stroke="#2b56c9" stroke-width="3"/>
+    <text x="120" y="107" text-anchor="middle" font-size="22" font-weight="800" fill="#2b56c9">Core</text>
+    <rect x="400" y="22" width="190" height="156" rx="6" fill="#fffefb" stroke="#1c2230" stroke-width="2.5"/>
+    <g stroke="#e3dfd4" stroke-width="2"><line x1="400" y1="61" x2="590" y2="61"/><line x1="400" y1="100" x2="590" y2="100"/><line x1="400" y1="139" x2="590" y2="139"/></g>
+    <rect x="770" y="10" width="220" height="180" rx="6" fill="#fffefb" stroke="#1c2230" stroke-width="2.5"/>
+    <g stroke="#e3dfd4" stroke-width="2"><line x1="770" y1="55" x2="990" y2="55"/><line x1="770" y1="100" x2="990" y2="100"/><line x1="770" y1="145" x2="990" y2="145"/></g>
+    <text x="880" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#2b56c9" font-family="JetBrains Mono, Consolas, monospace">.data</text>
+    <line x1="394" y1="100" x2="210" y2="100" stroke="#cf3f2c" stroke-width="3" marker-end="url(#m40)" stroke-dasharray="10 6" style="animation:dash 1s linear infinite"/>
+    <line x1="764" y1="100" x2="598" y2="100" stroke="#cf3f2c" stroke-width="3" marker-end="url(#m40)" stroke-dasharray="10 6" style="animation:dash 1s linear infinite"/>
+    <g font-size="19" font-weight="700" fill="#1c2230" text-anchor="middle"><text x="120" y="224">Core (çekirdek)</text><text x="495" y="224">Cache</text><text x="880" y="224">RAM</text></g>
+  </svg>
+  <div class="g2">
+    <div class="note"><span class="lbl">Notta</span>C dili verileri cache’e sıralı olarak kaydetmez; MATLAB ise sıralı verileri düzenli bir şekilde kaydeder. Bu yüzden MATLAB’ın işlemci performansı daha iyidir.</div>
+    <div class="tip"><span class="lbl">Arka plandaki fikir</span>Cache, bir veri istendiğinde yanındaki verileri de getirir. Veriler bellekte sıralı durursa sonraki istek cache’te hazır bulunur, iş hızlanır.</div>
+  </div>
+</section>
+
+<!-- 41 · REFRESH -->
+<section class="slide" data-title="DRAM ve refresh">
+  <div class="hd"><p class="eyebrow">13 · Bellek ve Von Neumann</p><h2>DRAM ve refresh (RAIDER yöntemi)</h2></div>
+  <p class="lead">DRAM, elektrikle beslenmesine rağmen <b>verilerini bir süre sonra kaybeder.</b></p>
+  <div class="g3">
+    <div class="card frag"><h3>Sorun</h3><p>Hücrelerdeki veri zamanla kaybolur.</p></div>
+    <div class="card frag"><h3>Çözüm: refresh</h3><p>DRAM’deki hücreler ayrı ayrı, kısa bir sürede tekrar yazılır. Notta: <b>RAIDER yöntemi</b> (Onur Mutlu).</p></div>
+    <div class="card frag" style="border-color:#efc4ba;background:var(--red-bg)"><h3 style="color:var(--red)">Bedeli</h3><p>Refresh yapılırken CPU’nun RAM’e erişimi kısıtlanır: <b>ne okuma ne yazma</b> yapabilir.</p></div>
+  </div>
+  <svg viewBox="0 0 1100 112" width="1100" height="112" role="img" aria-label="Zaman çizelgesi: normal erişim aralarına refresh blokları giriyor">
+    <defs><pattern id="str41" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fbebe7"/><line x1="0" y1="0" x2="0" y2="10" stroke="#cf3f2c" stroke-width="4"/></pattern></defs>
+    <g stroke-width="1.5">
+      <rect x="0" y="16" width="220" height="48" rx="6" fill="#e8eefc" stroke="#2b56c9"/>
+      <rect x="226" y="16" width="64" height="48" rx="6" fill="url(#str41)" stroke="#cf3f2c"/>
+      <rect x="296" y="16" width="214" height="48" rx="6" fill="#e8eefc" stroke="#2b56c9"/>
+      <rect x="516" y="16" width="64" height="48" rx="6" fill="url(#str41)" stroke="#cf3f2c"/>
+      <rect x="586" y="16" width="214" height="48" rx="6" fill="#e8eefc" stroke="#2b56c9"/>
+      <rect x="806" y="16" width="64" height="48" rx="6" fill="url(#str41)" stroke="#cf3f2c"/>
+      <rect x="876" y="16" width="222" height="48" rx="6" fill="#e8eefc" stroke="#2b56c9"/>
+    </g>
+    <g font-size="15" font-weight="600" fill="#2b56c9" text-anchor="middle"><text x="110" y="45">CPU okur / yazar</text><text x="403" y="45">CPU okur / yazar</text><text x="693" y="45">CPU okur / yazar</text><text x="987" y="45">CPU okur / yazar</text></g>
+    <text x="258" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#cf3f2c">Refresh: CPU bekler</text>
+    <text x="1098" y="106" text-anchor="end" font-size="13" fill="#7d8597">zaman →</text>
+  </svg>
+  <div class="tip"><span class="lbl">Ek bilgi</span>Onur Mutlu ve ekibinin yöntemi kaynaklarda <b>RAIDR</b> (Retention-Aware Intelligent DRAM Refresh) diye geçer: her satırı aynı sıklıkta değil, veriyi tutabildiği süreye göre yeniler; gereksiz refresh azalır.</div>
+</section>
+
+<!-- 42 · CONTROL / DATA FLOW -->
+<section class="slide" data-title="Control Flow ve Data Flow">
+  <div class="hd"><p class="eyebrow">13 · Bellek ve Von Neumann</p><h2>Von Neumann: Control Flow ve Data Flow</h2></div>
+  <p class="soft" style="margin-top:-6px">Von Neumann Model / Architecture: bunlar sadece <b>model</b>.</p>
+  <div class="g2">
+    <div class="card fc ctl">
+      <h3 style="color:var(--red)">Control Flow</h3>
+      <ul class="pl"><li>Program counter <b>olmak zorunda</b>, çünkü komutlar sıralı işlenir (sequential)</li><li>Yavaştır</li><li>Complex <span class="pill w">Dikkat</span></li></ul>
+      <div class="tl">
+        <div class="tt"><span></span><span>1. adım</span><span>2. adım</span><span>3. adım</span></div>
+        <div class="tr"><span>c = a + b</span><div class="tk"><i style="--x:0;--d:.3s"></i></div></div>
+        <div class="tr"><span>d = x * y</span><div class="tk"><i style="--x:1;--d:1s"></i></div></div>
+        <div class="tr"><span>e = c + d</span><div class="tk"><i style="--x:2;--d:1.7s"></i></div></div>
+      </div>
+      <p class="cap">Sırayla: biri bitmeden diğeri başlamaz → 3 adım.</p>
+    </div>
+    <div class="card fc dat">
+      <h3 style="color:var(--blue)">Data Flow</h3>
+      <ul class="pl"><li>Program counter’a <b>ihtiyaç yok</b>; işleyiş sıralı değil</li><li>Kimin datası hazırsa o komutu çalıştırır → hızlı</li><li>Paralellik sağlar</li></ul>
+      <div class="tl">
+        <div class="tt"><span></span><span>1. adım</span><span>2. adım</span><span>3. adım</span></div>
+        <div class="tr"><span>c = a + b</span><div class="tk"><i style="--x:0;--d:.3s"></i></div></div>
+        <div class="tr"><span>d = x * y</span><div class="tk"><i style="--x:0;--d:.3s"></i></div></div>
+        <div class="tr"><span>e = c + d</span><div class="tk"><i style="--x:1;--d:1s"></i></div></div>
+      </div>
+      <p class="cap">c ve d aynı anda; e ikisi hazır olunca → 2 adım.</p>
+    </div>
+  </div>
+  <div class="g2" style="gap:20px">
+    <div class="note"><span class="star">★</span> Bilgisayarlarımız <b>Control Flow</b> kullanır, çünkü yazılımcının hatalarını kolay şekilde bulmasını sağlar.</div>
+    <div class="note"><span class="star">★</span> Instruction pointer ikisinde de var; sadece Control Flow onu program counter için kullanır.</div>
+  </div>
+</section>
+
+<!-- 43 · DİKKAT 1 -->
+<section class="slide" data-sec="Tekrar" data-title="Dikkat (1/2)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 2</p><h2>Notlarda kontrol edilecek noktalar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>1 · 30 = 1Eh</b>30 = 0001 1110 = <b style="display:inline">1E</b>. Notta 1D yazılmış.</div>
+    <div class="warn"><b>2 · Kaç operand?</b>Notta en fazla 2 operand. Irvine’in kitabında komutların 0–3 operand alabildiği yazar (ör. <code>imul eax, ebx, 5</code>).</div>
+    <div class="warn"><b>3 · “Von Neumann var, veriyle komut ayrı”</b>Von Neumann’da veri ve komut aynı bellekte durur (ayrı bölümlerde: .data / .code). Belleklerin tamamen ayrı olduğu yapıya Harvard mimarisi denir.</div>
+    <div class="warn"><b>4 · Real modda segment yok mu?</b>Real modda da segment:offset adresleme var. Fark: protected modda segmentler tablolarla ve korumayla yönetilir.</div>
+    <div class="warn"><b>5 · “System management sadece protected modda”</b>Irvine’de protected mod içinde çalışan alt mod virtual-8086’dır; system management ayrı bir moddur.</div>
+  </div>
+  <p class="soft">Sınavda hocanın derste anlattığını esas al; emin olmadığın yeri sor.</p>
+</section>
+
+<!-- 44 · DİKKAT 2 -->
+<section class="slide" data-title="Dikkat (2/2)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 2</p><h2>Örneklerde kontrol edilecek noktalar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>6 · Büyük örnekteki satırlar</b>Notta <code>MOV varb, al</code> yazıyor ama cevap ax = ??23h → okuma kastedilmiş (<code>MOV al, varb</code>). “vardw+4 → al = 87h” de uymuyor: 87h, vardw+1’deki byte.</div>
+    <div class="warn"><b>7 · d = a + b ama kod c + b topluyor</b>Notta d = 50 çıkıyor; C koduna göre doğrusu 29. INC’ten sonra c belleğe geri yazılmıyor (<code>MOV var+4, ax</code> eksik).</div>
+    <div class="warn"><b>8 · Komut aslında 3 byte</b><code>DF0F0A</code> = 6 hex hane = 3 byte. Derste komut 2 byte kabul edildiği için adresler 2’şer ilerliyor.</div>
+    <div class="warn"><b>9 · INC ve ALU</b>INC bir +1 toplamasıdır; gerçek işlemcilerde genelde ALU kullanır. ALU’ya hiç uğramayan asıl örnek MOV.</div>
+    <div class="warn"><b>10 · “Complex” hangi tarafta?</b>Notta Control Flow altında. Kaynaklarda genelde Data Flow’un donanımı ve hata ayıklaması daha zor kabul edilir.</div>
+  </div>
+  <p class="soft">Sınavda hocanın derste anlattığını esas al; emin olmadığın yeri sor.</p>
+</section>
+
+<!-- 45 · FORMÜL KARTI -->
+<section class="slide" data-title="Formül kartı">
+  <div class="hd"><p class="eyebrow">Tekrar</p><h2>Sınavdan önce tek bakış</h2></div>
+  <div class="recap">
+    <div class="rc"><h3>Komut döngüsü</h3><p>Fetch → Decode → Fetch operands → Execute → Store output</p></div>
+    <div class="rc"><h3>Clock</h3><p>CPU’da en uzun komuta, ALU’da en uzun aritmetik işleme göre. Wait state sadece okumada.</p></div>
+    <div class="rc"><h3>Register</h3><p>EAX 32 ⊃ AX 16 = AH 8 + AL 8. eax ALU, ebx dizi, ecx döngü, edx aritmetik.</p></div>
+    <div class="rc"><h3>Bellek</h3><p>Little endian: 1234h → 34 12. Label+n: n byte ileri. Harfle başlayan hex: 0A3h.</p></div>
+    <div class="rc"><h3>MOV</h3><p>mem, mem ✗ · destination sabit ✗ · boyutlar eşit · farklı boyut → PTR ya da MOVZX.</p></div>
+    <div class="rc"><h3>Bayraklar</h3><p>ZF sonuç 0 · SF negatif · CF işaretsiz taşma · OF işaretli taşma · MOV etkilemez.</p></div>
+    <div class="rc"><h3>Modlar</h3><p>Real, Protected, System Management, Virtual-8086. Paging: program RAM + disk, VMM yönetir.</p></div>
+    <div class="rc"><h3>RAM ve model</h3><p>SRAM &gt; DRAM hız. DRAM refresh ister. Control Flow: PC, sıralı. Data Flow: paralel.</p></div>
+    <div class="rc"><h3>CISC / RISC</h3><p>CISC: Intel, büyük set, farklı boyut, NOP. RISC: ARM, küçük set, sabit boyut.</p></div>
+    <div class="rc"><h3>4 temel adım</h3><p>Assembling → Linking → Loading → Execution.</p></div>
+    <div class="rc"><h3>Komut formatı</h3><p>[label:] mnemonic [operands] [;comment]. Sadece mnemonic zorunlu.</p></div>
+    <div class="rc"><h3>Katmanlar</h3><p>Problem, Algorithm, Program, Runtime, <b>ISA</b>, Microarch., Logic, Circuits, Electrons.</p></div>
+  </div>
+</section>
+
+<!-- 46 · VİZE GİRİŞ -->
+<section class="slide cover" data-sec="Vize soruları" data-title="Vize soruları: nasıl çalışır?">
+  <div class="cover-text">
+    <p class="eyebrow">Vize soruları</p>
+    <h1>19 soru. Önce sen çöz.</h1>
+    <p class="lead">Her soruda <kbd>→</kbd> tuşuna basınca çözüm adım adım açılır. <kbd>←</kbd> ile çözümü tekrar gizleyebilirsin. Simülatörlere dönmek için <kbd>M</kbd> ile konu listesini aç.</p>
+    <p class="soft">Sorular notlardaki “Soru” kısımlarından, yıldızlı yerlerden ve örneklerden hazırlandı. Bazı örneklerin sayıları değiştirildi, böylece ezber yerine çözme pratiği olur.</p>
+  </div>
+</section>
+
+<!-- Q1 -->
+<section class="slide qs" data-title="Soru 1 · Clock">
+  <div class="hd"><p class="eyebrow">Vize sorusu 1 / 19 · Clock</p></div>
+  <p class="qtext">Clock nedir, ne işe yarar? İşlemcide ve ALU’da clock süresi neye göre belirlenir?</p>
+  <div class="sol frag"><span class="lbl">Çözüm</span>
+    <ul class="pl">
+      <li>Clock, tüm CPU ve bus (veri yolu) işlemlerini <b>senkronize eden</b> sinyaldir.</li>
+      <li>İşlemcide: komutların <b>en uzun süresine</b> göre belirlenir (okuma, yazma, ALU).</li>
+      <li>ALU’da: aritmetik işlemlerin <b>en uzun süresine</b> göre belirlenir (toplama, çıkarma, compare).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Q2 -->
+<section class="slide qs" data-title="Soru 2 · Wait state">
+  <div class="hd"><p class="eyebrow">Vize sorusu 2 / 19 · Clock</p></div>
+  <p class="qtext">a) Neden her komutun çalışması için bir clock’a ihtiyaç vardır?<br>b) Wait state nedir? Neden okumada olur da yazmada olmaz?</p>
+  <div class="sol frag"><span class="lbl">a</span>Bir önceki komutun ne zaman bittiğini öğrenmek için. Clock olmazsa karışıklık olur, hiçbir şey yapılamaz.</div>
+  <div class="sol frag"><span class="lbl">b</span>Bellek erişimi gereken komutlarda hızlı birimin (B1, CPU) yavaş birimi (B2, bellek) beklerken geçirdiği <b>boş clock’lar</b>. Okumada CPU veri gelmeden devam edemez; yazmada bekleme işlemi yok, CPU veriyi gönderip devam eder.</div>
+</section>
+
+<!-- Q3 -->
+<section class="slide qs" data-title="Soru 3 · Komut döngüsü">
+  <div class="hd"><p class="eyebrow">Vize sorusu 3 / 19 · Clock</p></div>
+  <p class="qtext">Bir komutun çalışma aşamalarını sırasıyla yazıp her aşamada ne olduğunu kısaca açıklayınız.</p>
+  <div class="sol frag"><span class="lbl">Çözüm</span>
+    <ul class="pl">
+      <li><b>Fetch instruction:</b> komut bellekten (RAM) alınır.</li>
+      <li><b>Decode:</b> komut analiz edilir, ne yapılacağı anlaşılır.</li>
+      <li><b>Fetch operands:</b> gerekli veri bellekten register’a alınır (internal).</li>
+      <li><b>Execute:</b> işlem yapılır (aritmetikse ALU’da).</li>
+      <li><b>Store output:</b> sonuç register’a ya da belleğe yazılır.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Q4 -->
+<section class="slide qs" data-title="Soru 4 · Neden ASM, 4 adım">
+  <div class="hd"><p class="eyebrow">Vize sorusu 4 / 19 · Neden ASM?</p></div>
+  <p class="qtext">a) Yüksek seviyeli diller neden önce ASM’ye, sonra makine diline çevrilir?<br>b) Bir programın çalışması için gereken 4 temel adımı yazınız.<br>c) ASM hangi alanlarda kullanılır? (3 örnek)</p>
+  <div class="sol frag"><span class="lbl">a</span>Çünkü CPU sabit bir zaman biriminde bir işlem yapabilir; kod, CPU’nun tek tek yapabileceği komutlara bölünmelidir.</div>
+  <div class="sol frag"><span class="lbl">b</span>Assembling (binary’ye çevir) → Linking (kütüphaneleri bağla) → Loading (belleğe yükle) → Execution (çalıştır).</div>
+  <div class="sol frag"><span class="lbl">c</span>Donanımla iletişim (drivers, embedded systems), games/graphics, high level’ın yapamadığı işler (context switch), reverse engineering, multitasking.</div>
+</section>
+
+<!-- Q5 -->
+<section class="slide qs" data-title="Soru 5 · Register’lar">
+  <div class="hd"><p class="eyebrow">Vize sorusu 5 / 19 · Register’lar</p></div>
+  <p class="qtext">a) EAX = 89ABCDEFh ise AX, AH ve AL nedir?<br>b) eax, ebx, ecx ve edx genelde ne için kullanılır?</p>
+  <div class="sol frag"><span class="lbl">a</span>AX = alt 16 bit = <b>CDEFh</b> · AH = AX’in üst byte’ı = <b>CDh</b> · AL = alt byte = <b>EFh</b></div>
+  <div class="sol frag"><span class="lbl">b</span>eax: Accumulator → ALU / aritmetik · ebx: Base → diziler · ecx: Counter → döngüler · edx: Data → aritmetik</div>
+</section>
+
+<!-- Q6 -->
+<section class="slide qs" data-title="Soru 6 · CISC, RISC, NOP">
+  <div class="hd"><p class="eyebrow">Vize sorusu 6 / 19 · CISC / RISC</p></div>
+  <p class="qtext">a) CISC ve RISC’i karşılaştırınız.<br>b) NOP komutu ne işe yarar? Neden RISC’te yoktur?</p>
+  <div class="sol frag"><span class="lbl">a</span>
+    <table class="t t2" style="margin-top:6px">
+      <tr><th></th><th>CISC</th><th>RISC</th></tr>
+      <tr><td><b>Komut seti</b></td><td>Büyük (large)</td><td>Küçük (small)</td></tr>
+      <tr><td><b>Komutlar</b></td><td>Karmaşık, high-level; daha az talimat</td><td>Basit, atomik; donanımda doğrudan çalışır</td></tr>
+      <tr><td><b>Yorumlayıcı</b></td><td>Microcode interpreter gerekir</td><td>Gerekmez</td></tr>
+      <tr><td><b>Örnek</b></td><td>Intel</td><td>ARM</td></tr>
+    </table>
+  </div>
+  <div class="sol frag"><span class="lbl">b</span>NOP bellekte 1 byte yer kaplar; CPU okur, çözer, yok sayar. Farklı boyutlu komutları <b>çift adreslere hizalamak</b> için kullanılır. RISC’te tüm komutlar aynı (en büyük) boyutta olduğu için hizalama sorunu yok, NOP gerekmez.</div>
+</section>
+
+<!-- Q7 -->
+<section class="slide qs" data-title="Soru 7 · Real / protected">
+  <div class="hd"><p class="eyebrow">Vize sorusu 7 / 19 · x86 bellek yönetimi</p></div>
+  <p class="qtext">a) Real mode ile protected mode arasındaki farkları yazınız.<br>b) Kullandığımız bilgisayarlarda hangi modlar vardır?</p>
+  <div class="sol frag"><span class="lbl">a</span>
+    <ul class="pl">
+      <li>Real: her program MM’de istediği yere oturur · Protected: oturamaz.</li>
+      <li>Real: text / kod tabanlı (MS-DOS) · Protected: görsel işletim sistemleri (Windows).</li>
+      <li>Protected modda segment olayı var, real modda yok (notta).</li>
+      <li>Real modda işletim sistemi single task.</li>
+      <li>Protected modda her program için bir tablo var; tüm programlar için tek tablo da olabilir.</li>
+    </ul>
+  </div>
+  <div class="sol frag"><span class="lbl">b</span>Protected, Real, System Management, Virtual-8086.</div>
+</section>
+
+<!-- Q8 -->
+<section class="slide qs" data-title="Soru 8 · Paging, modeller">
+  <div class="hd"><p class="eyebrow">Vize sorusu 8 / 19 · x86 bellek yönetimi</p></div>
+  <p class="qtext">a) Paging nedir? VMM ne iş yapar?<br>b) “Tüm programların adresleri tek tabloda” olan model ile MS modeli arasındaki fark nedir?</p>
+  <div class="sol frag"><span class="lbl">a</span>CPU’nun doğrudan desteklediği yöntem. Programların toplamı fiziksel bellekten büyük olabilir; çalışan programın bir kısmı bellekte, bir kısmı diskte durur (diskin bir kısmı bellek gibi kullanılır, bir nevi sanal bellek). <b>VMM</b>: sayfaların yüklenmesini ve boşaltılmasını yöneten işletim sistemi aracı.</div>
+  <div class="sol frag"><span class="lbl">b</span>Flat model: tüm programların adresleri <b>tek bir tabloda</b>. MS (multi-segment) model: <b>her programın kendine has tablosu</b> var.</div>
+</section>
+
+<!-- Q9 -->
+<section class="slide qs" data-title="Soru 9 · Komut formatı">
+  <div class="hd"><p class="eyebrow">Vize sorusu 9 / 19 · ASM temelleri</p></div>
+  <p class="qtext">a) Bir ASM satırının formatını yazınız; hangi kısım zorunludur?<br>b) <code>L2: add ebx, 4 ; sonraki eleman</code> satırının parçalarını adlandırınız.<br>c) A5h neden <code>0A5h</code> diye yazılır? Directives ne işe yarar?</p>
+  <div class="sol frag"><span class="lbl">a</span><code>[label:] mnemonic [operands] [;comment]</code>. Sadece <b>mnemonic</b> zorunlu; label ve comment isteğe bağlı, operand sayısı komuta bağlı.</div>
+  <div class="sol frag"><span class="lbl">b</span>L2 → label · add → mnemonic · ebx, 4 → operands · ; sonraki eleman → comment</div>
+  <div class="sol frag"><span class="lbl">c</span>Harfle başlayan sayı değişken ya da label adıyla karışmasın diye önüne 0 eklenir. Directives (template, yönlendirici) programın bellekte nasıl saklanacağını belirler: .data, .code, .stack.</div>
+</section>
+
+<!-- Q10 -->
+<section class="slide qs" data-title="Soru 10 · Bellek yerleşimi">
+  <div class="hd"><p class="eyebrow">Vize sorusu 10 / 19 · Değişkenler ve little endian</p></div>
+  <div class="g2" style="align-items:start">
+    <div class="col">
+      <p class="qtext" style="font-size:22px">Başlangıç offset’i 0 olan .data bölümünün bellek yerleşimini byte byte (hex) çiziniz. <code>v1+2</code> ve <code>v2+2</code> hangi değerleri gösterir?</p>
+<pre class="code">v1  <span class="k">byte</span>  <span class="n">5</span>, <span class="n">0Ch</span>, <span class="n">100</span>
+v2  <span class="k">word</span>  <span class="n">300</span>, <span class="n">0FFh</span>
+v3  <span class="k">dword</span> <span class="n">1</span>, <span class="n">10b</span></pre>
+    </div>
+    <div class="col">
+      <div class="sol frag"><span class="lbl">Dönüşümler</span>100 = 64h · 300 = 012Ch → <b>2C 01</b> · 0FFh → <b>FF 00</b> · 10b = 2</div>
+      <div class="frag with"><div class="mg" id="q10Grid" style="grid-template-columns:repeat(8,1fr)"></div></div>
+      <div class="sol frag"><span class="lbl">Sonuç</span>v1+2 → offset 2 → <b>64h</b> (100) · v2 offset 3’te başlar → v2+2 = offset 5 → FF 00 → <b>00FFh</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- Q11 -->
+<section class="slide qs" data-title="Soru 11 · MOV geçerli mi?">
+  <div class="hd"><p class="eyebrow">Vize sorusu 11 / 19 · MOV kuralları</p></div>
+  <p class="qtext"><code>varw</code> word, <code>vardw</code> dword olsun. Hangileri geçerlidir? Geçersizlerin nedenini yazınız.</p>
+  <table class="t" style="font-size:18px">
+    <tr><th style="width:60px"></th><th style="width:300px">Komut</th><th>Cevap</th></tr>
+    <tr><td>a</td><td class="m">MOV varw, vardw</td><td><span class="frag">✗ Bellekten belleğe MOV yok (ayrıca boyutlar farklı).</span></td></tr>
+    <tr><td>b</td><td class="m">MOV 5, bl</td><td><span class="frag">✗ Destination sabit olamaz.</span></td></tr>
+    <tr><td>c</td><td class="m">MOV eax, bx</td><td><span class="frag">✗ Boyutlar farklı (32 ← 16).</span></td></tr>
+    <tr><td>d</td><td class="m">MOVZX eax, bx</td><td><span class="frag">✓ Zero extension: üst 16 bit 0 olur.</span></td></tr>
+    <tr><td>e</td><td class="m">MOV varw, ax</td><td><span class="frag">✓ mem, reg (yazma: source register); ikisi de 16 bit.</span></td></tr>
+    <tr><td>f</td><td class="m">MOV ah, al</td><td><span class="frag">✓ İkisi de 8 bit register.</span></td></tr>
+  </table>
+</section>
+
+<!-- Q12 -->
+<section class="slide qs" data-title="Soru 12 · PTR (defterden)">
+  <div class="hd"><p class="eyebrow">Vize sorusu 12 / 19 · PTR · defterdeki “çöz sonra”</p></div>
+  <div class="g2" style="align-items:start">
+    <div class="col">
+<pre class="code">varb <span class="k">byte</span>  <span class="n">1h</span>, <span class="n">2h</span>, <span class="n">3h</span>
+varw <span class="k">word</span>  <span class="n">234h</span>, <span class="n">567h</span>
+vard <span class="k">dword</span> <span class="n">12345h</span>, <span class="n">6789h</span>
+
+<span class="k">mov</span> <span class="r">ax</span>, word ptr vard+3
+<span class="k">mov</span> <span class="r">al</span>, byte ptr varw+7</pre>
+      <p class="qtext" style="font-size:22px">Her komuttan sonra ax ve al ne olur? (offset 0’dan başla)</p>
+    </div>
+    <div class="col">
+      <div class="sol frag"><span class="lbl">1 · Bellek</span>01 02 03 | 34 02 67 05 | 45 23 01 00 89 67 00 00</div>
+      <div class="frag with"><div class="mg" id="q12Grid" style="grid-template-columns:repeat(8,1fr)"></div></div>
+      <div class="sol frag"><span class="lbl">2 · ax</span>vard offset 7’de → vard+3 = offset 10 → 00, 89 → ters çevir → <b>ax = 8900h</b></div>
+      <div class="sol frag"><span class="lbl">3 · al</span>varw offset 3’te → varw+7 = offset 10 → <b>al = 00h</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- Q13 -->
+<section class="slide qs" data-title="Soru 13 · PTR">
+  <div class="hd"><p class="eyebrow">Vize sorusu 13 / 19 · PTR</p></div>
+  <div class="g2" style="align-items:start">
+    <div class="col">
+<pre class="code">v1 <span class="k">byte</span> <span class="n">0ABh</span>, <span class="n">0CDh</span>, <span class="n">0EFh</span>
+v2 <span class="k">word</span> <span class="n">1122h</span>, <span class="n">3344h</span>
+
+<span class="k">mov</span> <span class="r">ax</span>, v1
+<span class="k">mov</span> <span class="r">al</span>, v2+1
+<span class="k">mov</span> <span class="r">eax</span>, v2</pre>
+      <p class="qtext" style="font-size:22px">Hangi satırlar hata verir? PTR ile düzeltip sonuçları bulunuz.</p>
+    </div>
+    <div class="col">
+      <div class="sol frag"><span class="lbl">Hata</span>Üç satırda da <b>boyut uyuşmazlığı</b> var (ax 2 byte ← byte, al 1 byte ← word, eax 4 byte ← word).</div>
+      <div class="frag with"><div class="mg" id="q13Grid" style="grid-template-columns:repeat(7,1fr)"></div></div>
+      <div class="sol frag"><span class="lbl">1</span><code>mov ax, word ptr v1</code> → AB CD → <b>ax = CDABh</b></div>
+      <div class="sol frag"><span class="lbl">2</span><code>mov al, byte ptr v2+1</code> → offset 4 → <b>al = 11h</b></div>
+      <div class="sol frag"><span class="lbl">3</span><code>mov eax, dword ptr v2</code> → 22 11 44 33 → <b>eax = 33441122h</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- Q14 -->
+<section class="slide qs" data-title="Soru 14 · Bayraklar">
+  <div class="hd"><p class="eyebrow">Vize sorusu 14 / 19 · Bayraklar</p></div>
+  <p class="qtext">Her biri için AL’nin değerini ve ZF, SF, CF, OF bayraklarını bulunuz.</p>
+  <pre class="code">a) <span class="k">mov</span> <span class="r">al</span>, <span class="n">50h</span>   <span class="k">add</span> <span class="r">al</span>, <span class="n">50h</span>        c) <span class="k">mov</span> <span class="r">al</span>, <span class="n">3</span>   <span class="k">sub</span> <span class="r">al</span>, <span class="n">5</span>
+b) <span class="k">mov</span> <span class="r">al</span>, <span class="n">80h</span>   <span class="k">add</span> <span class="r">al</span>, <span class="n">80h</span>        d) <span class="k">mov</span> <span class="r">al</span>, <span class="n">0</span>   <span class="k">neg</span> <span class="r">al</span></pre>
+  <table class="t" style="font-size:17px">
+    <tr><th style="width:50px"></th><th style="width:110px">AL</th><th style="width:60px">ZF</th><th style="width:60px">SF</th><th style="width:60px">CF</th><th style="width:60px">OF</th><th>Neden</th></tr>
+    <tr class="frag"><td>a</td><td class="m">A0h</td><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">1</td><td>İki pozitif toplandı, sonuç negatif → OF</td></tr>
+    <tr class="frag"><td>b</td><td class="m">00h</td><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">1</td><td>100h 8 bite sığmadı → CF; iki negatif, sonuç pozitif → OF</td></tr>
+    <tr class="frag"><td>c</td><td class="m">FEh (−2)</td><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">0</td><td>Küçükten büyük çıkarıldı (borç) → CF</td></tr>
+    <tr class="frag"><td>d</td><td class="m">00h</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td>Sıfıra NEG → CF = 0 (sıfır olmayana uygulansaydı 1)</td></tr>
+  </table>
+  <p class="cap">Kontrol için bayrak simülatörü slaytını kullanabilirsin (M → 09 · Aritmetik ve bayraklar).</p>
+</section>
+
+<!-- Q15 -->
+<section class="slide qs" data-title="Soru 15 · NEG">
+  <div class="hd"><p class="eyebrow">Vize sorusu 15 / 19 · NEG</p></div>
+  <p class="qtext">a) <code>int c = a − b;</code> işlemi NEG kullanılarak ASM’de nasıl yazılır?<br>b) b = 6 için −b’nin 8 bitlik değerini binary ve hex olarak bulunuz.</p>
+  <div class="g2">
+    <div class="sol frag"><span class="lbl">a</span>
+<pre class="code" style="margin-top:8px"><span class="k">mov</span> <span class="r">al</span>, a
+<span class="k">mov</span> <span class="r">bl</span>, b
+<span class="k">neg</span> <span class="r">bl</span>        <span class="c">; bl = −b (2’ye tümleyen)</span>
+<span class="k">add</span> <span class="r">al</span>, <span class="r">bl</span>    <span class="c">; al = a + (−b)</span></pre></div>
+    <div class="sol frag"><span class="lbl">b</span>
+      <p class="mono" style="font-size:19px;line-height:1.8">6 = 0000 0110<br>ters: 1111 1001<br>+1 &nbsp;: 1111 1010 = <b>FAh</b> (−6)</p>
+      <p class="t">6 sıfır olmadığı için NEG’den sonra CF = 1.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Q16 -->
+<section class="slide qs" data-title="Soru 16 · C’den makine diline">
+  <div class="hd"><p class="eyebrow">Vize sorusu 16 / 19 · C’den makine diline</p></div>
+  <div class="g2" style="grid-template-columns:430px 1fr;align-items:start">
+    <div class="col">
+<pre class="code"><span class="c">// Başlangıç adresi: 0A00h</span>
+<span class="k">int</span> x = <span class="n">5</span>, y = <span class="n">7</span>, z;
+z = x + y;
+z++;</pre>
+      <p class="cap">Komut 2 byte, int 2 byte. ADD 1010, MOV 1101, INC 1110, ax 1111. Format: Komut, Register, Bellek (tek operandlıda Register, Komut).</p>
+      <p class="qtext" style="font-size:20px">a) ASM’e çeviriniz.<br>b) Makine koduna çeviriniz.<br>c) Bellek yerleşimini ve PC’nin ilk değerini yazınız.</p>
+    </div>
+    <div class="col">
+      <div class="sol frag"><span class="lbl">a · ASM</span><code>.data</code> <code>var word 5, 7, ?</code><br><code>MOV ax, var</code> · <code>ADD ax, var+2</code> · <code>INC ax</code> · <code>MOV var+4, ax</code></div>
+      <div class="sol frag"><span class="lbl">b · Makine kodu</span><code>DF0A00</code> · <code>AF0A02</code> · <code>FE</code> · <code>DF0A04</code></div>
+      <div class="sol frag"><span class="lbl">c · Bellek</span>
+        <p class="mono" style="font-size:15.5px;line-height:1.7;margin-top:4px">0A00: 05 00 → x<br>0A02: 07 00 → y<br>0A04: ?? ?? → z<br>0A06: DF0A00 → 1. komut ← <b>PC ilk değeri</b><br>0A08: AF0A02 · 0A0A: FE · 0A0C: DF0A04</p>
+        <p class="t">Program bitince z = 13 = 000Dh → 0A04: 0D 00</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Q17 -->
+<section class="slide qs" data-title="Soru 17 · Control / Data Flow">
+  <div class="hd"><p class="eyebrow">Vize sorusu 17 / 19 · Von Neumann</p></div>
+  <p class="qtext">Control Flow ve Data Flow’u karşılaştırınız. Bilgisayarlarımız hangisini kullanır, neden?</p>
+  <div class="sol frag"><span class="lbl">Karşılaştırma</span>
+    <table class="t" style="margin-top:6px">
+      <tr><th></th><th>Control Flow</th><th>Data Flow</th></tr>
+      <tr><td><b>Program counter</b></td><td>Olmak zorunda</td><td>İhtiyaç yok</td></tr>
+      <tr><td><b>İşleyiş</b></td><td>Sıralı (sequential)</td><td>Sıralı değil; verisi hazır olan komut çalışır</td></tr>
+      <tr><td><b>Hız</b></td><td>Yavaş</td><td>Hızlı, paralellik sağlar</td></tr>
+    </table>
+  </div>
+  <div class="sol frag"><span class="lbl">Neden</span>Bilgisayarlarımız <b>Control Flow</b> kullanır: yazılımcının hatalarını kolayca bulmasını sağlar. Instruction pointer ikisinde de var; Control Flow onu program counter olarak kullanır.</div>
+</section>
+
+<!-- Q18 -->
+<section class="slide qs" data-title="Soru 18 · RAM ve refresh">
+  <div class="hd"><p class="eyebrow">Vize sorusu 18 / 19 · RAM</p></div>
+  <p class="qtext">a) DRAM ile SRAM’i hız açısından karşılaştırınız.<br>b) DRAM’de refresh neden gerekir? Refresh sırasında CPU’ya ne olur?<br>c) DRAM interface hangi yolları yönetir?</p>
+  <div class="sol frag"><span class="lbl">a</span>SRAM daha hızlıdır: DRAM hızı &lt; SRAM hızı.</div>
+  <div class="sol frag"><span class="lbl">b</span>DRAM elektrikle beslense bile verisini bir süre sonra kaybeder. Hücreler ayrı ayrı, kısa aralıklarla tekrar yazılır (refresh; notta RAIDER yöntemi). Bu sırada CPU’nun RAM’e erişimi kısıtlanır: ne okuma ne yazma yapabilir.</div>
+  <div class="sol frag"><span class="lbl">c</span>Veri (data), adres, komut ve kontrol yolları.</div>
+</section>
+
+<!-- Q19 -->
+<section class="slide qs" data-title="Soru 19 · Katmanlar, OFFSET">
+  <div class="hd"><p class="eyebrow">Vize sorusu 19 / 19 · Adresleme ve katmanlar</p></div>
+  <p class="qtext">a) Levels of Transformation katmanlarını sırayla yazınız; yazılım ile donanım arasındaki katman hangisi?<br>b) OFFSET nedir; protected ve real modda kaç bit döner?<br>c) <code>[esi]</code> ile <code>esi</code> arasındaki fark nedir?</p>
+  <div class="sol frag"><span class="lbl">a</span>Problem → Algorithm → Program → Runtime System → <b>ISA</b> → Microarchitecture → Logic → Circuits → Electrons. Arada <b>ISA</b> var.</div>
+  <div class="sol frag"><span class="lbl">b</span>Label’ı çevreleyen segmentin başı ile label arasındaki mesafe (byte). Protected modda 32 bit, real modda 16 bit.</div>
+  <div class="sol frag"><span class="lbl">c</span><code>[esi]</code> → esi’nin gösterdiği adresteki <b>değer</b>; <code>esi</code> → <b>adresin kendisi</b> (indirect operand, pointer register).</div>
+</section>
+
+<!-- SON -->
+<section class="slide cover" data-title="Son">
+  <div class="cover-text">
+    <p class="eyebrow">Son</p>
+    <h1>Bitti. Vizede başarılar!</h1>
+    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd> ile konu listesini aç. Etkileşimli slaytlar: register parçaları, label + offset, little endian, MOV kartları, büyük örnek, 2’ye tümleyen ve bayrak simülatörü.</p>
+  </div>
+</section>
+
+
+</main>
+
+<nav class="bar">
+  <button id="tocBtn" aria-label="Konu listesi">☰ Konular</button>
+  <button id="prev" aria-label="Geri">←</button>
+  <span class="count" id="counter">1 / 1</span>
+  <button id="next" aria-label="İleri">→</button>
+  <button id="full" aria-label="Tam ekran">⛶</button>
+  <span class="more" id="more">▸ devamı var</span>
+</nav>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-in">
+    <div class="toc-hd"><h3>Konular</h3><button id="tocX" aria-label="Kapat">✕</button></div>
+    <div class="toc-list" id="tocList"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  function hx(v, n){ return (v >>> 0).toString(16).toUpperCase().padStart(n, '0'); }
+  function bin8(v){ var s = (v & 255).toString(2).padStart(8, '0'); return s.slice(0, 4) + ' ' + s.slice(4); }
+  function cleanHex(s){ return String(s).replace(/h$/i, '').replace(/[^0-9a-f]/gi, ''); }
+  function sgn8(v){ var x = v > 127 ? v - 256 : v; return String(x).replace('-', '−'); }
+  function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  /* ---------- bellek ızgaraları ---------- */
+  function buildMem(id, bytes, groups){
+    var el = $(id); if (!el) return;
+    el.innerHTML = bytes.map(function(v, i){
+      var g = null;
+      groups.forEach(function(x){ if (i >= x.from && i <= x.to) g = x; });
+      var lab = g && i === g.from ? '<i>' + g.name + '</i>' : '';
+      return '<div class="mc ' + (g ? g.cls : '') + '"><small>' + i + '</small>' + lab + '<b>' + hx(v, 2) + '</b></div>';
+    }).join('');
+  }
+  function hitMem(id, off, size){
+    Array.prototype.forEach.call($(id).querySelectorAll('.mc'), function(c, i){
+      c.classList.toggle('hit', i >= off && i < off + size);
+    });
+  }
+  function readLE(bytes, off, size){
+    var v = 0;
+    for (var k = size - 1; k >= 0; k--) v = v * 256 + bytes[off + k];
+    return v;
+  }
+
+  // Slayt 19: label + offset
+  var LB = [0x0A,0x14,0x1E,0x50, 0x14,0x00,0x10,0x00,0x02,0x00, 0x1E,0x00,0x00,0x00,0xFD,0x0A,0x00,0x00];
+  buildMem('lbGrid', LB, [{from:0,to:3,cls:'vb',name:'varb'},{from:4,to:9,cls:'vw',name:'varw'},{from:10,to:17,cls:'vd',name:'vardw'}]);
+  each('#lbBtns button', function(b){
+    b.addEventListener('click', function(){
+      var off = +b.dataset.off, size = +b.dataset.size;
+      each('#lbBtns button', function(x){ x.classList.toggle('sel-on', x === b); });
+      hitMem('lbGrid', off, size);
+      var bs = LB.slice(off, off + size).map(function(v){ return hx(v, 2); });
+      var val = readLE(LB, off, size);
+      $('lbOut').innerHTML = '<b class="mono">' + b.textContent + '</b> → offset ' + off + ' → bellekte <b class="mono">' + bs.join(' ') + '</b>' +
+        (size > 1 ? ' → ters çevir' : '') + ' → <b class="mono">' + hx(val, size * 2) + 'h</b> = ' + val;
+    });
+  });
+
+  // Diğer ızgaralar
+  buildMem('leGrid', [0x10,0,0x20,0,0x30,0, 0x40,0,0,0, 0x50,0,0,0, 0x60,0,0,0, 0x70,0x80,0x90],
+    [{from:0,to:5,cls:'vb',name:'varw'},{from:6,to:17,cls:'vw',name:'vard'},{from:18,to:20,cls:'vd',name:'varb'}]);
+  buildMem('exGrid', [0x10,0,0x20,0, 0x30,0,0,0, 0x40,0,0,0],
+    [{from:0,to:3,cls:'vb',name:'varw'},{from:4,to:11,cls:'vw',name:'vardw'}]);
+  buildMem('q10Grid', [5,0x0C,0x64, 0x2C,0x01,0xFF,0x00, 1,0,0,0, 2,0,0,0],
+    [{from:0,to:2,cls:'vb',name:'v1'},{from:3,to:6,cls:'vw',name:'v2'},{from:7,to:14,cls:'vd',name:'v3'}]);
+  buildMem('q12Grid', [1,2,3, 0x34,0x02,0x67,0x05, 0x45,0x23,0x01,0x00,0x89,0x67,0x00,0x00],
+    [{from:0,to:2,cls:'vb',name:'varb'},{from:3,to:6,cls:'vw',name:'varw'},{from:7,to:14,cls:'vd',name:'vard'}]);
+  buildMem('q13Grid', [0xAB,0xCD,0xEF, 0x22,0x11,0x44,0x33],
+    [{from:0,to:2,cls:'vb',name:'v1'},{from:3,to:6,cls:'vw',name:'v2'}]);
+
+  // Slayt 24: büyük örnek
+  var BIG = [0x23,0x25,0x46, 0x34,0x02,0x76,0x08,0x54,0x09, 0x65,0x87,0x09,0x00, 0x05,0x00,0x00,0x00, 0x12,0x00,0x00,0x00];
+  buildMem('bigGrid', BIG, [{from:0,to:2,cls:'vb',name:'varb'},{from:3,to:8,cls:'vw',name:'varw'},{from:9,to:20,cls:'vd',name:'vardw'}]);
+  var BIGI = [
+    {ins:'MOV al, varb', off:0, size:1, how:'varb → offset 0', res:'al = 23h → <b>ax = ??23h</b> (ah bilinmiyor)'},
+    {ins:'MOV bx, varw', off:3, size:2, how:'varw → offset 3', res:'<b>bx = 0234h</b> → bh = 02h, bl = 34h'},
+    {ins:'MOV dx, varw+13', off:16, size:2, how:'varw+13 → 3 + 13 = offset 16', res:'dx = 1200h → <b>edx = ????1200h</b>'},
+    {ins:'MOV bl, varb+12', off:12, size:1, how:'varb+12 → offset 12', res:'bl = 00h → <b>ebx = ??????00h</b>'},
+    {ins:'MOV al, byte ptr vardw+1', off:10, size:1, how:'vardw+1 → 9 + 1 = offset 10', res:'<b>al = 87h</b>'},
+    {ins:'MOV eax, vardw+4', off:13, size:4, how:'vardw+4 → 9 + 4 = offset 13', res:'<b>eax = 00000005h</b>'},
+    {ins:'ADD ax, cx', off:-1, size:0, how:'Bellek okunmuyor; cx’in değeri verilmemiş', res:'<b>ax = ????h</b>'}
+  ];
+  var bb = $('bigBtns');
+  BIGI.forEach(function(it, k){
+    var b = document.createElement('button');
+    b.className = 'btn ghost';
+    b.textContent = (k + 1) + '. ' + it.ins;
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(bb.querySelectorAll('button'), function(x){ x.classList.toggle('sel-on', x === b); });
+      hitMem('bigGrid', it.off, it.size);
+      var txt = '<span class="lbl">' + it.ins + '</span><br>' + it.how;
+      if (it.size > 0) {
+        var bs = BIG.slice(it.off, it.off + it.size).map(function(v){ return hx(v, 2); });
+        txt += ' → bellekte <b class="mono">' + bs.join(' ') + '</b>';
+        if (it.size > 1) txt += ' → ters çevir: <b class="mono">' + hx(readLE(BIG, it.off, it.size), it.size * 2) + 'h</b>';
+      }
+      $('bigOut').innerHTML = txt + '<br>' + it.res;
+    });
+    bb.appendChild(b);
+  });
+
+  // Slayt 9: register parçaları
+  function regUpd(){
+    var s = cleanHex($('rIn').value).slice(-8);
+    var h = hx(s ? parseInt(s, 16) : 0, 8);
+    var b = [h.slice(0, 2), h.slice(2, 4), h.slice(4, 6), h.slice(6, 8)];
+    $('rEAX').innerHTML = b.map(function(x){ return '<span>' + x + '</span>'; }).join('');
+    $('rAX').innerHTML = '<span>' + b[2] + '</span><span>' + b[3] + '</span>';
+    $('rAH').textContent = b[2];
+    $('rAL').textContent = b[3];
+  }
+  $('rIn').addEventListener('input', regUpd);
+  regUpd();
+
+  // Slayt 20: little endian
+  function leUpd(){
+    var size = +$('leSize').value;
+    var s = cleanHex($('leVal').value).slice(-8);
+    var v = s ? parseInt(s, 16) : 0;
+    if (v > Math.pow(2, 8 * size) - 1) {
+      $('leCells').innerHTML = '';
+      $('leMsg').innerHTML = '<b style="color:var(--red)">' + hx(v, 1) + 'h, ' + size + ' byte’a sığmaz.</b> Daha büyük bir boyut seç.';
+      return;
+    }
+    var cells = '';
+    for (var k = 0; k < size; k++) {
+      var byte = Math.floor(v / Math.pow(256, k)) % 256;
+      cells += '<div class="lc' + (k === 0 ? ' lo' : '') + '"><small>+' + k + '</small><b>' + hx(byte, 2) + '</b></div>';
+    }
+    $('leCells').innerHTML = cells;
+    $('leMsg').innerHTML = hx(v, size * 2) + 'h → en düşük byte (<b>' + hx(v % 256, 2) + '</b>) en küçük adrese (+0) yazılır.';
+  }
+  $('leVal').addEventListener('input', leUpd);
+  $('leSize').addEventListener('change', leUpd);
+  leUpd();
+
+  // Slayt 22: MOV kartları
+  each('#mq .mq', function(c){ c.addEventListener('click', function(){ c.classList.toggle('open'); }); });
+  $('mqAll').addEventListener('click', function(){
+    var cs = document.querySelectorAll('#mq .mq');
+    var anyClosed = Array.prototype.some.call(cs, function(c){ return !c.classList.contains('open'); });
+    Array.prototype.forEach.call(cs, function(c){ c.classList.toggle('open', anyClosed); });
+  });
+
+  // Slayt 25: 2’ye tümleyen
+  function negUpd(){
+    var x = parseInt($('negIn').value, 10);
+    if (isNaN(x)) x = 0;
+    x = Math.max(-128, Math.min(255, x));
+    var b = x & 255, inv = (~b) & 255, r = (inv + 1) & 255;
+    $('negB').textContent = bin8(b);
+    $('negInv').textContent = bin8(inv);
+    $('negRes').textContent = bin8(r);
+    $('negHex').innerHTML = '<span class="lbl">Sonuç</span>−b = <b class="mono">' + hx(r, 2) + 'h</b> = ' + sgn8(r) + ' (işaretli)';
+    $('negCF').textContent = b !== 0 ? 'b sıfır değil → NEG sonrası CF = 1' : 'b = 0 → NEG sonrası CF = 0';
+  }
+  $('negIn').addEventListener('input', negUpd);
+  negUpd();
+
+  // Slayt 27: bayrak simülatörü
+  function setFlag(id, on, txt){
+    var el = $(id);
+    el.classList.toggle('on', on);
+    el.querySelector('.fv').textContent = on ? '1' : '0';
+    el.querySelector('p').textContent = txt;
+  }
+  function flUpd(){
+    var a = parseInt(cleanHex($('fA').value).slice(-2) || '0', 16) & 255;
+    var b = parseInt(cleanHex($('fB').value).slice(-2) || '0', 16) & 255;
+    var op = $('fOp').value, r, cf, of, wcf, wof;
+    $('fBl').style.visibility = op === 'NEG' ? 'hidden' : 'visible';
+    if (op === 'ADD') {
+      var t = a + b; r = t & 255; cf = t > 255; of = ((a ^ r) & (b ^ r) & 0x80) !== 0;
+      wcf = cf ? 'İşaretsiz sonuç 255’i aştı' : 'İşaretsiz sonuç 8 bite sığdı';
+      wof = of ? (a < 128 ? 'İki pozitif toplandı, sonuç negatif' : 'İki negatif toplandı, sonuç pozitif') : 'İşaretli sonuç −128…127 içinde';
+    } else if (op === 'SUB') {
+      r = (a - b) & 255; cf = a < b; of = ((a ^ b) & (a ^ r) & 0x80) !== 0;
+      wcf = cf ? 'Küçükten büyük çıkarıldı (borç)' : 'Borç yok';
+      wof = of ? 'İşaretli sonuç aralık dışına çıktı' : 'İşaretli sonuç −128…127 içinde';
+    } else {
+      r = (-a) & 255; cf = a !== 0; of = a === 0x80;
+      wcf = cf ? 'Sıfır olmayan sayıya NEG' : 'Sayı 0';
+      wof = of ? '−128’in tersi 8 bite sığmaz' : 'Taşma yok';
+    }
+    var zf = r === 0, sf = (r & 0x80) !== 0;
+    var expr = op === 'NEG' ? 'NEG ' + hx(a, 2) + 'h' : hx(a, 2) + 'h ' + (op === 'ADD' ? '+' : '−') + ' ' + hx(b, 2) + 'h';
+    $('fRes').innerHTML = expr + ' → AL = ' + hx(r, 2) + 'h <small>işaretsiz: ' + r + ' · işaretli: ' + sgn8(r) + ' · binary: ' + bin8(r) + '</small>';
+    setFlag('fZF', zf, zf ? 'Sonuç 0' : 'Sonuç 0 değil');
+    setFlag('fSF', sf, sf ? 'En üst bit 1 → negatif' : 'En üst bit 0 → pozitif');
+    setFlag('fCF', cf, wcf);
+    setFlag('fOF', of, wof);
+  }
+  $('fA').addEventListener('input', flUpd);
+  $('fB').addEventListener('input', flUpd);
+  $('fOp').addEventListener('change', flUpd);
+  each('#fPre button', function(b){
+    b.addEventListener('click', function(){
+      $('fA').value = b.dataset.a; $('fB').value = b.dataset.b; $('fOp').value = b.dataset.op; flUpd();
+    });
+  });
+  flUpd();
+
+  /* ---------- gezinme ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var n = slides.length, cur = 0;
+  var counter = $('counter'), prog = $('progress'), more = $('more');
+  slides.forEach(function(s, k){
+    var pg = document.createElement('div'); pg.className = 'pg'; pg.textContent = (k + 1) + ' / ' + n; s.appendChild(pg);
+    if (k > 0) { var f = document.createElement('div'); f.className = 'foot'; f.textContent = 'Bilgisayar Mimarisi · Vize hazırlık'; s.appendChild(f); }
+    if (s.classList.contains('qs') && s.querySelector('.frag')) {
+      var h = document.createElement('span'); h.className = 'qhint'; h.textContent = '→ ile çözümü aç'; s.appendChild(h);
+    }
+  });
+  function frags(s){ return Array.prototype.slice.call(s.querySelectorAll('.frag')); }
+  function fit(){
+    var sc = Math.min(window.innerWidth / 1280, (window.innerHeight - 56) / 720) * 0.97;
+    document.documentElement.style.setProperty('--s', sc);
+  }
+  function update(){
+    var s = slides[cur];
+    var hidden = frags(s).filter(function(f){ return !f.classList.contains('on'); }).length;
+    s.classList.toggle('done', hidden === 0);
+    more.style.visibility = hidden ? 'visible' : 'hidden';
+    counter.textContent = (cur + 1) + ' / ' + n;
+    prog.style.width = ((cur + 1) / n * 100) + '%';
+  }
+  function go(k, all){
+    if (k < 0 || k >= n) return;
+    cur = k;
+    slides.forEach(function(s, j){ s.classList.toggle('active', j === cur); });
+    frags(slides[cur]).forEach(function(f){ f.classList.toggle('on', !!all); });
+    try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
+    update();
+  }
+  function next(){
+    var fr = frags(slides[cur]), i = -1;
+    for (var k = 0; k < fr.length; k++) { if (!fr[k].classList.contains('on')) { i = k; break; } }
+    if (i < 0) { go(cur + 1, false); return; }
+    fr[i].classList.add('on'); i++;
+    while (i < fr.length && fr[i].classList.contains('with')) { fr[i].classList.add('on'); i++; }
+    update();
+  }
+  function prev(){
+    var fr = frags(slides[cur]), i = -1;
+    fr.forEach(function(f, k){ if (f.classList.contains('on')) i = k; });
+    if (i < 0) { go(cur - 1, true); return; }
+    while (i >= 0) {
+      var f = fr[i];
+      f.classList.remove('on');
+      if (!f.classList.contains('with')) break;
+      i--;
+    }
+    update();
+  }
+
+  /* ---------- konu listesi ---------- */
+  var tocEl = $('toc'), tocList = $('tocList');
+  var html = '', open = false;
+  slides.forEach(function(s, k){
+    if (s.dataset.sec) {
+      if (open) html += '</div>';
+      html += '<div class="toc-sec"><h4>' + s.dataset.sec + '</h4>';
+      open = true;
+    }
+    html += '<button data-k="' + k + '"><span>' + (k + 1) + '</span>' + (s.dataset.title || ('Slayt ' + (k + 1))) + '</button>';
+  });
+  if (open) html += '</div>';
+  tocList.innerHTML = html;
+  function openToc(){
+    Array.prototype.forEach.call(tocList.querySelectorAll('button'), function(b){ b.classList.toggle('cur', +b.dataset.k === cur); });
+    tocEl.hidden = false;
+  }
+  function closeToc(){ tocEl.hidden = true; }
+  tocList.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    closeToc(); go(+b.dataset.k, false);
+  });
+  $('tocBtn').onclick = function(){ if (tocEl.hidden) openToc(); else closeToc(); };
+  $('tocX').onclick = closeToc;
+  tocEl.addEventListener('click', function(e){ if (e.target === tocEl) closeToc(); });
+
+  /* ---------- tuşlar ve butonlar ---------- */
+  function toggleFull(){
+    if (!document.fullscreenElement) { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+    else if (document.exitFullscreen) document.exitFullscreen();
+  }
+  $('prev').onclick = prev;
+  $('next').onclick = next;
+  $('full').onclick = toggleFull;
+  window.addEventListener('keydown', function(e){
+    var t = e.target, k = e.key;
+    if (!tocEl.hidden) { if (k === 'Escape' || k === 'm' || k === 'M') closeToc(); return; }
+    if (t && t.closest && t.closest('input,select,textarea')) return;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') {
+      if ((k === ' ' || k === 'Enter') && t && t.tagName === 'BUTTON') return;
+      e.preventDefault(); next();
+    } else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
+    else if (k === 'Home') go(0, false);
+    else if (k === 'End') go(n - 1, false);
+    else if (k === 'f' || k === 'F') toggleFull();
+    else if (k === 'm' || k === 'M') openToc();
+  });
+  var x0 = null;
+  window.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive: true});
+  window.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 60) { if (dx < 0) next(); else prev(); }
+    x0 = null;
+  });
+  window.addEventListener('resize', fit);
+  fit();
+  var h0 = parseInt(location.hash.slice(1), 10);
+  go(isNaN(h0) ? 0 : Math.max(0, Math.min(n - 1, h0 - 1)), false);
+})();
+</script>
+</body>
+</html>
+<!-- ders-sunumu:sinav-sekmeleri:başla v1 -->
+<style>
+/* Vize / Final sekmeleri — motordan bağımsız eklenti (ders-sunumu skill'i) */
+.toc-in{min-height:min(560px,90vh)}
+.toc-hd{gap:14px}
+.toc-hd h3{flex:none}
+.toc-hd .xtabs{display:flex;gap:6px;margin-right:auto}
+.toc-hd .xtabs button{width:auto;height:32px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line,#e3dfd4);background:#fff;color:var(--ink,#1c2230);font:800 12.5px/1 'Inter',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.toc-hd .xtabs button:hover:not(:disabled){border-color:var(--ink,#1c2230)}
+.toc-hd .xtabs button.on{background:var(--blue,#2b56c9);border-color:var(--blue,#2b56c9);color:#fff}
+.toc-hd .xtabs button.fin.on{background:var(--red,#cf3f2c);border-color:var(--red,#cf3f2c)}
+.toc-hd .xtabs button:disabled{opacity:.45;cursor:default}
+.toc-hd .xtabs small{font-weight:600;letter-spacing:0;text-transform:none;margin-left:6px;opacity:.8}
+.xempty{padding:30px 10px;color:var(--muted,#7d8597);font-size:15px}
+.xbadge{font:800 11px/1 'Inter',system-ui,sans-serif;letter-spacing:.12em;padding:4px 8px;border-radius:6px;background:#2b56c9;color:#fff}
+.xbadge.fin{background:#cf3f2c}
+.xbadge:empty{display:none}
+@media print{.xbadge{display:none!important}}
+</style>
+<script>
+(function(){
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  if (!slides.length) return;
+  // Her slaytın sınavı: en yakın önceki data-exam, yoksa "vize"
+  var ex = [], last = 'vize';
+  slides.forEach(function(s){ if (s.dataset.exam) last = s.dataset.exam === 'final' ? 'final' : 'vize'; ex.push(last); s.dataset.examResolved = last; });
+  var hasFinal = ex.indexOf('final') >= 0;
+  var activeIdx = function(){ for (var i = 0; i < slides.length; i++) if (slides[i].classList.contains('active')) return i; return 0; };
+
+  // ----- konu listesi sekmeleri -----
+  var toc = document.getElementById('toc'), list = document.getElementById('tocList');
+  var hd = toc && toc.querySelector('.toc-hd');
+  var tab = 'vize';
+  if (toc && list && hd && !hd.querySelector('.xtabs')) {
+    var groups = Array.prototype.slice.call(list.querySelectorAll('.toc-sec'));
+    groups.forEach(function(g){
+      var b = g.querySelector('button[data-k]');
+      g.dataset.exam = b ? ex[+b.dataset.k] || 'vize' : 'vize';
+    });
+    var nV = groups.filter(function(g){ return g.dataset.exam === 'vize'; }).length;
+    var nF = groups.length - nV;
+    var bar = document.createElement('div'); bar.className = 'xtabs';
+    bar.innerHTML = '<button type="button" class="vz" data-x="vize">Vize</button>' +
+      '<button type="button" class="fin" data-x="final"' + (hasFinal ? '' : ' disabled title="Final konuları henüz eklenmedi"') + '>Final' + (hasFinal ? '' : '<small>henüz yok</small>') + '</button>';
+    hd.insertBefore(bar, hd.children[1] || null);
+    var empty = document.createElement('div'); empty.className = 'xempty'; empty.hidden = true;
+    empty.textContent = 'Bu sınav için henüz bölüm yok.';
+    list.parentNode.insertBefore(empty, list.nextSibling);
+    var show = function(x){
+      if (x === 'final' && !hasFinal) x = 'vize';
+      tab = x;
+      groups.forEach(function(g){ g.hidden = g.dataset.exam !== x; });
+      Array.prototype.forEach.call(bar.children, function(b){ b.classList.toggle('on', b.dataset.x === x); });
+      empty.hidden = (x === 'vize' ? nV : nF) > 0;
+    };
+    bar.addEventListener('click', function(e){ var b = e.target.closest('button[data-x]'); if (b && !b.disabled) show(b.dataset.x); });
+    // Menü her açıldığında bulunulan slaytın sekmesini seç
+    new MutationObserver(function(){ if (!toc.hidden) show(ex[activeIdx()]); }).observe(toc, {attributes: true, attributeFilter: ['hidden']});
+    // Menü açıkken ← → ile sekme değiştir (motor bu tuşları menü açıkken yok sayar)
+    window.addEventListener('keydown', function(e){
+      if (toc.hidden) return;
+      if (e.key === 'ArrowLeft') show('vize');
+      else if (e.key === 'ArrowRight') show('final');
+    });
+    show(ex[activeIdx()]);
+  }
+
+  // ----- alt barda VİZE / FİNAL rozeti -----
+  var counter = document.getElementById('counter');
+  if (counter && hasFinal) {
+    var badge = document.createElement('span'); badge.className = 'xbadge';
+    counter.parentNode.insertBefore(badge, counter);
+    var upd = function(){ var x = ex[activeIdx()]; badge.textContent = x === 'final' ? 'FİNAL' : 'VİZE'; badge.classList.toggle('fin', x === 'final'); };
+    slides.forEach(function(s){ new MutationObserver(upd).observe(s, {attributes: true, attributeFilter: ['class']}); });
+    upd();
+  }
+
+  // ----- #denetim: motordan bağımsız yerleşim denetimi -----
+  if ((window.__dsHash || location.hash) === '#denetim') {
+    var run = function(){
+      var rep = [], cnt = {vize: 0, final: 0};
+      slides.forEach(function(s, k){
+        cnt[ex[k]]++;
+        var was = s.classList.contains('active');
+        slides.forEach(function(o){ o.classList.remove('active'); });
+        s.classList.add('active');
+        var fr = s.querySelectorAll('.frag'); Array.prototype.forEach.call(fr, function(f){ f.classList.add('on'); });
+        var t = '#' + (k + 1) + ' [' + ex[k] + '] ' + (s.dataset.title || '?');
+        if (s.scrollHeight > 722 || s.scrollWidth > 1282) rep.push(t + ' :: TAŞMA h=' + s.scrollHeight + ' w=' + s.scrollWidth);
+        Array.prototype.forEach.call(s.querySelectorAll('pre.code'), function(el){
+          if (el.scrollWidth > el.clientWidth + 2) rep.push(t + ' :: KOD geniş ' + el.scrollWidth + '>' + el.clientWidth);
+          if (el.scrollHeight > el.clientHeight + 2) rep.push(t + ' :: KOD uzun ' + el.scrollHeight + '>' + el.clientHeight);
+        });
+        var box = s.getBoundingClientRect(), sc = box.height / 720;
+        Array.prototype.forEach.call(s.querySelectorAll('.pan,.card,.msg,.con,table,pre,.note,.tip,.warn,.sol,.mq'), function(el){
+          var r = el.getBoundingClientRect();
+          if (r.height && r.bottom > box.bottom - 40 * sc + 1) rep.push(t + ' :: ALT KENAR ' + (el.id || String(el.className).split(' ')[0]) + ' alt=' + Math.round((r.bottom - box.top) / sc));
+        });
+        if (!s.dataset.title) rep.push(t + ' :: data-title YOK');
+        Array.prototype.forEach.call(fr, function(f){ f.classList.remove('on'); });
+        s.classList.toggle('active', was);
+      });
+      var secs = document.querySelectorAll('#tocList .toc-sec').length;
+      var out = document.createElement('pre'); out.id = 'denetim';
+      out.textContent = 'DENETIM slayt=' + slides.length + ' vize=' + cnt.vize + ' final=' + cnt.final + ' bolum=' + secs +
+        ' sekme=' + (document.querySelector('.xtabs') ? 'var' : 'YOK') + '\n' +
+        ((window.__errs || []).concat(rep).join('\n') || 'OK');
+      document.body.appendChild(out);
+    };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function(){ setTimeout(run, 400); });
+  }
+})();
+</script>
+<!-- ders-sunumu:sinav-sekmeleri:bitir -->
