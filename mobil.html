@@ -4,7 +4,7 @@
 <!-- ders-sunumu:hata-yakala --><script>window.__dsHash=location.hash;window.__errs=window.__errs||[];window.addEventListener('error',function(e){window.__errs.push('JS '+e.message+' @'+e.lineno+':'+e.colno);});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mobil Programlama Özeti</title>
+<title>Mobil Programlama Özeti · Vize + Final</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -202,6 +202,8 @@ input[type=range]{accent-color:var(--blue);width:150px}
 
 /* ---------- kapak ---------- */
 .cover{flex-direction:row;align-items:center;gap:56px}
+.cover.final .eyebrow{color:var(--red)}
+.cover.final h1 em{font-style:normal;color:var(--red)}
 .cover-text{flex:1;display:flex;flex-direction:column;gap:22px}
 .cover .lead{color:var(--soft)}
 .kh{display:flex;flex-wrap:wrap;gap:16px;font-size:15px;color:var(--soft)}
@@ -495,6 +497,56 @@ input[type=range]{accent-color:var(--blue);width:150px}
   .slide{position:relative;left:auto;top:auto;transform:none;opacity:1;visibility:visible;box-shadow:none;border-radius:0;break-after:page;page-break-after:always}
   .frag{opacity:1;transform:none}
 }
+
+/* ---------- final ekleri ---------- */
+/* F01 · Düğmeler: telefondaki tonal / Elevated / IconButton + tooltip çizimi */
+.fbtn.f1ton{background:var(--pc);color:var(--opc)}
+.tbtn.f1elv{background:var(--sf);box-shadow:0 1px 3px rgba(0,0,0,.3),0 2px 7px rgba(0,0,0,.15)}
+.f1ib{position:relative;display:inline-flex}
+.tbtn.f1ic{width:32px;height:32px;padding:0;font-size:15px;color:var(--osv);display:inline-flex;align-items:center;justify-content:center}
+.f1tt{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;background:#323232;color:#fff;font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;white-space:nowrap;z-index:3}
+.f1fl{background:#fff;border-bottom:1.5px solid var(--osv);border-radius:6px 6px 0 0;padding:6px 9px;font-size:12px;color:var(--osv)}
+#f1aIn{width:100%;font-size:14px}
+/* ===== F02 · jestler ve geri bildirim ===== */
+#f2gdBox{height:150px;border-radius:12px;background:#e3e6ea;border:1.5px dashed #b9bfc9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;user-select:none;touch-action:none;font-weight:700;color:var(--soft)}
+#f2gdBox small{font:600 14px var(--mono);color:var(--muted)}
+#f2gdBox.dn small{color:var(--amber)}
+.f2iw{position:relative;overflow:hidden;height:84px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;cursor:pointer;user-select:none;color:#00201c;background:#fff;border:1px solid var(--line)}
+.f2iw .f2cv{position:absolute;inset:0;background:#dceae7;display:flex;align-items:center;justify-content:center;z-index:1;transition:opacity .3s}
+.f2iw.sh .f2cv{opacity:.3}
+.f2tg{display:flex;align-items:center;justify-content:center;border:2px dashed var(--green);border-radius:10px;background:var(--green-bg);flex:none}
+.f2tg.bad{border-color:var(--red);background:var(--red-bg)}
+.f2tg span{width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid var(--muted);border-radius:6px;color:var(--ink)}
+.f2tg svg{width:46px;height:46px;fill:currentColor}
+.f2snk{position:absolute;left:8px;right:8px;bottom:10px;background:#323232;color:#fff;border-radius:6px;padding:9px 10px;font-size:13px;display:flex;align-items:center;gap:6px;z-index:5;animation:fadeIn .25s}
+.f2snk button{margin-left:auto;background:none;border:none;color:#9ef2e4;font-weight:800;font-size:13px;cursor:pointer}
+.f2scr{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:4;cursor:pointer;animation:fadeIn .2s}
+.f2dl{background:var(--sf);border-radius:20px;padding:16px 14px 10px;width:184px;cursor:default;box-shadow:0 6px 18px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:6px}
+.f2dl b{font-size:16px} .f2dl p{font-size:13px;color:var(--osv);line-height:1.35}
+.f2dl .row{justify-content:flex-end;gap:4px}
+.f2bar{height:10px;border-radius:99px;background:var(--blue-bg);overflow:hidden;border:1px solid #c9d6f5}
+.f2bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s}
+.f2big{font:800 30px var(--mono);color:var(--blue);min-width:92px}
+/* F03 · yığın şeması */
+.f3col{display:flex;flex-direction:column;gap:8px}
+.f3stk{display:flex;flex-direction:column-reverse;gap:6px;min-height:100px;justify-content:flex-start}
+.f3pg{border:1.5px solid var(--line);border-radius:9px;padding:9px 12px;font:600 15px var(--mono);background:var(--card);color:var(--soft)}
+.f3pg.top{border-color:var(--blue);background:var(--blue-bg);color:var(--ink)}
+/* F04 · Yığın yönetimi: yığın sütunu, alt gezinme etiketleri, akış şeması */
+.f4st{display:flex;flex-direction:column-reverse;justify-content:flex-start;gap:6px;width:150px;height:330px;padding:8px;border:2px dashed var(--line);border-radius:12px;background:var(--card);flex:none;overflow:hidden}
+.f4st div{font:700 14px var(--mono);padding:7px 10px;border-radius:8px;background:#fff;border:1.5px solid var(--line);animation:fadeIn .3s both}
+.f4st div.top{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.f4st div small{display:block;font:600 13px 'Inter',sans-serif;color:var(--muted)}
+.f4ops{display:flex;flex-wrap:wrap;gap:6px}
+#f4yCon{height:142px}
+.ph .nb.f4nb{height:56px}
+.ph .nb.f4nb span{flex-direction:column;width:auto;height:auto;font-size:11px;gap:1px;padding:3px 12px;border-radius:14px;cursor:pointer}
+#f4tIn{width:100%;font-size:14px}
+.f4fl{display:grid;grid-template-columns:1fr 150px 1fr;align-items:center;gap:6px}
+.f4fl .pan{align-items:center;text-align:center;padding:10px 8px;gap:4px}
+.f4ar{font:600 13px/1.5 var(--mono);text-align:center;color:var(--soft)}
+.f4ar b{color:var(--blue)}
+ol.steps.f4h4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 </style>
 </head>
 <body>
@@ -504,7 +556,7 @@ input[type=range]{accent-color:var(--blue);width:150px}
 <!-- KAPAK -->
 <section data-exam="vize" class="slide cover" data-sec="Giriş" data-title="Kapak">
   <div class="cover-text">
-    <p class="eyebrow">Mobil Programlama · Hafta 1–5 · Flutter &amp; Dart</p>
+    <p class="eyebrow">Mobil Programlama · Vize + Final hazırlık · Flutter &amp; Dart</p>
     <h1>Dart’tan widget ağacına, kısıtlardan duyarlı tasarıma</h1>
     <p class="lead">Altı ders sunumunun tek akışta özeti: kavramlar, kurcalanabilir tezgâhlar ve sonda çözümü adım adım açılan sorular.</p>
     <div class="kh">
@@ -2008,7 +2060,7 @@ Row(children: [
     <div class="mc" data-a="2"><p class="mcq"><b>6</b>Kütüphaneleri sürüm numaralarıyla hangi dosyada tanımlarız? <small>(iki ayrı sınavda da çıktı)</small></p><div class="mco"><button>main.dart</button><button>.gitignore</button><button>pubspec.yaml</button><button>.metadata</button></div><div class="mce"><code>dependencies:</code> altında <code>http: ^1.2.0</code>; ardından <code>flutter pub get</code>.</div></div>
     <div class="mc" data-a="2"><p class="mcq"><b>7</b>Bir widget’a dokunma özelliği kazandırmak için?</p><div class="mco"><button>Column</button><button>Container</button><button>GestureDetector</button><button>Row</button></div><div class="mce">Sınavda “GestureDedector” diye yazılmış; doğrusu Gesture<b>Detector</b>. Dalga efektli karşılığı InkWell.</div></div>
     <div class="mc" data-a="3"><p class="mcq"><b>8</b>dio gibi topluluk paketleri hangi sitede yayınlanır?</p><div class="mco"><button>paketler.com</button><button>publishedby.me</button><button>kutuphane.erbakan.edu.tr</button><button>pub.dev</button></div><div class="mce">Paket seçerken beğeni sayısı, güncellik ve bakım durumuna bak.</div></div>
-    <div class="mc" data-a="3"><p class="mcq"><b>9</b>Sayfalar arasında geçiş için hangi widget?</p><div class="mco"><button>Automator</button><button>Iterator</button><button>Rotator</button><button>Navigator</button></div><div class="mce"><code>Navigator.of(context).push(…)</code>: context ile ağaçta yukarı aranır (8. hafta).</div></div>
+    <div class="mc" data-a="3"><p class="mcq"><b>9</b>Sayfalar arasında geçiş için hangi widget?</p><div class="mco"><button>Automator</button><button>Iterator</button><button>Rotator</button><button>Navigator</button></div><div class="mce"><code>Navigator.of(context).push(…)</code>: context ile ağaçta yukarı aranır (7. hafta).</div></div>
   </div>
   <div class="row"><button class="btn ghost cxAll">Tüm cevapları göster / gizle</button></div>
 </section>
@@ -2238,13 +2290,909 @@ String enKisaKelime2(List<String> k) =>
   </div>
 </section>
 
+
+<!-- parça: 00-final-kapak.html -->
+<!-- FİNAL KAPAK -->
+<section class="slide cover final" data-exam="final" data-sec="Final · Giriş" data-title="Final kapak" id="fkap">
+  <div class="cover-text">
+    <p class="eyebrow">Mobil Programlama · Final hazırlık · Hafta 7</p>
+    <h1>Etkileşim ve Navigasyon <em>· final</em></h1>
+    <p class="lead">Hafta 7: düğmeler, jestler, geri bildirim, sayfa yığını. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
+    <div class="agg five" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0">
+      <div class="ag"><span class="num">01</span><h3>Düğmeler</h3><p>türler, onPressed null</p></div>
+      <div class="ag"><span class="num">02</span><h3>Jestler</h3><p>InkWell, SnackBar, dialog</p></div>
+      <div class="ag"><span class="num">03</span><h3>Navigasyon</h3><p>yığın, push/pop, veri</p></div>
+      <div class="ag"><span class="num">04</span><h3>Yığın yönetimi</h3><p>PopScope, sekmeler</p></div>
+      <div class="ag q"><span class="num">TEKRAR</span><h3>Final tekrar</h3><p>en sık hatalar</p></div>
+    </div>
+    <div class="kh"><span><kbd>→</kbd>ilerlet</span><span><kbd>M</kbd>konu listesi (← → ile Vize/Final)</span></div>
+  </div>
+</section>
+
+<!-- parça: 01-dugmeler.html -->
+<!-- F01 · ETKİLEŞİM MODELİ -->
+<section class="slide" id="f1ev" data-sec="01 · Düğmeler" data-title="Etkileşim: olay → durum → çizim">
+  <div class="hd"><p class="eyebrow">01 · Düğmeler <span class="src">Hafta 7</span></p>
+    <h2>Dokunma ekranı değil durumu değiştirir; ekranı build yeniden çizer</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 470px;gap:28px">
+    <div class="col" style="gap:14px">
+      <ol class="steps">
+        <li class="frag"><b>Dokunma:</b> kullanıcı düğmeye basar, bileşen olayı algılar.</li>
+        <li class="frag"><b>Geri çağırma:</b> bileşen kendisine verilen işlevi (<code>onPressed</code>) çağırır. Ne yapılacağını bilmez, kararı işlevi veren verir.</li>
+        <li class="frag"><b>Durum:</b> işlev arayüze dokunmaz; yalnızca veriyi <code>setState</code> içinde değiştirir.</li>
+        <li class="frag"><b>Çizim:</b> <code>build</code> yeniden çalışır, ekran veriden yeniden türetilir. <code>Text</code>'in metni elle değiştirilmez; dayandığı değişken değişir (<b>tek yönlü akış</b>).</li>
+      </ol>
+      <div class="tip frag"><span class="lbl">Daha da kısası</span>dokunma → onPressed → setState (veri) → build → yeni ekran.</div>
+    </div>
+    <div class="col" style="gap:14px">
+<pre class="code sm"><script type="text/x-dart">FilledButton(
+  onPressed: () => setState(    // geri çağırma ⟪hl⟫
+      () => _sepet.add(urun)),  // durum değişir ⟪hl⟫
+  child: const Text('Sepete ekle'),
+)</script></pre>
+      <div class="pan" style="gap:8px"><span class="lab">Geri çağırma adları on ile başlar</span>
+        <div class="chips"><span class="chip mono">onPressed</span><span class="chip mono">onTap</span><span class="chip mono">onChanged</span><span class="chip mono">onSubmitted</span></div></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Vize: “ekranı değil durumu değiştirirsin” ve “değişken artsa da build çağrılmaz → StatefulWidget + setState”.
+        <div class="row" style="margin-top:6px"><button class="btn ghost sm" data-goto="decl">Vize: Bildirimsel →</button><button class="btn ghost sm" data-goto="sl">Vize: build sözleşmesi →</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- F01 · DÜĞME TÜRÜ SEÇİCİ -->
+<section class="slide" id="f1btn" data-title="Düğme türleri: hangi düğme nerede?">
+  <div class="hd"><p class="eyebrow">01 · Düğmeler <span class="src">Hafta 7</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Düğme türü süs değil: eylemin önceliğini söyler</h2></div>
+  <div class="split" style="grid-template-columns:1fr 230px">
+    <div class="col">
+      <div class="pan" style="gap:8px">
+        <span class="lab">1 · Senaryo</span>
+        <span class="seg" id="f1bSc"><button class="btn ghost sm sel-on" data-v="gonder">Form gönder</button><button class="btn ghost sm" data-v="vazgec">Yanında vazgeç</button><button class="btn ghost sm" data-v="sil">Satırda sil</button><button class="btn ghost sm" data-v="yarat">Ana yaratma eylemi</button><button class="btn ghost sm" data-v="kutu">İletişim kutusu</button><button class="btn ghost sm" data-v="kayan">Kayan içerik üstü</button></span>
+        <span class="lab">2 · Düğme türü</span>
+        <span class="seg" id="f1bTy"><button class="btn ghost tog sm" data-v="filled">Filled</button><button class="btn ghost tog sm" data-v="tonal">tonal</button><button class="btn ghost tog sm" data-v="elev">Elevated</button><button class="btn ghost tog sm" data-v="out">Outlined</button><button class="btn ghost tog sm" data-v="text">Text</button><button class="btn ghost tog sm" data-v="icon">Icon</button><button class="btn ghost tog sm" data-v="fab">FAB</button></span>
+        <div class="msg sans" id="f1bMsg"></div>
+      </div>
+      <div class="g2" style="gap:14px">
+        <div class="pan" style="gap:6px"><span class="lab">Vurgu merdiveni (yüksek → düşük)</span>
+          <div class="kv" style="font-size:15px"><code>FilledButton</code><b>birincil, tek</b><code>FilledButton.tonal</code><b>ikinci önemli</b><code>ElevatedButton</code><b>orta (gölge)</b><code>OutlinedButton</code><b>ikincil</b><code>TextButton</code><b>en düşük</b></div></div>
+        <div class="col" style="gap:10px">
+          <div class="warn small"><b>İki birincil yan yana:</b> iki FilledButton konursa ikisi de vurgusunu yitirir. Ekranda tek birincil, sayfada tek FAB.</div>
+          <div class="warn small"><b>tonal ≠ Elevated:</b> tonal yüksek vurgu (dolgulu, açık ton); Elevated orta vurgu (gölge). IconButton yalnız simge → tooltip ekle.</div>
+          <div class="note small"><span class="lbl">Bağlantı</span>Vize yalnız Filled / Outlined / Text üçlüsünü gösterdi. <button class="btn ghost sm" data-goto="act">Vize: Butonlar →</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="ph" id="f1bPh">
+      <div class="ab" id="f1bAb">Kayıt formu</div>
+      <div class="bd" id="f1bBd"></div>
+    </div>
+  </div>
+</section>
+
+<!-- F01 · ANATOMİ + onPressed null -->
+<section class="slide" id="f1bas" data-title="Anatomi ve devre dışı: onPressed null">
+  <div class="hd"><p class="eyebrow">01 · Düğmeler <span class="src">Hafta 7</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>null verilen düğme gizlenmez: soluklaşır, dokunulmaz olur</h2></div>
+  <div class="g2" style="grid-template-columns:410px 1fr;gap:22px">
+    <div class="col" style="gap:11px">
+<pre class="code sm"><script type="text/x-dart">FilledButton.icon(
+  onPressed: _kaydet,          // VoidCallback? ⟪hl⟫
+  icon: const Icon(Icons.save_outlined),
+  label: const Text('Kaydet'), // child yok
+  style: FilledButton.styleFrom(
+      padding: const EdgeInsets.all(16)))</script></pre>
+      <div class="kv"><code>onPressed</code><b style="font-size:15px">eylem · VoidCallback?</b><code>child</code><b style="font-size:15px">içerik · herhangi widget</b><code>style</code><b style="font-size:15px">styleFrom(…) ile</b><code>.icon</code><b style="font-size:15px">icon + label (child yok)</b></div>
+      <div class="warn small"><b>null ≠ () {}:</b> <code>() {}</code> düğmeyi <b>etkin</b> bırakır: dalga çıkar, hiçbir şey olmaz. Devre dışı için <code>null</code> gerekir.</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span><code>onPressed: koşul ? işlev : null</code> → soluk + dokunulmaz + ekran okuyucuya “devre dışı”. Nedenini söylemez → yardım metni ekle (iyi pratik). <button class="btn ghost sm" data-goto="act">Vize: Butonlar →</button></div>
+    </div>
+    <div class="row" style="align-items:flex-start;flex-wrap:nowrap;gap:16px">
+      <div class="pan" style="flex:1;gap:8px">
+        <span class="lab">Hazır girdi</span>
+        <div class="row" id="f1aPre"><button class="btn ghost sm mono" data-p="">''</button><button class="btn ghost sm mono" data-p="Ali">'Ali'</button><button class="btn ghost sm mono" data-p="   ">'␣␣␣'</button></div>
+        <span class="lab">onPressed’e ne verilsin?</span>
+        <span class="seg" id="f1aMd"><button class="btn ghost tog sm mono sel-on" data-v="kosul">gecerli ? _kaydet : null</button><button class="btn ghost tog sm mono" data-v="bos">() {}</button><button class="btn ghost tog sm mono" data-v="kaydet">_kaydet</button></span>
+        <div class="kv" style="margin-top:4px"><code>_ad</code><b id="f1aAd">''</b><code>gecerli = _ad.trim().isNotEmpty</code><b id="f1aG">false</b><code>onPressed</code><b id="f1aR">null</b></div>
+        <div class="msg sans" id="f1aMsg"></div>
+      </div>
+      <div class="ph" id="f1aPh">
+        <div class="ab">Profil</div>
+        <div class="bd" style="gap:10px">
+          <span class="sub">Ad</span>
+          <input class="inp" id="f1aIn" type="text" autocomplete="off" placeholder="adını yaz">
+          <span class="sub" id="f1aHelp" style="color:#b3261e">Kaydetmek için ad gir.</span>
+          <button class="fbtn off" id="f1aBt">Kaydet</button>
+          <div class="ctr"><span class="sub">Son kayıt</span><span class="ttl" id="f1aSon">—</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- F01 · VoidCallback -->
+<section class="slide" id="f1cb" data-title="Olayı yukarı bildirmek: VoidCallback">
+  <div class="hd"><p class="eyebrow">01 · Düğmeler <span class="src">Hafta 7</span></p>
+    <h2>Kendi bileşenin olayı yukarı bildirir; kararı ebeveyn verir</h2></div>
+  <div class="split" style="grid-template-columns:1fr 380px">
+    <div class="col" style="gap:10px">
+<pre class="code xs"><script type="text/x-dart">class SepetDugmesi extends StatelessWidget {   // ne yapılacağını bilmez
+  const SepetDugmesi({super.key, required this.onEkle, required this.metin});
+  final VoidCallback onEkle; // void Function()
+  final String metin;
+  Widget build(BuildContext context) => FilledButton.icon(onPressed: onEkle, ⟪hl⟫
+      icon: const Icon(Icons.shopping_cart_outlined), label: Text(metin));</script></pre>
+<pre class="code xs"><script type="text/x-dart">// ebeveyn: kararı o verir
+SepetDugmesi(onEkle: () => _bildir('Sepet'), metin: "Sepet Çıkar"), ⟪hl⟫</script></pre>
+      <div class="warn small"><b>Kodda fark:</b> PDF’te yalnız <code>onEkle</code> var, etiket sabit 'Sepete ekle'. Hocanın dart kodunda <code>required this.metin</code> da var → <code>metin</code> verilmezse <b>derleme hatası</b>.</div>
+      <div class="warn small"><b>Null tuzağı:</b> <code>final VoidCallback onEkle;</code> (soru işaretsiz) iken <code>onEkle: null</code> <b>derlenmez</b>. Devre dışı bırakabilmek için tür <code>VoidCallback?</code> olmalı.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span><b>Veri aşağı</b> (kurucu parametresi, vize) · <b>olay yukarı</b> (geri çağırma). Çocuk böylece başka ekranlarda yeniden kullanılır, ayrı test edilir. <button class="btn ghost sm" data-goto="comp">Vize: Kompozisyon →</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="mq ok"><code>VoidCallback</code><span class="tap">tıkla: neyin kısaltması?</span><div class="ans"><code>void Function()</code>: değer taşımaz, yalnız “oldu” bilgisi. Ör. <code>onPressed</code>, <code>onEkle</code>.</div></div>
+      <div class="mq ok"><code>ValueChanged&lt;T&gt;</code><span class="tap">tıkla: ne zaman?</span><div class="ans"><code>void Function(T)</code>: bildirim bir değer taşıyorsa. Ör. <code>onSecildi</code>, <code>onDegisti</code>; Switch’in <code>onChanged: (bool d) …</code>.</div></div>
+      <div class="mq wr"><code>VoidCallback? onEkle  →  null</code><span class="tap">tıkla: ne olur?</span><div class="ans">Tür null kabul ettiği için derlenir; <code>onPressed: onEkle</code> null alır → kendi bileşenin de yerleşik düğmeler gibi <b>devre dışı</b> görünür.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- F01 · DÜĞMELER SAYFASI: KOD İZLEME -->
+<section class="slide" id="f1app" data-title="Düğmeler sayfası: kod izleme">
+  <div class="hd"><p class="eyebrow">01 · Düğmeler <span class="src">Hafta 7 · dugmeler.dart</span></p>
+    <h2>Her dokunuş _bildir → setState; Switch ise yalnız _etkin’i değiştirir</h2></div>
+  <div class="g2" style="grid-template-columns:660px 1fr;gap:18px;align-items:start">
+<pre class="code xs"><script type="text/x-dart">void _bildir(String ad) => setState(() => _son = '$ad çalıştı');
+final VoidCallback? kosullu = _etkin ? () => _bildir('Koşullu eylem') : null;
+OutlinedButton(onPressed: kosullu, child: const Text('Koşullu eylem')),
+SwitchListTile(value: _etkin, onChanged: (bool d) => setState(() => _etkin = d)),
+FloatingActionButton(onPressed: () => _bildir('FloatingActionButton'), …),
+SepetDugmesi(onEkle: () => _bildir('Sepet'), metin: "Sepet Çıkar"),</script></pre>
+    <div class="col" style="gap:9px">
+      <div class="tip small"><span class="lbl">İpucu</span>Switch <code>_bildir</code>’i çağırmaz: <code>_son</code> değişmez, yalnız <code>kosullu</code> yeniden hesaplanır.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Beş tür bir <code>Wrap</code> içinde (taşma yok), gövde <code>SafeArea</code> + kaydırma. <button class="btn ghost sm" data-goto="ovf">Vize: Taşma →</button> <button class="btn ghost sm" data-goto="resp">Vize: SafeArea →</button></div>
+    </div>
+  </div>
+  <table class="t cmp" style="margin-top:12px">
+    <thead><tr><th>#</th><th>Eylem</th><th style="text-transform:none">_etkin</th><th style="text-transform:none">kosullu</th><th style="text-transform:none">_son</th></tr></thead>
+    <tbody>
+      <tr><td class="m">0</td><td>başlangıç</td><td class="m">true</td><td class="m">işlev</td><td class="m">'Henüz hiçbir düğmeye dokunulmadı'</td></tr>
+      <tr class="frag"><td class="m">1</td><td>Switch’i kapat</td><td class="m">false</td><td class="m">null</td><td>değişmez (Switch <code>_bildir</code> çağırmaz)</td></tr>
+      <tr class="frag"><td class="m">2</td><td>“Koşullu eylem”e bas</td><td class="m">false</td><td class="m">null</td><td>değişmez (düğme devre dışı, dokunma yok sayılır)</td></tr>
+      <tr class="frag"><td class="m">3</td><td>FAB’a bas</td><td class="m">false</td><td class="m">null</td><td class="m">'FloatingActionButton çalıştı'</td></tr>
+      <tr class="frag"><td class="m">4</td><td>Switch’i aç</td><td class="m">true</td><td class="m">işlev</td><td>değişmez</td></tr>
+      <tr class="frag"><td class="m">5</td><td>“Koşullu eylem”e bas</td><td class="m">true</td><td class="m">işlev</td><td class="m">'Koşullu eylem çalıştı'</td></tr>
+      <tr class="frag hit"><td class="m">6</td><td>“Sepet Çıkar”a bas</td><td class="m">true</td><td class="m">işlev</td><td><span class="mono">'Sepet çalıştı'</span>: etiket değil, <code>_bildir('Sepet')</code> yazar</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- F01 · SORU 1 -->
+<section class="slide qs" id="f1q1" data-title="01 · S1 · Düğmeler sayfası izi">
+  <div class="hd"><p class="eyebrow">01 · Soru 1 / 3 · Kod izleme</p></div>
+  <p class="qtext">dugmeler.dart açıldı: <code>_etkin = true</code>, <code>_son = 'Henüz hiçbir düğmeye dokunulmadı'</code>. Sırayla şunlar yapılıyor. Her adımdan sonra <code>_son</code> nedir?</p>
+  <div class="qgrid" style="grid-template-columns:640px 1fr">
+    <div class="col" style="gap:10px">
+<pre class="code xs"><script type="text/x-dart">void _bildir(String ad) => setState(() => _son = '$ad çalıştı');
+final VoidCallback? kosullu = _etkin ? () => _bildir('Koşullu eylem') : null;
+IconButton(tooltip: 'Yenile', onPressed: () => _bildir('IconButton'), …),
+FilledButton.tonal(onPressed: () => _bildir('tonal'), child: const Text('Taslak')),
+SwitchListTile(value: _etkin, onChanged: (bool d) => setState(() => _etkin = d)),
+SepetDugmesi(onEkle: () => _bildir('Sepet'), metin: "Sepet Çıkar"),</script></pre>
+      <ol class="steps"><li>“Taslak”a bas</li><li>Switch’i kapat</li><li>“Koşullu eylem”e bas</li><li>AppBar’daki Yenile simgesine bas</li><li>Switch’i aç</li><li>“Sepet Çıkar”a bas</li></ol>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="sol frag small"><span class="lbl">1 · 'tonal çalıştı'</span>Sınıf adı ya da etiket değil, <code>_bildir</code>’e verilen metin yazılır.</div>
+      <div class="sol frag small"><span class="lbl">2 · değişmez</span>Switch yalnız <code>_etkin = false</code> yapar; <code>kosullu</code> artık <b>null</b>.</div>
+      <div class="sol frag small"><span class="lbl">3 · değişmez</span>onPressed null → düğme devre dışı, dokunma yok sayılır. Hâlâ 'tonal çalıştı'.</div>
+      <div class="sol frag small"><span class="lbl">4 · 'IconButton çalıştı'</span>Tooltip 'Yenile' yalnız ipucu balonu; yazılan <code>_bildir('IconButton')</code>.</div>
+      <div class="sol frag small"><span class="lbl">5 · değişmez</span><code>_etkin = true</code>, kosullu yeniden işlev olur ama <code>_son</code>'a dokunulmaz.</div>
+      <div class="sol frag small"><span class="lbl">6 · 'Sepet çalıştı'</span>Etiket “Sepet Çıkar” olsa da geri çağırma <code>_bildir('Sepet')</code>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F01 · SORU 2–3 -->
+<section class="slide qs" id="f1q2" data-title="01 · S2–S3 · Tür seçimi, VoidCallback">
+  <div class="hd"><p class="eyebrow">01 · Soru 2–3 / 3 · Tür seçimi · null güvenliği</p></div>
+  <div class="mcg two" style="margin-top:6px">
+    <div class="col" style="gap:10px">
+      <div class="mc" data-a="0"><p class="mcq"><b>2</b>Bir formda “Gönder”, yanında “Vazgeç”, liste satırında “Sil” için doğru üçlü hangisi?</p><div class="mco ls"><button>Filled · Text · IconButton + tooltip</button><button>Filled · Filled · TextButton</button><button>Elevated · Outlined · FAB</button><button>Text · Filled · IconButton</button></div><div class="mce">Gönder birincil ve tek; Vazgeç birincille yarışmaz; satırdaki silme simgeyle yapılır.</div></div>
+      <div class="sol frag small"><span class="lbl">Adım 1</span>Gönder formun ana eylemi → <b>FilledButton</b> (ekranda tek birincil). B’de iki Filled yan yana: ikisi de vurgusunu yitirir.</div>
+      <div class="sol frag small"><span class="lbl">Adım 2</span>Vazgeç → <b>Text</b> ya da Outlined. Sil → <b>IconButton</b>, satırı kalabalıklaştırmaz; tooltip eklenmeli. FAB ekranın ana yaratma eylemidir (C değil). Cevap <b>A</b>.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="mc" data-a="1"><p class="mcq"><b>3</b><code>final VoidCallback onEkle;</code> olan SepetDugmesi için <code>SepetDugmesi(onEkle: null, metin: 'X')</code> yazılırsa?</p><div class="mco ls"><button>Derlenir, düğme devre dışı görünür</button><button>Derleme hatası; tür VoidCallback? olmalı</button><button>Derlenir, çalışma anında çöker</button><button>Derlenir, düğme gizlenir</button></div><div class="mce">Null güvenliği hatayı derleme anında yakalar; çalışma anına kalmaz.</div></div>
+      <div class="sol frag small"><span class="lbl">Adım 1</span><code>VoidCallback</code> soru işaretsiz = null <b>kabul etmeyen</b> tür (<code>void Function()</code>).</div>
+      <div class="sol frag small"><span class="lbl">Adım 2</span>Derleyici: <span class="mono">The argument type 'Null' can't be assigned to the parameter type 'VoidCallback'</span> → <b>derleme hatası</b>, uygulama hiç çalışmaz (C ve A elenir). Cevap <b>B</b>.</div>
+      <div class="sol frag small"><span class="lbl">Düzeltme</span><code>final VoidCallback? onEkle;</code> → null verilince düğme devre dışı görünür (gizlenmez, D de yanlış).</div>
+    </div>
+  </div>
+</section>
+
+<!-- F01 · DOĞRU / YANLIŞ -->
+<section class="slide" id="f1dy" data-title="01 · Doğru / yanlış">
+  <div class="hd"><p class="eyebrow">01 · Düğmeler · Doğru / Yanlış</p><h2>Doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:9px">
+    <div class="dyr" data-a="Y"><p><code>onPressed: null</code> verilen düğme ekrandan gizlenir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Gizlenmez: yerinde kalır, soluklaşır ve dokunmaya tepki vermez. Gizlemek düzeni oynatırdı.</div></div>
+    <div class="dyr" data-a="Y"><p><code>onPressed: () {}</code> verilen düğme devre dışı görünür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Etkindir: dalga çıkar, boş işlev çalışır, hiçbir şey olmaz. Devre dışı için <code>null</code> gerekir.</div></div>
+    <div class="dyr" data-a="D"><p><code>VoidCallback</code>, <code>void Function()</code> türünün kısa adıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Değer taşımayan, yalnız “oldu” bilgisi veren geri çağırma türü.</div></div>
+    <div class="dyr" data-a="D"><p>Bir değeri yukarı bildirmek için <code>ValueChanged&lt;T&gt;</code> = <code>void Function(T)</code> kullanılır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Ör. <code>onSecildi</code>, <code>onDegisti</code>; Switch’in <code>onChanged: (bool d) …</code> da bu biçimde.</div></div>
+    <div class="dyr" data-a="Y"><p>Bir ekranda iki FilledButton’ı yan yana kullanmak önerilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Ekranda tek birincil olur; iki birincil yan yana konursa ikisi de vurgusunu yitirir (yanlış düğme türü hatası).</div></div>
+  </div>
+</section>
+
+<!-- parça: 02-jest-geri-bildirim.html -->
+<!-- 02 · JESTLER: GestureDetector tezgâhı -->
+<section class="slide" id="f2gd" data-sec="02 · Jestler ve geri bildirim" data-title="GestureDetector ve jest türleri">
+  <div class="hd"><p class="eyebrow">02 · Jestler <span class="src">Hafta 7 · s.15–16</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>GestureDetector jesti yakalar, ama görsel tepki vermez</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 1.05fr">
+    <div class="col">
+      <div class="pan">
+        <div id="f2gdBox"><span>Gri kutu · GestureDetector</span><small id="f2gdSt">tıkla · çift tıkla · basılı tut · sürükle</small></div>
+        <div class="row"><label class="sw"><input type="checkbox" id="f2gdDbl" checked><i></i>onDoubleTap tanımlı</label><button class="btn ghost sm" id="f2gdClr">Temizle</button></div>
+        <div class="con" id="f2gdCon" style="height:122px"></div>
+        <div class="msg sans" id="f2gdMsg"></div>
+      </div>
+      <div class="warn small"><b>Görsel tepki yok:</b> kutu dokunmayı yakalar ama kullanıcı dokunduğunu anlamaz. Tek başına uygun yer: kaydırarak silme, sürükleme, ölçekleme gibi <b>özel jestler</b>.</div>
+    </div>
+    <div class="col">
+<pre class="code xs" id="f2gdCode"><script type="text/x-dart">GestureDetector(
+  onTap: () => _bildir('Tek dokunma'),
+  onDoubleTap: () => _bildir('Çift dokunma'),   // onTap gecikir ⟪hl⟫
+  onLongPress: () => _bildir('Uzun basma'),
+  onHorizontalDragEnd: (d) { if (d.primaryVelocity! < 0) _sonraki(); },
+  child: Container(height: 64, color: const Color(0xFFE7EEF0), …))</script></pre>
+      <div class="kv">
+        <code>onTap · onTapDown/Up</code><span class="small">tek dokunma; başlangıç ve bitiş anı</span>
+        <code>onDoubleTap</code><span class="small">çift dokunma; varsa <strong>onTap gecikir</strong></span>
+        <code>onLongPress</code><span class="small">bağlam menüsü, çoklu seçim kipi</span>
+        <code>onHorizontalDragEnd</code><span class="small"><code>primaryVelocity &lt; 0</code> → sola (<code>!</code>: tür <code>double?</code>)</span>
+        <code>onVerticalDrag…</code><span class="small">kaydırılabilir alanla çakışabilir</span>
+        <code>onScaleUpdate</code><span class="small">iki parmak: yakınlaştır, döndür</span>
+      </div>
+      <div class="tip small"><span class="lbl">Arena</span>Jestler çakışırsa Flutter bir arena yürütür: <b>en özel jesti tanıyan kazanır</b>. Çift dokunmada yalnız onDoubleTap çalışır, onTap <b>hiç</b> çalışmaz.</div>
+      <div class="warn small"><span class="pill i">Ek bilgi</span> Hoca: “onScaleUpdate sürükleme geri çağırmalarıyla aynı anda kullanılamaz.” Flutter'ın hata verdiği kombinasyon özellikle <code>onPan…</code> + <code>onScale…</code> (scale, pan'ı kapsar). Sınavda hocanın ifadesi esas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · InkWell -->
+<section class="slide" id="f2ink" data-title="InkWell: dalga ve Material ata">
+  <div class="hd"><p class="eyebrow">02 · Jestler <span class="src">Hafta 7 · s.17, s.26, s.39</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>InkWell = jest + dalga; rengi Container'a değil Material'e ver</h2></div>
+  <div class="g3">
+    <div class="pan"><h4 lang="en">GestureDetector</h4><div class="f2iw" data-k="0" style="background:#e3e6ea">Dokun</div><p class="cap" id="f2iwC0">_bildir × 0 · dalga yok, tepki yok</p></div>
+    <div class="pan"><h4 lang="en">Material(color) › InkWell</h4><div class="f2iw" data-k="1" data-r style="background:#dceae7">Dokun</div><p class="cap" id="f2iwC1">_bildir × 0 · dalga Material yüzeyinde görünür</p></div>
+    <div class="pan"><h4 lang="en">Container(color) › InkWell</h4><div class="f2iw" data-k="2" data-r id="f2iwB2"><div class="f2cv">Dokun</div></div><p class="cap" id="f2iwC2">_bildir × 0 · dalga çizilir ama renkli Container örter</p><label class="sw"><input type="checkbox" id="f2iwSh"><i></i>Container'ı saydamlaştır</label></div>
+  </div>
+  <div class="g2" style="grid-template-columns:1.1fr 1fr">
+<pre class="code xs"><script type="text/x-dart">Material(
+  color: const Color(0xFFDCEAE7),   // renk Container'a değil Material'e ⟪hl⟫
+  child: InkWell(
+    onTap: () => _bildir('InkWell'),
+    borderRadius: BorderRadius.circular(8),   // yuvarlak köşede taşmasın
+    child: const Center(child: Text('InkWell'))))</script></pre>
+    <div class="col">
+      <div class="warn small"><b>Dalga kayboldu (s.39):</b> InkWell renkli bir Container içinde → dalga görünmez. Çözüm: rengi <code>Material(color: …)</code>'a ver. <span class="pill i">Ek bilgi</span> Dalga en yakın Material atanın yüzeyine çizilir, renkli Container onun üstünü boyar. Hiç ata yoksa “No Material widget found”; Scaffold zaten Material sağlar → sorun genelde <b>örtme</b>.</div>
+      <div class="tip small"><span class="lbl">Seçim kuralı</span>Tıklanabilir olduğu anlaşılmalı → <b>InkWell</b> (tap, double, long, hover; <b>drag ve scale yok</b>). Yalnız jest algılanacak → <b>GestureDetector</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · Erişilebilirlik -->
+<section class="slide" id="f2a11y" data-title="Dokunma hedefi ve tooltip">
+  <div class="hd"><p class="eyebrow">02 · Jestler <span class="src">Hafta 7 · s.18, s.39</span></p>
+    <h2>Dokunma hedefi en az 48 × 48; simge düğmesine tooltip</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 1.1fr">
+    <div class="col">
+      <div class="pan">
+        <div class="row" style="gap:28px;align-items:flex-end;justify-content:center">
+          <div class="col" style="align-items:center;gap:8px"><div class="f2tg" style="width:144px;height:144px"><span class="f2ico"></span></div><p class="cap"><b>IconButton</b> · hedef 48 × 48<br>simge 24 + çevre dolgusu</p></div>
+          <div class="col" style="align-items:center;gap:8px"><div class="f2tg bad"><span class="f2ico"></span></div><p class="cap"><b>GestureDetector(Icon)</b><br>hedef 24 × 24 → ıskalanır</p></div>
+        </div>
+        <p class="cap" style="text-align:center">Çizim ölçeği × 3 · kesikli çizgi = parmağın isabet ettiği alan</p>
+      </div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>hedef ≥ 48×48 · IconButton 48'i hazır verir · simge düğmesine tooltip · özel alana Semantics · renk tek başına yetmez</div>
+    </div>
+    <div class="g2" style="gap:12px;align-content:start">
+      <div class="mq"><code>IconButton</code><span class="tap">ne sağlar? tıkla</span><div class="ans">Varsayılan <b>48 px</b> alan ayırır. Simgeyi doğrudan GestureDetector ile sarmak bu güvenceyi kaldırır.</div></div>
+      <div class="mq"><code>tooltip: 'Sil'</code><span class="tap">ne işe yarar? tıkla</span><div class="ans">Uzun basınca ipucu + <b>ekran okuyucuya ad</b>. Yalnız simgeden oluşan düğmeye verilir.</div></div>
+      <div class="mq"><code>Semantics(label: …)</code><span class="tap">nerede? tıkla</span><div class="ans">Özel çizilmiş alanlarda (CustomPaint, el yapımı düğme) ekran okuyucuya <b>anlam</b> bildirir.</div></div>
+      <div class="mq"><code>Durumu yalnız renkle göstermek</code><span class="tap">yeterli mi? tıkla</span><div class="ans"><b>Hayır.</b> Biçim, simge ya da metin desteği eklenir (renk körlüğü, güneş altında ekran).</div></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="warn small"><b>Tooltip zorunlu mu?</b> Vermemek <b>derleme hatası değil</b>; kod çalışır ama ekran okuyucu düğmeyi adlandıramaz → teknik olarak <b>iyi pratik</b>. Hoca: “erişilebilirlik ek özellik değil, <b>doğruluk koşuludur</b>” → sınav dilinde gerekli.</div>
+    <div class="note small"><span class="lbl">Bağlantı</span>Vizede “yalnız simgeli butona tooltip” ve ListTile'ın hazır dalgası. <button class="btn ghost sm" data-goto="act">Vize: Butonlar →</button></div>
+  </div>
+</section>
+
+<!-- 02 · SnackBar -->
+<section class="slide" id="f2snk" data-title="SnackBar: kesintisiz bildirim">
+  <div class="hd"><p class="eyebrow">02 · Geri bildirim <span class="src">Hafta 7 · s.19</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>SnackBar durdurmadan bildirir: geri alınabilir işler için</h2></div>
+  <div class="split" style="grid-template-columns:1fr 250px">
+    <div class="col">
+<pre class="code sm"><script type="text/x-dart">ScaffoldMessenger.of(context).showSnackBar(SnackBar( ⟪hl⟫
+  content: const Text('Görev silindi'),
+  action: SnackBarAction(label: 'Geri al', onPressed: _geriAl),
+  duration: const Duration(seconds: 4)));</script></pre>
+      <div class="pan">
+        <div class="row"><label class="sw"><input type="checkbox" id="f2snHide" checked><i></i>..hideCurrentSnackBar()</label><button class="btn ghost sm" id="f2snRst">Listeyi sıfırla</button></div>
+        <div class="msg sans" id="f2snMsg"></div>
+      </div>
+      <div class="g2" style="gap:12px">
+        <div class="warn small"><b>Scaffold değil ScaffoldMessenger:</b> çubuk sayfanın üstündeki ScaffoldMessenger'a gider, sayfa değişse de ekranda kalabilir.</div>
+        <div class="tip small"><span class="lbl">Üst üste binmesin</span><code>ScaffoldMessenger.of(context)..hideCurrentSnackBar()..showSnackBar(c);</code> <code>..</code> kaskad: aynı nesnede iki çağrı.</div>
+      </div>
+      <div class="note small"><span class="lbl">Sınır</span><b>Kaçırılabilir</b> → kullanıcının mutlaka görmesi ya da karar vermesi gereken bilgi için değil (o iş kutunun). Tek dokunuşluk “Geri al”, onay sorusundan daha az keser. <button class="btn ghost sm" data-goto="ctx">Vize: .of(context) →</button></div>
+    </div>
+    <div class="ph" id="f2snPh">
+      <div class="ab">Görevler</div>
+      <div class="bd" id="f2snList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · AlertDialog canlı iz -->
+<section class="slide" id="f2dlg" data-title="AlertDialog: true · false · null">
+  <div class="hd"><p class="eyebrow">02 · Geri bildirim <span class="src">Hafta 7 · s.20</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>showDialog&lt;bool&gt; üç değer döndürür: true · false · null</h2></div>
+  <div class="split" style="grid-template-columns:1fr 250px">
+    <div class="col">
+<pre class="code xs" id="f2dlCode"><script type="text/x-dart">final bool? onay = await showDialog<bool>(context: context,
+  builder: (c) => AlertDialog(title: const Text('Silinsin mi?'), actions: [
+    TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Vazgeç')),
+    FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Sil'))]));
+if (!mounted) return;                    // await sonrası
+_cubuk(onay == true ? 'Silindi' : 'Vazgeçildi');</script></pre>
+      <div class="pan">
+        <div class="row"><span class="cap">Telefonda <b>Sil</b>'e bas; kutuda Sil, Vazgeç ya da kutunun dışına dokun.</span><button class="btn ghost sm" id="f2dlBack" disabled>◁ Geri tuşu</button><button class="btn ghost sm" id="f2dlRst">Görevi geri koy</button></div>
+        <div class="kv">
+          <code>onay</code><b id="f2dlV">—</b>
+          <code>onay == true</code><b id="f2dlE">—</b>
+          <code>SnackBar</code><b id="f2dlS">—</b>
+        </div>
+        <div class="msg sans" id="f2dlMsg"></div>
+      </div>
+      <div class="g2" style="gap:12px">
+        <div class="warn small"><b><code>if (onay)</code> derlenmez:</b> koşul <code>bool</code> ister, <code>onay</code> ise <code>bool?</code>. Doğrusu <code>onay == true</code> (false ve null ikisi de “silme”).</div>
+        <div class="note small"><span class="lbl">Zorunlu</span><code>mounted</code>: await sürerken sayfa kapanmış olabilir; ağaçtan çıkmış sayfada <code>setState</code> hata atar. <button class="btn ghost sm" data-goto="aw">Vize: await →</button></div>
+      </div>
+    </div>
+    <div class="ph" id="f2dlPh">
+      <div class="ab">Görevler</div>
+      <div class="bd" id="f2dlBd"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · İlerleme göstergeleri -->
+<section class="slide" id="f2prg" data-title="İlerleme göstergeleri">
+  <div class="hd"><p class="eyebrow">02 · Geri bildirim <span class="src">Hafta 7 · s.21, s.24–26</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Süre bilinmiyorsa dairesel, oran biliniyorsa çizgisel gösterge</h2></div>
+  <div class="g2">
+    <div class="col">
+      <div class="pan">
+        <h4>Canlı iz · İlerlet (atolye.dart)</h4>
+        <div class="row"><button class="btn" id="f2pgGo">İlerlet</button><button class="btn ghost sm" id="f2pgRst">Sıfırla</button><span class="f2big" id="f2pgLbl">%0</span><span class="cap">LinearProgressIndicator(value: <b id="f2pgVal">0.0</b>)</span></div>
+        <div class="f2bar"><i id="f2pgBar"></i></div>
+        <div class="livecode" id="f2pgLive" style="font-variant-ligatures:none"></div>
+        <div class="con" id="f2pgCon" style="height:98px"></div>
+      </div>
+      <div class="kv">
+        <code>CircularProgressIndicator()</code><span class="small">süre bilinmiyor: ağ isteği, oturum açma</span>
+        <code>LinearProgressIndicator(value: 0.35)</code><span class="small">oran biliniyor (0.0–1.0): dosya yükleme</span>
+        <code>LinearProgressIndicator()</code><span class="small">value yok → <strong>belirsiz</strong> kip</span>
+      </div>
+    </div>
+    <div class="col">
+<pre class="code xs"><script type="text/x-dart">FilledButton(
+  onPressed: _yukleniyor ? null : _yukle,   // iş sürerken kilitli ⟪hl⟫
+  child: _yukleniyor
+      ? const SizedBox(width: 18, height: 18,
+          child: CircularProgressIndicator(strokeWidth: 2))
+      : const Text('Yükle'))</script></pre>
+      <div class="ph" style="width:auto;height:auto;padding:22px 16px 14px;border-radius:14px;border-width:1.5px;box-shadow:none;gap:10px">
+        <div class="row"><button class="fbtn" id="f2pgBtn" style="min-width:96px;justify-content:center">Yükle</button><span class="small" id="f2pgReq">gönderilen istek: 0</span><label class="sw" style="margin-left:auto"><input type="checkbox" id="f2pgNoLock"><i></i>kilitleme yok</label></div>
+        <div class="msg sans" id="f2pgMsg"></div>
+      </div>
+      <div class="warn small"><b>İş sürerken <code>onPressed: null</code>:</b> derleme şartı değil, <b>gerekli iyi pratik</b>; yoksa kullanıcı aynı isteği birkaç kez gönderir (“kilitleme yok”u açıp dene).</div>
+      <div class="g2" style="gap:12px">
+        <div class="tip small"><span class="lbl">SizedBox</span>Gösterge kabı doldurmak ister; düğme ya da satır içinde boyutla sınırla.</div>
+        <div class="note small"><span class="lbl">Bağlantı</span><code>if (yukleniyor) …</code> vizede. <button class="btn ghost sm" data-goto="decl">Vize: bildirimsel →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · BottomSheet + karar tablosu -->
+<section class="slide" id="f2bsh" data-title="BottomSheet ve hangi geri bildirim?">
+  <div class="hd"><p class="eyebrow">02 · Geri bildirim <span class="src">Hafta 7 · s.22–23</span></p>
+    <h2>Alt panel önce kapanır; geri bildirimi karar ölçütü seçer</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 1.2fr">
+    <div class="col">
+<pre class="code xs"><script type="text/x-dart">void _secildi(BuildContext c, String ad) {
+  Navigator.pop(c);          // önce kapat ⟪hl⟫
+  _bildir('$ad seçildi');    // sonra işlemi yap
+}
+// panel: Column(mainAxisSize: MainAxisSize.min)</script></pre>
+      <ol class="steps">
+        <li class="frag">“Seçenekler” → <code>showModalBottomSheet</code>: arka kararır, panel açılır.</li>
+        <li class="frag">“Kopyala” → <code>_secildi(c, 'Kopyala')</code> → <code>Navigator.pop(c)</code> paneli kapatır.</li>
+        <li class="frag">Sonra <code>_son = 'Kopyala seçildi'</code> ekranda görünür.</li>
+      </ol>
+      <div class="warn small"><b>Ters sıra:</b> önce işlem, sonra pop → kullanıcı sonucu göremeden panel ekranda kalır. <code>pop</code> builder'ın <code>c</code>'siyle çağrılır.</div>
+      <div class="g2" style="gap:12px">
+        <div class="card"><h3>showModalBottomSheet</h3><p>Arkayı karartır, seçim bekler; dışına dokununca kapanır. Future döndürür.</p></div>
+        <div class="card"><h3>Scaffold.bottomSheet</h3><p>Kalıcı panel; arkayı engellemez, seçim beklemez.</p></div>
+      </div>
+    </div>
+    <div class="col">
+      <table class="t cmp">
+        <tr><th>Bileşen</th><th>Ne zaman</th><th>Örnek</th></tr>
+        <tr><td class="m">SnackBar</td><td>durdurmaz; geri alınabilir, önemsiz sonuç</td><td>“Görev silindi · Geri al”</td></tr>
+        <tr><td class="m">AlertDialog</td><td>durdurur, <b>karar</b> bekler; geri alınamaz iş</td><td>“Hesap kalıcı silinsin mi?”</td></tr>
+        <tr><td class="m">Circular…</td><td>süresi bilinmeyen bekleme (düğmede de)</td><td>“Giriş yapılıyor…”</td></tr>
+        <tr><td class="m">Linear…</td><td>oranı bilinen iş; value yoksa belirsiz</td><td><code>value: 0.35</code> · “Dosya %35”</td></tr>
+        <tr><td class="m">Tooltip</td><td>simgenin ne yaptığını uzun basınca söyler</td><td>çöp kutusu simgesi → “Sil”</td></tr>
+        <tr><td class="m">BottomSheet</td><td>birden çok seçenek; kutu kadar kesmez</td><td>Paylaş · Kopyala · Sil</td></tr>
+      </table>
+      <div class="tip"><span class="lbl">Ölçüt</span>Kullanıcının <b>karar vermesi gerekiyor mu?</b> Evet → kutu, hayır → çubuk. Çok seçenek → alt panel; bekleme → daire (süre?) ya da çizgi (oran). Her şeye kutu açmak uygulamayı kullanılamaz hâle getirir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · Soru 1 -->
+<section class="slide qs" id="f2q" data-title="02 · S1 · Dialog dönüş değeri">
+  <div class="hd"><p class="eyebrow">02 · Soru 1 / 3 · showDialog dönüş değeri</p></div>
+  <p class="qtext">atolye.dart <code>_sil</code>: kutu açıldıktan sonra kullanıcı (a) <b>Sil</b>'e basar, (b) <b>Vazgeç</b>'e basar, (c) <b>kutunun dışına</b> dokunur. Her durumda <code>onay</code> ne olur, SnackBar ne yazar?</p>
+  <div class="qgrid" style="grid-template-columns:1.65fr 1fr">
+<pre class="code xs"><script type="text/x-dart">final bool? onay = await showDialog<bool>(context: context,
+  builder: (c) => AlertDialog(title: const Text('Silinsin mi?'), actions: [
+    TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Vazgeç')),
+    FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Sil'))]));
+if (!mounted) return;
+_cubuk(onay == true ? 'Silindi' : 'Vazgeçildi');</script></pre>
+    <div class="col">
+      <div class="sol frag"><span class="lbl">(a) Sil</span><code>pop(c, true)</code> → onay = <b>true</b> → <code>true == true</code> → <b>'Silindi'</b>.</div>
+      <div class="sol frag"><span class="lbl">(b) Vazgeç</span><code>pop(c, false)</code> → onay = <b>false</b> → <b>'Vazgeçildi'</b>.</div>
+      <div class="sol frag"><span class="lbl">(c) Kutu dışı</span>Hiçbir pop'a değer verilmedi → onay = <b>null</b> (false değil!) → <code>null == true</code> yanlış → <b>'Vazgeçildi'</b>.</div>
+      <div class="warn small frag"><b>Bu yüzden</b> tür <code>bool?</code> ve denetim <code>== true</code>. Geri tuşu da null verir. notlar.dart: <code>if (!mounted || onay != true) return;</code></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · Soru 2 -->
+<section class="slide qs" id="f2q2" data-title="02 · S2 · İlerleme izi">
+  <div class="hd"><p class="eyebrow">02 · Soru 2 / 3 · İlerleme izi</p></div>
+  <p class="qtext"><code>_ilerleme</code> 0.0'dan başlıyor. “İlerlet” düğmesine <b>6 kez</b> basılıyor. Her basıştan sonra etiket ne gösterir?</p>
+  <div class="qgrid" style="grid-template-columns:1fr 1fr">
+    <div class="col">
+<pre class="code sm"><script type="text/x-dart">onPressed: () => setState(() =>
+    _ilerleme = _ilerleme >= 1.0 ? 0.0 : _ilerleme + 0.25), ⟪hl⟫
+// etiket:
+Text('%${(_ilerleme * 100).round()}')</script></pre>
+      <div class="sol frag"><span class="lbl">Sonuç</span><b>%25 · %50 · %75 · %100 · %0 · %25</b><br>%125 hiç olmaz: 1.0 ≥ 1.0 doğru olduğu için 5. basış sıfırlar. 0.25'in katları ikilide tam temsil edilir, kayan nokta sapması yok.</div>
+    </div>
+    <table class="t cmp">
+      <tr><th>Basış</th><th>Önce</th><th lang="en">≥ 1.0 ?</th><th>Sonra</th><th>Etiket</th></tr>
+      <tr class="frag"><td class="m">1</td><td class="m">0.0</td><td>hayır</td><td class="m">0.25</td><td class="res">%25</td></tr>
+      <tr class="frag"><td class="m">2</td><td class="m">0.25</td><td>hayır</td><td class="m">0.5</td><td class="res">%50</td></tr>
+      <tr class="frag"><td class="m">3</td><td class="m">0.5</td><td>hayır</td><td class="m">0.75</td><td class="res">%75</td></tr>
+      <tr class="frag"><td class="m">4</td><td class="m">0.75</td><td>hayır</td><td class="m">1.0</td><td class="res">%100</td></tr>
+      <tr class="frag hit"><td class="m">5</td><td class="m">1.0</td><td><b>evet</b></td><td class="m">0.0</td><td class="res">%0</td></tr>
+      <tr class="frag"><td class="m">6</td><td class="m">0.0</td><td>hayır</td><td class="m">0.25</td><td class="res">%25</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 02 · Soru 3 + D/Y -->
+<section class="slide" id="f2dy" data-title="02 · S3 ve Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">02 · Soru 3 / 3 · InkWell + Doğru / Yanlış</p>
+    <h2>Kendini dene: dalga, gecikme, null, belirsiz kip</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 1.15fr">
+    <div class="col">
+      <div class="mc" data-a="1"><p class="mcq"><b>S3</b>InkWell'e dokununca dalga görünmüyor; InkWell renkli bir Container'ın içinde. Çözüm?</p><div class="mco ls"><button>GestureDetector'a geç</button><button>Rengi Container'dan alıp Material(color:)'a ver</button><button>borderRadius ekle</button><button>onTap'i null yap</button></div><div class="mce">Dalga en yakın Material atanın yüzeyine çizilir; renkli Container onu örter. A: GestureDetector'ın hiç dalgası yok. C: borderRadius yalnız dalganın şeklini kırpar. D: onTap null → InkWell devre dışı.</div></div>
+      <div class="tip small"><span class="lbl">Hatırla</span>GestureDetector ≠ InkWell · onTap + onDoubleTap → tek dokunma gecikir · Sil=true, Vazgeç=false, dışarı/geri=null · önce pop, sonra işlem.</div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="dyr" data-a="Y"><p>GestureDetector dokunulduğunda dalga etkisi gösterir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Hiçbir görsel geri bildirim üretmez; dalga InkWell'in işidir.</div></div>
+      <div class="dyr" data-a="D"><p>onTap ile onDoubleTap birlikte verilirse tek dokunmanın tepkisi gecikir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Flutter ikinci dokunmayı bekler; çift dokunmada onTap hiç çalışmaz.</div></div>
+      <div class="dyr" data-a="Y"><p>Kutu dışına dokunularak kapatılan <code>showDialog&lt;bool&gt;</code> false döndürür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>null</b> döndürür (geri tuşu da). Bu yüzden <code>bool?</code> ve <code>onay == true</code>.</div></div>
+      <div class="dyr" data-a="D"><p>LinearProgressIndicator'a value verilmezse belirsiz kipte çalışır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">value (0.0–1.0) verilirse oran gösterir; verilmezse sürekli akan belirsiz çubuk.</div></div>
+      <div class="dyr" data-a="Y"><p>BottomSheet'te önce işlem yapılır, sonra Navigator.pop ile panel kapatılır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Önce <code>Navigator.pop(c)</code>, sonra işlem; yoksa sonuç görünmeden panel ekranda kalır.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- parça: 03-navigasyon.html -->
+<!-- F03 · YIĞIN -->
+<section class="slide" id="f3stk" data-sec="03 · Navigasyon" data-title="Sayfa yığını: son giren ilk çıkar">
+  <div class="hd"><p class="eyebrow">03 · Navigasyon <span class="src">Hafta 7</span></p>
+    <h2>Gezinme bir yığındır: ekranda her zaman en üstteki sayfa</h2></div>
+  <div class="g3">
+    <div class="pan f3col"><span class="lab">Başlangıç</span><div class="f3stk"><div class="f3pg top">Liste</div></div><span class="small">ekranda: Liste</span></div>
+    <div class="pan f3col frag"><span class="lab">push(Ayrıntı)</span><div class="f3stk"><div class="f3pg">Liste</div><div class="f3pg top">Ayrıntı</div></div><span class="small">ekranda: Ayrıntı · Liste yaşıyor, State'i korunur</span></div>
+    <div class="pan f3col frag"><span class="lab">pop()</span><div class="f3stk"><div class="f3pg top">Liste</div></div><span class="small">ekranda: Liste · aynı kaydırma konumu</span></div>
+  </div>
+  <div class="g3" style="margin-top:12px">
+    <div class="mq"><code>Neden yığın?</code><span class="tap">tıkla</span><div class="ans">Geri tuşu her zaman en üsttekini alır: son giren ilk çıkar. Geri davranışı bu modelden doğar.</div></div>
+    <div class="mq"><code>Alttakiler ne olur?</code><span class="tap">tıkla</span><div class="ans">Yok edilmez, yalnız görünmez olur; State'leri korunur. <code>pushReplacement</code>'ta önceki sayfa yığından çıkar.</div></div>
+    <div class="mq"><code>Bedeli?</code><span class="tap">tıkla</span><div class="ans">Bellek: yığın büyüdükçe bellekte duran sayfa artar. Geri dönülmeyecek geçişlerde yığın temizlenmeli.</div></div>
+  </div>
+  <div class="note small" style="margin-top:12px"><span class="lbl">Çıkmış 2022 D/Y</span>“Butona basıp başka sayfaya gidince state'ler korunur” → <b>Doğru</b> (push).</div>
+</section>
+
+<!-- F03 · PUSH / POP -->
+<section class="slide" id="f3psh" data-title="Navigator.push ve pop">
+  <div class="hd"><p class="eyebrow">03 · Navigasyon <span class="src">Hafta 7</span></p>
+    <h2>push sayfayı yığına koyar, pop çıkarır; builder bir işlevdir</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 470px;gap:28px">
+    <div class="col" style="gap:12px">
+<pre class="code sm"><script type="text/x-dart">Navigator.push(context,
+  MaterialPageRoute<void>(    // sayfa + geçiş ⟪hl⟫
+    builder: (context) => const AyrintiSayfasi(),
+  ));
+Navigator.pop(context);       // üsttekini çıkar ⟪hl⟫</script></pre>
+      <div class="warn small"><span class="pill w">Sürüme bağlı</span> <b>Hocanın ifadesi:</b> geçiş Android'de aşağıdan yukarı, iOS'ta sağdan sola kayar. Güncel Flutter'da Android varsayılanı farklı olabilir; sınavda hocanın ifadesi yazılır.</div>
+    </div>
+    <div class="col" style="gap:12px">
+      <div class="kv" style="font-size:15px"><code>MaterialPageRoute</code><b>sayfa + platform geçişi</b><code>builder</code><b>işlev: geçiş başlayınca kurulur</b><code>AppBar geri oku</code><b>alt sayfa varsa otomatik, pop çağırır</b><code>context</code><b>Navigator'ı ağaçta yukarı arar</b></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Navigator.of(context) zinciri: MaterialApp'in üstündeki context'ten Navigator bulunamaz.
+        <div class="row" style="margin-top:6px"><button class="btn ghost sm" data-goto="ctx">Vize: context zinciri →</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- F03 · KURUCU İLE VERİ -->
+<section class="slide" id="f3arg" data-title="Sayfaya veri göndermek: kurucu">
+  <div class="hd"><p class="eyebrow">03 · Navigasyon <span class="src">Hafta 7</span></p>
+    <h2>Veri, hedef sayfanın kurucusuyla gider ve derleme anında denetlenir</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 470px;gap:28px">
+    <div class="col" style="gap:12px">
+<pre class="code xs"><script type="text/x-dart">class AyrintiSayfasi extends StatelessWidget {
+  const AyrintiSayfasi({super.key, required this.gorev});
+  final Gorev gorev;
+}
+Navigator.push(context, MaterialPageRoute<void>(
+  builder: (_) => AyrintiSayfasi(gorev: secilen)));  // ⟪hl⟫</script></pre>
+      <div class="warn small"><b>const olamaz:</b> <code>const AyrintiSayfasi(gorev: secilen)</code> derlenmez; secilen derleme zamanı sabiti değil (final ≠ const).</div>
+      <div class="tip small"><span class="lbl">Kısa karşılaştırma</span>Kurucu parametresi derleme zamanında denetlenir; adlandırılmış rota argümanı denetlenmez.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="mq"><code>Tür güvenliği</code><span class="tap">tıkla</span><div class="ans">Yanlış türde ya da eksik <code>required</code> parametre derlemeyi durdurur; hata çalışma anına kalmaz.</div></div>
+      <div class="mq"><code>Nesne mi, id mi?</code><span class="tap">tıkla</span><div class="ans"><b>İyi pratik</b>, zorunlu değil: yalnız id göndermek veriyi güncel tutar; nesne sonra değişirse açılan sayfa eski kopyayı gösterebilir.</div></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Kurucu + required: vize sınıflar. <button class="btn ghost sm" data-goto="cls">Vize: sınıflar →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- F03 · SONUÇ GERİ ALMAK -->
+<section class="slide" id="f3res" data-title="Sonuç geri almak: await push<String>">
+  <div class="hd"><p class="eyebrow">03 · Navigasyon <span class="src">Hafta 7</span></p>
+    <h2>push bir Future döndürür: aç, bekle, sonucu uygula</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 440px;gap:28px">
+    <div class="col" style="gap:12px">
+<pre class="code xs"><script type="text/x-dart">final String? yeniBaslik = await Navigator.push<String>(
+  context, MaterialPageRoute<String>(
+    builder: (_) => DuzenleSayfasi(baslik: _baslik)));
+if (!mounted) return;            // await sonrası ⟪hl⟫
+if (yeniBaslik == null) return;  // vazgeçti ⟪hl⟫
+setState(() => _baslik = yeniBaslik);</script></pre>
+      <div class="tip small"><span class="lbl">Aç, bekle, sonucu uygula</span>Dialog'daki kalıpla aynı. Hedefte: <code>Navigator.pop(context, metin)</code>.</div>
+      <div class="warn small"><b>Hocanın ifadesi:</b> <code>push&lt;String&gt;</code> ile <code>MaterialPageRoute&lt;void&gt;</code> uyuşmazsa sonuç sessizce null gelir. <span class="pill i">Ek bilgi</span> Bu yazım güncel Dart'ta derleme hatası verebilir.</div>
+    </div>
+    <ol class="steps">
+      <li class="frag"><b>Kaydet 'Sunumu bitir':</b> pop(context, 'Sunumu bitir') → <code>yeniBaslik</code> = 'Sunumu bitir' → setState, <code>_baslik</code> güncellenir.</li>
+      <li class="frag"><b>Geri tuşu / AppBar oku:</b> pop değersiz çağrılır → <code>yeniBaslik</code> = <b>null</b> → return, <code>_baslik</code> değişmez.</li>
+      <li class="frag"><b>null ≠ '':</b> geri tuşu boş string değil null döndürür; bu yüzden tür <code>String?</code>.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- F03 · SORU 1 -->
+<section class="slide qs" id="f3q1" data-title="03 · S1 · Yığın izi">
+  <div class="hd"><p class="eyebrow">03 · Soru 1 / 3 · Yığın izi <span class="src">Hafta 7</span></p></div>
+  <p class="qtext">Yığın <code>[Liste]</code>. Sırayla: push(Ayrıntı) → Ayrıntı <code>await push&lt;String&gt;(Düzenle)</code> → Düzenle'de <code>pop(context, 'x')</code> → Ayrıntı'da <code>pop(context)</code>. Her adımda yığın ve ekrandaki sayfa? Ayrıntı'nın await'i ne alır?</p>
+  <div class="col">
+    <div class="sol frag"><span class="lbl">1 · push(Ayrıntı)</span><code>[L, A]</code>, ekranda <b>A</b>.</div>
+    <div class="sol frag"><span class="lbl">2 · push(Düzenle)</span><code>[L, A, D]</code>, ekranda <b>D</b>.</div>
+    <div class="sol frag"><span class="lbl">3 · pop(context, 'x')</span><code>[L, A]</code>, ekranda <b>A</b>; A'daki await <b>'x'</b> alır.</div>
+    <div class="sol frag"><span class="lbl">4 · pop(context)</span><code>[L]</code>, ekranda <b>Liste</b>.</div>
+  </div>
+</section>
+
+<!-- F03 · SORU 2 -->
+<section class="slide qs" id="f3q2" data-title="03 · S2 · Dönüş değeri ve kurucu">
+  <div class="hd"><p class="eyebrow">03 · Soru 2 / 3 · Dönüş değeri <span class="src">Hafta 7</span></p></div>
+  <p class="qtext"><code>_duzenle()</code> açıldı; kullanıcı (a) 'Sunumu bitir' yazıp Kaydet'e basar (b) AppBar geri okuna basar. <code>yeniBaslik</code> ve <code>_baslik</code> ne olur?</p>
+  <div class="col">
+    <div class="sol frag"><span class="lbl">(a) Kaydet</span><code>yeniBaslik</code> = 'Sunumu bitir' → <code>_baslik</code> güncellenir.</div>
+    <div class="sol frag"><span class="lbl">(b) Geri oku</span><code>yeniBaslik</code> = <b>null</b> → <code>return</code>, <code>_baslik</code> <b>değişmez</b>.</div>
+  </div>
+  <div class="mc" data-a="1"><p class="mcq"><b>3</b>Açılan sayfaya veri göndermenin en yalın ve derleme zamanında denetlenen yolu?</p><div class="mco"><button>Global değişken</button><button>Hedef sayfanın kurucu parametresi</button><button>Adlandırılmış rota argümanı</button><button>SnackBar</button></div><div class="mce">Kurucu parametresi derleme zamanında denetlenir; adlandırılmış rota argümanı denetlenmez.</div></div>
+</section>
+
+<!-- F03 · SORU 3 · D/Y -->
+<section class="slide qs" id="f3q3" data-title="03 · S3 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">03 · Soru 3 / 3 · Doğru / Yanlış <span class="src">Hafta 7</span></p><h2>Doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:8px">
+    <div class="dyr" data-a="Y"><p>Push edilen sayfanın altındaki sayfanın State'i yok edilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Korunur; alttakiler yalnız görünmez olur.</div></div>
+    <div class="dyr" data-a="D"><p>Yığında alt sayfa varsa AppBar geri okunu kendiliğinden ekler.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Ve basılınca pop çağırır.</div></div>
+    <div class="dyr" data-a="D"><p><code>Navigator.push</code> bir Future döndürür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Sonuç await ile alınır.</div></div>
+    <div class="dyr" data-a="Y"><p>Kullanıcı sistem geri tuşuyla çıkarsa <code>await push&lt;String&gt;</code> sonucu boş string olur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">null olur, boş string değil.</div></div>
+    <div class="dyr" data-a="D"><p>Kurucusuna değişken verilen sayfa <code>const</code> ile kurulamaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Değişken derleme zamanı sabiti değildir.</div></div>
+  </div>
+</section>
+
+<!-- parça: 04-yigin-yonetimi.html -->
+<!-- F04 · SAYFA YIĞINI TEZGÂHI -->
+<section class="slide" id="f4yig" data-sec="04 · Yığın yönetimi" data-title="Sayfa yığını tezgâhı">
+  <div class="hd"><p class="eyebrow">04 · Yığın yönetimi <span class="src">Hafta 7 · s.32</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Her geçiş push değil: yığını değiştir, temizle, köke dön</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 360px;gap:22px">
+    <div class="col" style="gap:10px">
+      <div class="pan" style="gap:8px">
+        <div class="row"><span class="lab">Hedef</span><span class="seg" id="f4yH"><button class="btn ghost sm" data-v="Giriş">Giriş</button><button class="btn ghost sm" data-v="Ana">Ana</button><button class="btn ghost sm sel-on" data-v="Ayar">Ayar</button><button class="btn ghost sm" data-v="Profil">Profil</button><button class="btn ghost sm" data-v="Düzenle">Düzenle</button></span>
+          <span class="lab" style="margin-left:8px">değer</span><input class="inp w3" id="f4yV" type="text" autocomplete="off" value="Sunumu bitir"></div>
+        <div class="f4ops" id="f4yOps">
+          <button class="btn ghost sm mono" data-op="push">push(Hedef)</button>
+          <button class="btn ghost sm mono" data-op="pop">pop()</button>
+          <button class="btn ghost sm mono" data-op="popv">pop('değer')</button>
+          <button class="btn ghost sm mono" data-op="rep">pushReplacement(Hedef)</button>
+          <button class="btn ghost sm mono" data-op="rmu">pushAndRemoveUntil(Hedef, (r) =&gt; false)</button>
+          <button class="btn ghost sm mono" data-op="until">popUntil((r) =&gt; r.isFirst)</button>
+          <button class="btn ghost sm mono" data-op="can">canPop()</button>
+          <button class="btn ghost sm mono" data-op="maybe">maybePop()</button>
+          <button class="btn sm" data-op="reset">Sıfırla</button>
+        </div>
+        <div class="row"><span class="lab">Senaryo</span><span class="seg" id="f4ySc"><button class="btn ghost sm" data-v="yanlis">Giriş→Ana (yanlış: push)</button><button class="btn ghost sm" data-v="dogru">Giriş→Ana (doğru: pushReplacement)</button><button class="btn ghost sm" data-v="sihir">Sihirbaz → başa dön</button><button class="btn ghost sm" data-v="cikis">Çıkış yap</button></span></div>
+        <div class="kv" style="grid-template-columns:auto auto auto auto auto 1fr"><code>canPop()</code><b id="f4yCp">false</b><code>await eden</code><b id="f4yWho">—</b><code>aldığı</code><b id="f4yGot">—</b></div>
+        <div class="msg sans" id="f4yMsg"></div>
+      </div>
+      <div class="kv" style="grid-template-columns:auto auto auto auto;justify-content:start;gap:5px 16px;white-space:nowrap"><code>pushReplacement</code><b style="font-size:15px">üsttekini değiştir</b><code>pushAndRemoveUntil</code><b style="font-size:15px">ekle + alttakileri sil</b><code>popUntil(isFirst)</code><b style="font-size:15px">köke dön</b><code>canPop · maybePop</code><b style="font-size:15px">kökte pop’u önle</b></div>
+    </div>
+    <div class="col" style="gap:12px">
+      <div class="row" style="flex-wrap:nowrap;gap:14px;align-items:flex-start">
+        <div class="f4st" id="f4yStk"></div>
+        <div class="ph sm"><div class="ab" id="f4yAb">Ana</div><div class="bd"><div class="ctr"><span class="ttl" id="f4yTtl">Ana</span><span class="sub" id="f4ySub"></span></div></div></div>
+      </div>
+      <div class="con" id="f4yCon"></div>
+    </div>
+  </div>
+</section>
+
+<!-- F04 · PopScope -->
+<section class="slide" id="f4pop" data-title="PopScope: geri tuşunu yakalamak">
+  <div class="hd"><p class="eyebrow">04 · Yığın yönetimi <span class="src">Hafta 7 · s.33 · notlar.dart</span></p>
+    <h2>PopScope: kaydedilmemiş değişiklik varsa geri tuşu önce sorar</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:22px">
+    <div class="col" style="gap:10px">
+<pre class="code xs"><script type="text/x-dart">PopScope(
+  canPop: !_degisiklikVar,              // false → geri engellenir ⟪hl⟫
+  onPopInvokedWithResult: (bool oldu, Object? sonuc) async {
+    if (oldu) return;                   // sayfa zaten kapandı ⟪hl⟫
+    final bool cik = await _cikisOnayi(); // return cik ?? false;
+    if (cik && context.mounted) Navigator.pop(context); }, child: Scaffold(…))</script></pre>
+<pre class="code xs"><script type="text/x-dart">onChanged: (String d) {
+  final bool yeni = d.trim() != widget.baslangic;
+  if (yeni != _degisiklikVar) setState(() => _degisiklikVar = yeni); }, ⟪hl⟫</script></pre>
+      <div class="warn small"><b>Kodda fark:</b> PDF’te <code>final bool? cik = await …; if (cik == true &amp;&amp; …)</code>. Dart dosyasında <code>Future&lt;bool&gt; _cikisOnayi()</code> → <code>return cik ?? false;</code> (kutu dışına dokunulursa <b>çıkma</b>).</div>
+      <div class="note small"><span class="lbl">Not</span><b>WillPopScope</b> kullanımdan kalktı; yeni projelerde <b>PopScope</b>. Yalnız gerçek veri kaybı riski varsa kullan: her sayfada engellemek kullanıcıyı yorar.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <span class="lab">Değişiklik yok</span>
+      <ol class="steps">
+        <li class="frag"><code>_degisiklikVar = false</code> → <code>canPop: true</code>. Geri tuşu → sayfa <b>doğrudan kapanır</b>; geri çağırma <code>oldu = true</code> ile çalışır, hemen <code>return</code>.</li>
+      </ol>
+      <span class="lab frag">Değişiklik var</span>
+      <ol class="steps">
+        <li class="frag with">Yazı değişti → <code>onChanged</code> → <code>setState</code> → <code>canPop: false</code> (yalnız değer değişince çizilir).</li>
+        <li class="frag">Geri tuşu / AppBar oku / kaydırma jesti → <b>engellenir</b>, <code>oldu = false</code> → kutu “Kaydedilmedi”.</li>
+        <li class="frag">“Düzenlemeye dön” → <code>false</code> → sayfada kalır. Kutu dışına dokunma → <code>null ?? false</code> → yine kalır.</li>
+        <li class="frag">“Çık” → <code>true</code> → <code>context.mounted</code> → <code>Navigator.pop(context)</code>: değişiklik atılır, sonuç <b>null</b>.</li>
+      </ol>
+      <div class="tip small frag"><span class="pill i">Ek bilgi</span> Kaydet’teki <code>Navigator.pop(context, metin)</code> PopScope’a takılmaz: canPop false olsa da sayfa kapanır (<code>oldu = true</code>). canPop yalnız geri tuşu/ok/jest yolunu keser. <code>onPopInvoked</code> adı da eskidi.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F04 · IndexedStack + NavigationBar -->
+<section class="slide" id="f4tab" data-title="Sekmeler: IndexedStack + NavigationBar">
+  <div class="hd"><p class="eyebrow">04 · Yığın yönetimi <span class="src">Hafta 7 · s.34</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>IndexedStack: bütün sekmeler ağaçta kalır, yazılan kaybolmaz</h2></div>
+  <div class="split" style="grid-template-columns:1fr 224px;gap:26px">
+    <div class="col" style="gap:10px">
+<pre class="code xs"><script type="text/x-dart">body: IndexedStack(index: _secili, children: const [AnaSekme(), AramaSekme(), ProfilSekme()]), ⟪hl⟫
+bottomNavigationBar: NavigationBar(
+  selectedIndex: _secili,
+  onDestinationSelected: (int i) => setState(() => _secili = i),
+  destinations: const [NavigationDestination(icon: Icon(Icons.home), label: 'Ana'), /* … */]),</script></pre>
+      <div class="pan" style="gap:8px">
+        <div class="row"><span class="lab">body</span><span class="seg" id="f4tMd"><button class="btn ghost tog sm mono sel-on" data-v="is">IndexedStack</button><button class="btn ghost tog sm mono" data-v="kg">[A(), B(), C()][_secili]</button></span>
+          <button class="btn ghost sm" id="f4tF">Ara’ya 'flut' yaz</button></div>
+        <div class="kv"><code>_secili</code><b id="f4tSel">1</b><code>ağaçtaki sekmeler</code><b id="f4tTr" style="font-size:15px"></b></div>
+        <div class="msg sans" id="f4tMsg"></div>
+      </div>
+      <div class="g2" style="gap:12px">
+        <div class="warn small"><b>Sekme ≠ push:</b> sekme değiştirmek yığına sayfa eklemez; geri tuşu sekmeler arasında dolaşmaz.</div>
+        <div class="tip small"><span class="lbl">Maliyet</span>Bütün sekmeler <b>bellekte</b> durur ve <b>ilk açılışta kurulur</b>; sekme azken sorun değil. <b>NavigationBar</b> M3 bileşeni (eskisi BottomNavigationBar).</div>
+      </div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Scaffold’un <code>bottomNavigationBar</code> yuvası vizede. <button class="btn ghost sm" data-goto="ctx">Vize: Scaffold yuvaları →</button> <button class="btn ghost sm" data-goto="stack">Vize: Stack →</button></div>
+    </div>
+    <div class="ph" id="f4tPh">
+      <div class="ab" id="f4tAb">Ara</div>
+      <div class="bd" id="f4tBd">
+        <div id="f4tA" hidden><div class="lt"><span class="av">S</span><span><b>Sunumu bitir</b><small>bugün</small></span></div><div class="lt"><span class="av">Ö</span><span><b>Ödevleri oku</b><small>yarın</small></span></div></div>
+        <div id="f4tR" class="col" style="gap:8px"><span class="sub">Arama</span><input class="inp" id="f4tIn" type="text" autocomplete="off" placeholder="ara…"><span class="sub">Bir şey yaz, sekme değiştir, geri dön.</span></div>
+        <div id="f4tP" class="ctr" hidden><span class="big" style="font-size:30px">MH</span><span class="ttl">Profil</span></div>
+      </div>
+      <div class="nb f4nb" id="f4tNb"><span data-i="0"><i class="ic" data-i="home"></i>Ana</span><span data-i="1" class="on"><i class="ic" data-i="search"></i>Ara</span><span data-i="2"><i class="ic" data-i="person"></i>Profil</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- F04 · BÜTÜNLEŞİK ÖRNEK: NOTLAR -->
+<section class="slide" id="f4not" data-title="Bütünleşik örnek: Notlar">
+  <div class="hd"><p class="eyebrow">04 · Bütünleşik örnek <span class="src">Hafta 7 · s.35–38 · notlar.dart</span></p>
+    <h2>Notlar: veri aşağı kurucuyla, sonuç yukarı pop ile</h2></div>
+  <div class="g2" style="grid-template-columns:510px 1fr;gap:22px">
+    <div class="col" style="gap:10px">
+      <div class="f4fl">
+        <div class="pan"><b>NotlarSayfasi</b><span class="cap">liste · FAB · çöp kutusu</span></div>
+        <div class="f4ar">push&lt;String&gt; →<br><b>baslangic</b> (kurucu)<br>← <b>pop(metin)</b><br>← pop() = null</div>
+        <div class="pan"><b>DuzenleSayfasi</b><span class="cap">TextField · Kaydet · PopScope</span></div>
+      </div>
+<pre class="code xs"><script type="text/x-dart">final String? sonuc = await Navigator.push<String>(
+    context, MaterialPageRoute<String>(
+        builder: (_) => DuzenleSayfasi(baslangic: …)));
+if (!mounted || sonuc == null) return;  // iki denetim ⟪hl⟫
+setState(() { if (indeks == null) _notlar.add(sonuc);
+              else _notlar[indeks] = sonuc; });</script></pre>
+      <div class="warn small"><b>Kodda fark:</b> PDF’teki tam kodda DuzenleSayfasi düz Scaffold; dart dosyasında <b>PopScope + _degisiklikVar + _cikisOnayi</b> ile sarılı. Bu slayt dart sürümünü izler.</div>
+      <div class="g2" style="gap:10px">
+        <div class="mq ok"><code>dispose()'ta _denetleyici.dispose()</code><span class="tap">tıkla: zorunlu mu?</span><div class="ans"><b>İyi pratik</b>, derleme koşulu değil: unutulursa uygulama çalışır ama kaynak sızar.</div></div>
+        <div class="mq wr"><code>"   " yazıp Kaydet</code><span class="tap">tıkla: ne olur?</span><div class="ans"><code>trim()</code> boş → <code>return</code>: pop yok, sayfa açık kalır.</div></div>
+      </div>
+    </div>
+    <div class="col" style="gap:8px">
+      <span class="lab">Uçtan uca iz · <span class="mono" style="font-weight:600">_notlar</span></span>
+      <ol class="steps" style="gap:7px">
+        <li>Başlangıç: <code>['Sunumu bitir']</code></li>
+        <li class="frag">FAB → <code>DuzenleSayfasi(baslangic: '')</code> → “Ödevleri oku” → Kaydet → <code>pop('Ödevleri oku')</code> (PopScope engellemez) → <code>indeks == null</code> → add → <code>['Sunumu bitir', 'Ödevleri oku']</code></li>
+        <li class="frag">0. satıra dokun → “Sunumu bitir!” yap → geri → canPop false → “Kaydedilmedi” → <b>Düzenlemeye dön</b> → sayfada kalır</li>
+        <li class="frag">Geri → <b>Çık</b> → <code>Navigator.pop(context)</code> → sonuç <b>null</b> → liste <b>değişmez</b></li>
+        <li class="frag">0. satır, hiçbir şey değiştirme → geri → canPop <b>true</b> → doğrudan kapanır, sonuç null</li>
+        <li class="frag">İndeks 1’in çöp kutusu → <b>Sil</b> → <code>true</code> → <code>removeAt(1)</code> → <code>['Sunumu bitir']</code> + SnackBar <b>'Ödevleri oku silindi'</b></li>
+        <li class="frag">Çöp kutusu → kutu dışına dokun → <code>null</code> → <code>onay != true</code> → silinmez</li>
+      </ol>
+      <div class="tip small frag"><span class="lbl">Daha da kısası</span>FAB/satır → push&lt;String&gt; → Kaydet: pop(metin) → ekle/güncelle · çöp → showDialog&lt;bool&gt; → true → removeAt + SnackBar · her await sonrası mounted.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F04 · ALTI YAYGIN HATA -->
+<section class="slide" id="f4hat" data-title="Altı yaygın hata">
+  <div class="hd"><p class="eyebrow">04 · Hata ayıklama <span class="src">Hafta 7 · s.39</span> <span class="pill i">Tıkla</span></p>
+    <h2>Belirtiden hataya: etkileşim ve navigasyonda altı klasik</h2></div>
+  <div class="g3" style="gap:12px">
+    <div class="mq wr"><code>1 · İki düğme de aynı derecede “bağırıyor”</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>Yanlış düğme türü:</b> iki birincil (FilledButton) yan yana. → Tek Filled; diğeri Outlined/Text.</div></div>
+    <div class="mq wr"><code>2 · Dokununca dalga görünmüyor</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>InkWell renkli Container içinde:</b> renk dalgayı örter. → Rengi <code>Material(color: …)</code>’e ver.</div></div>
+    <div class="mq wr"><code>3 · Simge sık sık ıskalanıyor</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>Küçük dokunma hedefi:</b> simge doğrudan GestureDetector ile sarılı, 48 px’ten küçük. → IconButton / en az 48×48.</div></div>
+    <div class="mq wr"><code>4 · Kutu/sayfa dönüşünde context hatası</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>await sonrası mounted denetimi yok:</b> sayfa kapanmış olabilir. → <code>if (!mounted) return;</code> (geri çağırmada <code>context.mounted</code>).</div></div>
+    <div class="mq wr"><code>5 · Geri tuşu girişe döndürüyor</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>Yığının büyümesi:</b> girişten ana ekrana push. → <code>pushReplacement</code>.</div></div>
+    <div class="mq wr"><code>6 · Sayfa metin döndürüyor, sonuç hep null</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>Tür uyumsuzluğu:</b> hoca: “push&lt;String&gt; + MaterialPageRoute&lt;void&gt; → sonuç sessizce null”. → <code>MaterialPageRoute&lt;String&gt;</code>. <span class="pill i">Ek bilgi: güncel Dart’ta derleme hatası verebilir</span></div></div>
+  </div>
+  <span class="lab" style="margin-top:14px">Teşhis sırası</span>
+  <ol class="steps f4h4" style="margin-top:8px">
+    <li class="frag">Olay işleve ulaştı mı?</li>
+    <li class="frag">İşlev doğru context ile çağrıldı mı?</li>
+    <li class="frag">Sayfa hâlâ ağaçta mı (mounted)?</li>
+    <li class="frag">Dönen değerin türü doğru mu?</li>
+  </ol>
+</section>
+
+<!-- F04 · SORU 1 -->
+<section class="slide qs" id="f4q1" data-title="04 · S1 · Yığın izi">
+  <div class="hd"><p class="eyebrow">04 · Soru 1 / 3 · Yığın izi</p></div>
+  <p class="qtext">Yığın <code>[Giriş]</code> iken sırayla çalışıyor. Her satırdan sonra yığın ne olur? Sondaki <code>canPop</code> ne yazdırır?</p>
+  <div class="qgrid" style="grid-template-columns:600px 1fr">
+    <div class="col" style="gap:8px">
+<pre class="code sm"><script type="text/x-dart">// başlangıç: [Giriş]
+Navigator.pushReplacement(context, rota(Ana()));
+Navigator.push(context, rota(Ayar()));
+Navigator.push(context, rota(Profil()));
+Navigator.popUntil(context, (Route r) => r.isFirst);
+print(Navigator.canPop(context));</script></pre>
+      <p class="cap"><code>rota(x)</code> = <code>MaterialPageRoute(builder: (_) =&gt; x)</code> kısaltması.</p>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="sol frag small"><span class="lbl">pushReplacement · [Ana]</span>Giriş’in yerine Ana geçti; Giriş artık yığında yok.</div>
+      <div class="sol frag small"><span class="lbl">push · [Ana, Ayar]</span>Ayar üste eklendi.</div>
+      <div class="sol frag small"><span class="lbl">push · [Ana, Ayar, Profil]</span>Profil üste eklendi.</div>
+      <div class="sol frag small"><span class="lbl">popUntil(isFirst) · [Ana]</span>Profil ve Ayar kapandı; ilk rota Ana’da durdu.</div>
+      <div class="sol frag small"><span class="lbl">canPop · false</span>Ana kök: altında sayfa yok. Giriş’e dönülemez, çünkü pushReplacement onu çıkardı.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F04 · SORU 2 -->
+<section class="slide qs" id="f4q2" data-title="04 · S2 · Notlar izi">
+  <div class="hd"><p class="eyebrow">04 · Soru 2 / 3 · Notlar uygulaması izi</p></div>
+  <p class="qtext">notlar.dart (PopScope’lu sürüm), liste <code>['Sunumu bitir']</code>. Sırayla şunlar yapılıyor. Son liste ve gösterilen SnackBar nedir?</p>
+  <div class="qgrid" style="grid-template-columns:520px 1fr">
+    <ol class="steps">
+      <li>FAB → “Ödevleri oku” yaz → Kaydet</li>
+      <li>0. satıra dokun → metni değiştir → geri tuşu → kutuda “Çık”</li>
+      <li>İndeks 1’deki satırın çöp kutusu → kutuda “Sil”</li>
+    </ol>
+    <div class="col" style="gap:8px">
+      <div class="sol frag small"><span class="lbl">1 · ['Sunumu bitir', 'Ödevleri oku']</span><code>pop('Ödevleri oku')</code> → sonuç null değil, <code>indeks == null</code> → <code>add</code>.</div>
+      <div class="sol frag small"><span class="lbl">2 · değişmez</span>Değişiklik var → canPop false → kutu. “Çık” → <code>Navigator.pop(context)</code> değersiz → sonuç <b>null</b> → <code>return</code>. Değiştirilen metin <b>kaydedilmez</b>.</div>
+      <div class="sol frag small"><span class="lbl">3 · ['Sunumu bitir']</span>İndeks 1 = 'Ödevleri oku'. <code>onay = true</code> → <code>silinen = _notlar[1]</code> → <code>removeAt(1)</code>.</div>
+      <div class="sol frag"><span class="lbl">Sonuç</span>Liste <code>['Sunumu bitir']</code> · SnackBar <b>'Ödevleri oku silindi'</b> (<code>'$silinen silindi'</code>).</div>
+    </div>
+  </div>
+</section>
+
+<!-- F04 · SORU 3 -->
+<section class="slide qs" id="f4q3" data-title="04 · S3 · Sekme durumu">
+  <div class="hd"><p class="eyebrow">04 · Soru 3 / 3 · Sekmeler arasında durum</p></div>
+  <div class="qgrid" style="grid-template-columns:600px 1fr;margin-top:6px">
+    <div class="mc" data-a="1"><p class="mcq"><b>3</b>Alt gezinmeli bir uygulamada sekme değişince Ara sekmesindeki yazının kaybolmaması için ne kullanılır?</p><div class="mco ls"><button>Her sekmeyi Navigator.push ile aç</button><button>IndexedStack(index: _secili, children: …)</button><button>Koşullu gösterim: [A(), B(), C()][_secili]</button><button>PopScope(canPop: false)</button></div><div class="mce">IndexedStack hepsini ağaçta tutar, yalnız birini gösterir → State korunur.</div></div>
+    <div class="col" style="gap:8px">
+      <div class="sol frag small"><span class="lbl">A · yanlış</span>Sekme ≠ push: yığın büyür, geri tuşu sekmelerde dolaşır.</div>
+      <div class="sol frag small"><span class="lbl">C · yanlış</span>Seçili olmayan sekme ağaçtan çıkar → State’i, yazı ve kaydırma konumu silinir.</div>
+      <div class="sol frag small"><span class="lbl">D · yanlış</span>PopScope geri tuşunu yakalar; sekme durumuyla ilgisi yok.</div>
+      <div class="sol frag small"><span class="lbl">B · doğru</span>Bedeli: bütün sekmeler bellekte durur ve ilk açılışta kurulur.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F04 · DOĞRU / YANLIŞ -->
+<section class="slide" id="f4dy" data-title="04 · Doğru / yanlış">
+  <div class="hd"><p class="eyebrow">04 · Yığın yönetimi · Doğru / Yanlış</p><h2>Doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:9px">
+    <div class="dyr" data-a="D"><p><code>canPop: false</code> iken geri hareketi engellenir ve <code>onPopInvokedWithResult</code> çalışır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Geri çağırma <code>oldu = false</code> ile çalışır; onay kutusu burada açılır.</div></div>
+    <div class="dyr" data-a="Y"><p>Alt gezinmede sekme değiştirmek yığına yeni sayfa ekler.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Sekme değiştirmek push değildir; yalnız <code>_secili</code> değişir, geri tuşu sekmelerde dolaşmaz.</div></div>
+    <div class="dyr" data-a="Y"><p>IndexedStack yalnız seçili sekmeyi kurar, diğerlerini sonra kurar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Hepsini ilk açılışta kurar ve bellekte tutar; bedeli budur.</div></div>
+    <div class="dyr" data-a="Y"><p>Giriş ekranından ana ekrana <code>push</code> ile geçmek doğru kalıptır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Geri tuşu girişe döndürür. Doğrusu <code>pushReplacement</code>.</div></div>
+    <div class="dyr" data-a="D"><p>WillPopScope kullanımdan kaldırılmıştır; yeni projelerde PopScope kullanılır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Hocanın notu; yeni geri çağırma adı da <code>onPopInvokedWithResult</code>.</div></div>
+  </div>
+</section>
+
+<!-- parça: 90-dikkat.html -->
+<!-- FİNAL · GENEL TEKRAR (1/2) -->
+<section class="slide" id="fdik" data-sec="Final · Tekrar" data-title="Final dikkat: en sık hatalar (1/2)">
+  <div class="hd"><p class="eyebrow">Final · Tekrar (1/2) <span class="src">Hafta 7</span></p><h2>Düğme, jest ve geri bildirim tuzakları</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>onPressed null = devre dışı</b><code>() {}</code> düğmeyi etkin bırakır. Parametre <code>VoidCallback</code> ise null verilemez → <code>VoidCallback?</code>.</div>
+    <div class="warn"><b>Tek birincil</b>Ekranda bir FilledButton, bir FAB; vazgeç Text/Outlined, satır silme IconButton + tooltip.</div>
+    <div class="warn"><b>GestureDetector ≠ InkWell</b>Biri görsel tepki vermez; InkWell renkli Container içinde dalgasız → rengi Material'e ver.</div>
+    <div class="warn"><b>onTap + onDoubleTap</b>Tek dokunma gecikir; çift dokunmada onTap hiç çalışmaz.</div>
+    <div class="warn"><b>showDialog&lt;bool&gt; üç değer</b>Sil=true, Vazgeç=false, dışarı/geri=null → <code>onay == true</code>; <code>if (onay)</code> derlenmez.</div>
+    <div class="warn"><b>Her await sonrası mounted</b>showDialog, push, Future.delayed sonrası <code>if (!mounted) return;</code></div>
+    <div class="warn"><b>SnackBar = ScaffoldMessenger</b>Kaçırılabilir; karar gerekiyorsa kutu. Üst üste binmesin: <code>..hideCurrentSnackBar()</code>.</div>
+    <div class="warn"><b>BottomSheet / dialog</b>builder'ın <code>c</code>'siyle <code>Navigator.pop(c, …)</code>; önce kapat, sonra işlem.</div>
+  </div>
+</section>
+
+<!-- FİNAL · GENEL TEKRAR (2/2) -->
+<section class="slide" id="fdik2" data-title="Final dikkat: en sık hatalar (2/2)">
+  <div class="hd"><p class="eyebrow">Final · Tekrar (2/2) <span class="src">Hafta 7</span></p><h2>Navigasyon ve yığın tuzakları</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>Geri tuşu → null, boş string değil</b><code>final String? s = await push&lt;String&gt;(…)</code>; <code>push&lt;String&gt;</code> ile <code>MaterialPageRoute&lt;String&gt;</code> eş yazılır.</div>
+    <div class="warn"><b>push ≠ pushReplacement</b>Girişten ana ekrana pushReplacement; köke dönmek <code>popUntil((r) =&gt; r.isFirst)</code>; kökte pop'tan önce canPop.</div>
+    <div class="warn"><b>Sekme ≠ push</b>IndexedStack State'i korur (hepsi bellekte), koşullu gösterim siler; geri tuşu sekmelerde dolaşmaz.</div>
+    <div class="warn"><b>PopScope canPop: false</b>Geri engellenir, <code>onPopInvokedWithResult(oldu=false)</code> çalışır; oldu true ise hemen dön. WillPopScope eski.</div>
+  </div>
+</section>
+
 <!-- SON -->
 <section class="slide cover" data-title="Son">
   <div class="cover-text">
     <p class="eyebrow">Son</p>
-    <h1>Bitti. Hafta 6’da: durum ve etkileşim.</h1>
-    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd>. Etkileşimli slaytlar: yaklaşım yolları, katmanlar, hot reload, pubspec kuralları, main.dart, derlenir mi kartları, operatörler, kapsam, null safety, koleksiyonlar, sınıflar, switch, döngü tezgâhı, sayı tahmin oyunu, bloklama, olay döngüsü, await ve Future.wait zaman çizelgeleri, Stream, bildirimsel arayüz, üç ağaç, context, Container, tema, kısıtlar, Row / Column, Expanded, taşma, Stack, duyarlı tasarım.</p>
-    <p class="soft">Sıradaki konu (6. hafta): StatefulWidget, setState, yaşam döngüsü (initState, dispose), TextField ve Form. Hazırlık: liste satırını sepete ekleme sayacı tutan bir StatefulWidget’a çevirmeyi dene.</p>
+    <h1>Bitti. Vize (Hafta 1–5) ve final (Hafta 7) konuları burada.</h1>
+    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd>. Etkileşimli slaytlar: yaklaşım yolları, katmanlar, hot reload, pubspec kuralları, main.dart, derlenir mi kartları, operatörler, kapsam, null safety, koleksiyonlar, sınıflar, switch, döngü tezgâhı, sayı tahmin oyunu, bloklama, olay döngüsü, await ve Future.wait zaman çizelgeleri, Stream, bildirimsel arayüz, üç ağaç, context, Container, tema, kısıtlar, Row / Column, Expanded, taşma, Stack, duyarlı tasarım. Final: düğme türleri, jestler ve geri bildirim, Navigator yığını, veri taşıma, yığın yönetimi.</p>
   </div>
 </section>
 
@@ -3759,13 +4707,391 @@ String enKisaKelime2(List<String> k) =>
   each('#ekPre button', function(b){ b.addEventListener('click', function(){ $('ekIn').value = b.dataset.v != null ? b.dataset.v : b.textContent; ekRun(); }); });
   ekRun();
 
-  /* ---------- gezinme ---------- */
+  
+/* ================= final tezgâhları ================= */
+/* ===== F01 · düğme türü seçici ===== */
+(function(){
+  if (!$('f1bSc')) return;
+  var TY = {filled: 'FilledButton', tonal: 'FilledButton.tonal', elev: 'ElevatedButton', out: 'OutlinedButton', text: 'TextButton', icon: 'IconButton', fab: 'FloatingActionButton'};
+  var NO = {
+    filled: 'FilledButton birincildir ve ekranda tek olur; burada gereğinden fazla vurgu.',
+    tonal: 'tonal, birincille birlikte gösterilen ikinci önemli eylem içindir.',
+    elev: 'ElevatedButton’ın gölgesi kayan içerik üstünde ayrışmak içindir.',
+    out: 'OutlinedButton ikincil eylemdir (İptal, Geri).',
+    text: 'TextButton en düşük vurgudur (bağlantı, kutu eylemi, kapat).',
+    icon: 'IconButton yalnız simgedir: araç çubuğu ve liste satırı için.',
+    fab: 'FAB ekranın tek ana yaratma eylemidir; sayfada bir tane olur.'
+  };
+  var FORM = '<span class="sub">Ad</span><div class="f1fl">Ali Yılmaz</div><span class="sub">E-posta</span><div class="f1fl">ali@ornek.com</div>';
+  var ROW = function(t, s, b){ return '<div class="lt"><span class="av">' + t[0] + '</span><span><b>' + t + '</b><small>' + s + '</small></span><span class="tr">' + b + '</span></div>'; };
+  var SC = {
+    gonder: {ab: 'Kayıt formu', ok: ['filled'], lab: 'Gönder', why: 'Formun ana eylemi birincildir: FilledButton, ekranda tek.',
+      html: function(B){ return FORM + '<div class="row" style="justify-content:flex-end;margin-top:6px">' + B + '</div>'; }},
+    vazgec: {ab: 'Kayıt formu', ok: ['text', 'out'], lab: 'Vazgeç', why: 'Birincille yarışmamalı: TextButton ya da OutlinedButton.',
+      html: function(B){ return FORM + '<div class="row" style="justify-content:flex-end;gap:6px;margin-top:6px">' + B + '<button class="fbtn">Gönder</button></div>'; }},
+    sil: {ab: 'Notlar', ok: ['icon'], lab: 'Sil', why: 'Satırı kalabalıklaştırmaz: IconButton; ne yaptığını tooltip söyler.',
+      html: function(B){ return '<div style="height:14px"></div>' + ROW('Alışveriş', 'süt, ekmek', B) + ROW('Ödev', 'cuma teslim', B) + ROW('Spor', '18.00', B); }},
+    yarat: {ab: 'Notlar', ok: ['fab'], lab: 'Yeni not', why: 'Ana yaratma eylemi: FloatingActionButton; sayfada tek, kaydırmadan bağımsız durur.',
+      html: function(B){ return ROW('Alışveriş', 'süt, ekmek', '›') + ROW('Ödev', 'cuma teslim', '›') + '<div class="row" style="justify-content:center;margin-top:8px">' + B + '</div>'; }},
+    kutu: {ab: 'Notlar', ok: ['text'], lab: 'Vazgeç', why: 'İletişim kutusu eylemleri TextButton; yıkıcı olan (Sil) Filled ya da kırmızıyla ayrışır.',
+      html: function(B){ return '<div class="pan" style="margin-top:60px;padding:12px;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,.25)"><b style="font-size:14px">Not silinsin mi?</b><span class="sub">Bu işlem geri alınamaz.</span><div class="row" style="justify-content:flex-end;gap:6px">' + B + '<button class="fbtn" style="background:#b3261e">Sil</button></div></div>'; }},
+    kayan: {ab: 'Haberler', ok: ['elev'], lab: 'Daha fazla', why: 'Kaydırılan içerik üstünde gölgesi onu arka plandan ayırır: ElevatedButton.',
+      html: function(B){ return ROW('Ekonomi', 'piyasalar açıldı', '') + ROW('Spor', 'derbi sonucu', '') + ROW('Hava', 'yağmur bekleniyor', '') + ROW('Kültür', 'yeni sergi', '') + '<div style="position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center">' + B + '</div>'; }}
+  };
+  var st = {sc: 'gonder', ty: null};
+  function btn(ty, lab){
+    switch (ty){
+      case 'filled': return '<button class="fbtn">' + lab + '</button>';
+      case 'tonal': return '<button class="fbtn f1ton">' + lab + '</button>';
+      case 'elev': return '<button class="tbtn f1elv">' + lab + '</button>';
+      case 'out': return '<button class="obtn">' + lab + '</button>';
+      case 'text': return '<button class="tbtn">' + lab + '</button>';
+      case 'icon': return '<span class="f1ib"><button class="tbtn f1ic">✕</button><span class="f1tt">' + lab + '</span></span>';
+      case 'fab': return '';
+      default: return '<span class="sub">?</span>';
+    }
+  }
+  function draw(){
+    var s = SC[st.sc], B = btn(st.ty, s.lab);
+    $('f1bAb').textContent = s.ab;
+    var h = s.html(B);
+    if (st.ty === 'fab') h += '<div class="fab">' + ic('add') + '</div>';
+    $('f1bBd').innerHTML = h;
+    var m = $('f1bMsg');
+    if (!st.ty) setMsg(m, 'inf', '“' + s.lab + '” düğmesi için bir tür seç: kullanıcı ekrana ilk baktığında hangi eylemi yapması gerektiğini anlamalı.');
+    else if (s.ok.indexOf(st.ty) >= 0) setMsg(m, 'ok', '<b>Doğru: ' + TY[st.ty] + '.</b> ' + s.why);
+    else setMsg(m, 'err', '<b>Uygun değil.</b> ' + NO[st.ty] + ' Beklenen: <b>' + s.ok.map(function(k){ return TY[k]; }).join(' ya da ') + '</b>. ' + s.why);
+  }
+  seg('f1bSc', function(v){ st.sc = v; st.ty = null; each('#f1bTy button', function(b){ b.classList.remove('sel-on'); }); draw(); });
+  seg('f1bTy', function(v){ st.ty = v; draw(); });
+  draw();
+})();
+
+/* ===== F01 · onPressed null tezgâhı ===== */
+(function(){
+  if (!$('f1aIn')) return;
+  var mode = 'kosul', inp = $('f1aIn'), bt = $('f1aBt');
+  function gec(){ return inp.value.trim().length > 0; }
+  function res(){ return mode === 'kosul' ? (gec() ? '_kaydet' : 'null') : (mode === 'bos' ? '() {}' : '_kaydet'); }
+  function draw(){
+    var g = gec(), r = res();
+    $('f1aAd').textContent = "'" + inp.value.replace(/ /g, '␣') + "'";
+    $('f1aG').textContent = g; $('f1aG').className = g ? 'ok' : 'er';
+    $('f1aR').textContent = r; $('f1aR').className = r === 'null' ? 'nl' : '';
+    bt.classList.toggle('off', r === 'null');
+    $('f1aHelp').style.visibility = (r === 'null') ? 'visible' : 'hidden';
+    var m = $('f1aMsg');
+    if (r === 'null') setMsg(m, 'inf', 'onPressed = null → düğme soluk, yerinde duruyor; dokunmaya tepki vermez. Nedenini kırmızı yardım metni söylüyor.');
+    else if (mode === 'bos') setMsg(m, 'wr', 'onPressed = () {} → düğme <b>etkin</b> görünür. Bas: dalga çıkar, hiçbir şey olmaz.');
+    else if (mode === 'kaydet' && !g) setMsg(m, 'wr', 'Koşulsuz _kaydet: ad boşken de düğme etkin. Bas ve ne kaydedildiğine bak.');
+    else setMsg(m, 'ok', 'gecerli = true → onPressed = _kaydet, düğme etkin.');
+  }
+  bt.addEventListener('click', function(){
+    var r = res(), m = $('f1aMsg');
+    if (r === 'null') setMsg(m, 'inf', 'Dokunma yok sayıldı: dalga yok, işlev çağrılmadı.');
+    else if (r === '() {}') setMsg(m, 'wr', 'Dalga çıktı ama boş işlev çalıştı: <b>null ≠ () {}</b>.');
+    else {
+      $('f1aSon').textContent = "'" + inp.value.replace(/ /g, '␣') + "'"; flash($('f1aSon'));
+      if (gec()) setMsg(m, 'ok', '_kaydet çalıştı: ad kaydedildi.');
+      else setMsg(m, 'err', 'Boş ad kaydedildi! Koşul (gecerli ? … : null) bu yüzden gerekli.');
+    }
+  });
+  inp.addEventListener('input', draw);
+  each('#f1aPre button', function(b){ b.addEventListener('click', function(){ inp.value = b.dataset.p; draw(); }); });
+  seg('f1aMd', function(v){ mode = v; draw(); });
+  draw();
+})();
+/* ===== F02 · jestler ve geri bildirim ===== */
+(function(){
+  if (!$('f2gd')) return;
+  function now(){ return Math.round(performance.now()); }
+  function stopTouch(el){ ['touchstart', 'touchend'].forEach(function(t){ el.addEventListener(t, function(e){ e.stopPropagation(); }, {passive: true}); }); }
+
+  /* --- f2gd · jest alanı --- */
+  var box = $('f2gdBox'), con = $('f2gdCon'), dbl = $('f2gdDbl'), msg = $('f2gdMsg'), st = $('f2gdSt');
+  var LONG = 500, DT = 300, p = null, pend = null, lp = null;
+  var IDLE = 'tıkla · çift tıkla · basılı tut · sürükle';
+  function log(cb, val, note){ conAdd(con, '<span class="y">' + cb + '</span> → ' + val + (note ? ' <span class="m">· ' + note + '</span>' : ''), '', 5); }
+  function flush(){ if (pend) { clearTimeout(pend); pend = null; log('onTap', "'Tek dokunma'", 'bekleyen ilk dokunma'); } }
+  function gdMsgIdle(){ setMsg(msg, 'inf', dbl.checked ? 'onDoubleTap <b>tanımlı</b>: tek tıklamada onTap ~300 ms bekletilir.' : 'onDoubleTap <b>yok</b>: onTap parmak kalkınca hemen çalışır.'); }
+  box.addEventListener('pointerdown', function(e){
+    if (e.button > 0) return;
+    try { box.setPointerCapture(e.pointerId); } catch (x) {}
+    p = {x: e.clientX, t: now(), drag: false, long: false};
+    box.classList.add('dn'); st.textContent = 'basılı…';
+    lp = setTimeout(function(){
+      if (!p) return; p.long = true; flush();
+      log('onLongPress', "'Uzun basma'", '≥ 500 ms basılı'); st.textContent = 'onLongPress çalıştı';
+      setMsg(msg, 'ok', '500 ms doldu: <b>onLongPress</b> parmak kalkmadan çalıştı; onTap çalışmaz.');
+    }, LONG);
+  });
+  box.addEventListener('pointermove', function(e){
+    if (!p || p.long || p.drag) return;
+    if (Math.abs(e.clientX - p.x) > 14) { p.drag = true; clearTimeout(lp); st.textContent = 'sürükleniyor…'; }
+  });
+  box.addEventListener('pointerup', function(e){
+    clearTimeout(lp); box.classList.remove('dn');
+    var s = p; p = null; if (!s) return;
+    if (s.long) { st.textContent = IDLE; return; }
+    if (s.drag) {
+      flush();
+      var r = box.getBoundingClientRect(), sc = (r.width / box.offsetWidth) || 1;
+      var v = Math.round((e.clientX - s.x) / sc / Math.max(1, now() - s.t) * 1000);
+      log('onHorizontalDragEnd', 'primaryVelocity = ' + v, v < 0 ? '&lt; 0 → sola' : '&gt; 0 → sağa');
+      setMsg(msg, 'ok', 'Yatay sürükleme kazandı: işaret yönü verir (' + (v < 0 ? 'negatif = <b>sola</b>' : 'pozitif = <b>sağa</b>') + ').');
+      st.textContent = IDLE; return;
+    }
+    if (!dbl.checked) { log('onTap', "'Tek dokunma'", 'hemen, 0 ms bekleme'); gdMsgIdle(); st.textContent = IDLE; return; }
+    if (pend) {
+      clearTimeout(pend); pend = null;
+      log('onDoubleTap', "'Çift dokunma'", 'onTap hiç çalışmadı');
+      setMsg(msg, 'ok', 'İkinci dokunma 300 ms içinde geldi → yalnız <b>onDoubleTap</b>; iki kez onTap <b>değil</b>.');
+      st.textContent = IDLE; return;
+    }
+    var t0 = now(); st.textContent = 'onTap bekletiliyor… ikinci dokunma?';
+    setMsg(msg, 'wr', 'Parmak kalktı ama onTap <b>bekletiliyor</b>: Flutter ikinci dokunmayı bekliyor…');
+    pend = setTimeout(function(){
+      pend = null; log('onTap', "'Tek dokunma'", (now() - t0) + ' ms gecikmeyle');
+      setMsg(msg, 'inf', 'İkinci dokunma gelmedi → onTap <b>' + (now() - t0) + ' ms</b> geç çalıştı. Anahtarı kapatıp farkı dene.');
+      st.textContent = IDLE;
+    }, DT);
+  });
+  box.addEventListener('pointercancel', function(){ clearTimeout(lp); p = null; box.classList.remove('dn'); st.textContent = IDLE; });
+  stopTouch(box);
+  dbl.addEventListener('change', function(){
+    flush();
+    each('.ln', function(l, k){ l.classList.toggle('dim', k === 2 && !dbl.checked); l.classList.toggle('hl', k === 2 && dbl.checked); }, $('f2gdCode'));
+    gdMsgIdle();
+  });
+  $('f2gdClr').onclick = function(){ conClear(con); gdMsgIdle(); };
+  gdMsgIdle();
+  LEAVE.f2gd = function(){ clearTimeout(lp); if (pend) { clearTimeout(pend); pend = null; } p = null; box.classList.remove('dn'); st.textContent = IDLE; };
+
+  /* --- f2ink · üç kutu --- */
+  var iwN = [0, 0, 0], iwCap = ['dalga yok, tepki yok', 'dalga Material yüzeyinde görünür', 'dalga çizilir ama renkli Container örter'];
+  each('.f2iw', function(el){
+    var k = +el.dataset.k;
+    el.addEventListener('click', function(e){
+      iwN[k]++; $('f2iwC' + k).innerHTML = '_bildir × ' + iwN[k] + ' · ' + iwCap[k]; flash($('f2iwC' + k));
+      if (el.dataset.r == null) return;
+      var r = el.getBoundingClientRect(), sc = (r.width / el.offsetWidth) || 1, s = document.createElement('span');
+      s.className = 'rip'; s.style.left = ((e.clientX - r.left) / sc) + 'px'; s.style.top = ((e.clientY - r.top) / sc) + 'px';
+      el.appendChild(s); setTimeout(function(){ s.remove(); }, 650);
+    });
+  });
+  $('f2iwSh').addEventListener('change', function(){ $('f2iwB2').classList.toggle('sh', this.checked); });
+
+  /* --- f2a11y · simgeler --- */
+  each('#f2a11y .f2ico', function(s){ s.innerHTML = svg('favorite'); });
+
+  /* --- f2snk · SnackBar --- */
+  var SN0 = ['Rapor yaz', 'Market alışverişi', 'Spor salonu', 'Kitap oku'];
+  var sn = {list: SN0.slice(), cur: null, q: [], t: null};
+  function snDraw(){
+    var bd = $('f2snList');
+    bd.innerHTML = sn.list.map(function(x, i){ return '<div class="lt"><div class="av">' + (i + 1) + '</div><div><b>' + esc(x) + '</b><small>bugün</small></div><button class="tbtn tr" data-i="' + i + '">Sil</button></div>'; }).join('') || '<div class="ctr"><span class="sub">Liste boş</span></div>';
+    var old = $('f2snPh').querySelector('.f2snk'); if (old) old.remove();
+    if (sn.cur) {
+      var d = document.createElement('div'); d.className = 'f2snk';
+      d.innerHTML = '<span>' + esc(sn.cur.ad) + ' silindi</span><button>Geri al</button>';
+      d.querySelector('button').onclick = function(){ var c = sn.cur; sn.list.splice(Math.min(c.i, sn.list.length), 0, c.ad); snHide(); setMsg($('f2snMsg'), 'ok', "Geri al → <code>_geriAl</code>: '" + esc(c.ad) + "' listeye döndü. <code>_son = 'Geri alındı'</code>"); };
+      $('f2snPh').appendChild(d);
+    }
+  }
+  function snShow(item){ sn.cur = item; clearTimeout(sn.t); sn.t = setTimeout(function(){ snHide(); }, 4000); snDraw(); }
+  function snHide(){ clearTimeout(sn.t); sn.cur = null; if (sn.q.length) { snShow(sn.q.shift()); snQ(); } else snDraw(); }
+  function snQ(){ if (sn.q.length) setMsg($('f2snMsg'), 'wr', 'hideCurrent <b>yok</b>: yeni çubuk kuyrukta bekliyor (' + sn.q.length + '). Öncekinin 4 sn bitmesi gerekiyor.'); }
+  $('f2snList').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-i]'); if (!b) return;
+    var i = +b.dataset.i, item = {ad: sn.list[i], i: i};
+    sn.list.splice(i, 1);
+    if (sn.cur && !$('f2snHide').checked) { sn.q.push(item); snDraw(); snQ(); return; }
+    var had = !!sn.cur; snShow(item);
+    setMsg($('f2snMsg'), 'inf', had ? '<code>..hideCurrentSnackBar()</code> önceki çubuğu kapattı, yenisi hemen göründü.' : 'Çubuk 4 sn görünür; kullanıcı durdurulmadı. “Geri al” ile dön.');
+  });
+  $('f2snRst').onclick = function(){ clearTimeout(sn.t); sn = {list: SN0.slice(), cur: null, q: [], t: null}; snDraw(); setMsg($('f2snMsg'), 'inf', 'Bir görevi sil: altta SnackBar çıkar.'); };
+  snDraw(); setMsg($('f2snMsg'), 'inf', 'Bir görevi sil: altta SnackBar çıkar.');
+  LEAVE.f2snk = function(){ clearTimeout(sn.t); sn.cur = null; sn.q = []; snDraw(); };
+
+  /* --- f2dlg · AlertDialog canlı iz --- */
+  var dl = {has: true, open: false, t: null};
+  function dlLines(cls){ each('.ln', function(l, k){ l.classList.remove('hl', 'ok', 'dim'); if (cls[k]) l.classList.add(cls[k]); }, $('f2dlCode')); }
+  function dlDraw(snack){
+    var bd = $('f2dlBd');
+    bd.innerHTML = (dl.has ? '<div class="lt"><div class="av">1</div><div><b>Rapor yaz</b><small>bugün</small></div><button class="tbtn tr" id="f2dlDel">Sil</button></div>' : '<div class="ctr"><span class="sub">Liste boş</span></div>') +
+      (dl.open ? '<div class="f2scr" id="f2dlScr"><div class="f2dl"><b>Silinsin mi?</b><p>Bu işlem geri alınamaz.</p><div class="row"><button class="tbtn" data-v="false">Vazgeç</button><button class="fbtn" data-v="true">Sil</button></div></div></div>' : '') +
+      (snack ? '<div class="f2snk"><span>' + snack + '</span></div>' : '');
+    $('f2dlBack').disabled = !dl.open;
+  }
+  function dlClose(v, how){
+    dl.open = false;
+    var ok = v === true, txt = ok ? 'Silindi' : 'Vazgeçildi';
+    if (ok) dl.has = false;
+    $('f2dlV').textContent = String(v); $('f2dlV').className = v === null ? 'nl' : (ok ? 'ok' : 'er');
+    $('f2dlE').textContent = String(ok); $('f2dlE').className = ok ? 'ok' : 'er';
+    $('f2dlS').textContent = "'" + txt + "'"; $('f2dlS').className = '';
+    flash($('f2dlV'));
+    var c = {4: 'hl', 5: 'hl'}; if (v === true) c[3] = 'ok'; else if (v === false) c[2] = 'ok'; else c[0] = 'ok';
+    dlLines(c);
+    setMsg($('f2dlMsg'), ok ? 'ok' : (v === null ? 'wr' : 'inf'), how + ' → <code>onay = ' + v + '</code>' + (v === null ? ' (hiçbir pop değer vermedi)' : '') + ' → mounted denetimi → SnackBar <b>\'' + txt + '\'</b>');
+    clearTimeout(dl.t); dl.t = setTimeout(function(){ dlDraw(''); }, 2500);
+    dlDraw(txt);
+  }
+  $('f2dlBd').addEventListener('click', function(e){
+    if (e.target.closest('#f2dlDel')) {
+      dl.open = true; clearTimeout(dl.t);
+      $('f2dlV').textContent = '…'; $('f2dlV').className = ''; $('f2dlE').textContent = '—'; $('f2dlE').className = ''; $('f2dlS').textContent = '—';
+      dlLines({0: 'hl', 1: 'hl'});
+      setMsg($('f2dlMsg'), 'wr', '<code>await</code> bekliyor: kutu kapanana kadar <code>onay</code> henüz yok.');
+      dlDraw(''); return;
+    }
+    var b = e.target.closest('.f2dl button[data-v]');
+    if (b) { dlClose(b.dataset.v === 'true', b.dataset.v === 'true' ? 'Sil → <code>pop(c, true)</code>' : 'Vazgeç → <code>pop(c, false)</code>'); return; }
+    if (e.target.id === 'f2dlScr') dlClose(null, 'Kutunun dışına dokunuldu');
+  });
+  $('f2dlBack').onclick = function(){ if (dl.open) dlClose(null, 'Geri tuşu'); };
+  function dlReset(){ clearTimeout(dl.t); dl.has = true; dl.open = false; dlLines({}); ['f2dlV', 'f2dlE', 'f2dlS'].forEach(function(id){ $(id).textContent = '—'; $(id).className = ''; }); setMsg($('f2dlMsg'), 'inf', 'Telefondaki <b>Sil</b> düğmesi kutuyu açar.'); dlDraw(''); }
+  $('f2dlRst').onclick = dlReset;
+  dlReset();
+  LEAVE.f2dlg = function(){ clearTimeout(dl.t); if (dl.open) { dl.open = false; dlDraw(''); } };
+
+  /* --- f2prg · ilerleme + yükle --- */
+  var pg = {v: 0, n: 0, busy: 0, req: 0, ts: []};
+  function f2(x){ return x === Math.round(x) ? x.toFixed(1) : String(x); }
+  function pgDraw(old){
+    $('f2pgLbl').textContent = '%' + Math.round(pg.v * 100);
+    $('f2pgVal').textContent = f2(pg.v);
+    $('f2pgBar').style.width = (pg.v * 100) + '%';
+    var o = old == null ? pg.v : old;
+    $('f2pgLive').innerHTML = '_ilerleme = <span class="n">' + f2(o) + '</span> <span class="k">&gt;=</span> <span class="n">1.0</span> ? <span class="n">0.0</span> : <span class="n">' + f2(o) + '</span> + <span class="n">0.25</span>' + (old == null ? '' : '  <span class="c">→ ' + f2(pg.v) + (o >= 1 ? '  (koşul doğru: sıfırlandı)' : '') + '</span>');
+  }
+  $('f2pgGo').onclick = function(){
+    var old = pg.v; pg.v = pg.v >= 1.0 ? 0.0 : pg.v + 0.25; pg.n++;
+    pgDraw(old); flash($('f2pgLbl'));
+    conAdd($('f2pgCon'), pg.n + '. basış: ' + f2(old) + ' → ' + f2(pg.v) + '  ·  %' + Math.round(pg.v * 100), old >= 1 ? 'e' : 'g', 4);
+  };
+  $('f2pgRst').onclick = function(){ pg.v = 0; pg.n = 0; conClear($('f2pgCon')); pgDraw(null); };
+  pgDraw(null);
+  var pbtn = $('f2pgBtn');
+  function ldDraw(){
+    var lock = !$('f2pgNoLock').checked;
+    pbtn.classList.toggle('off', pg.busy > 0 && lock);
+    pbtn.innerHTML = pg.busy > 0 ? '<span class="spin" style="width:18px;height:18px;border-width:2px"></span>' : 'Yükle';
+    $('f2pgReq').textContent = 'gönderilen istek: ' + pg.req;
+  }
+  pbtn.addEventListener('click', function(){
+    if (pbtn.classList.contains('off')) { setMsg($('f2pgMsg'), 'inf', '<code>onPressed: null</code> → düğme kilitli, dokunma yok sayıldı.'); return; }
+    pg.busy++; pg.req++; ldDraw();
+    setMsg($('f2pgMsg'), pg.busy > 1 ? 'err' : 'wr', pg.busy > 1 ? 'Kilit yok: aynı istek <b>' + pg.busy + '</b> kez aynı anda gidiyor!' : '<code>_yukleniyor = true</code> → düğme soluk, içinde dönen daire (2 sn).');
+    pg.ts.push(setTimeout(function(){
+      pg.busy = Math.max(0, pg.busy - 1); ldDraw();
+      if (!pg.busy) setMsg($('f2pgMsg'), 'ok', '2 sn bitti → <code>if (!mounted) return;</code> → <code>_yukleniyor = false</code> → <code>_son = \'Yükleme bitti\'</code>');
+    }, 2000));
+  });
+  $('f2pgNoLock').addEventListener('change', function(){ pg.req = 0; ldDraw(); });
+  ldDraw();
+  LEAVE.f2prg = function(){ pg.ts.forEach(clearTimeout); pg.ts = []; pg.busy = 0; ldDraw(); };
+})();
+/* ===== F04 · sayfa yığını tezgâhı ===== */
+(function(){
+  if (!$('f4yOps')) return;
+  var st = ['Ana'], hedef = 'Ayar', con = $('f4yCon'), m = $('f4yMsg');
+  function L(){ return '[' + st.join(', ') + ']'; }
+  function top(){ return st[st.length - 1]; }
+  function q(v){ return v === null ? 'null' : "'" + esc(v) + "'"; }
+  function draw(){
+    var h = '';
+    st.forEach(function(p, i){ h += '<div' + (i === st.length - 1 ? ' class="top"' : '') + '>' + esc(p) + (i === 0 ? '<small>kök</small>' : '') + '</div>'; });
+    $('f4yStk').innerHTML = h;
+    $('f4yAb').textContent = (st.length > 1 ? '←  ' : '') + top();
+    $('f4yTtl').textContent = top();
+    $('f4ySub').textContent = 'yığında ' + st.length + ' sayfa';
+    var c = $('f4yCp'); c.textContent = st.length > 1; c.className = st.length > 1 ? 'ok' : 'er';
+  }
+  function got(kim, v){
+    $('f4yWho').textContent = kim;
+    var b = $('f4yGot'); b.textContent = v === null ? 'null' : "'" + v + "'"; b.className = v === null ? 'nl' : ''; flash(b);
+    conAdd(con, '  ↳ ' + esc(kim) + ' aldı: ' + q(v), 'g', 6);
+  }
+  function log(op){ conAdd(con, esc(op) + ' → ' + esc(L()), null, 6); }
+  function rootBlock(op){
+    conAdd(con, op + ' → engellendi (kök)', 'e', 6);
+    setMsg(m, 'wr', '<b>canPop() = false:</b> ' + esc(top()) + ' kök sayfa, altında dönülecek sayfa yok. Hoca: kökte pop uygulamayı beklenmedik biçimde kapatabilir. <span class="pill i">Ek bilgi</span> gerçek davranış sürüme bağlı; önce canPop ya da maybePop.');
+  }
+  function pop(v, op){
+    if (st.length === 1) return rootBlock(op);
+    var c = st.pop(); log(op); got(top(), v);
+    setMsg(m, 'ok', esc(c) + ' kapandı. Alttaki ' + esc(top()) + ' sayfasındaki <code>await Navigator.push</code> ' + (v === null ? '<b>null</b> aldı (değersiz pop).' : '<b>' + q(v) + '</b> aldı.'));
+  }
+  var OPS = {
+    push: function(){ var alt = top(); st.push(hedef); log('push(' + hedef + ')'); setMsg(m, 'inf', esc(hedef) + ' üstte; ' + esc(alt) + ' altta yaşıyor ve <code>await push</code> ile sonucu bekliyor.'); },
+    pop: function(){ pop(null, 'pop()'); },
+    popv: function(){ var v = $('f4yV').value; pop(v, "pop('" + esc(v) + "')"); },
+    rep: function(){ var e = top(); st[st.length - 1] = hedef; log('pushReplacement(' + hedef + ')'); setMsg(m, 'ok', esc(e) + ' yığından çıktı, yerine ' + esc(hedef) + ' geldi. Geri tuşu ' + esc(e) + '’e dönemez.'); },
+    rmu: function(){ st = [hedef]; log('pushAndRemoveUntil(' + hedef + ', (r) => false)'); setMsg(m, 'ok', 'Koşul hiç sağlanmadı → alttakilerin hepsi silindi. Yığında yalnız ' + esc(hedef) + ' (çıkış sonrası sıfırlama).'); },
+    until: function(){
+      if (st.length === 1) { setMsg(m, 'inf', 'Zaten ilk rotadasın: <code>r.isFirst</code> hemen sağlanır, hiçbir şey kapanmaz.'); return; }
+      var n = st.length - 1; st = [st[0]]; log('popUntil((r) => r.isFirst)'); got(top(), null);
+      setMsg(m, 'ok', n + ' sayfa birden kapandı (her biri pop ile). İlk rota ' + esc(top()) + '’da durdu; değer verilmediği için sonuç null.');
+    },
+    can: function(){ var c = st.length > 1; conAdd(con, 'canPop() → ' + c, 'm', 6); setMsg(m, 'inf', '<code>canPop() = ' + c + '</code>: ' + (c ? 'altta ' + esc(st[st.length - 2]) + ' var, pop güvenli.' : 'kök sayfa, pop çağırma.')); },
+    maybe: function(){
+      if (st.length > 1) return pop(null, 'maybePop()');
+      conAdd(con, 'maybePop() → false', 'm', 6);
+      setMsg(m, 'inf', 'Kökte <code>maybePop</code> hiçbir şey yapmaz ve <code>false</code> döndürür. <span class="pill i">Ek bilgi</span>');
+    },
+    reset: function(){ st = ['Ana']; conClear(con); $('f4yWho').textContent = '—'; $('f4yGot').textContent = '—'; $('f4yGot').className = ''; setMsg(m, 'inf', 'Yığın <code>[Ana]</code>. Hedef seç, işleme bas; kökte pop’u dene.'); each('#f4ySc button', function(b){ b.classList.remove('sel-on'); }); }
+  };
+  $('f4yOps').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; OPS[b.dataset.op](); draw(); });
+  seg('f4yH', function(v){ hedef = v; });
+  var SC = {
+    yanlis: function(){ st = ['Giriş']; conClear(con); hedef = 'Ana'; setSeg('f4yH', 'Ana'); OPS.push(); setMsg(m, 'err', '<b>Yanlış kalıp:</b> ' + esc(L()) + '. Oturum açıldı ama geri tuşu (pop) Giriş’e döndürür. Dene: <code>pop()</code>.'); },
+    dogru: function(){ st = ['Giriş']; conClear(con); hedef = 'Ana'; setSeg('f4yH', 'Ana'); OPS.rep(); setMsg(m, 'ok', '<b>Doğru kalıp:</b> ' + esc(L()) + '. canPop false: Giriş’e dönülemez. Dene: <code>pop()</code>.'); },
+    sihir: function(){ st = ['Ana', 'Adım1', 'Adım2', 'Adım3']; conClear(con); log('başlangıç'); OPS.until(); },
+    cikis: function(){ st = ['Ana', 'Ayar', 'Profil']; conClear(con); log('başlangıç'); hedef = 'Giriş'; setSeg('f4yH', 'Giriş'); OPS.rmu(); }
+  };
+  seg('f4ySc', function(v){ SC[v](); draw(); });
+  OPS.reset(); draw();
+})();
+
+/* ===== F04 · IndexedStack / koşullu gösterim ===== */
+(function(){
+  if (!$('f4tNb')) return;
+  var sel = 1, mode = 'is', inp = $('f4tIn'), m = $('f4tMsg'), AD = ['Ana', 'Ara', 'Profil'], PN = ['f4tA', 'f4tR', 'f4tP'], kayip = '';
+  function draw(){
+    PN.forEach(function(id, i){ $(id).hidden = i !== sel; });
+    each('#f4tNb span', function(s){ s.classList.toggle('on', +s.dataset.i === sel); });
+    $('f4tAb').textContent = AD[sel];
+    $('f4tSel').textContent = sel;
+    $('f4tTr').textContent = mode === 'is' ? 'Ana, Ara, Profil (hepsi)' : 'yalnız ' + AD[sel];
+  }
+  function git(i){
+    if (i === sel) return;
+    var eski = sel; sel = i;
+    if (eski === 1 && mode === 'kg') { kayip = inp.value; inp.value = ''; }
+    if (i === 1) {
+      if (mode === 'is') setMsg(m, inp.value ? 'ok' : 'inf', inp.value ? '<b>“' + esc(inp.value) + '” duruyor:</b> AramaSekme ağaçtan hiç çıkmadı, State korundu.' : 'Ara’ya dönüldü. Önce bir şey yaz, sonra sekme değiştir.');
+      else setMsg(m, kayip ? 'err' : 'inf', kayip ? '<b>“' + esc(kayip) + '” silindi:</b> AramaSekme ağaçtan çıkmıştı; yeni State, boş metin.' : 'Ara yeniden kuruldu (yeni State).');
+      kayip = '';
+    } else setMsg(m, 'inf', mode === 'is' ? AD[i] + ' görünüyor; Ara gizli ama ağaçta. Yığın değişmedi (push yok).' : AD[i] + ' kuruldu; Ara ağaçtan çıktı. Yığın değişmedi (push yok).');
+    draw();
+  }
+  each('#f4tNb span', function(s){ s.addEventListener('click', function(){ git(+s.dataset.i); }); });
+  seg('f4tMd', function(v){ mode = v; setMsg(m, 'inf', v === 'is' ? 'IndexedStack: bütün sekmeler ağaçta, biri görünür.' : 'Koşullu gösterim: yalnız seçili sekme ağaçta.'); draw(); });
+  $('f4tF').addEventListener('click', function(){ git(1); inp.value = 'flut'; setMsg(m, 'inf', 'Ara’da “flut” yazılı. Şimdi Profil’e geç, sonra Ara’ya dön.'); });
+  setMsg(m, 'inf', 'Ara’ya bir şey yaz → Profil’e geç → Ara’ya dön. Sonra modu değiştirip tekrarla.');
+  draw();
+})();
+
+/* ---------- gezinme ---------- */
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var n = slides.length, cur = 0;
   var counter = $('counter'), prog = $('progress'), more = $('more');
+  var finalDone = false;
   slides.forEach(function(s, k){
+    if (s.dataset.exam === 'final') finalDone = true;
     var pg = document.createElement('div'); pg.className = 'pg'; pg.textContent = (k + 1) + ' / ' + n; s.appendChild(pg);
-    if (k > 0) { var f = document.createElement('div'); f.className = 'foot'; f.textContent = 'Mobil Programlama · Hafta 1–5'; s.appendChild(f); }
+    if (k > 0) { var f = document.createElement('div'); f.className = 'foot'; f.textContent = 'Mobil Programlama · ' + (finalDone ? 'Final · Hafta 7' : 'Hafta 1–5'); s.appendChild(f); }
     if (s.classList.contains('qs') && s.querySelector('.frag')) { var h = document.createElement('span'); h.className = 'qhint'; h.textContent = '→ ile çözümü aç'; s.appendChild(h); }
   });
   function frags(s){ return Array.prototype.slice.call(s.querySelectorAll('.frag')); }
@@ -3794,6 +5120,13 @@ String enKisaKelime2(List<String> k) =>
     started = true;
     update();
   }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-goto]');
+    if (!b) return;
+    var t = document.getElementById(b.getAttribute('data-goto'));
+    var k = slides.indexOf(t);
+    if (k >= 0) go(k, false);
+  });
   function next(){
     var fr = frags(slides[cur]), i = -1;
     for (var k = 0; k < fr.length; k++) { if (!fr[k].classList.contains('on')) { i = k; break; } }
