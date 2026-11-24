@@ -3756,19 +3756,24 @@ where d.DoktorID = 1;</pre>
 
 <!-- FİNAL YOL HARİTASI -->
 <section class="slide" id="fYol" data-title="Final yol haritası">
-  <div class="hd"><p class="eyebrow">Final yol haritası <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Final: 2 bölüm + tekrar + sorular</h2></div>
-  <div class="g4" style="gap:14px">
-    <div class="ag" style="padding:14px 16px;gap:6px"><span class="num">01</span><h3 style="font-size:18px">Kısıtlar: CHECK, DEFAULT, UNIQUE</h3><p style="font-size:14px">6 kısıt türü · CHECK: önce veriyi düzelt · between, like + len · constraint adı, sp_helpconstraint · lookup tablosu + FK kolon · DEFAULT ve Default · UNIQUE, tek NULL</p></div>
-    <div class="ag" style="padding:14px 16px;gap:6px"><span class="num">02</span><h3 style="font-size:18px">FK referans eylemleri</h3><p style="font-size:14px">NO ACTION · CASCADE · SET NULL · SET DEFAULT · eylem değişmez: drop + add · sys.foreign_keys · Mersin / Angora / Gonya izleri · tezgâh</p></div>
-    <div class="ag q" style="padding:14px 16px;gap:6px"><span class="num">↺</span><h3 style="font-size:18px">Final · Tekrar</h3><p style="font-size:14px">11 tuzak (Dikkat) + doğru / yanlış satırları</p></div>
-    <div class="ag q" style="padding:14px 16px;gap:6px"><span class="num">✎</span><h3 style="font-size:18px">Final · Sorular</h3><p style="font-size:14px">12 soru: iz sürme, hata mesajı (Msg 547 mi 2627 mi?), test</p></div>
+  <div class="hd"><p class="eyebrow">Final yol haritası <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span> <span class="src">SQLQuery8</span></p><h2>Final: 4 bölüm + tekrar + sorular</h2></div>
+  <div class="g3" style="gap:10px">
+    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">01</span><h3 style="font-size:16px">Kısıtlar: CHECK, DEFAULT, UNIQUE</h3><p style="font-size:13px">6 kısıt türü · CHECK: önce veriyi düzelt · constraint adı · lookup + FK kolon · DEFAULT · UNIQUE, tek NULL</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">02</span><h3 style="font-size:16px">FK referans eylemleri</h3><p style="font-size:13px">NO ACTION · CASCADE · SET NULL · SET DEFAULT · drop + add · sys.foreign_keys · tezgâh</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">03</span><h3 style="font-size:16px">View: saklanan SELECT</h3><p style="font-size:13px">sütun / satır güvenliği · view üzerinden yazma · Msg 4406 · indeksli view (OLAP)</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">04</span><h3 style="font-size:16px">CTE (WITH)</h3><p style="font-size:13px">tek sorguluk ad · ; kuralı · kapsam · view farkı</p></div>
+    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Final · Tekrar</h3><p style="font-size:13px">21 tuzak (Dikkat) + doğru / yanlış</p></div>
+    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">✎</span><h3 style="font-size:16px">Final · Sorular</h3><p style="font-size:13px">12 soru: iz sürme, hata mesajı, test</p></div>
   </div>
   <div class="note"><span class="lbl">Bağlantı</span>Final konuları vizedeki şu slaytların üstüne kurulu. Tıkla, vize slaytına git:
-    <div class="row" style="gap:8px;margin-top:8px">
+    <div class="row" style="gap:6px;margin-top:6px">
       <span class="lg e">Veri tipleri ve kısıtlar <button class="btn ghost back" data-goto="ddl-types">↩ 03 · DDL</button></span>
       <span class="lg e">Primary key, foreign key <button class="btn ghost back" data-goto="fk">↩ 15 · PK ve FK</button></span>
       <span class="lg e">LIKE desenleri <button class="btn ghost back" data-goto="like">↩ 09 · LIKE</button></span>
       <span class="lg e">default current_timestamp <button class="btn ghost back" data-goto="shop2">↩ 16b · SQLQuery6</button></span>
+      <span class="lg e">JOIN <button class="btn ghost back" data-goto="join1">↩ 16 · JOIN</button></span>
+      <span class="lg e">GROUP BY <button class="btn ghost back" data-goto="grp">↩ 12</button></span>
+      <span class="lg e">GRANT / DENY <button class="btn ghost back" data-goto="dcl">↩ 05 · DCL</button></span>
     </div>
   </div>
   <div class="legend">
@@ -3777,7 +3782,7 @@ where d.DoktorID = 1;</pre>
     <span class="lg w">Dikkat: tuzak, sık karıştırılan</span>
     <span class="lg e">Vizeden bağlantı</span>
   </div>
-  <div class="tip"><span class="lbl">Daha da kısası</span>kısıt = kural DB’nin içinde, ihlal eden komut iptal · FK eylemi = parent silinince / güncellenince child’a ne olacağı</div>
+  <div class="tip"><span class="lbl">Daha da kısası</span>kısıt = kural DB’nin içinde, ihlal eden komut iptal · FK eylemi = parent silinince / güncellenince child’a ne olacağı · view = saklanan SELECT · CTE = tek sorguluk with</div>
 </section>
 
 <!-- parça: 01-kisitlar.html -->
@@ -4254,10 +4259,335 @@ update sehirler set sehir = 'Gonya' where plaka = 42;</pre>
   </div>
 </section>
 
+<!-- parça: 03-view.html -->
+<!-- 03 · View (B-K01–B-K09) -->
+<section class="slide" id="fViewNe" data-sec="03 · View" data-title="View: saklanan SELECT">
+  <div class="hd"><p class="eyebrow">03 · <span lang="en">View</span> <span class="src">SQLQuery8</span></p>
+    <h2>View: adı verilmiş, veritabanında saklanan bir SELECT; kendisi veri tutmaz</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:26px;align-items:start">
+    <div class="col" style="gap:14px">
+      <p><b>View (sanal tablo)</b> yalnızca sorgu metnini saklar. <code>select * from vw…</code> her çalıştığında tanımdaki SELECT gerçek tablolar üzerinde <b>yeniden çalışır</b>, sonuç tablo gibi görünür.</p>
+      <div class="row" style="flex-wrap:nowrap;gap:8px;align-items:center">
+        <div class="col" style="gap:6px"><span class="chip"><code>TblUrunler</code></span><span class="chip"><code>TblUrunKategori</code></span></div>
+        <div class="arr">→</div>
+        <div class="card" style="padding:10px 14px"><h3 style="font-size:16px"><code>vwBiskuvi…</code></h3><p style="font-size:14px">saklanan SELECT · 0 satır veri</p></div>
+        <div class="arr">→</div>
+        <div class="card" style="padding:10px 14px"><h3 style="font-size:16px">kullanıcı</h3><p style="font-size:14px">tablo gibi sorgular</p></div>
+      </div>
+      <p class="cap">Karmaşık JOIN / GROUP BY sorgusunu tek adın arkasına gizler, tekrar tekrar kullanılır. <span class="pill i">Ek bilgi</span></p>
+      <div class="note" style="font-size:15px"><span class="lbl">Bağlantı</span>İzin tabloya değil view'e verilir: <code>grant select on vw… to kullanıcı</code> → tabloya hiç izin vermeden veri gösterilir. <span class="pill i">Ek bilgi</span> <button class="btn ghost back" data-goto="dcl">↩ 05 · DCL</button></div>
+    </div>
+    <div class="col" style="gap:12px">
+      <p class="cap" style="font-weight:700">Hocanın saydığı iki avantaj</p>
+      <div class="card frag"><h3>1 · Sütun bazında güvenlik</h3><p>View'in SELECT listesinde olmayan sütun görünmez. <code>fiyat</code> listeden çıkarılırsa kullanıcı fiyatı hiç göremez.</p></div>
+      <div class="card frag"><h3>2 · Satır bazında güvenlik</h3><p>View'in WHERE'i satırları süzer: <code>where kategori = 'BİSKÜVİ'</code> → kullanıcı yalnız Halley ve Nero'yu görür.</p></div>
+      <div class="warn frag" style="font-size:15px"><b>Zayıf yanı:</b> her view'e yazılamaz (toplamalı view → hata) ve normal view hız kazandırmaz; hızlı olanı indeksli view.</div>
+    </div>
+  </div>
+  <div class="tip"><span class="lbl">Daha da kısası</span>view = saklanan SELECT · veri yok, her çağrıda yeniden çalışır · sütun gizle + satır süz → güvenlik</div>
+</section>
+
+<section class="slide" id="fViewKat" data-title="JOIN + GROUP BY'ı view'e sakla">
+  <div class="hd"><p class="eyebrow">03 · <span lang="en">View</span> <span class="src">SQLQuery8</span> <span class="src">VT_ALISVERIS</span></p>
+    <h2>JOIN + GROUP BY sorgusu view olur, view'e tablo gibi WHERE uygulanır</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm">create view vwKategoriyeGoreUrunSayisi as
+select TblUrunKategori.kategori,
+       <span class="hl">count(*) as 'urun sayisi'</span>   -- ad zorunlu
+from TblUrunKategori inner join TblUrunler
+  on TblUrunKategori.id = TblUrunler.urun_kategori_id
+group by TblUrunKategori.kategori</pre>
+<pre class="code sql sm">select * from vwKategoriyeGoreUrunSayisi
+where <span class="hl">[urun sayisi]</span> &gt;= 2</pre>
+      <div class="warn" style="font-size:15px"><b>'urun sayisi' ≠ [urun sayisi]:</b> boşluklu sütun adı sonradan köşeli parantezle çağrılır. <code>where 'urun sayisi' &gt;= 2</code> yazılırsa bu sütun değil <b>metin sabiti</b> olur, sayıya çevrilemez → Msg 245. <span class="pill i">Ek bilgi</span></div>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="join1">↩ 16 · JOIN</button> <button class="btn ghost back" data-goto="grp">↩ 12 · GROUP BY</button> <button class="btn ghost back" data-goto="jt6">↩ Ürün ve kategori: INNER, LEFT</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <p class="cap">Önce <code>insert into TblUrunler values ('Pirinç',59.95,109,1)</code> → GIDA'ya bir ürün daha.</p>
+      <table class="dt sm">
+        <thead><tr><th>kategori</th><th class="num">urun sayisi</th></tr></thead>
+        <tbody>
+          <tr><td>GIDA</td><td class="num">3</td></tr>
+          <tr><td>ŞARKÜTERİ</td><td class="num">2</td></tr>
+          <tr><td>BİSKÜVİ</td><td class="num">2</td></tr>
+          <tr class="dim"><td>TEMİZLİK ÜRÜNLERİ</td><td class="num">1</td></tr>
+        </tbody>
+      </table>
+      <p class="cap">Bilinen satırlara göre (id 7–8 bilinmiyor). Soluk satır <code>&gt;= 2</code> filtresiyle düşer. ÇİKOLATA ve UNLU MAMÜLLER hiç yok: inner join ürünsüz kategoriyi atar, <code>count(*)</code> 0 göstermez.</p>
+      <div class="mq no"><code>create view v as
+select kategori, count(*) from …</code><span class="tap">count(*)'a ad vermesem? tıkla</span><div class="ans"><b>View oluşmaz, Msg 4511:</b> Create View or Function failed because no column name was specified for column 2. View'de her sütunun adı olmalı: <b>zorunlu</b>, iyi pratik değil. <span class="pill i">Ek bilgi</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fViewGuv" data-title="Satır ve sütun güvenliği: ALTER, DROP">
+  <div class="hd"><p class="eyebrow">03 · <span lang="en">View</span> <span class="src">SQLQuery8</span> <span class="pill g">→ ile adım adım</span></p>
+    <h2>Satır güvenliği = WHERE, sütun güvenliği = SELECT listesi</h2></div>
+  <div class="g2" style="gap:18px">
+    <div class="card" style="padding:12px 14px"><h3 style="font-size:17px">create: yalnız BİSKÜVİ satırları</h3>
+<pre class="code sql sm" style="font-size:12.5px;margin-top:6px">create view vwBiskuviKategoriUrunBilgisi as
+select tu.ad, tu.fiyat, tu.barkod, tuk.kategori
+from TblUrunler tu inner join TblUrunKategori tuk
+  on tuk.id = tu.urun_kategori_id
+<span class="hl">where tuk.kategori = 'BİSKÜVİ'</span>   -- satır süzgeci</pre></div>
+    <div class="card frag" style="padding:12px 14px"><h3 style="font-size:17px">alter: fiyat çıktı</h3>
+<pre class="code sql sm" style="font-size:12.5px;margin-top:6px">alter view vwBiskuviKategoriUrunBilgisi as
+<span class="hl">select tu.ad, tu.barkod, tuk.kategori</span>   -- fiyat yok
+from TblUrunler tu inner join TblUrunKategori tuk
+  on tuk.id = tu.urun_kategori_id
+where tuk.kategori = 'BİSKÜVİ'</pre></div>
+  </div>
+  <div class="g2" style="grid-template-columns:520px 1fr;gap:22px;align-items:start">
+    <div class="row" style="gap:14px;align-items:flex-start;flex-wrap:nowrap">
+      <div class="tw"><span class="tn">create sonrası</span>
+        <table class="dt sm"><thead><tr><th>ad</th><th class="num">fiyat</th><th>kategori</th></tr></thead><tbody><tr><td>Halley</td><td class="num">1.5</td><td>BİSKÜVİ</td></tr><tr><td>Nero</td><td class="num">2.5</td><td>BİSKÜVİ</td></tr></tbody></table></div>
+      <div class="tw frag"><span class="tn">alter sonrası</span>
+        <table class="dt sm"><thead><tr><th>ad</th><th>kategori</th></tr></thead><tbody><tr><td>Halley</td><td>BİSKÜVİ</td></tr><tr><td>Nero</td><td>BİSKÜVİ</td></tr></tbody></table></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="sol frag" style="font-size:15px"><span class="lbl">Kural</span><code>alter view</code> eklenen/çıkarılan kısmı değil <b>bütün SELECT'i</b> baştan ister. <code>drop view vwBiskuvi…</code> yalnız view nesnesini siler, TblUrunler ve TblUrunKategori'deki veri kalır. <button class="btn ghost back" data-goto="ddl-drop">↩ DROP</button></div>
+      <div class="warn" style="font-size:14.5px"><b>'BISKUVI' ≠ 'BİSKÜVİ':</b> arkadaşın notundaki yazımla view hata vermez ama <b>0 satır</b> döner (Türkçe collation'da I ≠ İ, U ≠ Ü). <span class="pill i">Ek bilgi</span></div>
+    </div>
+  </div>
+  <div class="tip"><span class="lbl">Daha da kısası</span>WHERE ile süz → satır güvenliği · SELECT'ten çıkar → sütun güvenliği · alter = tanımı baştan yaz · drop view = nesne gider, veri kalır</div>
+</section>
+
+<section class="slide" id="fViewBench" data-title="Tezgâh: view üzerinden yaz">
+  <div class="hd"><p class="eyebrow">03 · <span lang="en">View</span> <span class="src">SQLQuery8</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Tezgâh: view üzerinden yaz, gerçek tabloya bak</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:26px">
+    <div class="col" style="gap:10px">
+      <div class="ctl">
+        <label>View seç</label>
+        <div class="row" id="fVwSel" style="gap:6px">
+          <button class="btn ghost tog" data-k="d1">vwDeneme</button>
+          <button class="btn ghost tog" data-k="d2">vwDeneme2</button>
+          <button class="btn ghost tog" data-k="kat">vwKategoriyeGoreUrunSayisi</button>
+        </div>
+        <div class="livesql" id="fVwDef" style="font-size:13.5px"></div>
+        <label>Komut</label>
+        <div class="col" id="fVwCmd" style="gap:6px"></div>
+        <div class="row" id="fVwExt" style="gap:6px">
+          <button class="btn ghost" data-a="seq" id="fVwSeq">SQLQuery8 sırası ▶</button>
+          <button class="btn ghost tog" data-a="nn" id="fVwNN">soyad NOT NULL</button>
+          <span class="pill i">Ek bilgi</span>
+          <button class="btn ghost" data-a="reset">↺ Sıfırla</button>
+        </div>
+      </div>
+      <p class="cap">deneme DB · tblDeneme(ad, soyad), başlangıç: Ali Kaya, Fatma Dağlı, Veli Dursun. ('Ece','Ak') kaynakta yok, 1. durum için örnek satır.</p>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="g2" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start">
+        <div class="tw"><span class="tn">tblDeneme <em>· gerçek tablo</em></span><div id="fVwTbl" style="min-height:190px"></div></div>
+        <div class="tw"><span class="tn" id="fVwVn">view sonucu</span><div id="fVwRes" style="min-height:190px"></div></div>
+      </div>
+      <div class="msg" id="fVwMsg">vwDeneme seçili. Bir komut dene ya da “SQLQuery8 sırası ▶”.</div>
+      <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>basit view'e insert / update / delete → gerçek tablo değişir · view'de olmayan sütun NULL · count'lu view → Msg 4406</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fViewYaz" data-title="Hangi view'e yazılır?">
+  <div class="hd"><p class="eyebrow">03 · <span lang="en">View</span> <span class="src">SQLQuery8</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Türetilmiş sütunlu view'e yazılmaz: Msg 4406</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th lang="en">view</th><th>dayandığı</th><th>yazılır mı?</th></tr>
+        <tr class="frag"><td class="m">vwDeneme</td><td>tek tablo, düz sütun</td><td><span class="pill ok">evet</span></td></tr>
+        <tr class="frag"><td class="m">vwDeneme2</td><td>tek tablo, eksik sütun</td><td><span class="pill ok">evet</span> soyad NULL olur</td></tr>
+        <tr class="frag"><td class="m">vwBiskuvi…</td><td>join: iki tablo</td><td>tek tabloyu etkileyen update <span class="pill ok">evet</span> · iki tabloyu etkileyen insert → Msg 4405 <span class="pill i">Ek bilgi</span></td></tr>
+        <tr class="frag"><td class="m">vwKategori…</td><td>count(*) + group by</td><td><span class="pill no">hayır</span> Msg 4406</td></tr>
+      </table>
+      <div class="msg err frag" lang="en" style="font-size:14px">Msg 4406, Level 16 · Update or insert of view or function 'vwKategoriyeGoreUrunSayisi' failed because it contains a derived or constant field.</div>
+      <div class="warn" style="font-size:15px"><b>Neden?</b> “Oyuncak'ta 5 ürün var” bilgisini hangi tabloya hangi satırlar olarak yazacağını DBMS bilemez. Kural: değişiklik <b>tek temel tabloyu</b> etkilemeli, sütunlar doğrudan tablo sütunu olmalı (count, sum, group by, distinct, hesap yok). <span class="pill i">Ek bilgi</span></div>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>count(*) bir toplam fonksiyonu sonucudur. <button class="btn ghost back" data-goto="agg">↩ 11 · Toplam fonksiyonları</button></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <p class="cap" style="font-weight:700">Doğru mu, yanlış mı?</p>
+      <div class="dyr" data-a="Y"><p>1 · View, verisini ayrı bir tabloda saklar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: her çağrıda sorgu çalışır. Kopya tutan yalnız indeksli view.</div></div>
+      <div class="dyr" data-a="D"><p>2 · vwDeneme'ye yapılan insert, tblDeneme'ye eklenir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: view yalnız kapı, satır gerçek tabloya gider.</div></div>
+      <div class="dyr" data-a="Y"><p>3 · vwDeneme2'ye ('Faruk') eklenince soyad boş metin ('') olur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: NULL olur. soyad NOT NULL olsaydı Msg 515, satır eklenmezdi.</div></div>
+      <div class="dyr" data-a="Y"><p>4 · count(*) sütununa ad vermeden view oluşturulabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: Msg 4511, her sütunun adı olmalı. <span class="pill i">Ek bilgi</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fViewIdx" data-title="İndeksli view: OLAP'ta hız">
+  <div class="hd"><p class="eyebrow">03 · <span lang="en">View</span> <span class="src">SQLQuery8</span> <span class="src">arkadaş notu</span></p>
+    <h2>İndeksli view sonucu diskte tutar: OLAP / Data Warehouse'ta okuma hızlanır</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th></th><th>normal <span lang="en">view</span></th><th>indeksli <span lang="en">view</span></th></tr>
+        <tr><td><b>veri</b></td><td>tutmaz</td><td>sonuç diskte</td></tr>
+        <tr><td><b>her çağrıda</b></td><td>sorgu baştan çalışır</td><td>hazır sonuç okunur</td></tr>
+        <tr><td><b>tablo değişince</b></td><td>bir şey yapılmaz</td><td>view indeksi de güncellenir</td></tr>
+      </table>
+      <p class="cap" style="font-weight:700">Kalıp <span class="pill i">Ek bilgi</span></p>
+<pre class="code sql sm" style="font-size:13px">create view dbo.vwKatSayi <span class="hl">with schemabinding</span> as
+select urun_kategori_id, <span class="hl">count_big(*)</span> as adet
+from dbo.TblUrunler group by urun_kategori_id;
+<span class="hl">create unique clustered index</span> ix_vwKatSayi
+  on dbo.vwKatSayi(urun_kategori_id);</pre>
+      <ul class="pl sm"><li>GROUP BY varsa <code>COUNT_BIG(*)</code> <b>zorunlu</b> · AVG, MIN, MAX, OUTER JOIN, alt sorgu yok <span class="pill i">Ek bilgi</span></li><li>tablolar <code>dbo.Tablo</code> diye yazılır; schemabinding varken tablo drop / alter edilemez</li></ul>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="g2" style="gap:12px">
+        <div class="card frag" style="padding:11px 14px"><h3 style="font-size:17px">OLTP → normal view</h3><p style="font-size:14.5px">Sık INSERT / UPDATE / DELETE (banka, sipariş). Her yazmada view indeksi de güncellenir → yük.</p></div>
+        <div class="card frag" style="padding:11px 14px"><h3 style="font-size:17px">OLAP / DW → indeksli</h3><p style="font-size:14.5px">Okuma ağırlıklı rapor. JOIN, GROUP BY, SUM her seferinde yeniden hesaplanmaz.</p></div>
+      </div>
+      <div class="warn" style="font-size:15px"><b>Defterdeki eşleme ters:</b> “OLTP → indeksli, OLAP → indekssiz” yazıyor. Doğrusu: <b>OLAP / Data Warehouse → indeksli view</b>, <b>OLTP → normal view</b>.</div>
+      <div class="mq no"><code>create view … with schemabinding as
+select kategori_id, count(*) … group by …</code><span class="tap">count(*) ile indeksli view olur mu? tıkla</span><div class="ans"><b>Hayır:</b> GROUP BY'lı indeksli view'de <code>COUNT_BIG(*)</code> şart, count(*) ile clustered index oluşturulamaz. <span class="pill i">Ek bilgi</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fViewQ1" data-title="V1 · tblDeneme'nin son hâli">
+  <div class="hd"><p class="eyebrow">Bölüm sorusu 1 / 2 · <span lang="en">View</span> <span class="src">SQLQuery8</span></p></div>
+  <p class="qtext">tblDeneme = (Ali, Kaya), (Fatma, Dağlı), (Veli, Dursun). Dört komut sırayla çalışınca <code>select * from tblDeneme</code> ne döndürür?</p>
+  <div class="qgrid">
+<pre class="code sql sm">-- vwDeneme = select * · vwDeneme2 = select ad
+insert into vwDeneme values ('Nilay','Kurt')
+update vwDeneme set ad = 'Haydar' where ad = 'Ali'
+delete vwDeneme where ad = 'Veli'
+insert into vwDeneme2 values ('Faruk')</pre>
+    <div class="mcq one"><div class="opt"><b>a</b><span>Ali Kaya · Fatma Dağlı · Veli Dursun (view'e yazılan tabloya gitmez)</span></div><div class="opt"><b>b</b><span>Haydar Kaya · Fatma Dağlı · Nilay Kurt · Faruk ''</span></div><div class="opt ok"><b>c</b><span>Haydar Kaya · Fatma Dağlı · Nilay Kurt · Faruk NULL</span></div><div class="opt"><b>d</b><span>Haydar Kaya · Fatma Dağlı · Nilay Kurt (Faruk eklenmez)</span></div></div>
+  </div>
+  <div class="g2 frag" style="grid-template-columns:1.25fr 1fr;align-items:start;gap:18px">
+    <table class="t cmp"><tr><th>adım</th><th>komut</th><th>satır</th><th>tblDeneme</th></tr><tr><td>1</td><td class="m">insert vwDeneme</td><td>3 → 4</td><td>… + Nilay Kurt</td></tr><tr><td>2</td><td class="m">update vwDeneme</td><td>4</td><td>Ali → Haydar</td></tr><tr><td>3</td><td class="m">delete vwDeneme</td><td>4 → 3</td><td>Veli gider</td></tr><tr class="okr"><td>4</td><td class="m">insert vwDeneme2</td><td>3 → 4</td><td>+ Faruk NULL</td></tr></table>
+    <div class="sol"><span class="lbl">Neden</span>Dört komutun hepsi <b>tblDeneme</b>'ye uygulanır. vwDeneme2'de soyad yok, DEFAULT da yok → <b>NULL</b> ('' değil). Sayım kontrolü: 3 → 4 → 4 → 3 → <b>4 satır</b>.</div>
+  </div>
+</section>
+
+<section class="slide qs" id="fViewQ2" data-title="V2 · ('Oyuncak', 5) eklenir mi?">
+  <div class="hd"><p class="eyebrow">Bölüm sorusu 2 / 2 · <span lang="en">View</span> <span class="src">SQLQuery8</span></p></div>
+  <p class="qtext">vwKategoriyeGoreUrunSayisi = kategori + <code>count(*) as 'urun sayisi'</code>, join + group by. Aşağıdaki komutun sonucu nedir?</p>
+  <div class="qgrid">
+<pre class="code sql sm">use VT_ALISVERIS
+insert into vwKategoriyeGoreUrunSayisi
+values ('Oyuncak',5)   -- MANTIĞA AYKIRI</pre>
+    <div class="mcq one"><div class="opt"><b>a</b><span>Oyuncak kategorisi TblUrunKategori'ye eklenir</span></div><div class="opt"><b>b</b><span>Oyuncak kategorisine 5 ürün eklenir</span></div><div class="opt ok"><b>c</b><span>Msg 4406: view türetilmiş (derived) alan içeriyor</span></div><div class="opt"><b>d</b><span>Msg 547: FK ihlali</span></div></div>
+  </div>
+  <div class="msg err frag" lang="en">Msg 4406, Level 16 · Update or insert of view or function 'vwKategoriyeGoreUrunSayisi' failed because it contains a derived or constant field.</div>
+  <div class="sol frag"><span class="lbl">Neden</span><code>urun sayisi</code> bir <code>count(*)</code> sonucu: gerçek tabloda karşılığı yok. “5 ürün” hangi tabloya hangi satırlar olarak yazılacak, DBMS bilemez → hiçbir şey eklenmez. Hata sebebi veri değil, view'in yapısı. <span class="pill i">Ek bilgi: hata metni</span></div>
+</section>
+
+<!-- parça: 04-cte.html -->
+<!-- 04 · CTE (WITH) (B-K10–B-K11) -->
+<section class="slide" id="fCteNe" data-sec="04 · CTE (WITH)" data-title="CTE: tek sorguluk adlı sonuç">
+  <div class="hd"><p class="eyebrow">04 · <span lang="en">CTE (WITH)</span> <span class="src">arkadaş notu</span> <span class="pill g">→ ile adım adım</span></p>
+    <h2>CTE: <code>with Ad as (…)</code>, yalnız hemen ardından gelen tek sorguda yaşar</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:10px">
+      <p><b>CTE (Common Table Expression)</b> adı olan geçici bir sonuç kümesidir. Arkasından gelen <b>tek</b> SELECT, INSERT, UPDATE ya da DELETE onu tablo gibi kullanır; sorgu bitince yok olur. Amaç: alt sorguyu içe gömmek yerine üste adıyla çıkarıp <b>okunur, modüler</b> yazmak.</p>
+<pre class="code sql sm">select * from personel;   -- ; zorunlu (WITH'ten önce)
+with <span class="hl">YuksekMaaslilar</span> as (
+  select per_no as ID, ISIM, SOYISIM, MAAS
+  from personel where maas &gt; 2000)
+select ID, ISIM, SOYISIM, MAAS
+from <span class="hl">YuksekMaaslilar</span> order by MAAS desc;</pre>
+      <p class="cap">VTKITAPYAYIN · personel verisi kaynakta yok, sonuç satırı verilmez.</p>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="card frag" style="padding:10px 14px"><h3 style="font-size:17px">① Tanım: <code>with … as ( select … )</code></h3><p style="font-size:15px">Parantezin içi sıradan bir SELECT; sonucuna ad verilir.</p></div>
+      <div class="card frag" style="padding:10px 14px"><h3 style="font-size:17px">② Ad: <code>YuksekMaaslilar</code></h3><p style="font-size:15px">Dış sorgu bu adı tablo gibi kullanır; sütunlar iç sorgudaki adlarla gelir (<code>ID</code>).</p></div>
+      <div class="card frag" style="padding:10px 14px"><h3 style="font-size:17px">③ Kullanan tek sorgu</h3><p style="font-size:15px">Hemen ardından gelen sorgu. O bitince CTE de biter, <code>drop</code> gerekmez.</p></div>
+      <div class="warn" style="font-size:14.5px"><b>Defterde adlar farklı:</b> <code>yüksekmaaslilat</code> tanımlanıp <code>YuksekMaaslilar</code> çağrılmış → Invalid object name (Msg 208). Ayrıca <code>wıth</code> (noktasız ı) yazım hatası. Slayttaki hâli düzeltilmiş.</div>
+    </div>
+  </div>
+  <div class="tip"><span class="lbl">Daha da kısası</span>with Ad as (select …) → hemen ardından tek sorgu → bitince yok · öncesi ; ile biter</div>
+</section>
+
+<section class="slide" id="fCteKural" data-title="WITH'in kuralları: ; ve kapsam">
+  <div class="hd"><p class="eyebrow">04 · <span lang="en">CTE (WITH)</span> <span class="src">arkadaş notu</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>WITH'ten önceki komut <code>;</code> ile biter, CTE yalnız ilk sorguda yaşar</h2></div>
+  <div class="g2" style="gap:14px 18px">
+    <div class="mq no"><code>select * from personel
+with YuksekMaaslilar as (…)
+select * from YuksekMaaslilar;</code><span class="tap">1 · ; yok: ne olur? tıkla</span><div class="ans"><b>Msg 319:</b> Incorrect syntax near the keyword 'with' … the previous statement must be terminated with a semicolon. Batch derlenmez, ilk select bile çalışmaz. <span class="pill i">Ek bilgi</span></div></div>
+    <div class="mq no"><code>select * from personel;
+with YuksekMaaslilar as (…)
+select * from YuksekMaaslilar;
+select * from YuksekMaaslilar;</code><span class="tap">2 · aynı CTE iki kez: tıkla</span><div class="ans"><b>1. select sonuç verir, 2.si Msg 208:</b> Invalid object name 'YuksekMaaslilar'. CTE ilk sorguyla bitti.</div></div>
+    <div class="mq no"><code>;with YuksekMaaslilar as (
+  select per_no as ID, … from personel)
+select per_no from YuksekMaaslilar;</code><span class="tap">3 · dış sorguda per_no: tıkla</span><div class="ans"><b>Msg 207:</b> Invalid column name 'per_no'. Dış sorgu takma adı görür: <code>ID</code>. <span class="pill i">Ek bilgi</span></div></div>
+    <div class="mq ok"><code>;with YuksekMaaslilar as (
+  select per_no as ID, ISIM, SOYISIM, MAAS
+  from personel where maas &gt; 2000)
+select * from YuksekMaaslilar order by MAAS desc;</code><span class="tap">4 · doğru hâli: tıkla</span><div class="ans"><b>Çalışır.</b> <code>order by</code> dış sorguda serbest; CTE'nin içinde TOP olmadan yazılamaz (Msg 1033). <span class="pill i">Ek bilgi</span></div></div>
+  </div>
+  <div class="tip"><span class="lbl">Daha da kısası</span>WITH'ten önce komut varsa <b>zorunlu</b> ; (yoksa Msg 319) · batch'in ilk komutuysa gerekmez · <b>iyi pratik</b> ;with · ikinci kullanım Msg 208</div>
+</section>
+
+<section class="slide" id="fCteVs" data-title="CTE, view, alt sorgu">
+  <div class="hd"><p class="eyebrow">04 · <span lang="en">CTE (WITH)</span> <span class="src">arkadaş notu</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>View kalıcı bir nesnedir, CTE sorguyla birlikte biter</h2></div>
+  <div class="g2" style="grid-template-columns:620px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th></th><th lang="en">View</th><th lang="en">CTE</th><th>alt sorgu</th></tr>
+        <tr class="frag"><td><b>nerede yaşar</b></td><td>DB'de kalıcı nesne</td><td>tanımlandığı tek sorgu</td><td>yazıldığı yer</td></tr>
+        <tr class="frag"><td><b>veri saklar mı</b></td><td>hayır (indeksli hariç)</td><td>hayır</td><td>hayır</td></tr>
+        <tr class="frag"><td><b>izin</b></td><td><code>grant select</code> verilir</td><td>yok</td><td>yok</td></tr>
+        <tr class="frag"><td><b>silme</b></td><td><code>drop view</code></td><td>gerekmez</td><td>gerekmez</td></tr>
+        <tr class="frag"><td><b>aynı sorguda tekrar</b></td><td>adıyla</td><td>adıyla, birden çok kez <span class="pill i">Ek bilgi</span></td><td>her yerde yeniden yazılır</td></tr>
+        <tr class="frag"><td><b>recursive</b> <span class="pill i">Ek bilgi</span></td><td>olamaz</td><td>olabilir (ağaç, hiyerarşi)</td><td>olamaz</td></tr>
+      </table>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="sub1">↩ 14 · Alt sorgu</button> <button class="btn ghost back" data-goto="fViewNe">↩ 03 · View</button></div>
+      <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>view = kalıcı, DB'de, tekrar tekrar · CTE = geçici, tek sorgu, sonra yok</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <p class="cap" style="font-weight:700">Doğru mu, yanlış mı?</p>
+      <div class="dyr" data-a="Y"><p>1 · CTE, view gibi veritabanında saklanır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: hiçbir yerde saklanmaz, sorguyla biter.</div></div>
+      <div class="dyr" data-a="Y"><p>2 · Tanımlanan CTE, ardından gelen iki ayrı select'te kullanılabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: yalnız ilk sorgu; ikincisi Msg 208.</div></div>
+      <div class="dyr" data-a="D"><p>3 · WITH'ten önceki komut ; ile bitmezse hata alınır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: Msg 319. <span class="pill i">Ek bilgi</span></div></div>
+      <div class="dyr" data-a="D"><p>4 · CTE içinde <code>per_no as ID</code> denirse dış sorgu sütunu <code>ID</code> adıyla kullanır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: per_no yazılırsa Msg 207.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fCteQ1" data-title="C1 · Defterdeki betik ne verir?">
+  <div class="hd"><p class="eyebrow">Bölüm sorusu 1 / 2 · <span lang="en">CTE</span> <span class="src">arkadaş notu</span></p></div>
+  <p class="qtext">Defterdeki betik (yalnız <code>wıth</code> → <code>with</code> düzeltildi). Çalıştırınca ne olur? İlk satırın sonuna <code>;</code> eklenince ne olur?</p>
+  <div class="qgrid">
+<pre class="code sql sm">select * from personel
+with yuksekmaaslilat as (
+  select per_no as ID, ISIM, SOYISIM, MAAS
+  from personel where maas &gt; 2000)
+select ID, ISIM, SOYISIM, MAAS
+from YuksekMaaslilar order by MAAS desc</pre>
+    <div class="mcq one"><div class="opt"><b>a</b><span>Personel listelenir, ardından yüksek maaşlılar sıralı gelir</span></div><div class="opt"><b>b</b><span>Personel listelenir, sonra Msg 319</span></div><div class="opt ok"><b>c</b><span>Msg 319, hiçbir komut çalışmaz; ; eklenince personel gelir, sonra Msg 208</span></div><div class="opt"><b>d</b><span>Msg 208; ; eklenince iki sonuç da gelir</span></div></div>
+  </div>
+  <div class="g2 frag" style="grid-template-columns:1fr 1fr;align-items:start;gap:18px">
+    <table class="t cmp"><tr><th>durum</th><th>ne olur</th></tr><tr><td>; yok</td><td><b>Msg 319</b> · batch derlenmez, <code>select * from personel</code> bile çalışmaz</td></tr><tr class="okr"><td>; var</td><td>personel listelenir → <b>Msg 208</b> Invalid object name 'YuksekMaaslilar'</td></tr></table>
+    <div class="col" style="gap:8px"><div class="sol"><span class="lbl">Neden</span>Önce söz dizimi denetlenir: WITH'ten önceki komut ; ile bitmeli. Sonra ad çözülür: tanımlanan ad <code>yuksekmaaslilat</code>, çağrılan <code>YuksekMaaslilar</code>, böyle bir nesne yok. <span class="pill i">Ek bilgi: hata kodları, derleme sırası</span></div></div>
+  </div>
+</section>
+
+<section class="slide qs" id="fCteQ2" data-title="C2 · CTE ile tblDeneme">
+  <div class="hd"><p class="eyebrow">Bölüm sorusu 2 / 2 · <span lang="en">CTE</span> <span class="src">SQLQuery8 verisi ile</span> <span class="pill i">Ek bilgi</span></p></div>
+  <p class="qtext">tblDeneme son hâli: Haydar Kaya · Fatma Dağlı · Nilay Kurt · Faruk NULL. İki sorgunun çıktısı ne olur?</p>
+  <div class="qgrid">
+<pre class="code sql sm">with SoyadliAdlar as (
+  select ad from tblDeneme
+  where soyad is not null)
+select count(*) from SoyadliAdlar;
+select * from SoyadliAdlar;</pre>
+    <table class="t cmp frag"><tr><th>ad</th><th>soyad</th><th lang="en">is not null</th></tr><tr><td>Haydar</td><td>Kaya</td><td><span class="pill ok">girer</span></td></tr><tr><td>Fatma</td><td>Dağlı</td><td><span class="pill ok">girer</span></td></tr><tr><td>Nilay</td><td>Kurt</td><td><span class="pill ok">girer</span></td></tr><tr><td>Faruk</td><td><span class="nul">NULL</span></td><td><span class="pill no">düşer</span></td></tr></table>
+  </div>
+  <div class="msg ok frag">1. sorgu → <b>3</b></div>
+  <div class="msg err frag" lang="en">2. sorgu → Msg 208, Level 16 · Invalid object name 'SoyadliAdlar'.</div>
+  <div class="sol frag"><span class="lbl">Neden</span>4 satır − 1 NULL soyad = <b>3</b>. CTE yalnız hemen arkasındaki <code>select count(*)</code> için vardı; ; ile o sorgu bitti, ikinci select'te ad artık yok.</div>
+</section>
+
 <!-- parça: 90-tekrar.html -->
 <!-- FİNAL TEKRAR · DİKKAT 1 -->
-<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/2): kısıtlar">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 2 <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Kısıtlarda sık düşülen tuzaklar</h2></div>
+<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/3): kısıtlar">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 3 <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Kısıtlarda sık düşülen tuzaklar</h2></div>
   <div class="wg2">
     <div class="warn"><b>NO ACTION “hiçbir şey yapma” değildir</b>Referansı olan parent satırın silinmesini/güncellenmesini <strong>engeller</strong> (Msg 547, komut iptal). Referansı olmayan satır yine silinir: <code>delete from cinsiyet where id = 2</code> hatasız çalışır.</div>
     <div class="warn"><b>ADD CHECK eski satırları da denetler</b>Tek bir ihlal yeter, kural hiç oluşmaz (Msg 547). Hoca bu yüzden önce -57’yi 57 yaptı, sonra kuralı ekledi. İstisna: <code>with nocheck</code> <span class="pill i">Ek bilgi</span></div>
@@ -4269,8 +4599,8 @@ update sehirler set sehir = 'Gonya' where plaka = 42;</pre>
 </section>
 
 <!-- FİNAL TEKRAR · DİKKAT 2 + D/Y -->
-<section class="slide" id="fRev2" data-title="Dikkat (2/2): FK eylemleri, D/Y">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 2 <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Hata kodları, FK eylemleri ve doğru / yanlış</h2></div>
+<section class="slide" id="fRev2" data-title="Dikkat (2/3): FK eylemleri, D/Y">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 3 <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Hata kodları, FK eylemleri ve doğru / yanlış</h2></div>
   <div class="fRevG">
     <div class="col" style="gap:8px">
       <div class="warn"><b class="h">2627 ≠ 547</b>UNIQUE/PK ihlali <b>Msg 2627</b> (“Violation of UNIQUE KEY…”), CHECK/FK ihlali <b>Msg 547</b>. UNIQUE kolona yalnız <b>bir</b> NULL girer.</div>
@@ -4287,6 +4617,24 @@ update sehirler set sehir = 'Gonya' where plaka = 42;</pre>
       <div class="dyr" data-a="D"><p>5 · CHECK, NULL değeri reddetmez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Koşul UNKNOWN → geçer sayılır <span class="pill i">Ek bilgi</span>; NULL’ı NOT NULL engeller.</div></div>
       <div class="dyr" data-a="Y"><p>6 · Otomatik adlı bir constraint, adı bilinmeden drop edilebilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Ad şart; <code>sp_helpconstraint</code> ile bulunur.</div></div>
     </div>
+  </div>
+</section>
+
+<!-- parça: 93-dikkat-view.html -->
+<!-- FİNAL TEKRAR · DİKKAT 3: View ve CTE -->
+<section class="slide" id="fRev3" data-title="Dikkat (3/3): View ve CTE">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 3 / 3 <span class="src">SQLQuery8</span> <span class="src">arkadaş notu</span></p><h2>View ve CTE'de sık düşülen tuzaklar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>View veri saklamaz</b>Her çağrıda sorgu çalışır; <code>drop view</code> tablodaki tek satırı bile silmez. Kopya tutan yalnız indeksli view.</div>
+    <div class="warn"><b>View'de her sütunun adı olmalı</b>Adsız <code>count(*)</code> → Msg 4511. <code>[urun sayisi]</code> ile çağrılır; <code>'urun sayisi'</code> WHERE'de metindir (Msg 245). <span class="pill i">Ek bilgi</span></div>
+    <div class="warn"><b>View'e yazmak = gerçek tabloya yazmak</b><code>insert into vwDeneme …</code> tblDeneme'ye eklenir; update ve delete de öyle.</div>
+    <div class="warn"><b>View'de olmayan sütun NULL alır</b>vwDeneme2'ye Faruk → soyad NULL ('' değil). soyad NOT NULL olsaydı Msg 515, satır eklenmez.</div>
+    <div class="warn"><b>Türetilmiş sütunlu view'e yazılmaz</b>count, sum, group by, distinct → Msg 4406. Join'li view'de iki tabloyu etkileyen değişiklik → Msg 4405. <span class="pill i">Ek bilgi</span></div>
+    <div class="warn"><b>Satır = WHERE, sütun = SELECT listesi</b>Satır güvenliği WHERE ile, sütun güvenliği SELECT'ten çıkararak. <code>alter view</code> bütün SELECT'i baştan ister.</div>
+    <div class="warn"><b>İndeksli view OLAP / DW içindir</b>OLTP'de her yazmada view indeksi de güncellenir → normal view. Defterdeki eşleme ters. <code>COUNT_BIG(*)</code> zorunlu. <span class="pill i">Ek bilgi</span></div>
+    <div class="warn"><b>CTE yalnız arkasındaki tek sorguda yaşar</b>İkinci <code>select … from YuksekMaaslilar</code> → Msg 208 (Invalid object name).</div>
+    <div class="warn"><b>WITH'ten önceki komut ; ile bitmeli</b>Yoksa Msg 319, hiçbir komut çalışmaz. En güvenlisi <code>;with</code>. <span class="pill i">Ek bilgi</span></div>
+    <div class="warn"><b>Ad tanımda ve kullanımda aynı olmalı</b><code>yüksekmaaslilat</code> ≠ <code>YuksekMaaslilar</code> → Msg 208. <code>'BISKUVI'</code> ≠ <code>'BİSKÜVİ'</code> → hata yok, 0 satır.</div>
   </div>
 </section>
 
@@ -4519,6 +4867,7 @@ alter table TblMusteriler add constraint
     <div class="sol frag"><span class="lbl">Eylemi değiştirmek</span><code>alter constraint</code> diye bir sözdizimi yok: FK <b>drop + add</b> edilir. Drop için otomatik adı bilmek şart; hocanın <code>FK__…5EBF139D</code> adı başka makinede <b>Msg 3728</b> verir, ad <code>sp_helpconstraint 'TblMusteriler'</code> ile bulunur.</div>
   </div>
 </section>
+
 
 <!-- SON -->
 <section class="slide cover" data-title="Son">
@@ -5981,6 +6330,166 @@ if ($('k6avg')) $('k6avg').textContent = trunc6(overallAvg);
     else if (a === 'delIst') run('del', 34);
   });
   init(); defSql(); render();
+})();
+
+
+/* ================= final tezgâhları ================= */
+/* 03 · View: D/Y (fViewYaz) */
+(function(){
+  const s = $('fViewYaz'); if (!s) return;
+  s.querySelectorAll('.dyr').forEach(function(r){
+    if (r.dataset.dyb) return; r.dataset.dyb = '1';
+    const bs = r.querySelectorAll('.dyb button');
+    bs.forEach(function(b){ b.addEventListener('click', function(){
+      const ok = b.textContent.trim() === r.dataset.a;
+      bs.forEach(function(x){ x.classList.remove('ok', 'no'); if (x.textContent.trim() === r.dataset.a) x.classList.add('ok'); });
+      if (!ok) b.classList.add('no');
+      r.classList.add('done');
+    }); });
+  });
+})();
+
+/* 03 · View: tezgâh (fViewBench) */
+(function(){
+  if (!$('fViewBench')) return;
+  const T0 = [['Ali', 'Kaya'], ['Fatma', 'Dağlı'], ['Veli', 'Dursun']];
+  const KAT = [{kategori: 'GIDA', n: 3}, {kategori: 'ŞARKÜTERİ', n: 2}, {kategori: 'BİSKÜVİ', n: 2}, {kategori: 'TEMİZLİK ÜRÜNLERİ', n: 1}];
+  const VW = {
+    d1: {ad: 'vwDeneme', def: 'create view vwDeneme as\nselect * from tblDeneme', cmds: [
+      ['insNilay', "insert into vwDeneme values ('Nilay','Kurt')"],
+      ['updHaydar', "update vwDeneme set ad = 'Haydar' where ad = 'Ali'"],
+      ['delVeli', "delete vwDeneme where ad = 'Veli'"],
+      ['sel', 'select * from vwDeneme'],
+      ['tbl', "insert into tblDeneme values ('Ece','Ak')  -- 1. durum"]]},
+    d2: {ad: 'vwDeneme2', def: 'create view vwDeneme2 as\nselect ad from tblDeneme', cmds: [
+      ['insFaruk', "insert into vwDeneme2 values ('Faruk')"],
+      ['sel', 'select * from vwDeneme2']]},
+    kat: {ad: 'vwKategoriyeGoreUrunSayisi', def: "create view vwKategoriyeGoreUrunSayisi as\nselect kategori, count(*) as 'urun sayisi' … group by kategori", cmds: [
+      ['insOyuncak', "insert into vwKategoriyeGoreUrunSayisi values ('Oyuncak',5)"],
+      ['sel', 'select * from vwKategoriyeGoreUrunSayisi']]}
+  };
+  const SEQ = ['insNilay', 'updHaydar', 'delVeli', 'insFaruk', 'show'];
+  const MAX = 6;
+  let st;
+  function init(){ st = {vw: 'd1', rows: T0.map(a => ({ad: a[0], soyad: a[1]})), nn: false, seq: 0, mark: null}; }
+  function defSql(){
+    const v = VW[st.vw];
+    const tbl = st.vw === 'kat' ? '-- VT_ALISVERIS · TblUrunKategori + TblUrunler' : '-- tblDeneme (ad varchar(20), soyad varchar(20)' + (st.nn ? ' not null' : '') + ')';
+    $('fVwDef').innerHTML = hlText(tbl + '\n' + v.def);
+    $('fVwSel').querySelectorAll('button').forEach(b => b.classList.toggle('sel-on', b.dataset.k === st.vw));
+    $('fVwCmd').innerHTML = v.cmds.map(c => '<button class="btn ghost mono" data-a="' + c[0] + '">' + esc(c[1]) + '</button>').join('');
+    $('fVwNN').classList.toggle('sel-on', st.nn);
+    $('fVwSeq').textContent = 'SQLQuery8 sırası ▶' + (st.seq ? ' ' + st.seq + ' / ' + SEQ.length : '');
+  }
+  const ch = (o, n) => '<s>' + esc(o) + '</s>' + esc(n);
+  const isM = (r, k) => st.mark && st.mark.r === r && st.mark.k === k;
+  const opt = () => ({size: 'sm', empty: '(0 satır)',
+    rowCls: r => isM(r, 'new') ? 'new' : (isM(r, 'del') ? 'del' : ''),
+    cell: (r, k) => isM(r, 'chg') && k === 'ad' ? ch(st.mark.old, r.ad) : undefined,
+    cellCls: (r, k) => isM(r, 'chg') && k === 'ad' ? 'chg' : ''});
+  function render(){
+    const shown = st.rows.slice();
+    if (st.mark && st.mark.k === 'del') shown.splice(st.mark.i, 0, st.mark.r);
+    $('fVwTbl').innerHTML = dt(['ad', 'soyad'], shown, opt());
+    const v = VW[st.vw];
+    if (st.vw === 'kat') {
+      $('fVwVn').innerHTML = 'vwKategori… <em>· bilinen satırlar</em>';
+      $('fVwRes').innerHTML = dt(['kategori', {k: 'n', t: 'urun sayisi', num: true}], KAT, {size: 'sm'});
+    } else {
+      $('fVwVn').innerHTML = v.ad + ' <em>· view sonucu</em>';
+      $('fVwRes').innerHTML = dt(st.vw === 'd1' ? ['ad', 'soyad'] : ['ad'], st.rows, opt());
+    }
+  }
+  function sel(k){ st.vw = k; st.mark = null; defSql(); render(); }
+  function full(){ render(); msg('fVwMsg', 'Tezgâh ' + MAX + ' satırla sınırlı. ↺ ile sıfırla.', 'inf'); }
+  function run(a){
+    st.mark = null;
+    if (a === 'insNilay' || a === 'tbl') {
+      if (st.rows.length >= MAX) return full();
+      const r = a === 'tbl' ? {ad: 'Ece', soyad: 'Ak'} : {ad: 'Nilay', soyad: 'Kurt'};
+      st.rows.push(r); st.mark = {k: 'new', r: r}; render();
+      return msg('fVwMsg', affected(1) + ' · ' + (a === 'tbl'
+        ? "tabloya doğrudan yazıldı. View'i yenilemek gerekmez: view sonucu Ece'yi zaten gösteriyor (1. durum)."
+        : "view'e yazdın, satır <b>tblDeneme</b>'ye gitti (view veri tutmaz)."), 'ok');
+    }
+    if (a === 'updHaydar') {
+      const r = st.rows.find(x => x.ad === 'Ali');
+      if (!r) { render(); return msg('fVwMsg', affected(0) + " · ad = 'Ali' olan satır yok (zaten Haydar oldu). Hata da yok.", 'inf'); }
+      r.ad = 'Haydar'; st.mark = {k: 'chg', r: r, old: 'Ali'}; render();
+      return msg('fVwMsg', affected(1) + " · tblDeneme'de Ali → <b>Haydar</b>. Soyad (Kaya) aynı kaldı.", 'ok');
+    }
+    if (a === 'delVeli') {
+      const i = st.rows.findIndex(x => x.ad === 'Veli');
+      if (i < 0) { render(); return msg('fVwMsg', affected(0) + " · ad = 'Veli' olan satır yok (zaten silindi).", 'inf'); }
+      const r = st.rows.splice(i, 1)[0]; st.mark = {k: 'del', r: r, i: i}; render();
+      return msg('fVwMsg', affected(1) + " · Veli Dursun <b>tblDeneme</b>'den silindi. (<code>from</code> isteğe bağlı.)", 'ok');
+    }
+    if (a === 'insFaruk') {
+      if (st.nn) { render(); return msg('fVwMsg', "Msg 515, Level 16: Cannot insert the value NULL into column 'soyad', table 'deneme.dbo.tblDeneme'; column does not allow nulls. INSERT fails.<br>The statement has been terminated. · view'de soyad yok, NULL gidecekti → satır eklenmedi.", 'err'); }
+      if (st.rows.length >= MAX) return full();
+      const r = {ad: 'Faruk', soyad: null};
+      st.rows.push(r); st.mark = {k: 'new', r: r}; render();
+      return msg('fVwMsg', affected(1) + " · tblDeneme'ye gitti; view'de olmayan soyad → <b>NULL</b> (DEFAULT yok).", 'ok');
+    }
+    if (a === 'insOyuncak') {
+      render();
+      return msg('fVwMsg', "Msg 4406, Level 16: Update or insert of view or function 'vwKategoriyeGoreUrunSayisi' failed because it contains a derived or constant field. · count(*) türetilmiş: “Oyuncak, 5” hangi tabloya yazılacak belirsiz.", 'err');
+    }
+    if (a === 'sel') {
+      render();
+      if (st.vw === 'kat') return msg('fVwMsg', 'select * → tanımdaki join + group by gerçek tablolarda yeniden çalıştı.', 'inf');
+      return msg('fVwMsg', 'select * from ' + VW[st.vw].ad + ' → ' + st.rows.length + ' satır' + (st.vw === 'd2' ? ', yalnız ad sütunu (soyad view\'de yok).' : '. Tanımdaki sorgu tblDeneme üzerinde yeniden çalıştı.'), 'inf');
+    }
+    if (a === 'show') {
+      render();
+      return msg('fVwMsg', 'select * from tblDeneme → ' + st.rows.length + ' satır: ' + st.rows.map(r => esc(r.ad) + ' ' + (r.soyad === null ? 'NULL' : esc(r.soyad))).join(' · ') + ' (SQLQuery8 sonu).', 'ok');
+    }
+  }
+  function step(){
+    if (st.seq === 0) init();
+    const a = SEQ[st.seq];
+    const want = a === 'insFaruk' ? 'd2' : 'd1';
+    if (st.vw !== want) { st.vw = want; }
+    st.seq = (st.seq + 1) % SEQ.length;
+    const n = st.seq === 0 ? SEQ.length : st.seq;
+    defSql(); run(a);
+    $('fVwSeq').textContent = 'SQLQuery8 sırası ▶ ' + n + ' / ' + SEQ.length;
+  }
+  $('fVwSel').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st.seq = 0; sel(b.dataset.k);
+    msg('fVwMsg', VW[st.vw].ad + ' seçildi.' + (st.vw === 'kat' ? ' VT_ALISVERIS veritabanı; tblDeneme değişmez.' : ''), 'inf');
+  });
+  $('fVwCmd').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st.seq = 0; $('fVwSeq').textContent = 'SQLQuery8 sırası ▶'; run(b.dataset.a);
+  });
+  $('fVwExt').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const a = b.dataset.a;
+    if (a === 'reset') { init(); defSql(); render(); return msg('fVwMsg', 'Sıfırlandı: Ali Kaya, Fatma Dağlı, Veli Dursun · vwDeneme seçili.'); }
+    if (a === 'seq') return step();
+    if (a === 'nn') {
+      if (!st.nn && st.rows.some(r => r.soyad === null)) return msg('fVwMsg', 'Tabloda soyadı NULL satır var (Faruk): NOT NULL yapılamaz. Önce ↺.', 'inf');
+      st.nn = !st.nn; st.seq = 0; defSql(); render();
+      return msg('fVwMsg', st.nn ? 'soyad artık NOT NULL. vwDeneme2 ile Faruk eklemeyi dene.' : 'soyad yine NULL kabul ediyor.', 'inf');
+    }
+  });
+  init(); defSql(); render();
+})();
+/* 04 · CTE: D/Y (fCteVs) */
+(function(){
+  const s = $('fCteVs'); if (!s) return;
+  s.querySelectorAll('.dyr').forEach(function(r){
+    if (r.dataset.dyb) return; r.dataset.dyb = '1';
+    const bs = r.querySelectorAll('.dyb button');
+    bs.forEach(function(b){ b.addEventListener('click', function(){
+      const ok = b.textContent.trim() === r.dataset.a;
+      bs.forEach(function(x){ x.classList.remove('ok', 'no'); if (x.textContent.trim() === r.dataset.a) x.classList.add('ok'); });
+      if (!ok) b.classList.add('no');
+      r.classList.add('done');
+    }); });
+  });
 })();
 
 /* DERS-JS-SON */
