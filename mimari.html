@@ -4,7 +4,7 @@
 <!-- ders-sunumu:hata-yakala --><script>window.__dsHash=location.hash;window.__errs=window.__errs||[];window.addEventListener('error',function(e){window.__errs.push('JS '+e.message+' @'+e.lineno+':'+e.colno);});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bilgisayar Mimarisi Vize</title>
+<title>Bilgisayar Mimarisi Vize + Final</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -422,6 +422,42 @@ tr.frag,span.frag{transform:none}
   .slide{position:relative;left:auto;top:auto;transform:none;opacity:1;visibility:visible;box-shadow:none;border-radius:0;break-after:page;page-break-after:always}
   .frag{opacity:1;transform:none}
 }
+
+/* ---------- final ekleri ---------- */
+.cover.final .eyebrow{color:var(--red)}
+.cover.final h1 em{font-style:normal;color:var(--red)}
+/* final ortak: kaynak etiketi + D/Y satırları (02, 03, 04 de kullanır) */
+.src{font-size:12px;font-weight:600;color:var(--muted);margin-left:6px}
+.dyr{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+.dyr p{font-size:14.5px;line-height:1.38}
+.dyr .dyb{display:flex;gap:6px}
+.dyr .dyb button{width:40px;height:32px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font:800 15px var(--mono);cursor:pointer}
+.dyr .dyb button.ok{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.dyr .dyb button.no{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.dyr .mce{display:none;grid-column:1/-1;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.dyr.done .mce{display:block;animation:fadeIn .3s}
+.dyr .mce code{white-space:nowrap}
+[data-goto]{cursor:pointer}
+/* 02 · stack tezgâhı (fStack) */
+#fStack .msg{border-radius:10px;padding:9px 14px;font-size:16px;line-height:1.4;background:#eef1f6;color:var(--soft)}
+#fStack .msg.ok{background:var(--green-bg);color:var(--green)}
+#fStack .msg.err{background:var(--red-bg);color:var(--red)}
+#fStack .msg.inf{background:var(--blue-bg);color:#1f449f}
+#fStack .msg.wr{background:var(--amber-bg);color:#80500b}
+.stkw{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;margin-top:4px}
+.stkc{height:270px;border:2.5px solid var(--ink);border-top:none;border-radius:0 0 12px 12px;background:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:8px}
+.stkc .mc{height:44px;flex:none}
+.stkc .mc b{font-size:18px;margin-top:4px}
+.stkc .mc.new{background:var(--amber-bg);border-color:#efd7a8}
+.stkc .more{font-size:12px;color:var(--muted);text-align:center}
+.stkl{max-height:270px;overflow:auto;border-radius:12px}
+.stkl .t td,.stkl .t th{padding:4px 12px;font-size:14.5px}
+.stkl .t tr.cur td{background:var(--blue-bg)}
+#stkIn{width:250px;text-transform:none}
+.bytes{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:6px 0}
+.bytes>div{height:40px;border:1.5px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 14px var(--mono);background:#fff}
+.bytes .w{background:repeating-linear-gradient(45deg,var(--red-bg),var(--red-bg) 5px,#fff 5px,#fff 9px);color:#9b2d1f}
+.mc.pd{background:#fff;border-style:dashed;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -431,7 +467,7 @@ tr.frag,span.frag{transform:none}
 <!-- 1 · KAPAK -->
 <section data-exam="vize" class="slide cover" data-sec="Giriş" data-title="Kapak">
   <div class="cover-text">
-    <p class="eyebrow">Bilgisayar Mimarisi · Vize Hazırlık</p>
+    <p class="eyebrow">Bilgisayar Mimarisi · Vize + Final Hazırlık</p>
     <h1>Clock’tan bayraklara, bellekten Von Neumann’a</h1>
     <p class="lead">Defterdeki notların baştan sona sıralı anlatımı, etkileşimli örnekler ve sonda çözümü adım adım açılan vize soruları.</p>
     <div class="kh">
@@ -563,7 +599,7 @@ tr.frag,span.frag{transform:none}
 </section>
 
 <!-- 6 · KOMUT DÖNGÜSÜ -->
-<section class="slide" data-title="Komutun çalışma işleyişi">
+<section class="slide" id="vKomut" data-title="Komutun çalışma işleyişi">
   <div class="hd"><p class="eyebrow">01 · Clock</p><h2>Komutun çalışma işleyişi</h2></div>
   <div class="stg-row">
     <div class="stg"><span class="n">1</span><h3>Fetch instruction</h3><p>Komut geldi</p><small>RAM → Control Unit</small><code>ADD ax, var+2</code></div>
@@ -640,7 +676,7 @@ tr.frag,span.frag{transform:none}
 </section>
 
 <!-- 9 · REGISTER PARÇALARI -->
-<section class="slide" data-sec="03 · Register’lar" data-title="EAX, AX, AH, AL">
+<section class="slide" id="vReg" data-sec="03 · Register’lar" data-title="EAX, AX, AH, AL">
   <div class="hd"><p class="eyebrow">03 · General Purpose Registers <span class="pill i">Etkileşimli</span></p><h2>Bir register’ın parçaları</h2></div>
   <p class="lead"><span class="star">★</span> <i>“These registers are primarily used for arithmetic and data movement.”</i> Genel amaçlı register’lar en çok <b>aritmetik</b> ve <b>veri taşıma</b> için kullanılır.</p>
   <div class="regx">
@@ -670,7 +706,7 @@ tr.frag,span.frag{transform:none}
 </section>
 
 <!-- 11 · CISC RISC -->
-<section class="slide" data-sec="04 · CISC / RISC" data-title="CISC ve RISC">
+<section class="slide" id="vCisc" data-sec="04 · CISC / RISC" data-title="CISC ve RISC">
   <div class="hd"><p class="eyebrow">04 · CISC / RISC</p><h2>CISC ve RISC</h2></div>
   <div class="g2">
     <div class="card col cr">
@@ -689,6 +725,7 @@ tr.frag,span.frag{transform:none}
     </div>
   </div>
   <div class="tip"><span class="lbl">Ek bilgi</span>Kod örnekleri temsilidir: aynı işi CISC tek karmaşık komutla, RISC birkaç basit komutla yapar. NOP konusu bölüm 07’de.</div>
+  <div class="note"><span class="lbl">Final</span>Ayrıntılı karşılaştırma (10 ISA elemanı) final 04’te <button class="btn ghost back" data-goto="fRvC1">→ Final 04 · RISC vs CISC</button></div>
 </section>
 
 <!-- 12 · REAL / PROTECTED -->
@@ -777,7 +814,7 @@ tr.frag,span.frag{transform:none}
 </section>
 
 <!-- 16 · KOMUT FORMATI -->
-<section class="slide" data-title="Komut formatı">
+<section class="slide" id="vFmt" data-title="Komut formatı">
   <div class="hd"><p class="eyebrow">06 · ASM temelleri</p><h2>Bir ASM satırının formatı</h2></div>
   <div class="ifmt">
     <div class="if lab"><small>label</small><code>[label:]</code></div>
@@ -805,7 +842,7 @@ tr.frag,span.frag{transform:none}
 </section>
 
 <!-- 17 · NOP -->
-<section class="slide" data-sec="07 · NOP ve değişkenler" data-title="NOP komutu">
+<section class="slide" id="vNop" data-sec="07 · NOP ve değişkenler" data-title="NOP komutu">
   <div class="hd"><p class="eyebrow">07 · NOP ve değişkenler</p><h2>NOP komutu ve hizalama</h2></div>
   <div class="split" style="grid-template-columns:1fr 540px">
     <div class="col">
@@ -877,7 +914,7 @@ vardw  <span class="k">dword</span>   <span class="n">30</span>, <span class="n"
 </section>
 
 <!-- 20 · LITTLE ENDIAN -->
-<section class="slide" data-title="Little endian">
+<section class="slide" id="vLe" data-title="Little endian">
   <div class="hd"><p class="eyebrow">07 · NOP ve değişkenler <span class="pill i">Etkileşimli</span></p><h2>Little endian: düşük byte, düşük adrese</h2></div>
   <div class="split" style="grid-template-columns:1fr 410px">
     <div class="col">
@@ -899,7 +936,7 @@ varb  <span class="k">byte</span>  <span class="n">70h</span>, <span class="n">8
 </section>
 
 <!-- 21 · MOV KURALLARI -->
-<section class="slide" data-sec="08 · MOV kuralları" data-title="MOV kuralları">
+<section class="slide" id="vMov" data-sec="08 · MOV kuralları" data-title="MOV kuralları">
   <div class="hd"><p class="eyebrow">08 · MOV kuralları</p><h2>MOV kuralları</h2></div>
   <div class="g2">
     <div class="col">
@@ -1066,7 +1103,7 @@ vardw <span class="k">dword</span> <span class="n">98765h</span>, <span class="n
 </section>
 
 <!-- 28 · ALIGN VE PTR -->
-<section class="slide" data-sec="10 · ALIGN ve PTR" data-title="ALIGN ve PTR">
+<section class="slide" id="vAlign" data-sec="10 · ALIGN ve PTR" data-title="ALIGN ve PTR">
   <div class="hd"><p class="eyebrow">10 · ALIGN ve PTR</p><h2>ALIGN directive ve PTR operator</h2></div>
   <div class="g2">
     <div class="col">
@@ -1143,7 +1180,7 @@ varw <span class="k">word</span> <span class="n">30h</span>, <span class="n">40h
 </section>
 
 <!-- 31 · INDIRECT -->
-<section class="slide" data-title="Indirect operand">
+<section class="slide" id="vInd" data-title="Indirect operand">
   <div class="hd"><p class="eyebrow">11 · Adresleme ve RAM</p><h2>Indirect operand</h2></div>
   <p class="lead"><span class="star">★</span> Bir değişkenin <b>adresini tutan register</b>’dır (pointer register).</p>
   <div class="g2">
@@ -1169,7 +1206,7 @@ var  <span class="k">word</span> <span class="n">9</span>, <span class="n">20</s
 </section>
 
 <!-- 32 · LEVELS -->
-<section class="slide" data-title="Levels of Transformation">
+<section class="slide" id="vLevels" data-title="Levels of Transformation">
   <div class="hd"><p class="eyebrow">11 · Adresleme ve RAM</p><h2>Levels of Transformation</h2></div>
   <div class="lv">
     <div class="lv-groups">
@@ -1505,7 +1542,7 @@ d = a + b;
 </section>
 
 <!-- 42 · CONTROL / DATA FLOW -->
-<section class="slide" data-title="Control Flow ve Data Flow">
+<section class="slide" id="vCfDf" data-title="Control Flow ve Data Flow">
   <div class="hd"><p class="eyebrow">13 · Bellek ve Von Neumann</p><h2>Von Neumann: Control Flow ve Data Flow</h2></div>
   <p class="soft" style="margin-top:-6px">Von Neumann Model / Architecture: bunlar sadece <b>model</b>.</p>
   <div class="g2">
@@ -1647,7 +1684,7 @@ d = a + b;
 </section>
 
 <!-- Q6 -->
-<section class="slide qs" data-title="Soru 6 · CISC, RISC, NOP">
+<section class="slide qs" id="vQ6" data-title="Soru 6 · CISC, RISC, NOP">
   <div class="hd"><p class="eyebrow">Vize sorusu 6 / 19 · CISC / RISC</p></div>
   <p class="qtext">a) CISC ve RISC’i karşılaştırınız.<br>b) NOP komutu ne işe yarar? Neden RISC’te yoktur?</p>
   <div class="sol frag"><span class="lbl">a</span>
@@ -1862,12 +1899,874 @@ z++;</pre>
   <div class="sol frag"><span class="lbl">c</span><code>[esi]</code> → esi’nin gösterdiği adresteki <b>değer</b>; <code>esi</code> → <b>adresin kendisi</b> (indirect operand, pointer register).</div>
 </section>
 
+
+<!-- parça: 00-final-giris.html -->
+<!-- F · FİNAL KAPAĞI -->
+<section class="slide cover final" id="fKapak" data-exam="final" data-sec="Final · Giriş" data-title="Final kapağı">
+  <div class="cover-text">
+    <p class="eyebrow">Bilgisayar Organizasyonu ve Mimarisi · Final hazırlık · Bil. Mim. 03</p>
+    <h1>ISA ilkeleri ve tradeoff’lar <em>· final</em></h1>
+    <p class="lead">Vizeden sonraki konu: bir ISA’yı oluşturan 10 eleman ve RISC ↔ CISC. <span class="pill no">★ Sınavda · 25P</span> işaretli slaytlar: defterdeki 25 puanlık soru listesi. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
+    <div class="kh"><span><kbd>→</kbd>ilerlet</span><span><kbd>M</kbd>konu listesi (← → ile Vize/Final)</span></div>
+  </div>
+  <div class="cover-mem">
+    <span class="sep">STACK · 98 12 45 + ×</span>
+    <div><span>1</span><em>push 98</em><b>98</b></div>
+    <div><span>2</span><em>push 12</em><b>12</b></div>
+    <div><span>3</span><em>push 45</em><b>45</b></div>
+    <div class="cb"><span>4</span><em>+ → 12 + 45</em><b>57</b></div>
+    <div class="cc"><span>5</span><em>× → 98 × 57</em><b>5586</b></div>
+  </div>
+</section>
+
+<!-- F · FİNAL YOL HARİTASI -->
+<section class="slide" id="fYol" data-title="Final yol haritası">
+  <div class="hd"><p class="eyebrow">Final · Yol haritası <span class="src">Bil. Mim. 03 · 45 s.</span></p>
+    <h2>Dört bölüm: tasarım noktasından RISC ↔ CISC’e</h2></div>
+  <div class="recap">
+    <div class="rc frag"><h3>01 · Tasarım noktası ve komut</h3><p>Design point ve 7 ölçüt · pek çok ISA · tradeoff tanımı · komut = opcode + operands · bit steering</p></div>
+    <div class="rc frag with"><h3>02 · ISA elemanları 1–5</h3><p>0/1/2/3 adres · stack makinesi (postfix tezgâhı) · veri türleri ve semantic gap · bellek · register · komut sınıfları</p></div>
+    <div class="rc frag with"><h3>03 · ISA elemanları 6–9</h3><p>Load/store ↔ memory · adresleme modları · fixed ↔ variable length · uniform decode · hizalama</p></div>
+    <div class="rc frag with"><h3>04 · RISC vs CISC ve çeviri</h3><p>Complex ↔ simple komut · semantic gap · RISC ↔ CISC tablosu · x86 → µop çevirisi</p></div>
+  </div>
+  <div class="tip frag"><span class="lbl">★ 25P slaytları</span>Defterdeki “Sınav 25P” listesi (basılı s.3, 4, 8, 12, 23, 28, 32): <b>Design point · ISA’lar · Tradeoffs · Instruction · Data type tradeoffs · Load/store · Uniform decode</b>. Bu slaytlar <span class="pill no">★ Sınavda · 25P</span> taşır; kullanıcının önemli dediği diğerleri <span class="pill w">★ Sınavda</span>.</div>
+  <div class="col frag">
+    <p class="cap">Vizeden bağlanan konular (tıkla → vize slaytı):</p>
+    <div class="row" style="gap:8px">
+      <span class="lg e" data-goto="vKomut">01 · Komutun işleyişi</span>
+      <span class="lg e" data-goto="vReg">03 · Register’lar</span>
+      <span class="lg e" data-goto="vCisc">04 · CISC / RISC</span>
+      <span class="lg e" data-goto="vFmt">06 · Komut formatı</span>
+      <span class="lg e" data-goto="vNop">07 · NOP</span>
+      <span class="lg e" data-goto="vLe">07 · Little endian</span>
+      <span class="lg e" data-goto="vMov">08 · MOV kuralları</span>
+      <span class="lg e" data-goto="vAlign">10 · ALIGN</span>
+      <span class="lg e" data-goto="vInd">11 · Indirect operand</span>
+      <span class="lg e" data-goto="vLevels">11 · Levels</span>
+      <span class="lg e" data-goto="vCfDf">13 · Control / Data flow</span>
+    </div>
+  </div>
+</section>
+
+<!-- parça: 01-tasarim-komut.html -->
+<!-- F01 · DESIGN POINT -->
+<section class="slide" id="fDesign" data-sec="01 · Tasarım noktası ve komut" data-title="Design point">
+  <div class="hd"><p class="eyebrow">01 · Tasarım noktası ve komut <span class="src">Bil. Mim. 03 · s.2–3</span> <span class="pill no">★ Sınavda · 25P</span></p>
+    <h2>Design point: ölçütler + önem sırası → tradeoff</h2></div>
+  <div class="split" style="grid-template-columns:1fr 420px">
+    <div class="col">
+      <p style="font-size:17px">Design point = <b>tasarım ölçütleri</b> ve bunların <b>önem sırası</b>. Bu sıra hem <b>ISA</b> hem <b>microarchitecture</b> seviyesinde tradeoff’a yol açar. Design point’i <b>problem (application) space</b>, yani hedef kullanıcı ve pazar belirler.</p>
+      <div class="g2" style="gap:8px">
+        <div class="mini frag"><h3>1 · Cost</h3><p>Maliyet</p></div>
+        <div class="mini frag with"><h3>2 · Performance</h3><p>Performans</p></div>
+        <div class="mini frag"><h3>3 · Maximum power consumption</h3><p>Anlık tepe güç → soğutma, güç kaynağı</p></div>
+        <div class="mini frag with"><h3>4 · Energy consumption (battery life)</h3><p>Zaman içindeki toplam tüketim → pil ömrü</p></div>
+        <div class="mini frag"><h3>5 · Availability</h3><p>Hoca: piyasada bulunabilir mi, kullanılabilir mi?</p></div>
+        <div class="mini frag with"><h3>6 · Reliability and correctness</h3><p>Hoca: PC’deki işlemci bozulursa zarar az, ATM’de ya da fabrikada büyük</p></div>
+        <div class="mini frag"><h3>7 · Time to market</h3><p>Hoca: üretilen işlemci birden çok testten geçer; piyasaya çıkış süresi</p></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mq no"><code>Max power = energy?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✗ Aynı ölçüt değil.</b> Max power anlık tepe güçtür (soğutma, güç kaynağı); energy toplam tüketimdir (pil ömrü). Ayrı ayrı sayılır.</p></div>
+      <div class="note"><span class="lbl">Hoca · ATM</span>Uygulama alanı farklı → ihtiyaç farklı → mimari farklı. ATM’deki işlemcinin PC’deki gibi her şeyi yapmasına gerek yok.</div>
+      <div class="note"><span class="lbl">Bağlantı</span>Karar Problem → … → ISA → Microarchitecture katmanlarına düşer. <button class="btn ghost back" data-goto="vLevels">↩ 11 · Levels</button></div>
+      <div class="tip"><span class="lbl">Daha da kısası</span>Ölçütler + önem sırası → ISA/uarch tradeoff · belirleyen: problem space.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F01 · PEK ÇOK ISA -->
+<section class="slide" id="fIsas" data-title="Pek çok ISA">
+  <div class="hd"><p class="eyebrow">01 · Tasarım noktası ve komut <span class="src">Bil. Mim. 03 · s.4</span> <span class="pill no">★ Sınavda · 25P</span></p>
+    <h2>Temel fark: komut nasıl belirtilir, ne kadar karmaşık</h2></div>
+  <div class="col" style="gap:10px">
+    <div class="row frag"><b style="width:190px">Genel (CISC çağı)</b><div class="chips"><span class="chip">x86</span><span class="chip">PDP-11</span><span class="chip">VAX</span><span class="chip">IBM 360</span><span class="chip">CDC 6600</span></div></div>
+    <div class="row frag"><b style="width:190px">SIMD ISA’lar</b><div class="chips"><span class="chip">CRAY-1</span><span class="chip">Connection Machine</span></div></div>
+    <div class="row frag"><b style="width:190px">VLIW ISA’lar</b><div class="chips"><span class="chip">Multiflow</span><span class="chip">Cydrome</span><span class="chip">IA-64 (EPIC)</span></div></div>
+    <div class="row frag"><b style="width:190px">PowerPC</b><div class="chips"><span class="chip">PowerPC</span><span class="chip">POWER</span></div></div>
+    <div class="row frag"><b style="width:190px">RISC ISA’lar</b><div class="chips"><span class="chip">Alpha</span><span class="chip">MIPS</span><span class="chip">SPARC</span><span class="chip">ARM</span></div></div>
+  </div>
+  <div class="sol frag"><span class="lbl">Soru · temel farklar?</span>“What are the fundamental differences?” → komutların <b>nasıl belirtildiği</b> (operand sayısı, kodlama, adresleme) ve <b>ne yaptığı</b>, yani <b>ne kadar karmaşık</b> olduğu (CISC ↔ RISC). Sonraki 10 ISA elemanı bu farkları tek tek açar.</div>
+  <div class="g2" style="gap:16px">
+    <div class="warn"><b>IA-64 ≠ RISC:</b> IA-64 VLIW/EPIC’tir, RISC listesinde değil. PowerPC ayrı satırda ama o da RISC ailesindendir <span class="pill i">Ek bilgi</span>.</div>
+    <div class="note"><span class="lbl">Defter</span>“ISA → x86, ARM üzerinden anlatılır.” Dersin geri kalanında karşılaştırma hep x86 (CISC) ↔ ARM / Alpha / MIPS (RISC).</div>
+  </div>
+</section>
+
+<!-- F01 · TRADEOFFS -->
+<section class="slide" id="fTrade" data-title="Tradeoffs">
+  <div class="hd"><p class="eyebrow">01 · Tasarım noktası ve komut <span class="src">Bil. Mim. 03 · s.5–6, 8</span> <span class="pill no">★ Sınavda · 25P</span></p>
+    <h2>Mimari: design point için doğru tradeoff’ları yapmak</h2></div>
+  <div class="card"><p style="font-size:20px;color:var(--ink)" lang="en">“Computer architecture is the <b>science and art</b> of making the appropriate <b>trade-offs</b> to meet a <b>design point</b>.”</p>
+    <p style="font-size:16px;margin-top:4px">Bilgisayar mimarisi, bir design point’i karşılamak için uygun ödünleşimleri (tradeoff) yapmanın bilimi ve sanatıdır. <b>Tanımı aynen bil.</b></p></div>
+  <div class="g4">
+    <div class="mini frag"><h3>ISA-level</h3><p>Komut seti kararları: operand sayısı, veri türü, uzunluk…</p></div>
+    <div class="mini frag with"><h3>Microarchitecture-level</h3><p>Aynı ISA’yı uygulayan donanım kararları</p></div>
+    <div class="mini frag with"><h3>System / task-level</h3><p>Tüm sistem ve görev düzeyindeki kararlar</p></div>
+    <div class="mini frag with"><h3>HW ↔ SW iş bölümü</h3><p>İş donanıma mı yazılıma mı? CISC donanıma, RISC derleyiciye yükler.</p></div>
+  </div>
+  <div class="g2" style="gap:16px">
+    <div class="mq ok"><code>Neden “art” (sanat)?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✓ Gelecek bilinmiyor ve değişiyor.</b> Uygulamalar, kullanıcılar, pazar tam bilinmez ve sabit değildir. Ölçülebilen kısım bilim; bilinmeyene göre karar vermek sanat.</p></div>
+    <div class="warn"><b>Sayfa numarası:</b> PDF’te s.7 ve s.8’in ikisi de “7” numaralı; bu slayt <b>basılı 8</b> (PDF 9). Bu sunumdaki sayfa no’ları hep basılı numaradır (s.8’den sonra basılı = PDF − 1).</div>
+  </div>
+</section>
+
+<!-- F01 · INSTRUCTION -->
+<section class="slide" id="fInstr" data-title="Instruction: opcode + operands">
+  <div class="hd"><p class="eyebrow">01 · Tasarım noktası ve komut <span class="src">Bil. Mim. 03 · s.12</span> <span class="pill no">★ Sınavda · 25P</span></p>
+    <h2>Komut = HW/SW arayüzünün temel elemanı</h2></div>
+  <div class="split" style="grid-template-columns:1fr 400px">
+    <div class="col">
+      <p style="font-size:17px"><b class="op">opcode</b> = komutun <b>ne</b> yaptığı (<span lang="en">what the instruction does</span>) · <b class="rg">operands</b> = işin <b>kime</b> yapılacağı (<span lang="en">who it is to do it to</span>).</p>
+      <p class="cap">Alpha: her komut 32 bit, dört format; opcode her formatta bit 31–26.</p>
+      <table class="t" style="font-size:15px;text-align:center">
+        <tr><th>Format</th><th style="background:var(--red-bg);color:var(--red)">31–26</th><th>25–21</th><th>20–16</th><th>15–5</th><th>4–0</th></tr>
+        <tr class="frag"><td style="text-align:left"><b>PALcode</b></td><td class="m op" style="background:var(--red-bg)">Opcode</td><td colspan="4" class="m">Number</td></tr>
+        <tr class="frag"><td style="text-align:left"><b>Branch</b></td><td class="m op" style="background:var(--red-bg)">Opcode</td><td class="m rg">RA</td><td colspan="3" class="m ad">Disp</td></tr>
+        <tr class="frag"><td style="text-align:left"><b>Memory</b></td><td class="m op" style="background:var(--red-bg)">Opcode</td><td class="m rg">RA</td><td class="m rg">RB</td><td colspan="2" class="m ad">Disp</td></tr>
+        <tr class="frag"><td style="text-align:left"><b>Operate</b></td><td class="m op" style="background:var(--red-bg)">Opcode</td><td class="m rg">RA</td><td class="m rg">RB</td><td class="m">Function</td><td class="m rg">RC</td></tr>
+      </table>
+      <div class="note"><span class="lbl">Neden ayrı derleyici?</span>Opcode ve alanlar her ISA’da farklı bitlerde: <b>Alpha opcode 31–26</b>, <b>ARM (data processing) 24–21</b>. Derleyici o ISA’nın kodlamasını üretmek zorunda.</div>
+    </div>
+    <div class="col">
+      <div class="mq ok"><code style="font-size:17px">Decode, gelen komutun add mı jump mı olduğunu nereden bilir?</code><span class="tap">cevap için tıkla (defter sorusu)</span><p class="ans"><b>✓ Opcode alanından.</b> Control unit opcode bitlerini (Alpha: 31–26) çözer; hangi işlemin yapılacağına ve operand alanlarının nasıl okunacağına buna göre karar verir.</p></div>
+      <div class="tip"><span class="lbl">Daha da kısası</span>Komut = opcode (ne) + operands (kime). Alpha: 32 bit, opcode 31–26, 4 format.</div>
+      <div class="note"><span class="lbl">Bağlantı</span>Fetch → decode → execute ve satır formatı vizede.<div class="row" style="margin-top:6px;gap:8px"><button class="btn ghost back" data-goto="vKomut">↩ 01 · Komutun işleyişi</button><button class="btn ghost back" data-goto="vFmt">↩ 06 · Komut formatı</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- F01 · KODLAMA VE BIT STEERING -->
+<section class="slide" id="fEncode" data-title="Kodlama ve bit steering">
+  <div class="hd"><p class="eyebrow">01 · Tasarım noktası ve komut <span class="src">Bil. Mim. 03 · s.13–15</span></p>
+    <h2>Bit steering: tek bit, diğer bitlerin anlamını seçer</h2></div>
+  <div class="split" style="grid-template-columns:1fr 400px">
+    <div class="col">
+      <p style="font-size:17px">ISA spec’i her komutun <b>bit kodlamasını (encoding)</b> verir. ARM’da her komutun başında 4 bitlik <b>Cond</b> alanı var; LC-3b’de 16 bitlik komutun ilk 4 biti opcode (ADD 0001, AND 0101, BR 0000…).</p>
+      <p class="cap">Alpha operate formatı: <b>bit 12</b> kalan bitlerin nasıl okunacağını belirler.</p>
+      <table class="t" style="font-size:15px;text-align:center">
+        <tr><th>31–26</th><th>25–21</th><th>20–16</th><th>15–13</th><th style="background:var(--amber-bg);color:var(--amber)">12</th><th>11–5</th><th>4–0</th></tr>
+        <tr><td class="m op">Opcode</td><td class="m rg">Ra</td><td class="m rg">Rb</td><td class="m">SBZ</td><td class="m" style="background:var(--amber-bg)">0</td><td class="m">Function</td><td class="m rg">Rc</td></tr>
+        <tr class="frag"><td class="m op">Opcode</td><td class="m rg">Ra</td><td colspan="2" class="m ad">Literal (20–13, 8 bit)</td><td class="m" style="background:var(--amber-bg)">1</td><td class="m">Function</td><td class="m rg">Rc</td></tr>
+      </table>
+      <div class="g2" style="gap:12px">
+        <div class="sol"><span class="lbl">Bit 12 = 0</span>Bit 20–16 = <b>Rb</b>, ikinci kaynak bir register.</div>
+        <div class="sol frag with"><span class="lbl">Bit 12 = 1</span>Bit 20–13 = <b>8 bitlik sabit</b> (0–255, sıfırla genişletilir).</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="mq ok"><code>LC-3b: 1010 ve 1011 opcode’ları kullanılmıyor. Neden?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✓ Genişletme payı:</b> ileride yeni komut eklemek için boş yer. <span class="pill i">Ek bilgi</span> Bu opcode gelirse illegal-opcode istisnası oluşur.</p></div>
+      <div class="mq no"><code>mov [100], [200]</code><span class="tap">x86’da geçerli mi? tıkla</span><p class="ans"><b>✗ Geçersiz:</b> bellekten belleğe mov yok. s.15’teki geçerli biçimler: <code>mov reg,mm</code> · <code>mov reg,im</code> · <code>mov mm,im</code> · <code>mov [100],ax</code>.</p></div>
+      <div class="note"><span class="lbl">Bağlantı</span>Bu kural vizede. <button class="btn ghost back" data-goto="vMov">↩ 08 · MOV kuralları</button></div>
+      <p class="cap">s.17 “Factorial örneği (x86 &amp; ARM)” derste tahtada gösterildi; slaytta içerik yok.</p>
+    </div>
+  </div>
+</section>
+
+<!-- F01 · SORU 1 -->
+<section class="slide qs" id="fQ1a" data-title="01 · Soru 1 · Design point">
+  <div class="hd"><p class="eyebrow">01 · Soru 1 / 3 · Design point <span class="pill no">25P tipi</span></p></div>
+  <p class="qtext">Design point nedir? Tasarım ölçütlerini yazınız. Design point’i ne belirler ve hangi seviyelerde tradeoff’a yol açar?</p>
+  <div class="sol frag"><span class="lbl">Tanım</span>Design point, bir dizi <b>tasarım ölçütü</b> ve bu ölçütlerin <b>önem sırasıdır</b>.</div>
+  <div class="sol frag"><span class="lbl">7 ölçüt</span>Cost · performance · maximum power consumption · energy consumption (battery life) · availability · reliability and correctness · time to market.</div>
+  <div class="sol frag"><span class="lbl">Belirleyen · seviye</span><b>Problem (application) space</b>, yani hedef kullanıcı ve pazar belirler. Önem sırası <b>ISA</b> ve <b>microarchitecture</b> seviyesinde tradeoff’a yol açar (ör. ATM ↔ PC).</div>
+  <div class="sol frag"><span class="lbl">Ek puan</span>Max power ≠ energy: tepe güç soğutmayı ve güç kaynağını, toplam enerji pil ömrünü belirler.</div>
+</section>
+
+<!-- F01 · SORU 2 -->
+<section class="slide qs" id="fQ1b" data-title="01 · Soru 2 · Opcode ve derleyici">
+  <div class="hd"><p class="eyebrow">01 · Soru 2 / 3 · Komut ve opcode</p></div>
+  <p class="qtext">a) Bir komutun iki parçası nedir? b) Control unit gelen komutun add mı jump mı olduğunu nereden anlar? c) Neden her mimarinin ayrı derleyicisi vardır? (c için şık seç)</p>
+  <div class="g4">
+    <div class="mq no"><code style="font-size:15.5px">A · Derleyiciler farklı dillerde yazıldığı için</code><span class="tap">tıkla</span><p class="ans"><b>✗</b> Derleyicinin yazıldığı dil önemli değil; ürettiği makine kodu önemli.</p></div>
+    <div class="mq ok"><code style="font-size:15.5px">B · Opcode ve alanlar her ISA’da farklı bitlerde</code><span class="tap">tıkla</span><p class="ans"><b>✓ Doğru.</b> Opcode ve alanlar her ISA’da farklı bitlerde; derleyici o kodlamayı üretmeli.</p></div>
+    <div class="mq no"><code style="font-size:15.5px">C · Bellek boyutları farklı olduğu için</code><span class="tap">tıkla</span><p class="ans"><b>✗</b> Bellek boyutu ISA’yı değiştirmez; aynı ISA farklı bellekle çalışır.</p></div>
+    <div class="mq no"><code style="font-size:15.5px">D · İşletim sistemi derleyiciyi seçtiği için</code><span class="tap">tıkla</span><p class="ans"><b>✗</b> Ayrı derleyici gerekmesinin nedeni ISA kodlaması, OS değil.</p></div>
+  </div>
+  <div class="g2" style="gap:12px">
+    <div class="sol frag"><span class="lbl">a</span><b>opcode</b> (ne yapılacak) + <b>operands</b> (kime yapılacak).</div>
+    <div class="sol frag"><span class="lbl">b</span>Komutun <b>opcode</b> alanını <b>decode</b> ederek.</div>
+  </div>
+  <div class="sol frag"><span class="lbl">c · B</span>Kodlama ISA’ya özgü: <b>Alpha opcode bit 31–26</b>, <b>ARM bit 24–21</b>. Bir ISA için üretilen kod diğerinde anlamsızdır.</div>
+</section>
+
+<!-- F01 · SORU 3 -->
+<section class="slide qs" id="fQ1c" data-title="01 · Soru 3 · Science and art">
+  <div class="hd"><p class="eyebrow">01 · Soru 3 / 3 · Tradeoff tanımı</p></div>
+  <p class="qtext">“Computer architecture is the science and art of …” cümlesini tamamlayınız. Neden “art” denir?</p>
+  <div class="sol frag"><span class="lbl">Tamamla</span><span lang="en">“… making the appropriate <b>trade-offs</b> to meet a <b>design point</b>.”</span></div>
+  <div class="sol frag"><span class="lbl">Neden sanat</span>Gelecek (uygulamalar, kullanıcılar, pazar) <b>tam bilinmiyor</b> ve <b>sabit değil, değişiyor</b>. Ölçülebilen kısım bilim, bilinmeyene karar vermek sanat.</div>
+  <div class="sol frag"><span class="lbl">Ek</span>Tradeoff seviyeleri: ISA · microarchitecture · system/task + donanım ↔ yazılım iş bölümü.</div>
+</section>
+
+<!-- F01 · D/Y -->
+<section class="slide" id="fDY1" data-title="01 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">01 · Doğru / Yanlış</p><h2>Doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:10px">
+    <div class="dyr" data-a="Y"><p>1 · Max power consumption ile energy consumption aynı ölçüttür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>Yanlış.</b> Max power anlık tepe güç (soğutma, güç kaynağı); energy toplam tüketim (pil ömrü).</div></div>
+    <div class="dyr" data-a="D"><p>2 · Design point’i problem (application) space belirler.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>Doğru.</b> Hedef kullanıcı ve pazar ölçütlerin önem sırasını belirler (ATM ↔ PC).</div></div>
+    <div class="dyr" data-a="D"><p>3 · Alpha’da opcode her komutta bit 31–26’dadır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>Doğru.</b> Dört formatın (PALcode, branch, memory, operate) hepsinde opcode 31–26.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · IA-64 bir RISC ISA’dır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>Yanlış.</b> IA-64 VLIW/EPIC ISA’dır; RISC listesi Alpha, MIPS, SPARC, ARM.</div></div>
+    <div class="dyr" data-a="D"><p>5 · Bit steering’de bir bit diğer bitlerin yorumunu belirler.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>Doğru.</b> Alpha operate: bit 12 = 0 → bit 20–16 Rb; bit 12 = 1 → bit 20–13 8 bitlik sabit.</div></div>
+  </div>
+</section>
+
+<!-- parça: 02-isa-1-5.html -->
+<!-- F02 · 0/1/2/3 ADRES -->
+<section class="slide" id="fAddr" data-sec="02 · ISA elemanları 1–5" data-title="0/1/2/3 adres">
+  <div class="hd"><p class="eyebrow">02 · ISA elemanları 1–5 · 1. <span lang="en">Processing style</span> <span class="src">Bil. Mim. 03 · s.18</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Processing style: komut kaç operand alır?</h2></div>
+  <div class="g4" style="gap:12px">
+    <div class="card col" style="padding:12px 14px;gap:6px"><h3>0 adres · stack</h3><p class="cap">push A · pop A · op (operand yok)</p>
+<pre class="code frag" style="font-size:14px;padding:10px 14px"><span class="k">push</span> B
+<span class="k">push</span> C
+<span class="k">add</span>
+<span class="k">pop</span>  A   <span class="c">; 4</span></pre></div>
+    <div class="card col" style="padding:12px 14px;gap:6px"><h3>1 adres · accumulator</h3><p class="cap">ld A · st A · op A (diğeri acc)</p>
+<pre class="code frag" style="font-size:14px;padding:10px 14px"><span class="k">ld</span>  B
+<span class="k">add</span> C
+<span class="k">st</span>  A     <span class="c">; 3</span></pre></div>
+    <div class="card col" style="padding:12px 14px;gap:6px"><h3>2 adres</h3><p class="cap">Bir operand hem kaynak hem hedef</p>
+<pre class="code frag" style="font-size:14px;padding:10px 14px"><span class="k">mov</span> A, B
+<span class="k">add</span> A, C <span class="c">; 2</span></pre></div>
+    <div class="card col" style="padding:12px 14px;gap:6px"><h3>3 adres</h3><p class="cap">Kaynaklar ve hedef ayrı</p>
+<pre class="code frag" style="font-size:14px;padding:10px 14px"><span class="k">add</span> A, B, C
+           <span class="c">; 1</span></pre></div>
+  </div>
+  <div class="row frag" style="gap:10px"><span class="lg w">A = B + C</span><span class="cap">Load/store (RISC, 3 adres):</span><code style="font-size:15px">ld r1,B · ld r2,C · add r3,r1,r2 · st r3,A</code><span class="cap">→ 4 komut. Adres arttıkça komut sayısı azalır, komut uzar.</span></div>
+  <div class="g2" style="gap:14px">
+    <div class="warn" style="font-size:15.5px"><b>Defterde “RISC add ax,bx,cx ⇒ cx = ax + bx” yazıyor</b> → doğrusu (ARM/MIPS): ilk operand hedef, <code>add ax,bx,cx</code> → <b>ax = bx + cx</b>. Hedefi sona koyan yazım (Alpha, AT&amp;T) istisna. CISC örneği doğru: <code>add ax,bx</code> → ax = ax + bx.</div>
+    <div class="note" style="font-size:15.5px"><span class="lbl">Hoca</span>“CISC’te en fazla 2, RISC’te en fazla 3 operand.” İstisna: x86 <code>imul eax,ebx,5</code> 3 operandlı. <button class="btn ghost back" data-goto="vFmt">↩ 06 · Komut formatı</button></div>
+  </div>
+</section>
+
+<!-- F02 · DEFTERDEKİ 5 TRADEOFF -->
+<section class="slide" id="fTrade5" data-title="Defterdeki 5 tradeoff">
+  <div class="hd"><p class="eyebrow">02 · ISA elemanları 1–5 <span class="src">Bil. Mim. 03 · s.18–19</span> <span class="src">defter</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Çok adres → büyük komut · az adres → kompakt kod</h2></div>
+  <table class="t" style="font-size:15px">
+    <tr><th style="width:290px">Defterde</th><th style="width:120px">Karar</th><th>Gerekçe</th></tr>
+    <tr class="frag"><td>1 · Larger operate instr → RISC’te fazla</td><td><span class="pill ok">✓ doğru</span></td><td><code>add ax,bx,cx</code> 3 operand alanı taşır, <code>add ax,bx</code> 2.</td></tr>
+    <tr class="frag"><td>2 · More executed operations → CISC’te fazla</td><td><span class="pill w">çerçeveye bağlı</span></td><td>2 ↔ 3 adreste ✓: kaynağı korumak için CISC <code>mov+add</code> (2), RISC <code>add</code> (1). Genel RISC/CISC’te <b>tersi</b>: RISC daha çok komut çalıştırır.</td></tr>
+    <tr class="frag"><td>3 · Code size → CISC’te fazla</td><td><span class="pill no">✗ yanlış</span></td><td>CISC kodu daha <b>küçük</b>: complex → denser encoding (s.36), variable length → compact (s.31).</td></tr>
+    <tr class="frag"><td>4 · Execution time → CISC’te fazla</td><td><span class="pill w">kesin değil</span></td><td>Süre = komut sayısı × cycle/komut × cycle süresi. Hoca: “hangisi hızlı diyemezsin”.</td></tr>
+    <tr class="frag"><td>5 · On-chip memory space → RISC’te fazla</td><td><span class="pill ok">✓ doğru</span></td><td>Operandlar register’da olmalı → büyük register dosyası (32 GPR), daha çok instruction cache.</td></tr>
+  </table>
+  <div class="split frag" style="grid-template-columns:1fr 330px;gap:16px">
+    <div class="warn" style="font-size:15.5px"><b>Madde 3:</b> Defterde “code size → CISC’te fazla” yazıyor → doğrusu: CISC kodu daha yoğun/küçük, büyük olan RISC kodu. Defterin “memory verimi açısından CISC iyi” satırı da bunu söyler.</div>
+<pre class="code" style="font-size:14px;padding:10px 14px"><span class="c">; CISC (2 adres), var korunur</span>
+<span class="k">mov</span> <span class="r">ax</span>, var
+<span class="k">add</span> <span class="r">ax</span>, <span class="r">bx</span>
+<span class="c">; RISC (3 adres)</span>
+<span class="k">add</span> <span class="r">cx</span>, <span class="r">ax</span>, <span class="r">bx</span></pre>
+  </div>
+</section>
+
+<!-- F02 · STACK MAKİNESİ (TEZGÂH) -->
+<section class="slide" id="fStack" data-title="Stack makinesi · postfix tezgâhı">
+  <div class="hd"><p class="eyebrow">02 · ISA elemanları 1–5 <span class="src">Bil. Mim. 03 · s.19–20</span> <span class="pill w">★ Sınavda</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Stack makinesi: operand yok → küçük komut</h2></div>
+  <div class="split" style="grid-template-columns:350px 1fr;gap:22px">
+    <div class="col" style="gap:10px">
+      <div class="card" style="padding:12px 16px"><h3 style="color:var(--green)">Artılar</h3>
+        <ul class="pl" style="margin-top:4px"><li style="font-size:15px">Operate komutunda operand yok → küçük komut, basit mantık, <b>kompakt kod</b></li><li style="font-size:15px"><b>Verimli procedure call:</b> parametreler zaten stack’te, ek cycle yok</li></ul></div>
+      <div class="card" style="padding:12px 16px"><h3 style="color:var(--red)">Eksiler</h3>
+        <ul class="pl" style="margin-top:4px"><li style="font-size:15px">Postfix’e kolay dökülmeyen hesap stack’e zor eşlenir</li><li style="font-size:15px">Yalnız tepedeki N değer erişilebilir → <b>esnek değil</b></li></ul></div>
+      <div class="tip" style="font-size:15.5px"><span class="lbl">Slayttaki örnek</span>98 × (12 + 45) → <code>98 12 45 + *</code> = <b>5586</b>. Operatör tepedeki <b>iki</b> değeri tüketir; çıkarma/bölmede alttaki op üstteki.</div>
+    </div>
+    <div class="card col" style="padding:14px 16px;gap:10px">
+      <div class="row" style="gap:8px">
+        <input id="stkIn" class="hexin" value="98 12 45 + *" spellcheck="false" autocomplete="off" aria-label="Postfix ifade">
+        <button class="btn" id="stkStep">Adım ▶</button>
+        <button class="btn ghost" id="stkAll">Hepsi</button>
+        <button class="btn ghost" id="stkReset" aria-label="Baştan">↺</button>
+      </div>
+      <div class="row" id="stkPre" style="gap:8px">
+        <span class="cap">Hazır:</span>
+        <button class="btn ghost mono sel-on" data-x="98 12 45 + *">98 12 45 + *</button>
+        <button class="btn ghost mono" data-x="6 2 3 + * 4 -">6 2 3 + * 4 -</button>
+        <button class="btn ghost mono" data-x="2 3 4 * +">2 3 4 * +</button>
+      </div>
+      <div class="stkw">
+        <div class="col" style="gap:4px"><div class="stkc" id="stkCol"></div><p class="cap" style="text-align:center">stack (tepe üstte)</p></div>
+        <div class="stkl" id="stkLog"></div>
+      </div>
+      <div class="msg" id="stkMsg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- F02 · PDP-11, X86, ALPHA (1/2) -->
+<section class="slide" id="fPdp" data-title="PDP-11, x86, Alpha (1/2)">
+  <div class="hd"><p class="eyebrow">02 · ISA elemanları 1–5 <span class="src">Bil. Mim. 03 · s.21</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>2 adres kaynağı ezer · x86 mem · Alpha load/store</h2></div>
+  <div class="g3" style="gap:14px">
+    <div class="card col" style="padding:14px 16px;gap:8px"><h3>PDP-11 · 2 adres</h3>
+      <div class="mg" style="grid-template-columns:4fr 6fr 6fr;gap:4px"><div class="mc vd" style="height:44px"><small>4 bit</small><b style="font-size:15px">opcode</b></div><div class="mc vb" style="height:44px"><small>6 bit</small><b style="font-size:15px">src</b></div><div class="mc vb" style="height:44px"><small>6 bit</small><b style="font-size:15px">dst</b></div></div>
+      <p style="font-size:15px">4 + 6 + 6 = <b>16 bit</b>. Neden 2 adres? Komutu belirtecek <b>bit sınırlı</b>. Bedeli: bir kaynak operand sonuçla <b>hep ezilir</b> (clobbered); korumak için önce kopyala.</p></div>
+    <div class="card col" style="padding:14px 16px;gap:8px"><h3>x86 · 2 adres, memory/memory</h3>
+      <p style="font-size:15px">Operandlardan <b>biri</b> bellek olabilir; operate komutu doğrudan bellekte çalışır.</p>
+<pre class="code" style="font-size:14px;padding:10px 14px"><span class="k">add</span> <span class="r">ax</span>, var  <span class="c">; ✓</span>
+<span class="k">add</span> var, <span class="r">ax</span>  <span class="c">; ✓</span>
+<span class="k">mov</span> <span class="r">ax</span>, var  <span class="c">; var korunur</span>
+<span class="k">add</span> <span class="r">ax</span>, <span class="r">bx</span></pre></div>
+    <div class="card col" style="padding:14px 16px;gap:8px"><h3>Alpha · 3 adres, load/store</h3>
+      <p style="font-size:15px">Operate komutları <b>yalnız register’larda</b>; bellek yalnız load/store ile.</p>
+<pre class="code" style="font-size:14px;padding:10px 14px"><span class="k">ld</span>  <span class="r">r1</span>, var
+<span class="k">add</span> <span class="r">r3</span>, <span class="r">r1</span>, <span class="r">r2</span>
+<span class="c">; r3 = r1 + r2</span>
+<span class="c">; r1, r2 ezilmez</span></pre></div>
+  </div>
+  <div class="g3" style="gap:14px">
+    <div class="mq ok" style="min-height:0"><code>MIPS? ARM?</code><span class="tap">slaytın sorusu · tıkla</span><p class="ans"><b>✓ Alpha gibi: 3 adres, load/store.</b> <span class="pill i">Ek bilgi</span></p></div>
+    <div class="warn frag" style="font-size:15px"><b>PDF’te “26-bit operand specifiers” yazıyor</b> → doğrusu <b>2 × 6 bit</b> (4 + 6 + 6 = 16 bitlik komut).</div>
+    <div class="warn frag" style="font-size:15px"><b>memory/memory ≠ iki bellek operandı:</b> biri bellek olabilir, ikisi birden olamaz (<code>mov [100],[200]</code> ✗). <button class="btn ghost back" data-goto="vMov" style="margin-top:4px">↩ 08 · MOV</button></div>
+  </div>
+</section>
+
+<!-- F02 · PDP-11, X86, ALPHA (2/2) -->
+<section class="slide" id="fPdp2" data-title="PDP-11, x86, Alpha (2/2) · defter">
+  <div class="hd"><p class="eyebrow">02 · ISA elemanları 1–5 <span class="src">Bil. Mim. 03 · s.21</span> <span class="src">defter</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>RISC belleğe erişir, ama yalnız load/store ile</h2></div>
+  <div class="g2" style="gap:16px">
+<pre class="code" style="font-size:15px"><span class="c">; load/store (RISC)</span>
+<span class="k">ld</span>  <span class="r">r1</span>, var        <span class="c">; ✓ belleğe erişim</span>
+<span class="k">add</span> <span class="r">r1</span>, <span class="r">r1</span>, <span class="r">r2</span>     <span class="c">; ✓ register'da işlem</span>
+<span class="k">add</span> <span class="r">r1</span>, var, <span class="r">r2</span>    <span class="c">; ✗ operate + bellek</span></pre>
+    <div class="tip" style="font-size:15.5px"><span class="lbl">Defter ✓</span>“x86 2-address (mem/memory), Alpha 3-address (load-store)” satırı doğru, slaytla aynı. “RISC’te mov ax,var yapılır ama add ax,var,bx yok” fikri de doğru.</div>
+  </div>
+  <div class="warn frag" style="font-size:15.5px"><b>Defterde “RISC’in memory’e erişimi yok” yazıyor</b> → doğrusu: RISC belleğe <b>erişir</b>, ama yalnız <b>load/store</b> komutlarıyla; <code>add</code> gibi operate komutu bellek operandı alamaz.</div>
+  <div class="warn frag" style="font-size:15.5px"><b>Defterde “mov erişim değildir” yazıyor</b> → kastedilen: mov bir <b>işlem</b> değil, veri <b>taşıma</b>. Doğrusu: <code>mov ax,var</code> belleği okur, yani belleğe <b>erişir</b>; ama <b>data movement</b> komutudur, operate değildir.</div>
+  <div class="note frag" style="font-size:15.5px"><span class="lbl">Defter · önemli</span>“Simple mimarinin güncellemesi kolay ve hızlı.” Doğru: basit donanım kolay yeniden tasarlanır; CISC’teki mul devresini değiştiremezsin, RISC’te mul’u yapan algoritmayı (yazılımı) değiştirebilirsin. <b>Ama</b> fixed-length ISA’ya yeni komut eklemek zor (s.31): update ≠ yeni komut ekleme.</div>
+</section>
+
+<!-- F02 · VERİ TÜRLERİ VE SEMANTIC GAP -->
+<section class="slide" id="fData" data-title="Veri türleri ve semantic gap">
+  <div class="hd"><p class="eyebrow">02 · ISA elemanları 1–5 · 2. Veri türleri <span class="src">Bil. Mim. 03 · s.22–23</span> <span class="pill no">★ Sınavda · 25P</span></p>
+    <h2>Çok veri türü → küçük semantic gap, zor donanım</h2></div>
+  <div class="g2" style="gap:22px">
+    <div class="col" style="gap:10px">
+      <div class="card" style="padding:12px 16px"><p style="font-size:15.5px;color:var(--ink)"><b>Data type</b> = üzerinde işlem yapan <b>komutların bulunduğu</b> bilgi temsili. Bellekte durması yetmez; ISA’da onu işleyen komut olmalı.</p></div>
+      <div class="row" style="gap:6px"><b style="font-size:15px">Basit:</b><span class="chip">integer</span><span class="chip">float</span><span class="chip">char</span><span class="chip">binary</span><span class="chip">decimal</span><span class="chip">BCD</span></div>
+      <div class="row" style="gap:6px"><b style="font-size:15px">Üst düzey:</b><span class="chip">doubly linked list</span><span class="chip">queue</span><span class="chip">string</span><span class="chip">bit vector</span><span class="chip">stack</span></div>
+      <p style="font-size:15px"><b>VAX:</b> INSQUEUE, REMQUEUE, FINDFIRST (liste/kuyruk) · <b>x86:</b> SCAN (karakter dizisi), PUSH/POP (stack)</p>
+      <div class="sol frag" style="font-size:15.5px"><span class="lbl">Tradeoff</span><b>+</b> HLL’e yakın, compiler/programmer rahat, az komut · <b>−</b> donanım karmaşık, <b>microarchitect</b> zorlanır.</div>
+      <div class="tip frag" style="font-size:15px"><span class="lbl">Defter ✓</span>Semantic gap basit devrelerde yüksek: programcı karmaşık işi küçük komutlarla kurmak zorunda.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t" style="font-size:15px">
+        <tr><th>Defter</th><th>RISC</th><th>CISC</th></tr>
+        <tr><td>Veri türü</td><td class="m">4*</td><td class="m">10*</td></tr>
+        <tr><td>Virgüllü çarpma</td><td>Çok komutla</td><td>Float doğrudan</td></tr>
+        <tr><td>Hız</td><td>Hızlı (simple)</td><td>Yavaş (devre complex)</td></tr>
+      </table>
+      <p class="cap">* Hocanın temsilî sayıları; slaytta yok. “RISC hızlı” da kesin değil, genellemedir.</p>
+      <div class="warn frag" style="font-size:15px"><b>Defterde “az veri türü → compiler sever” yazıyor</b>; slayt “compiler/programmer vs. microarchitect” der: compiler ile programcı <b>aynı tarafta</b> (çok veri türü ikisini de rahatlatır), karşısında microarchitect. “Compiler sever” RISC’in optimizasyon argümanı (s.38).</div>
+      <div class="mq ok" style="min-height:0"><code>Early RISC ↔ Intel 432?</code><span class="tap">tıkla</span><p class="ans"><b>✓</b> Early RISC: yalnız <b>integer</b> · Intel 432: <b>object</b> veri türü, capability-based makine (gap’in en küçük ucu).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- F02 · MEMORY ORGANIZATION -->
+<section class="slide" id="fMem" data-title="Memory organization">
+  <div class="hd"><p class="eyebrow">02 · ISA elemanları 1–5 · 3. Bellek <span class="src">Bil. Mim. 03 · s.24</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Address space: kaç konum · addressability: kaç bit</h2></div>
+  <div class="g2" style="gap:24px">
+    <div class="col" style="gap:10px">
+      <p style="font-size:16px"><b>Address space</b> = bellekte kaç benzersiz konum var. <b>Addressability</b> = her konum ne kadar veri tutar:</p>
+      <ul class="pl">
+        <li class="frag" style="font-size:16px"><b>Byte addressable</b>: çoğu ISA (karakter 8 bit)</li>
+        <li class="frag with" style="font-size:16px"><b>Bit addressable</b>: Burroughs 1700</li>
+        <li class="frag with" style="font-size:16px"><b>64-bit addressable</b>: bazı süper bilgisayarlar</li>
+        <li class="frag with" style="font-size:16px"><b>32-bit addressable</b>: ilk Alpha</li>
+      </ul>
+      <p class="cap">ISA ayrıca endian’ı ve virtual memory desteğini belirler.</p>
+      <div class="mq ok" style="min-height:0"><code style="font-size:16px">Food for thought: byte addressable makinede iki 32-bit sayı? 32-bit addressable makinede iki 8-bit sayı?</code><span class="tap">tıkla</span><p class="ans"><b>Byte:</b> 4’er byte okunur, byte byte carry ile toplanır (ya da 4 byte register’da birleştirilir). <b>32-bit:</b> word okunur, mask/shift ile byte ayrılır, toplanır, word’e geri yazılır. <span class="pill i">Ek bilgi</span></p></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <p style="font-size:16px"><code>0x12345678</code>, adres 100’den:</p>
+      <p class="cap"><b>Big endian</b>: MSB düşük adreste</p>
+      <div class="mg frag" style="grid-template-columns:repeat(4,1fr)"><div class="mc vd"><small>100</small><b>12</b></div><div class="mc"><small>101</small><b>34</b></div><div class="mc"><small>102</small><b>56</b></div><div class="mc"><small>103</small><b>78</b></div></div>
+      <p class="cap"><b>Little endian</b>: LSB düşük adreste (Intel)</p>
+      <div class="mg frag" style="grid-template-columns:repeat(4,1fr)"><div class="mc vb"><small>100</small><b>78</b></div><div class="mc"><small>101</small><b>56</b></div><div class="mc"><small>102</small><b>34</b></div><div class="mc"><small>103</small><b>12</b></div></div>
+      <div class="warn" style="font-size:15px"><b>Defterde “RISC big endian kullanıyor” yazıyor</b> → hocanın genellemesi: MIPS/SPARC/PowerPC tarihsel olarak BE; ARM ve MIPS bi-endian, RISC-V ve Alpha LE. Kesin olan: <b>x86 LE</b>.</div>
+      <div class="note" style="font-size:15px"><span class="lbl">Bağlantı</span>Little endian vizede. <button class="btn ghost back" data-goto="vLe">↩ 07 · Little endian</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- F02 · REGISTER'LAR -->
+<section class="slide" id="fRegs" data-title="Register’lar">
+  <div class="hd"><p class="eyebrow">02 · ISA elemanları 1–5 · 4. Register <span class="src">Bil. Mim. 03 · s.25–26</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Register: değeri tut, belleğe tekrar gitme</h2></div>
+  <div class="g2" style="gap:24px">
+    <div class="col" style="gap:10px">
+      <p style="font-size:16px">ISA register’ların <b>sayısını</b> ve <b>boyunu</b> belirler. Neden register? Programlar <b>data locality</b> gösterir: yeni üretilen/erişilen değer büyük olasılıkla tekrar kullanılır (<b>temporal locality</b>) → register’da tutulur, her seferinde belleğe gidilmez.</p>
+      <p class="cap">Register mimarisinin evrimi (s.26):</p>
+      <div class="col" style="gap:6px">
+        <div class="mini frag"><h3>1 · Accumulator</h3><p>“Adding machine” mirası; 1 adres makinesi (eax’in adı buradan)</p></div>
+        <div class="mini frag"><h3>2 · Accumulator + address register’ları</h3><p>Register indirection; önce yalnız adres, sonra adres aritmetiği</p></div>
+        <div class="mini frag"><h3>3 · General purpose registers (GPR)</h3><p>Hepsi her iş için; birkaç → 32 (RISC) → 128 (IA-64)</p></div>
+      </div>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t" style="font-size:15px">
+        <tr><th></th><th>RISC</th><th>CISC</th></tr>
+        <tr><td><b>Sayı</b></td><td>Çok · 32 GPR</td><td>Az · x86-32: 8 GPR</td></tr>
+        <tr><td><b>Neden</b></td><td>Load/store: her operand önce register’a</td><td>Operand bellekte de olabilir</td></tr>
+        <tr><td><b>Genişlik</b></td><td>32/64 bit (MIPS32 32, AArch64 64)</td><td>32/64 bit (x86-32 32, x86-64 64)</td></tr>
+      </table>
+      <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span><b>n-bit register = n flip-flop</b> (her bit bir flip-flop’ta; 32 bit register = 32 FF).</div>
+      <div class="warn frag" style="font-size:15px"><b>Defterde “RISC’te 4 flip-flop, CISC’te 64 flip-flop” yazıyor</b> → 4 sayısı örnek (8 de olabilir); kastedilen “RISC register’ı az bitli”. Doğrusu: n-bit register = n flip-flop; <b>genişlik RISC/CISC’e bağlı değil</b> (ikisinde de 32/64 bit), fark register <b>sayısında</b> (32 ↔ 8).</div>
+      <div class="note" style="font-size:15px"><span class="lbl">Bağlantı</span>eax · ax · ah · al vizede. <button class="btn ghost back" data-goto="vReg">↩ 03 · Register’lar</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- F02 · KOMUT SINIFLARI -->
+<section class="slide" id="fClass" data-title="Komut sınıfları">
+  <div class="hd"><p class="eyebrow">02 · ISA elemanları 1–5 · 5. Komut sınıfları <span class="src">Bil. Mim. 03 · s.27</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Üç sınıf: data movement · operate · control flow</h2></div>
+  <div class="g3" style="gap:14px">
+    <div class="mini frag"><h3>1 · Data movement (“değişkenler”)</h3><p style="font-size:15px">Veriyi bellek, register ve I/O arasında taşır: mov, ld/st, push/pop. Örtük sıralı akış.</p></div>
+    <div class="mini frag with"><h3>2 · Operate (lojik / aritmetik)</h3><p style="font-size:15px">Operandları getir, sonucu hesapla, sakla: add, and, xor. Örtük sıralı akış.</p></div>
+    <div class="mini frag with"><h3>3 · Control flow</h3><p style="font-size:15px">Çalışacak komutların <b>sırasını değiştirir</b>: jmp, branch, call/ret.</p></div>
+  </div>
+  <p class="cap">Sıra hocanın (defter); slayt sırası: operate → data movement → control flow. İçerik aynı.</p>
+  <div class="g4" style="gap:12px">
+    <div class="mq ok"><code>mov ax, var</code><span class="tap">sınıfı? tıkla</span><p class="ans"><b>Data movement.</b> Belleğe erişir ama işlem yapmaz.</p></div>
+    <div class="mq ok"><code>add ax, bx</code><span class="tap">sınıfı? tıkla</span><p class="ans"><b>Operate.</b> Aritmetik, sonuç ax’e.</p></div>
+    <div class="mq ok"><code>jmp L1</code><span class="tap">sınıfı? tıkla</span><p class="ans"><b>Control flow.</b> PC’yi L1’e değiştirir.</p></div>
+    <div class="mq ok"><code>call f</code><span class="tap">sınıfı? tıkla</span><p class="ans"><b>Control flow.</b> Alt programa atlar, dönüş adresini saklar.</p></div>
+  </div>
+  <div class="g2" style="gap:14px">
+    <div class="warn" style="font-size:15px"><b>Control flow komutu ≠ control-flow mimarisi:</b> buradaki bir komut sınıfı; vize 13’teki control-flow / data-flow ise yürütme modeli. <button class="btn ghost back" data-goto="vCfDf">↩ 13 · Control / Data flow</button></div>
+    <div class="warn frag" style="font-size:15px"><b>Defterde “RISC’te struct/fonk yok, güncelleme zor” yazıyor</b> → kastedilen: iş fonksiyona toplanırsa yalnız fonksiyon güncellenir. Doğrusu: RISC’te de call/return var (jal, bl); olmayan şey VAX tipi struct/kuyruk komutları.</div>
+  </div>
+</section>
+
+<!-- F02 · SORU 1 -->
+<section class="slide qs" id="fQ2a" data-title="02 · Soru 1 · Adres kodu">
+  <div class="hd"><p class="eyebrow">02 · Soru 1 / 3 · 0/1/2/3 adres</p></div>
+  <p class="qtext">A = (B + C) × D ifadesini 0, 1, 2, 3 adresli makine ve load/store makinesi için yazınız; komut sayılarını karşılaştırınız.</p>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
+    <div class="col frag" style="gap:4px"><b style="font-size:15px">0 adres · <span class="op">6</span></b>
+<pre class="code" style="font-size:14px;padding:10px 12px"><span class="k">push</span> B
+<span class="k">push</span> C
+<span class="k">add</span>
+<span class="k">push</span> D
+<span class="k">mul</span>
+<span class="k">pop</span>  A</pre></div>
+    <div class="col frag" style="gap:4px"><b style="font-size:15px">1 adres · <span class="op">4</span></b>
+<pre class="code" style="font-size:14px;padding:10px 12px"><span class="k">ld</span>  B
+<span class="k">add</span> C
+<span class="k">mul</span> D
+<span class="k">st</span>  A</pre></div>
+    <div class="col frag" style="gap:4px"><b style="font-size:15px">2 adres · <span class="op">3</span></b>
+<pre class="code" style="font-size:14px;padding:10px 12px"><span class="k">mov</span> A, B
+<span class="k">add</span> A, C
+<span class="k">mul</span> A, D</pre></div>
+    <div class="col frag" style="gap:4px"><b style="font-size:15px">3 adres · <span class="op">2</span></b>
+<pre class="code" style="font-size:14px;padding:10px 12px"><span class="k">add</span> A, B, C
+<span class="k">mul</span> A, A, D</pre></div>
+    <div class="col frag" style="gap:4px"><b style="font-size:15px">Load/store · <span class="op">6</span></b>
+<pre class="code" style="font-size:14px;padding:10px 12px"><span class="k">ld</span>  <span class="r">r1</span>, B
+<span class="k">ld</span>  <span class="r">r2</span>, C
+<span class="k">ld</span>  <span class="r">r3</span>, D
+<span class="k">add</span> <span class="r">r1</span>,<span class="r">r1</span>,<span class="r">r2</span>
+<span class="k">mul</span> <span class="r">r1</span>,<span class="r">r1</span>,<span class="r">r3</span>
+<span class="k">st</span>  <span class="r">r1</span>, A</pre></div>
+  </div>
+  <div class="sol frag"><span class="lbl">Sonuç</span>6 → 4 → 3 → 2: adres arttıkça <b>komut sayısı azalır</b>, her komut <b>büyür</b> (daha çok operand alanı). Load/store 6 komut ama operate komutları yalnız register’da. Kontrol: her sütunda B, C, D birer kez okunur, A bir kez yazılır; add ve mul birer kez.</div>
+  <div class="warn frag" style="font-size:15px"><b>x86 notu:</b> gerçek x86’da <code>mov A,B</code> (bellek → bellek) yok (vize MOV kuralı); 2 adres sütunu soyut makine içindir.</div>
+</section>
+
+<!-- F02 · SORU 2 -->
+<section class="slide qs" id="fQ2b" data-title="02 · Soru 2 · Stack izleme">
+  <div class="hd"><p class="eyebrow">02 · Soru 2 / 3 · Stack izleme</p></div>
+  <p class="qtext">Stack makinesinde <code>push 6 · push 2 · push 3 · add · mul · push 4 · sub</code> çalışınca her adımda stack ne olur? Sonuç nedir?</p>
+  <div class="split" style="grid-template-columns:520px 1fr;gap:24px">
+    <table class="t" style="font-size:15.5px">
+      <tr><th>Adım</th><th>Komut</th><th>Stack (alt → üst)</th></tr>
+      <tr class="frag"><td class="m">1</td><td class="m">push 6</td><td class="m">6</td></tr>
+      <tr class="frag"><td class="m">2</td><td class="m">push 2</td><td class="m">6 2</td></tr>
+      <tr class="frag"><td class="m">3</td><td class="m">push 3</td><td class="m">6 2 3</td></tr>
+      <tr class="frag"><td class="m">4</td><td class="m">add</td><td class="m">6 5 <span class="cap">(2 + 3)</span></td></tr>
+      <tr class="frag"><td class="m">5</td><td class="m">mul</td><td class="m">30 <span class="cap">(6 × 5)</span></td></tr>
+      <tr class="frag"><td class="m">6</td><td class="m">push 4</td><td class="m">30 4</td></tr>
+      <tr class="frag"><td class="m">7</td><td class="m">sub</td><td class="m">26 <span class="cap">(30 − 4)</span></td></tr>
+    </table>
+    <div class="col">
+      <div class="sol frag"><span class="lbl">Sonuç</span><b>26</b> = 6 × (2 + 3) − 4. Kontrol: 6 · 5 = 30, 30 − 4 = 26 ✓; infix’ten: 6 × 5 = 30 → 30 − 4 = 26 ✓.</div>
+      <div class="warn frag" style="font-size:15.5px"><b>Sıra:</b> sub alttaki − üstteki: 30 − 4, 4 − 30 değil.</div>
+      <div class="tip frag" style="font-size:15.5px"><span class="lbl">Tezgâhta dene</span>Postfix hali <code>6 2 3 + * 4 -</code>: stack tezgâhında hazır örnek. <button class="btn ghost back" data-goto="fStack">↩ Stack tezgâhı</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- F02 · SORU 3 -->
+<section class="slide qs" id="fQ2c" data-title="02 · Soru 3 · Yanlış tradeoff iddiası">
+  <div class="hd"><p class="eyebrow">02 · Soru 3 / 3 · <span lang="en">RISC vs CISC</span></p></div>
+  <p class="qtext">Defterdeki tradeoff iddialarından hangisi <u>yanlıştır</u>?</p>
+  <div class="g2" style="gap:14px">
+    <div class="mq no"><code>a) Larger operate instructions → RISC</code><span class="tap">tıkla</span><p class="ans"><b>Bu iddia doğru.</b> 3 adres komut 3 operand alanı taşır.</p></div>
+    <div class="mq no"><code>b) On-chip memory space → RISC</code><span class="tap">tıkla</span><p class="ans"><b>Bu iddia doğru.</b> Operandlar register’da → büyük register dosyası.</p></div>
+    <div class="mq ok"><code>c) Code size → CISC’te fazla</code><span class="tap">tıkla</span><p class="ans"><b>✓ Yanlış olan bu.</b> CISC kodu daha küçük.</p></div>
+    <div class="mq no"><code>d) Data types: CISC’te daha çok</code><span class="tap">tıkla</span><p class="ans"><b>Bu iddia doğru.</b> Defter: RISC 4, CISC 10 (temsilî).</p></div>
+  </div>
+  <div class="sol frag"><span class="lbl">Cevap · c</span>CISC kodu daha <b>küçük/yoğun</b>: complex komutlar → denser encoding → smaller code size (s.36); variable length → compact encoding (s.31). Büyük olan RISC kodu: aynı iş için daha çok, sabit boyutlu komut.</div>
+</section>
+
+<!-- F02 · D/Y -->
+<section class="slide" id="fDY2" data-title="02 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">02 · Doğru / Yanlış</p><h2>Doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:10px">
+    <div class="dyr" data-a="D"><p>1 · 2-adresli makinede kaynak operandlardan biri sonuçla ezilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>Doğru.</b> PDP-11: kaynak clobbered; korumak için önce <code>mov</code>.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Stack makinesinde operate komutları operand alanı taşımaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>Doğru.</b> Operandlar stack’in tepesinde; yalnız push/pop adres taşır → küçük komut.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Alpha 2-adresli memory/memory bir makinedir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>Yanlış.</b> Alpha 3 adres, load/store; 2 adres memory/memory olan x86.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · RISC register’ları CISC’inkilerden daha az bitlidir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>Yanlış.</b> Genişlik ikisinde de 32/64 bit; fark sayıda (RISC 32 GPR ↔ x86-32 8 GPR).</div></div>
+    <div class="dyr" data-a="D"><p>5 · Çok veri türü semantic gap’i küçültür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>Doğru.</b> ISA HLL’e yaklaşır; bedeli karmaşık donanım (microarchitect zorlanır).</div></div>
+  </div>
+</section>
+
+<!-- parça: 03-isa-6-9.html -->
+<section class="slide" id="fLs" data-sec="03 · ISA elemanları 6–9" data-title="Load/store vs memory">
+  <div class="hd"><p class="eyebrow">03 · Addressing mode <span class="src">Bil. Mim. 03 · s.28</span> <span class="pill no">★ Sınavda · 25P</span></p>
+    <h2>Load/store: operate yalnız register'da · memory arch: operate bellekte de</h2></div>
+  <div class="g2">
+    <div class="card"><h3>Load/store architecture</h3><p>Operate komutları <b>yalnız register</b> üzerinde çalışır; belleğe yalnız <b>load/store</b> ile gidilir. <b>MIPS, ARM</b>, çoğu <b>RISC</b>.</p>
+      <pre class="code" style="font-size:15px"><span class="k">ldr</span> <span class="r">r1</span>, var
+<span class="k">add</span> <span class="r">r1</span>, <span class="r">r1</span>, <span class="r">r2</span>
+<span class="k">str</span> <span class="r">r1</span>, var   <span class="c">; 3 komut</span></pre></div>
+    <div class="card"><h3>Memory architecture</h3><p>Operate komutları <b>bellek konumları</b> üzerinde de çalışır. <b>x86, VAX</b>, çoğu <b>CISC</b>.</p>
+      <pre class="code" style="font-size:15px"><span class="k">add</span> var, <span class="r">bx</span>   <span class="c">; var += bx · 1 komut</span></pre></div>
+  </div>
+  <div class="g3" style="margin-top:12px">
+    <div class="note"><span class="lbl">Bağlantı</span>Bu örnek vizede de var. <button class="btn ghost back sm" data-goto="vCisc">↩ 04 · CISC / RISC</button></div>
+    <div class="tip frag"><span class="lbl">Daha da kısası</span>Load/store problemi varsa (defter) register sayısını arttır → değer register'da kalır, load/store azalır.</div>
+    <div class="mq no"><code>Load/store'un dezavantajı?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>Dizi:</b> her eleman önce register'a getirilmeli → çok komut.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="fModes" data-title="Adresleme modları">
+  <div class="hd"><p class="eyebrow">03 · Addressing mode <span class="src">Bil. Mim. 03 · s.29</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Addressing mode: operand nasıl bulunur?</h2></div>
+  <div class="split" style="grid-template-columns:1fr 360px">
+    <div>
+      <table class="t">
+        <tr><th>Mod (hoca)</th><th>Örnek</th><th>Adres</th></tr>
+        <tr class="frag"><td><b>Displacement</b></td><td class="m">mov ax,[1000]</td><td class="m">sabit 1000h</td></tr>
+        <tr class="frag"><td><b>Register indirect</b></td><td class="m">mov ax,[esi]</td><td class="m">esi</td></tr>
+        <tr class="frag"><td><b>Displaced / based</b></td><td class="m">mov ax,[bx][si]</td><td class="m">bx + si</td></tr>
+        <tr class="frag"><td><b>Indexed</b></td><td class="m">mov ax,var1[esi]</td><td class="m">var1 + esi</td></tr>
+      </table>
+      <div class="warn" style="margin-top:12px"><b>Hocanın terimi esas:</b> [1000] = <b>displacement</b> (kitapta direct/absolute), [bx][si] = <b>based</b> (kitapta based-indexed). <span class="pill i">Ek bilgi</span></div>
+      <div class="note" style="margin-top:10px"><span class="lbl">Bağlantı</span>[esi]: köşeli parantez = adresteki değer. <button class="btn ghost back sm" data-goto="vInd">↩ 11 · Indirect operand</button></div>
+    </div>
+    <div class="sol frag"><span class="lbl">Mini hesap</span>
+      <p class="cap">var1 = 2000h · esi = 4 · bx = 100h · si = 6</p>
+      <div class="kv"><code>[1000]</code><b>1000h</b></div>
+      <div class="kv"><code>[esi]</code><b>4</b></div>
+      <div class="kv"><code>[bx][si]</code><b>100h + 6 = 106h</b></div>
+      <div class="kv"><code>var1[esi]</code><b>2000h + 4 = 2004h</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fModeWhy" data-title="Neden çok adresleme modu?">
+  <div class="hd"><p class="eyebrow">03 · Addressing mode <span class="src">Bil. Mim. 03 · s.30</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Çok mod: az komut, küçük kod · bedeli: derleyiciye ve microarchitect'e iş</h2></div>
+  <div class="g2">
+    <div class="card"><h3>Artı</h3><ul class="pl"><li class="frag">Yüksek seviyeli yapı makineye daha iyi eşlenir</li><li class="frag"><b>Daha az komut</b>, daha küçük kod</li><li class="frag">Örnek: dizi (autoincrement), pointer chasing (indirection), sparse matrix</li></ul></div>
+    <div class="card"><h3>Eksi</h3><ul class="pl"><li class="frag"><b>Derleyiciye</b> daha çok iş (hangi mod?)</li><li class="frag"><b>Microarchitect'e</b> daha çok iş (her modu donanımda çöz)</li><li class="frag">Programmer ↔ microarchitect tradeoff'u</li></ul></div>
+  </div>
+  <div class="g2" style="margin-top:14px">
+    <div class="mq ok"><code>More work for compiler / microarch: hangisinde fazla?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✓ CISC</b> (çok mod): ikisine de iş çıkarır. RISC az modla rahatlatır. <span class="pill i">Ek bilgi</span> (defter sorusunun cevabı)</p></div>
+    <div class="mq"><code>Which is faster?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>Sabit cevap yok:</b> az komut (CISC) ↔ basit, hızlı donanım (RISC).</p></div>
+  </div>
+</section>
+
+<section class="slide" id="fLen" data-title="Fixed vs variable length">
+  <div class="hd"><p class="eyebrow">03 · Instruction length <span class="src">Bil. Mim. 03 · s.31</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Fixed: kolay decode, boşa bit · variable: kompakt, zor decode</h2></div>
+  <p class="cap">RISC: her komut en büyük boya göre 4 byte (taralı = boşa bit) · CISC: 1-3-6-2 byte, boşluk yok (şematik)</p>
+  <div class="bytes">
+    <div style="grid-column:span 4;justify-content:space-between;padding:0 8px"><span>add</span><span class="w" style="padding:2px 18px">boş</span></div>
+    <div style="grid-column:span 4;justify-content:space-between;padding:0 8px"><span>ldr</span><span class="w" style="padding:2px 6px">boş</span></div>
+    <div style="grid-column:span 4"><span>jmp</span></div>
+    <div style="grid-column:span 4;justify-content:space-between;padding:0 8px"><span>nop</span><span class="w" style="padding:2px 22px">boş</span></div>
+  </div>
+  <div class="bytes frag">
+    <div style="grid-column:span 1;background:var(--blue-bg)">1</div><div style="grid-column:span 3;background:var(--green-bg)">3</div><div style="grid-column:span 6;background:var(--amber-bg)">6</div><div style="grid-column:span 2;background:var(--violet-bg)">2</div>
+  </div>
+  <div class="g2" style="margin-top:8px">
+    <div class="card frag"><h3>Fixed (RISC)</h3><p>Tek komutu ve birden çok komutu aynı anda çözmek kolay · boşa bit, ISA'yı genişletmek zor.</p></div>
+    <div class="card frag"><h3>Variable (CISC)</h3><p>Kompakt kod (bellek, bant genişliği) · decode mantığı çok, paralel decode zor. Intel 432: 6–321 bit.</p></div>
+  </div>
+  <div class="g2" style="margin-top:10px">
+    <div class="tip frag"><span class="lbl">Defter</span>Memory verimi açısından CISC iyi ✓</div>
+    <div class="note frag"><span class="lbl">Bağlantı</span>RISC en büyük boya göre → hizalamak için NOP gerekmez. <button class="btn ghost back sm" data-goto="vNop">↩ 07 · NOP</button></div>
+  </div>
+</section>
+
+<section class="slide" id="fUni" data-title="Uniform decode">
+  <div class="hd"><p class="eyebrow">03 · Uniform decode <span class="src">Bil. Mim. 03 · s.32</span> <span class="pill no">★ Sınavda · 25P</span></p>
+    <h2>Uniform decode: aynı bitler her komutta aynı anlam</h2></div>
+  <div class="split" style="grid-template-columns:1fr 1fr">
+    <div>
+      <table class="t cmp"><tr><th>Alpha</th><th>31–26</th><th>25–21</th><th>20–16</th><th>…</th></tr>
+        <tr><td>Operate</td><td class="m op">Opcode</td><td class="m">Ra</td><td class="m">Rb</td><td class="m">… Rc</td></tr>
+        <tr><td>Memory</td><td class="m op">Opcode</td><td class="m">Ra</td><td class="m">Rb</td><td class="m">disp</td></tr>
+        <tr><td>Branch</td><td class="m op">Opcode</td><td class="m">Ra</td><td class="m" colspan="2">disp</td></tr></table>
+      <p class="cap">Opcode her formatta 31–26: tek decode devresi.</p>
+      <table class="t cmp frag" style="margin-top:8px"><tr><th>x86 (şematik)</th><th>b1</th><th>b2</th><th>b3</th><th>…</th><th>b7</th></tr>
+        <tr><td>Komut A</td><td class="m op">op</td><td class="m">·</td><td class="m">·</td><td></td><td></td></tr>
+        <tr><td>Komut B</td><td class="m">pre</td><td class="m op">op</td><td class="m">·</td><td></td><td></td></tr>
+        <tr><td>Komut C</td><td class="m">pre</td><td class="m">pre</td><td class="m">pre</td><td class="m op">op</td><td class="m">·</td></tr></table>
+      <p class="cap frag">Opcode 1.–7. byte arasında herhangi bir yerde: non-uniform.</p>
+    </div>
+    <div class="col">
+      <div class="card frag"><h3>Artı</h3><p>Kolay decode, basit donanım; branch hedefi (hep aynı bitlerde) decode bitmeden hesaplanabilir.</p></div>
+      <div class="card frag"><h3>Eksi</h3><p>Format kısıtlı ya da yer israfı. Non-uniform (x86): kompakt ve güçlü ama decode karmaşık.</p></div>
+      <div class="tip frag"><span class="lbl">Defter</span>"Boyutla değil decode ile ilgili" ✓ · uniform decode <b>usually</b> fixed length ile birlikte (s.33).</div>
+      <div class="note frag"><span class="lbl">Not</span>Control unit RISC'te basit ve hızlı: komutlar uniform.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fAlign" data-title="Aligned vs unaligned">
+  <div class="hd"><p class="eyebrow">03 · Alignment <span class="src">Bil. Mim. 03 · s.34</span></p>
+    <h2>CPU word word okur: hizasız veri iki okuma ister</h2></div>
+  <p class="cap"><code>struct { char c; int i; short s; }</code> · 32 bit, int 4 byte'a hizalı</p>
+  <p class="cap" style="margin-top:6px"><b>Padding yok:</b> 7 byte, i iki word'e taşar (2 okuma)</p>
+  <div class="mg" style="grid-template-columns:repeat(12,1fr)">
+    <div class="mc vb"><small>0</small><b>c</b></div><div class="mc vw mk"><small>1</small><b>i</b></div><div class="mc vw mk"><small>2</small><b>i</b></div><div class="mc vw mk"><small>3</small><b>i</b></div><div class="mc vw mk"><small>4</small><b>i</b></div><div class="mc vd"><small>5</small><b>s</b></div><div class="mc vd"><small>6</small><b>s</b></div>
+  </div>
+  <p class="cap frag" style="margin-top:8px"><b>Aligned:</b> i ofset 4, s ofset 8, sonda padding → 12 byte</p>
+  <div class="mg frag" style="grid-template-columns:repeat(12,1fr)">
+    <div class="mc vb"><small>0</small><b>c</b></div><div class="mc pd"><small>1</small><b>·</b></div><div class="mc pd"><small>2</small><b>·</b></div><div class="mc pd"><small>3</small><b>·</b></div><div class="mc vw"><small>4</small><b>i</b></div><div class="mc vw"><small>5</small><b>i</b></div><div class="mc vw"><small>6</small><b>i</b></div><div class="mc vw"><small>7</small><b>i</b></div><div class="mc vd"><small>8</small><b>s</b></div><div class="mc vd"><small>9</small><b>s</b></div><div class="mc pd"><small>10</small><b>·</b></div><div class="mc pd"><small>11</small><b>·</b></div>
+  </div>
+  <div class="sol frag" style="margin-top:10px"><span class="lbl">Sonuç</span>sizeof = <b>12</b> · büyükten küçüğe (i, s, c) dizersen <b>8</b> byte.</div>
+  <div class="g3" style="margin-top:10px">
+    <div class="note frag"><span class="lbl">Not</span>x86 unaligned'ı tolere eder · MIPS address exception verir.</div>
+    <div class="note frag"><span class="lbl">Bağlantı</span><button class="btn ghost back sm" data-goto="vAlign">↩ 10 · ALIGN</button></div>
+    <div class="mq ok"><code>NOP'un avantajı? (hoca)</code><span class="tap">cevap için tıkla</span><p class="ans"><b>Hizalama.</b> <button class="btn ghost back sm" data-goto="vNop">↩ 07 · NOP</button></p></div>
+  </div>
+</section>
+
+<section class="slide qs" id="fQ3a" data-title="03 · Soru 1 · Struct hizalama">
+  <div class="hd"><p class="eyebrow">03 · Soru 1 / 3 · Alignment</p></div>
+  <p class="qtext">32 bit, int 4 / short 2 byte'a hizalı: <code>struct { char a; short b; char c; int d; }</code> alan ofsetleri ve sizeof? Alanları yeniden dizerek en küçük boyu bulun.</p>
+  <div class="sol frag"><span class="lbl">Ofsetler</span>
+    <table class="t t2"><tr><th>alan</th><th>ofset</th><th>neden</th></tr>
+      <tr><td class="m">a</td><td class="m">0</td><td>1 byte</td></tr>
+      <tr class="frag"><td class="m">b</td><td class="m">2–3</td><td>1 byte padding (short 2'ye hizalı)</td></tr>
+      <tr class="frag"><td class="m">c</td><td class="m">4</td><td></td></tr>
+      <tr class="frag"><td class="m">d</td><td class="m">8–11</td><td>5–7 padding (int 4'e hizalı)</td></tr></table></div>
+  <div class="sol frag"><span class="lbl">Sonuç</span><b>sizeof = 12</b> (kontrol: 1+1+2+1+3+4 = 12 ✓). Yeniden dizilim d, b, a, c: d 0–3, b 4–5, a 6, c 7 → <b>8</b> (4+2+1+1 = 8, 4'ün katı ✓).</div>
+</section>
+
+<section class="slide qs" id="fQ3b" data-title="03 · Soru 2 · Length ve decode">
+  <div class="hd"><p class="eyebrow">03 · Soru 2 / 3 · Length ve decode</p></div>
+  <p class="qtext">Instruction length ve decode açısından RISC ile CISC'i karşılaştırınız. "Uniform decode boyutla değil decode ile ilgilidir" ifadesini açıklayınız.</p>
+  <div class="sol frag"><span class="lbl">Karşılaştırma</span>
+    <table class="t t2"><tr><th></th><th>RISC</th><th>CISC</th></tr>
+      <tr class="frag"><td><b>Length</b></td><td>Fixed: boşa bit, zor genişletme</td><td>Variable: kompakt kod, iyi bellek verimi</td></tr>
+      <tr class="frag"><td><b>Decode</b></td><td>Uniform: kolay/paralel, basit control unit</td><td>Non-uniform (x86 opcode 1.–7. byte): karmaşık</td></tr></table></div>
+  <div class="sol frag"><span class="lbl">Açıklama</span>Uniform = alanların <b>yeri</b> sabit; uzunluktan bağımsız tanım. Ama <b>genelde</b> fixed length ile gelir (variable'da yalnız aynı boydaki komutlar arasında).</div>
+</section>
+
+<section class="slide qs" id="fQ3c" data-title="03 · Soru 3 · Adresleme modu">
+  <div class="hd"><p class="eyebrow">03 · Soru 3 / 3 · Addressing mode</p></div>
+  <p class="qtext"><code>mov ax, var1[esi]</code> hangi adresleme modu ve adres nedir (var1 = 2000h, esi = 4)?</p>
+  <div class="g2">
+    <div class="mq no"><code>a) register indirect, 4</code><span class="tap">tıkla</span><p class="ans">✗ Register indirect yalnız [esi] olur; burada var1 de toplanıyor.</p></div>
+    <div class="mq ok"><code>b) indexed, 2004h</code><span class="tap">tıkla</span><p class="ans">✓ var1 + esi = 2000h + 4 = 2004h.</p></div>
+    <div class="mq no"><code>c) displacement, 2000h</code><span class="tap">tıkla</span><p class="ans">✗ Displacement sabit adrestir; esi'yi hesaba katmaz.</p></div>
+    <div class="mq no"><code>d) based, 2004h</code><span class="tap">tıkla</span><p class="ans">✗ Adres doğru ama mod yanlış: based = [bx][si].</p></div>
+  </div>
+  <div class="sol frag"><span class="lbl">Cevap</span><b>b</b> · indexed · 2000h + 4 = <b>2004h</b></div>
+</section>
+
+<section class="slide" id="fDY3" data-title="03 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">03 · Doğru / Yanlış · ISA elemanları 6–9</p></div>
+  <div class="col">
+    <div class="dyr" data-a="Y"><p>1 · Load/store mimaride add komutu bellek operandı alabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: operate yalnız register'da; belleğe load/store ile gidilir.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Çok adresleme modu hem derleyiciye hem microarchitect'e daha çok iş çıkarır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: bedeli iki tarafa da iş.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Fixed length ISA'yı genişletmek kolaydır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: yeni komut için yer yok, genişletmek zor.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Uniform decode ancak fixed length ile mümkündür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: "usually" birlikte gelir, zorunlu değil.</div></div>
+    <div class="dyr" data-a="D"><p>5 · MIPS hizasız erişimde address exception verir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: x86 ise tolere eder.</div></div>
+  </div>
+</section>
+
+<!-- parça: 04-risc-cisc.html -->
+<section class="slide" id="fCx" data-sec="04 · RISC vs CISC ve çeviri" data-title="Complex vs simple">
+  <div class="hd"><p class="eyebrow">04 · Complex vs simple <span class="src">Bil. Mim. 03 · s.35–36</span></p>
+    <h2>10. Complex komut: küçük kod, basit derleyici · bedeli: karmaşık donanım</h2></div>
+  <div class="g2">
+    <div class="card"><h3>Complex</h3><p>Liste ekleme, string copy gibi tek komutta büyük iş.</p></div>
+    <div class="card"><h3>Simple</h3><p>add, xor, mul gibi tek adımlık işlemler.</p></div>
+  </div>
+  <div class="g2" style="margin-top:12px">
+    <div class="sol frag"><span class="lbl">Artı (complex)</span><ul class="pl"><li>Küçük kod (bellek, bant genişliği)</li><li>Basit derleyici: HLL'e yakın</li></ul></div>
+    <div class="warn frag"><span class="lbl">Eksi (complex)</span><ul class="pl"><li>Derleyiciye az optimizasyon fırsatı</li><li>Karmaşık donanım</li></ul></div>
+  </div>
+  <div class="warn frag" style="margin-top:12px"><b>Temsilî örnek:</b> Hocanın "RISC'te mul yok, 2·3 = 2+2+2" örneği temsilîdir; MIPS/ARM'da mul var (slayt da multiply'ı simple sayar).</div>
+</section>
+
+<section class="slide" id="fGap" data-title="Semantic gap">
+  <div class="hd"><p class="eyebrow">04 · Semantic gap <span class="src">Bil. Mim. 03 · s.37–39</span></p>
+    <h2>HLL'e yakın = küçük gap (CISC) · donanıma yakın = büyük gap (RISC)</h2></div>
+  <div class="row" style="align-items:stretch;gap:8px">
+    <div class="card frag" style="flex:1"><h3>HLL ucu</h3><p class="cap">Java, LISP, OO, capability (Intel 432)</p></div>
+    <div class="card frag" style="flex:1"><h3>CISC</h3><p class="cap">VAX INDEX · <b>küçük gap</b></p></div>
+    <div class="card frag" style="flex:1"><h3>RISC</h3><p class="cap"><b>büyük gap</b></p></div>
+    <div class="card frag" style="flex:1"><h3>Donanım ucu</h3><p class="cap">open microcode</p></div>
+  </div>
+  <div class="g2" style="margin-top:12px">
+    <div class="card frag"><h3>CISC'in doğuşu</h3><p>Kötü derleyici kodu üretimi: karmaşık komutlar boşluğu kapatır.</p></div>
+    <div class="card frag"><h3>RISC'in doğuşu</h3><p>John Cocke, IBM 801 (1970'ler): basit HW → ucuz, yüksek frekans; derleyici optimizasyonu.</p></div>
+  </div>
+  <div class="g2" style="margin-top:12px">
+    <div class="warn frag"><b>Yön:</b> complex = <b>küçük</b> gap. Karıştırma.</div>
+    <div class="note frag"><span class="lbl">Hoca</span>Boşluk = donanım ile yazılımcı arasındaki anlaşma.</div>
+  </div>
+</section>
+
+<section class="slide" id="fRvC1" data-title="RISC vs CISC (1/2)">
+  <div class="hd"><p class="eyebrow">04 · RISC vs CISC <span class="src">Bil. Mim. 03 · s.40</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>RISC ↔ CISC (1/2): usually…</h2></div>
+  <table class="t">
+    <tr><th>Ölçüt</th><th>RISC</th><th>CISC</th></tr>
+    <tr class="frag"><td><b>Komut</b> <span class="src">s.40</span></td><td>simple</td><td>complex</td></tr>
+    <tr class="frag"><td><b>Length</b> <span class="src">s.40</span></td><td>fixed</td><td>variable</td></tr>
+    <tr class="frag"><td><b>Decode</b> <span class="src">s.40</span></td><td>uniform</td><td>non-uniform</td></tr>
+    <tr class="frag"><td><b>Adresleme modu</b> <span class="src">s.40</span></td><td>az</td><td>çok</td></tr>
+    <tr class="frag"><td><b>Processing style</b></td><td>3-adres</td><td>2-adres</td></tr>
+    <tr class="frag"><td><b>Bellek erişimi</b></td><td>load/store</td><td>memory arch</td></tr>
+    <tr class="frag"><td><b>Register</b></td><td>çok (32)</td><td>az (x86-32: 8)</td></tr>
+  </table>
+  <p class="cap" style="margin-top:8px">İlk 4 satır s.40'tan; diğerleri önceki bölümlerden derlendi.</p>
+</section>
+
+<section class="slide" id="fRvC2" data-title="RISC vs CISC (2/2)">
+  <div class="hd"><p class="eyebrow">04 · RISC vs CISC <span class="src">Bil. Mim. 03 · s.40 · defter</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>RISC ↔ CISC (2/2): usually…</h2></div>
+  <table class="t cmp">
+    <tr><th>Ölçüt</th><th>RISC</th><th>CISC</th></tr>
+    <tr class="frag"><td><b>Veri türü</b></td><td>az</td><td>çok</td></tr>
+    <tr class="frag"><td><b>Semantic gap</b></td><td>büyük</td><td>küçük</td></tr>
+    <tr class="frag"><td><b>Kod boyu</b></td><td>büyük</td><td><b>küçük</b></td></tr>
+    <tr class="frag"><td><b>Donanım</b></td><td>basit, ucuz, yüksek frekans</td><td>karmaşık, microcode</td></tr>
+    <tr class="frag"><td><b>Derleyici</b></td><td>çok iş, çok optimizasyon</td><td>basit</td></tr>
+    <tr class="frag"><td><b>Hizalama</b></td><td>aligned (MIPS)</td><td>unaligned tolere (x86)</td></tr>
+    <tr class="frag"><td><b>Endian</b></td><td>hocaya göre BE</td><td>x86 LE</td></tr>
+    <tr class="frag"><td><b>Örnek</b></td><td>Alpha, MIPS, SPARC, ARM</td><td>x86, VAX</td></tr>
+  </table>
+  <div class="g2" style="margin-top:10px">
+    <div class="warn frag"><b>"Usually":</b> eğilim; "RISC her zaman daha hızlı" diyemezsin (hoca).</div>
+    <div class="note frag"><span class="lbl">Bağlantı</span><button class="btn ghost back sm" data-goto="vCisc">↩ 04 · CISC / RISC</button> <button class="btn ghost back sm" data-goto="vQ6">↩ Vize sorusu 6</button></div>
+  </div>
+</section>
+
+<section class="slide" id="fTrans" data-title="ISA evrimi ve çeviri">
+  <div class="hd"><p class="eyebrow">04 · Çeviri <span class="src">Bil. Mim. 03 · s.41–44</span></p>
+    <h2>Dışarıda CISC, içeride RISC: decoder x86'yı µop'lara çevirir</h2></div>
+  <div class="split" style="grid-template-columns:1fr 1fr">
+    <div>
+      <h3>ISA dönemin kaygısını yansıtır</h3>
+      <ul class="pl" style="margin-top:8px"><li class="frag">Az çip içi/dışı bellek</li><li class="frag">Zayıf derleyici optimizasyonu</li><li class="frag">Sınırlı bellek bant genişliği</li><li class="frag">Özelleşme ihtiyacı (MMX)</li></ul>
+    </div>
+    <div class="col">
+      <div class="card frag"><h3>Programcı → CISC</h3><p class="cap">x86 ISA hâlâ CISC</p></div>
+      <div class="card frag"><h3>Decoder → RISC µop</h3><p class="cap">Intel/AMD: donanımda · Transmeta: yazılımda VLIW (code morphing)</p></div>
+    </div>
+  </div>
+  <div class="g2" style="margin-top:12px">
+    <div class="warn frag"><b>x86 RISC mi?</b> ISA hâlâ CISC; RISC benzeri olan microarchitecture.</div>
+    <div class="note frag"><span class="lbl">Bağlantı</span>Vize: "CISC requires microcode interpreter" <button class="btn ghost back sm" data-goto="vCisc">↩ 04 · CISC / RISC</button></div>
+  </div>
+</section>
+
+<section class="slide qs" id="fQ4a" data-title="04 · Soru 1 · RISC vs CISC">
+  <div class="hd"><p class="eyebrow">04 · Soru 1 / 3 · RISC vs CISC <span class="pill w">★ Sınavda</span></p></div>
+  <p class="qtext">RISC ve CISC'i en az 6 ölçüte göre karşılaştırınız.</p>
+  <div class="sol"><span class="lbl">Çözüm</span>
+    <table class="t t2">
+      <tr class="frag"><td><b>Komut</b></td><td>RISC simple</td><td>CISC complex</td></tr>
+      <tr class="frag"><td><b>Length / decode</b></td><td>fixed, uniform</td><td>variable, non-uniform</td></tr>
+      <tr class="frag"><td><b>Adresleme / erişim</b></td><td>az mod, load/store</td><td>çok mod, memory arch</td></tr>
+      <tr class="frag"><td><b>Register</b></td><td>çok</td><td>az</td></tr>
+      <tr class="frag"><td><b>Kod boyu</b></td><td>büyük</td><td><b>küçük</b></td></tr>
+      <tr class="frag"><td><b>Semantic gap</b></td><td>büyük</td><td><b>küçük</b></td></tr>
+      <tr class="frag"><td><b>Donanım / derleyici</b></td><td>basit HW, çok iş derleyicide</td><td>karmaşık HW, basit derleyici</td></tr>
+    </table></div>
+</section>
+
+<section class="slide qs" id="fQ4b" data-title="04 · Soru 2 · Semantic gap">
+  <div class="hd"><p class="eyebrow">04 · Soru 2 / 3 · Semantic gap</p></div>
+  <p class="qtext">Semantic gap nedir? Complex komutların iki avantajını ve iki dezavantajını yazınız.</p>
+  <div class="sol frag"><span class="lbl">Semantic gap</span>ISA'nın HLL'e uzaklığı; CISC'te küçük, RISC'te büyük.</div>
+  <div class="g2">
+    <div class="sol frag"><span class="lbl">Avantaj</span><ul class="pl"><li>Küçük kod (bellek, bant genişliği, cache)</li><li>Basit derleyici</li></ul></div>
+    <div class="warn frag"><span class="lbl">Dezavantaj</span><ul class="pl"><li>Derleyiciye az optimizasyon fırsatı</li><li>Karmaşık donanım (çeviri donanımda)</li></ul></div>
+  </div>
+</section>
+
+<section class="slide qs" id="fQ4c" data-title="04 · Soru 3 · x86 çevirisi">
+  <div class="hd"><p class="eyebrow">04 · Soru 3 / 3 · Çeviri</p></div>
+  <p class="qtext">Intel/AMD x86 işlemcileri için hangisi doğrudur?</p>
+  <div class="g2">
+    <div class="mq no"><code>a) ISA'ları RISC'tir</code><span class="tap">tıkla</span><p class="ans">✗ ISA CISC; yalnız içerisi RISC benzeri.</p></div>
+    <div class="mq ok"><code>b) Komutları donanımda µop'lara çevirir</code><span class="tap">tıkla</span><p class="ans">✓ Programcıya görünmeyen basit komutlara çevirir.</p></div>
+    <div class="mq no"><code>c) Transmeta gibi yazılımda VLIW'e çevirir</code><span class="tap">tıkla</span><p class="ans">✗ Bunu Transmeta yaptı; Intel/AMD donanımda.</p></div>
+    <div class="mq no"><code>d) Uniform decode kullanır</code><span class="tap">tıkla</span><p class="ans">✗ x86 non-uniform (opcode 1.–7. byte).</p></div>
+  </div>
+  <div class="sol frag"><span class="lbl">Cevap</span><b>b</b></div>
+</section>
+
+<section class="slide" id="fDY4" data-title="04 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">04 · Doğru / Yanlış · RISC vs CISC ve çeviri</p></div>
+  <div class="col">
+    <div class="dyr" data-a="D"><p>1 · CISC'te semantic gap RISC'e göre küçüktür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: complex = küçük gap.</div></div>
+    <div class="dyr" data-a="D"><p>2 · RISC fikri John Cocke'un IBM 801 projesinden çıktı.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: 1970'ler.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Complex komutlar derleyiciye daha çok optimizasyon fırsatı verir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: daha az fırsat; optimizasyon fırsatı RISC'te çok.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · RISC kodu genelde CISC kodundan daha küçüktür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: CISC kodu daha küçük (dense).</div></div>
+    <div class="dyr" data-a="D"><p>5 · Transmeta x86 komutlarını yazılımla VLIW'e çeviriyordu.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: code morphing.</div></div>
+  </div>
+</section>
+
+<!-- parça: 90-dikkat.html -->
+<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/2)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 2</p><h2>Defter ve slayt: kontrol edilecek noktalar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>1 · Hedef operand</b>Defterde "RISC add ax,bx,cx ⇒ cx = ax + bx" yazıyor → doğrusu (ARM/MIPS): ilk operand hedef, <code>add r1,r2,r3</code> → r1 = r2 + r3. Hedefi sona yazan yazım (Alpha, AT&amp;T) istisna.</div>
+    <div class="warn"><b>2 · Kod boyu</b>Defterde "code size → CISC'te fazla" yazıyor → doğrusu: CISC kodu daha <b>küçük</b> (dense/compact encoding); büyük olan RISC kodu.</div>
+    <div class="warn"><b>3 · "More executed operations → CISC"</b>Yalnız 2-adres ↔ 3-adres çerçevesinde doğru (kaynağı korumak için mov+add). Genel RISC/CISC'te RISC daha çok komut çalıştırır.</div>
+    <div class="warn"><b>4 · Hız</b>"Execution time CISC'te fazla / RISC hep hızlı" kesin değil; hoca: "hangisi hızlı diyemezsin".</div>
+    <div class="warn"><b>5 · Register genişliği</b>Defterde "RISC'te 4 FF, CISC'te 64 FF" → doğrusu: n-bit register = n flip-flop; genişlik RISC/CISC'e bağlı değil. Fark register <b>sayısında</b> (32 GPR ↔ x86-32: 8).</div>
+    <div class="warn"><b>6 · "RISC'in memory'e erişimi yok" / "mov erişim değildir"</b>RISC belleğe <b>load/store</b> ile erişir; olmayan, operate komutunun bellek operandı. mov belleğe erişir ama <b>data movement</b> komutudur.</div>
+  </div>
+</section>
+
+<section class="slide" id="fRev2" data-title="Dikkat (2/2)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 2</p><h2>Terimler, yönler ve numaralar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>7 · x86 "memory/memory"</b>x86 2-adresli memory makinesi ama iki operand birden bellek olamaz: <code>mov [100],[200]</code> ✗ (vize MOV kuralı).</div>
+    <div class="warn"><b>8 · Compiler kimin tarafında?</b>Slayt: compiler/programmer ↔ microarchitect; çok veri türü compiler'ı rahatlatır. "Az veri türü → compiler sever" RISC'in optimizasyon argümanı, slaytın eşleşmesi değil.</div>
+    <div class="warn"><b>9 · Semantic gap yönü</b>CISC (complex) = <b>küçük</b> gap, RISC (simple) = <b>büyük</b> gap.</div>
+    <div class="warn"><b>10 · Endian</b>"RISC big endian" hocanın genellemesi; ARM/MIPS bi-endian, RISC-V ve Alpha little endian. Kesin olan: x86 little endian.</div>
+    <div class="warn"><b>11 · Uniform ≠ fixed</b>Uniform decode bit alanlarının <b>yeri</b> ile ilgilidir (boyutla değil); fixed length ile "usually" gelir, zorunlu değil.</div>
+    <div class="warn"><b>12 · Sayfa no, PDP-11, control flow</b>PDF'te iki "7" var (basılı = PDF − 1). "26-bit operand specifiers" → 2 × 6 bit. Control flow <b>komut sınıfı</b> ≠ vize 13'teki <b>mimari</b>.</div>
+  </div>
+  </section>
+
 <!-- SON -->
 <section class="slide cover" data-title="Son">
   <div class="cover-text">
     <p class="eyebrow">Son</p>
-    <h1>Bitti. Vizede başarılar!</h1>
-    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd> ile konu listesini aç. Etkileşimli slaytlar: register parçaları, label + offset, little endian, MOV kartları, büyük örnek, 2’ye tümleyen ve bayrak simülatörü.</p>
+    <h1>Bitti. Vizede ve finalde başarılar!</h1>
+    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd> ile konu listesini aç. Etkileşimli slaytlar: register parçaları, label + offset, little endian, MOV kartları, büyük örnek, 2’ye tümleyen ve bayrak simülatörü. Finalde stack makinesi tezgâhında postfix ifadelerini adım adım izleyebilirsin.</p>
   </div>
 </section>
 
@@ -2080,13 +2979,137 @@ z++;</pre>
   });
   flUpd();
 
-  /* ---------- gezinme ---------- */
+  
+/* ================= final tezgâhları ================= */
+/* final · D/Y satırları (tüm final bölümleri) */
+  each('.dyr', function(r){
+    var bx = r.querySelector('.dyb'); if (!bx || r.dataset.dyb) return;
+    r.dataset.dyb = '1';
+    bx.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b) return;
+      var ok = b.textContent.trim() === r.dataset.a;
+      b.classList.add(ok ? 'ok' : 'no'); r.classList.add('done');
+    });
+  });
+/* 01 · tıkla-aç kartlar (yalnız bu bölümün slaytları) */
+  each('#fDesign .mq, #fTrade .mq, #fInstr .mq, #fEncode .mq, #fQ1b .mq', function(c){
+    c.addEventListener('click', function(e){ if (e.target.closest('[data-goto]')) return; c.classList.toggle('open'); });
+  });
+/* 02 · tıkla-aç kartlar (yalnız bu bölümün slaytları) */
+  each('#fPdp .mq, #fData .mq, #fMem .mq, #fClass .mq, #fQ2c .mq', function(c){
+    c.addEventListener('click', function(e){ if (e.target.closest('[data-goto]')) return; c.classList.toggle('open'); });
+  });
+
+  /* 02 · stack / postfix tezgâhı */
+  (function(){
+    if (!$('fStack')) return;
+    var inp = $('stkIn'), col = $('stkCol'), log = $('stkLog'), msg = $('stkMsg');
+    var SYM = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+    var NAME = { '+': 'add', '-': 'sub', '*': 'mul', '/': 'div' };
+    var toks = [], pos = 0, st = [], done = false, rows = [], nOp = 0;
+    function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function f(v){ return String(v).replace('-', '−'); }
+    function norm(t){ return { '×': '*', 'x': '*', 'X': '*', '÷': '/', '−': '-' }[t] || t; }
+    function say(cls, html){ msg.className = 'msg ' + cls; msg.innerHTML = html; }
+    function draw(fresh){
+      var show = st.slice(-5), hid = st.length - show.length, h = '';
+      for (var i = show.length - 1; i >= 0; i--) {
+        var top = i === show.length - 1;
+        h += '<div class="mc vb' + (top ? ' mk' : '') + (top && fresh ? ' new' : '') + '"><small>' + (hid + i) + '</small>' + (top ? '<i>tepe</i>' : '') + '<b>' + f(show[i]) + '</b></div>';
+      }
+      if (hid) h += '<p class="more">+' + hid + ' değer altta</p>';
+      if (!st.length) h = '<p class="cap" style="text-align:center;margin-bottom:8px">boş</p>';
+      col.innerHTML = h;
+      var t = '<table class="t"><tr><th>Adım</th><th>Komut</th><th>Stack (alt → üst)</th></tr>';
+      rows.forEach(function(r, k){
+        t += '<tr' + (k === rows.length - 1 ? ' class="cur"' : '') + '><td class="m">' + r.k + '</td><td class="m">' + r.c + '</td><td class="m">' + r.s + '</td></tr>';
+      });
+      log.innerHTML = t + '</table>';
+      log.scrollTop = log.scrollHeight;
+    }
+    function reset(){
+      toks = inp.value.trim().split(/\s+/).filter(Boolean);
+      pos = 0; st = []; done = false; nOp = 0;
+      rows = [{ k: 0, c: '—', s: 'boş' }];
+      draw(false);
+      if (!toks.length) say('wr', 'Girdi boş: sayıları ve + − × ÷ operatörlerini boşlukla ayırarak yaz.');
+      else say('inf', toks.length + ' sembol. <b>Adım ▶</b> ile tek tek ilerle; sayı → push, operatör → tepedeki iki değeri al, sonucu koy.');
+    }
+    function finish(prefix){
+      done = true;
+      var p = prefix ? prefix + ' · ' : '';
+      if (st.length === 1) say('ok', p + 'Sonuç: <b>' + f(st[0]) + '</b> · ' + (rows.length - 1) + ' komut (' + (rows.length - 1 - nOp) + ' push + ' + nOp + ' işlem)');
+      else if (!st.length) say('wr', 'Girdi boş.');
+      else say('wr', p + 'Bitti ama stack’te ' + st.length + ' değer kaldı → operatör eksik.');
+    }
+    function step(){
+      if (done) return false;
+      if (pos >= toks.length) { finish(''); return false; }
+      var raw = toks[pos], t = norm(raw), m;
+      pos++;
+      if (/^-?\d+$/.test(t)) {
+        var v = parseInt(t, 10);
+        st.push(v);
+        rows.push({ k: pos, c: 'push ' + f(v), s: st.map(f).join(' ') });
+        m = 'push ' + f(v) + ' → tepeye';
+      } else if (t.length === 1 && '+-*/'.indexOf(t) >= 0) {
+        if (st.length < 2) {
+          done = true; draw(false);
+          say('err', '<b>stack underflow:</b> “' + SYM[t] + '” iki değer ister, stack’te ' + st.length + ' var.');
+          return false;
+        }
+        var b = st.pop(), a = st.pop(), r;
+        if (t === '/' && b === 0) { done = true; st.push(a, b); draw(false); say('err', '<b>Sıfıra bölme:</b> ' + f(a) + ' ÷ 0 tanımsız.'); return false; }
+        r = t === '+' ? a + b : t === '-' ? a - b : t === '*' ? a * b : Math.trunc(a / b);
+        st.push(r); nOp++;
+        rows.push({ k: pos, c: SYM[t] + ' (' + NAME[t] + ')', s: st.map(f).join(' ') });
+        m = SYM[t] + ' : ' + f(a) + ' ' + SYM[t] + ' ' + f(b) + ' = <b>' + f(r) + '</b> → tepeye' + (t === '-' || t === '/' ? ' (alttaki ' + SYM[t] + ' üstteki)' : '');
+      } else {
+        done = true; draw(false);
+        say('err', 'Tanınmayan sembol: <b>' + esc(raw) + '</b>. Tam sayı ya da + − × ÷ kullan.');
+        return false;
+      }
+      draw(true);
+      if (pos >= toks.length) finish(m); else say('inf', m);
+      return true;
+    }
+    $('stkStep').addEventListener('click', step);
+    $('stkAll').addEventListener('click', function(){ var g = 0; while (step() && g++ < 200) {} });
+    $('stkReset').addEventListener('click', reset);
+    inp.addEventListener('input', function(){
+      each('#stkPre button', function(x){ x.classList.toggle('sel-on', x.dataset.x === inp.value.trim()); });
+      reset();
+    });
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); step(); } });
+    each('#stkPre button', function(b){
+      b.addEventListener('click', function(){
+        inp.value = b.dataset.x;
+        each('#stkPre button', function(x){ x.classList.toggle('sel-on', x === b); });
+        reset();
+      });
+    });
+    reset();
+  })();
+(function(){
+  each('#fLs .mq, #fModeWhy .mq, #fAlign .mq, #fQ3c .mq', function(c){
+    c.addEventListener('click', function(){ c.classList.toggle('open'); });
+  });
+})();
+(function(){
+  each('#fQ4c .mq', function(c){
+    c.addEventListener('click', function(){ c.classList.toggle('open'); });
+  });
+})();
+
+/* goto: vize <-> final baglantilari */
+  document.addEventListener('click', function(e){ var b = e.target.closest('[data-goto]'); if(!b) return; var t = document.getElementById(b.dataset.goto); if(!t) return; var i = slides.indexOf(t); if(i >= 0) go(i, false); });
+/* ---------- gezinme ---------- */
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var n = slides.length, cur = 0;
   var counter = $('counter'), prog = $('progress'), more = $('more');
   slides.forEach(function(s, k){
     var pg = document.createElement('div'); pg.className = 'pg'; pg.textContent = (k + 1) + ' / ' + n; s.appendChild(pg);
-    if (k > 0) { var f = document.createElement('div'); f.className = 'foot'; f.textContent = 'Bilgisayar Mimarisi · Vize hazırlık'; s.appendChild(f); }
+    if (k > 0) { var f = document.createElement('div'); f.className = 'foot'; f.textContent = 'Bilgisayar Mimarisi · Vize + Final hazırlık'; s.appendChild(f); }
     if (s.classList.contains('qs') && s.querySelector('.frag')) {
       var h = document.createElement('span'); h.className = 'qhint'; h.textContent = '→ ile çözümü aç'; s.appendChild(h);
     }
