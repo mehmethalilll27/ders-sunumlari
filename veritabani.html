@@ -3756,13 +3756,14 @@ where d.DoktorID = 1;</pre>
 
 <!-- FİNAL YOL HARİTASI -->
 <section class="slide" id="fYol" data-title="Final yol haritası">
-  <div class="hd"><p class="eyebrow">Final yol haritası <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span> <span class="src">SQLQuery8</span></p><h2>Final: 4 bölüm + tekrar + sorular</h2></div>
-  <div class="g3" style="gap:10px">
-    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">01</span><h3 style="font-size:16px">Kısıtlar: CHECK, DEFAULT, UNIQUE</h3><p style="font-size:13px">6 kısıt türü · CHECK: önce veriyi düzelt · constraint adı · lookup + FK kolon · DEFAULT · UNIQUE, tek NULL</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">02</span><h3 style="font-size:16px">FK referans eylemleri</h3><p style="font-size:13px">NO ACTION · CASCADE · SET NULL · SET DEFAULT · drop + add · sys.foreign_keys · tezgâh</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">03</span><h3 style="font-size:16px">View: saklanan SELECT</h3><p style="font-size:13px">sütun / satır güvenliği · view üzerinden yazma · Msg 4406 · indeksli view (OLAP)</p></div>
+  <div class="hd"><p class="eyebrow">Final yol haritası <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span> <span class="src">SQLQuery8</span> <span class="src">LAB6</span></p><h2>Final: 5 bölüm + tekrar + sorular</h2></div>
+  <div class="g4" style="gap:10px">
+    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">01</span><h3 style="font-size:16px">Kısıtlar: CHECK, UNIQUE</h3><p style="font-size:13px">6 tür · CHECK: önce veriyi düzelt · constraint adı · lookup + FK · DEFAULT · UNIQUE, tek NULL</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">02</span><h3 style="font-size:16px">FK referans eylemleri</h3><p style="font-size:13px">NO ACTION · CASCADE · SET NULL · SET DEFAULT · drop + add · tezgâh</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">03</span><h3 style="font-size:16px">View: saklanan SELECT</h3><p style="font-size:13px">sütun / satır güvenliği · view'e yazma · Msg 4406 · indeksli view</p></div>
     <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">04</span><h3 style="font-size:16px">CTE (WITH)</h3><p style="font-size:13px">tek sorguluk ad · ; kuralı · kapsam · view farkı</p></div>
-    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Final · Tekrar</h3><p style="font-size:13px">21 tuzak (Dikkat) + doğru / yanlış</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">05</span><h3 style="font-size:16px">LAB6: OkulDB'de view ve CTE</h3><p style="font-size:13px">view'den insert → NULL · CHECK OPTION (Msg 550) · indeks: Msg 1939 · isnull · CTE + JOIN</p></div>
+    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Final · Tekrar</h3><p style="font-size:13px">29 tuzak (Dikkat) + doğru / yanlış</p></div>
     <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">✎</span><h3 style="font-size:16px">Final · Sorular</h3><p style="font-size:13px">12 soru: iz sürme, hata mesajı, test</p></div>
   </div>
   <div class="note"><span class="lbl">Bağlantı</span>Final konuları vizedeki şu slaytların üstüne kurulu. Tıkla, vize slaytına git:
@@ -3778,11 +3779,11 @@ where d.DoktorID = 1;</pre>
   </div>
   <div class="legend">
     <span class="lg s">Kaynak etiketi <span class="src">SQLQuery7</span> <span class="src">LAB5</span> … içeriğin geldiği dosya</span>
-    <span class="lg x">Ek bilgi / Etkileşimli: kaynakta yok ya da tıkla, dene</span>
-    <span class="lg w">Dikkat: tuzak, sık karıştırılan</span>
+    <span class="lg x">Ek bilgi / Etkileşimli: kaynakta yok ya da tıkla</span>
+    <span class="lg w">Dikkat: tuzak</span>
     <span class="lg e">Vizeden bağlantı</span>
   </div>
-  <div class="tip"><span class="lbl">Daha da kısası</span>kısıt = kural DB’nin içinde, ihlal eden komut iptal · FK eylemi = parent silinince / güncellenince child’a ne olacağı · view = saklanan SELECT · CTE = tek sorguluk with</div>
+  <div class="tip"><span class="lbl">Daha da kısası</span>kısıt = ihlal eden komut iptal · FK eylemi = parent değişince child'a ne olur · view = saklanan SELECT · CTE = tek sorguluk with · check option = view'den kaçış yok</div>
 </section>
 
 <!-- parça: 01-kisitlar.html -->
@@ -4350,6 +4351,7 @@ where tuk.kategori = 'BİSKÜVİ'</pre></div>
       <div class="warn" style="font-size:14.5px"><b>'BISKUVI' ≠ 'BİSKÜVİ':</b> arkadaşın notundaki yazımla view hata vermez ama <b>0 satır</b> döner (Türkçe collation'da I ≠ İ, U ≠ Ü). <span class="pill i">Ek bilgi</span></div>
     </div>
   </div>
+  <div class="note"><span class="lbl">Bağlantı</span>Satır güvenliğinin açığı: WITH CHECK OPTION yoksa view üzerinden WHERE dışına satır yazılır. <button class="btn ghost back" data-goto="fLabCheck">↪ 05 · CHECK OPTION</button></div>
   <div class="tip"><span class="lbl">Daha da kısası</span>WHERE ile süz → satır güvenliği · SELECT'ten çıkar → sütun güvenliği · alter = tanımı baştan yaz · drop view = nesne gider, veri kalır</div>
 </section>
 
@@ -4436,7 +4438,7 @@ from dbo.TblUrunler group by urun_kategori_id;
     <div class="col" style="gap:10px">
       <div class="g2" style="gap:12px">
         <div class="card frag" style="padding:11px 14px"><h3 style="font-size:17px">OLTP → normal view</h3><p style="font-size:14.5px">Sık INSERT / UPDATE / DELETE (banka, sipariş). Her yazmada view indeksi de güncellenir → yük.</p></div>
-        <div class="card frag" style="padding:11px 14px"><h3 style="font-size:17px">OLAP / DW → indeksli</h3><p style="font-size:14.5px">Okuma ağırlıklı rapor. JOIN, GROUP BY, SUM her seferinde yeniden hesaplanmaz.</p></div>
+        <div class="card frag" style="padding:11px 14px"><h3 style="font-size:17px">OLAP / DW → indeksli</h3><p style="font-size:14.5px">Okuma ağırlıklı rapor. JOIN, GROUP BY, SUM her seferinde yeniden hesaplanmaz.</p><button class="btn ghost back" data-goto="fLabIdx" style="margin-top:6px">↪ 05 · LAB6: Msg 1939 zinciri</button></div>
       </div>
       <div class="warn" style="font-size:15px"><b>Defterdeki eşleme ters:</b> “OLTP → indeksli, OLAP → indekssiz” yazıyor. Doğrusu: <b>OLAP / Data Warehouse → indeksli view</b>, <b>OLTP → normal view</b>.</div>
       <div class="mq no"><code>create view … with schemabinding as
@@ -4584,10 +4586,343 @@ select * from SoyadliAdlar;</pre>
   <div class="sol frag"><span class="lbl">Neden</span>4 satır − 1 NULL soyad = <b>3</b>. CTE yalnız hemen arkasındaki <code>select count(*)</code> için vardı; ; ile o sorgu bitti, ikinci select'te ad artık yok.</div>
 </section>
 
+<!-- parça: 05-lab6.html -->
+<!-- 05 · LAB6: OkulDB'de view ve CTE (C-K01–C-K16) -->
+<section class="slide" id="fLabGiris" data-sec="05 · LAB6: OkulDB'de view ve CTE" data-title="LAB6: OkulDB ve ilk view'ler">
+  <div class="hd"><p class="eyebrow">05 · LAB6 <span class="src">LAB6</span> <span class="src">örnek veri</span></p>
+    <h2>OkulDB'de ilk view'ler: sütun süzgeci, satır süzgeci</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:8px">
+      <div class="tw"><span class="tn">Ogrenciler <em>· örnek veri (S1)</em></span>
+        <table class="dt xs"><thead><tr><th>OgrenciID</th><th>Ad</th><th>Soyad</th><th>Sinif</th><th>Sehir</th><th class="num">Ortalama</th></tr></thead><tbody>
+          <tr><td class="num">2</td><td>Ayşe</td><td>Yılmaz</td><td class="num">10</td><td>Ankara</td><td class="num">88</td></tr>
+          <tr><td class="num">4</td><td>Mehmet</td><td>Kaya</td><td class="num">10</td><td>Istanbul</td><td class="num">72</td></tr>
+          <tr><td class="num">7</td><td>Zeynep</td><td>Demir</td><td class="num">10</td><td>Izmir</td><td class="num">95</td></tr>
+          <tr><td class="num">9</td><td>Can</td><td>Şahin</td><td class="num">10</td><td>Ankara</td><td class="num"><span class="nul">NULL</span></td></tr>
+          <tr><td class="num">10</td><td>Elif</td><td>Koç</td><td class="num">9</td><td>Izmir</td><td class="num">79</td></tr>
+          <tr><td class="num">12</td><td>Burak</td><td>Arslan</td><td class="num">9</td><td>Ankara</td><td class="num">85</td></tr>
+          <tr><td class="num">13</td><td>Deniz</td><td>Aydın</td><td class="num">9</td><td>Istanbul</td><td class="num">64</td></tr>
+          <tr class="new"><td class="num">15</td><td>arda</td><td>Ak</td><td class="num">9</td><td>Istanbul</td><td class="num">90</td></tr>
+        </tbody></table></div>
+      <p class="cap">LAB6'da veri yok; tezgâh ve sorular bu 8 satırla. Yeşil satır labta eklenen arda (15). VeliTelefon, Email gösterilmedi.</p>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Tabloya insert → view'de hemen görünür; <code>update v_ogr_ilt set Email=…</code> tabloya yazılır. <button class="btn ghost back" data-goto="fViewNe">↩ 03 · View: tanım</button> <button class="btn ghost back" data-goto="fViewBench">↩ view üzerinden yaz</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th lang="en">view</th><th>süzgeç</th><th>S1'de</th></tr>
+        <tr><td class="m">v_ogr_ilt</td><td>sütun: OgrenciID, ad, velitelefon, email</td><td>8 satır, not ve sınıf yok</td></tr>
+        <tr><td class="m">v_basarili_ogr</td><td>satır: <code>Ortalama &gt;= 85</code></td><td>4: Ayşe, Zeynep, Burak, arda</td></tr>
+        <tr><td class="m">v_9sinif (ilk)</td><td>satır: <code>sinif = 9</code> · Soyad yok</td><td>4: Elif, Burak, Deniz, arda</td></tr>
+      </table>
+      <div class="mq ok" style="min-height:0"><code>select * from v_basarili_ogr where Sinif=9</code><span class="tap">kaç satır? tıkla</span><div class="ans"><b>2: Burak 85, arda 90.</b> View'in WHERE'i ile sorgunun WHERE'i <b>AND</b> olur (Ortalama ≥ 85 ve Sinif = 9).</div></div>
+      <div class="mq no" style="min-height:0"><code>use OkulDB
+create view v_ogr_ilt as …   -- ikisi birlikte seçilip çalışırsa?</code><span class="tap">tıkla</span><div class="ans"><b>Msg 111:</b> 'CREATE VIEW' must be the first statement in a query batch. Araya <code>GO</code> koy ya da satırları tek tek çalıştır (labta öyle yapıldı). <span class="pill i">Ek bilgi</span></div></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>view = pencere: sütun süzgeci (v_ogr_ilt) · satır süzgeci (v_basarili_ogr) · tabloya yaz → view'de hemen görünür</div>
+</section>
+
+<section class="slide" id="fLabAli" data-title="View'den insert: Ali'nin NULL'ları">
+  <div class="hd"><p class="eyebrow">05 · LAB6 <span class="src">LAB6</span> <span class="src">örnek veri</span></p>
+    <h2>View'den insert: Ali'nin gizli sütunları NULL olur</h2></div>
+  <div class="g2" style="grid-template-columns:520px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm">insert into v_ogr_ilt values
+(16,'Ali','05222222222','aliaslan@okul.com')
+select * from v_sinif_ozet
+<span class="hl">delete from Ogrenciler where Sinif is null</span></pre>
+      <div class="warn" style="font-size:14.5px"><b>NOT NULL olsaydı:</b> Msg 515 “Cannot insert the value NULL into column 'Soyad', table 'OkulDB.dbo.Ogrenciler'; column does not allow nulls. INSERT fails.” Satır hiç eklenmez. DEFAULT olsaydı NULL yerine o değer. <span class="pill i">Ek bilgi</span></div>
+      <div class="warn" style="font-size:14.5px"><b><code>= null</code> 0 satır siler:</b> NULL ile karşılaştırma UNKNOWN döner. Doğrusu <code>is null</code>.</div>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Aynı olay SQLQuery8'de: Faruk → soyad NULL. <button class="btn ghost back" data-goto="fViewBench">↩ 03 · tezgâh</button> <button class="btn ghost back" data-goto="where-bin">↩ 10 · NULL karşılaştırma</button></div>
+    </div>
+    <ol class="steps" style="gap:10px">
+      <li class="frag"><b>Ali tabloya girer</b>, view'de olmayan 4 sütun NULL:
+        <table class="dt xs" style="margin-top:4px"><thead><tr><th>OgrenciID</th><th>Ad</th><th>Soyad</th><th>Sinif</th><th>Sehir</th><th>Ortalama</th></tr></thead><tbody>
+          <tr class="new"><td class="num">16</td><td>Ali</td><td><span class="nul">NULL</span></td><td><span class="nul">NULL</span></td><td><span class="nul">NULL</span></td><td><span class="nul">NULL</span></td></tr></tbody></table></li>
+      <li class="frag"><b>v_sinif_ozet</b> (COUNT(*), AVG) NULL sınıfı <b>ayrı grup</b> yapar:
+        <table class="dt xs" style="margin-top:4px"><thead><tr><th>Sinif</th><th class="num">OgrenciSayisi</th><th class="num">SinifOrtalamasi</th></tr></thead><tbody>
+          <tr class="bad"><td><span class="nul">NULL</span></td><td class="num">1</td><td class="num"><span class="nul">NULL</span></td></tr>
+          <tr><td class="num">9</td><td class="num">3</td><td class="num">77</td></tr>
+          <tr><td class="num">10</td><td class="num">5</td><td class="num">85</td></tr></tbody></table>
+        <span class="cap">Burak labta 10'a taşındıktan sonraki durum.</span></li>
+      <li class="frag"><code>delete … where Sinif is null</code> → <b>(1 row affected)</b>: Ali gider, NULL grubu kaybolur (9 | 3 | 77 · 10 | 5 | 85).</li>
+    </ol>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>view'den insert → gizli kolon NULL · Sinif NULL → ayrı grup · <code>where Sinif is null</code> ile sil</div>
+</section>
+
+<section class="slide" id="fLabKural" data-title="Hangi view'e yazılır: üç kural">
+  <div class="hd"><p class="eyebrow">05 · LAB6 <span class="src">LAB6 yorumları</span></p>
+    <h2>Hangi view'e yazılır: üç kural, dört view türü</h2></div>
+  <p class="cap" style="font-size:14.5px">Labtaki yorum: <b>view tek tabloda olacak · SUM, AVG, COUNT olmayacak · Ort*2 gibi türetilmiş bilgi olmayacak</b> (ekleme / güncelleme için).</p>
+  <table class="t cmp">
+    <tr><th>tür (lab yorumu)</th><th>LAB6 örneği</th><th lang="en">insert / update</th><th>indeks</th></tr>
+    <tr class="frag"><td><b>tek tabloda formülsüz</b></td><td class="m">v_ogr_ilt, v_9sinif</td><td><span class="pill ok">evet</span></td><td>yok (schemabinding yok)</td></tr>
+    <tr class="frag"><td><b>tek tabloda formül içeren</b></td><td class="m">Ortalama*2 · v_sinif_ozet</td><td><span class="pill no">hayır</span> Msg 4406</td><td>v_sinif_ozet → Msg 1939</td></tr>
+    <tr class="frag"><td><b>JOIN</b></td><td>LAB6'da yok (vwBiskuvi)</td><td>tek seferde tek tablo <span class="pill ok">evet</span> · iki tablo → Msg 4405 <span class="pill i">Ek bilgi</span></td><td>—</td></tr>
+    <tr class="frag"><td><b>INDEX</b></td><td class="m">v_sehir_ozet</td><td><span class="pill no">hayır</span> (aggregate)</td><td><span class="pill ok">evet</span> unique clustered</td></tr>
+  </table>
+  <div class="g2" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:10px">
+    <div class="mq no" style="min-height:0"><code>create view v_cift as select OgrenciID, ad,
+  Ortalama*2 as cift from Ogrenciler
+update v_cift set cift = 180 where OgrenciID = 15</code><span class="tap">ne olur? tıkla</span><div class="ans"><b>Msg 4406:</b> Update or insert of view or function 'v_cift' failed because it contains a derived or constant field. <code>cift</code>'in tabloda karşılığı yok. <code>ad</code>'ı değiştiren update ise çalışır. <span class="pill i">Ek bilgi</span></div></div>
+    <div class="col" style="gap:10px">
+      <div class="warn" style="font-size:14.5px"><b>Üç kural NOT NULL'ı çözmez:</b> kuralları sağlayan view bile gizlediği NOT NULL kolon yüzünden INSERT'te Msg 515 alır.</div>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>4406 / 4405 tablosu orada. <button class="btn ghost back" data-goto="fViewYaz">↩ 03 · Hangi view'e yazılır?</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>yazılır view = tek tablo (tek seferde tek tablo) · aggregate yok · hesaplı kolon yok</div>
+</section>
+
+<section class="slide" id="fLabCheck" data-title="WITH CHECK OPTION: satır kaçamaz">
+  <div class="hd"><p class="eyebrow">05 · LAB6 <span class="src">LAB6</span> <span class="src">örnek veri</span></p>
+    <h2>WITH CHECK OPTION: satır view'in WHERE'inden kaçamaz</h2></div>
+  <div class="g2" style="grid-template-columns:540px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:9px">
+      <p class="cap"><code>drop view v_9sinif</code> → yeni hâlde Soyad var. Drop etmeden create → Msg 2714 <span class="pill i">Ek bilgi</span>; <code>alter view</code> izinleri korur (iyi pratik).</p>
+<pre class="code sql sm" style="font-size:13px">create view v_9sinif as
+select OgrenciID,ad,Soyad,Sinif,Ortalama from Ogrenciler
+where Sinif = 9
+<span class="hl">with check option;</span></pre>
+<pre class="code sql sm" style="font-size:13px">create view v_9sinif_serbest as
+select OgrenciID,ad,Soyad,Sinif,Ortalama from Ogrenciler
+where Sinif = 9</pre>
+      <p class="cap">DELETE denetlenmez <span class="pill i">Ek bilgi</span> · satır view'de kalıyorsa (<code>Ortalama=80</code>) update iki view'de de çalışır.</p>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span>Satır güvenliği = WHERE; check option yoksa delikli. <button class="btn ghost back" data-goto="fViewGuv">↩ 03 · satır güvenliği</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="card frag" style="padding:9px 14px"><h3 style="font-size:16px">serbest · <code>update … set Sinif = 10 where OgrenciID = 12</code></h3><p style="font-size:14.5px"><b>(1 row affected).</b> Burak tabloda 10. sınıf olur, view'den sessizce kaybolur (4 → 3).</p></div>
+      <div class="card frag" style="padding:9px 14px"><h3 style="font-size:16px">check · <code>update … set Sinif = 10 where OgrenciID = 10</code></h3><p style="font-size:14.5px"><b>Msg 550</b>, 0 satır: Elif 9. sınıfta kalır.</p></div>
+      <div class="msg err frag" lang="en" style="font-size:12.5px">Msg 550, Level 16 · The attempted insert or update failed because the target view either specifies WITH CHECK OPTION or spans a view that specifies WITH CHECK OPTION and one or more rows resulting from the operation did not qualify under the CHECK OPTION constraint.<br>The statement has been terminated.</div>
+      <div class="tip frag" style="font-size:14.5px"><span class="lbl">Kodun doğru</span>Serbest'te 12, check'te 10 seçmen farkı gösteriyor. Check testinde yine 12 seçseydin: Burak artık 10. sınıfta, view'de görünmüyor → <b>(0 rows affected)</b>, hata yok.</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>check option = view'in WHERE'i INSERT / UPDATE sonucuna da uygulanır · ihlal → Msg 550, 0 satır</div>
+</section>
+
+<section class="slide" id="fLabCheckBench" data-title="Tezgâh: serbest mi, check mi?">
+  <div class="hd"><p class="eyebrow">05 · LAB6 <span class="src">LAB6</span> <span class="src">örnek veri</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Tezgâh: aynı komut, serbest view'de mi check'li view'de mi?</h2></div>
+  <div class="g2" style="grid-template-columns:540px 1fr;gap:24px">
+    <div class="col" style="gap:8px">
+      <div class="tw"><span class="tn">Ogrenciler <em>· gerçek tablo · mavi = view'in gördüğü (Sinif = 9)</em></span><div id="fLabTbl" style="min-height:236px"></div></div>
+      <div class="tw"><span class="tn" id="fLabVn">view sonucu</span><div id="fLabRes" style="min-height:142px"></div></div>
+      <div class="tip" style="font-size:14.5px"><span class="lbl">Daha da kısası</span>serbest = satır kaçar · check = Msg 550 · görünmeyen satır = 0 rows, hata yok</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="ctl" style="gap:6px">
+        <label>View</label>
+        <div class="row" id="fLabView" style="gap:6px">
+          <button class="btn ghost tog" data-k="serbest">v_9sinif_serbest</button>
+          <button class="btn ghost tog" data-k="check">v_9sinif (check option)</button>
+        </div>
+        <div class="livesql" id="fLabDef" style="font-size:13px;padding:8px 12px"></div>
+        <label>Komut</label>
+        <div class="col" id="fLabCmd" style="gap:5px"></div>
+        <div class="row" id="fLabExt" style="gap:6px">
+          <button class="btn ghost" data-a="sel">select * ▶</button>
+          <button class="btn ghost" data-a="lab" id="fLabSeq">LAB6 sırası ▶</button>
+          <button class="btn ghost" data-a="reset">↺ Sıfırla</button>
+        </div>
+      </div>
+      <div class="msg" id="fLabMsg" style="font-size:13px">v_9sinif_serbest seçili. Bir komut dene ya da “LAB6 sırası ▶”.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fLabIdx" data-title="v_sinif_ozet'e indeks: Msg 1939">
+  <div class="hd"><p class="eyebrow">05 · LAB6 <span class="src">LAB6</span></p>
+    <h2>v_sinif_ozet'e indeks: Msg 1939 ve düzeltme zinciri</h2></div>
+  <div class="g2" style="grid-template-columns:520px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13.5px">CREATE VIEW v_sinif_ozet AS
+SELECT Sinif,
+       COUNT(*)       AS OgrenciSayisi,
+       AVG(Ortalama)  AS SinifOrtalamasi
+FROM Ogrenciler GROUP BY Sinif;</pre>
+      <p class="cap">Labta yarım kalan satır (“devamını idk”). Doğru tamamı bu; yazım doğru, ama komut <b>başarısız</b>:</p>
+<pre class="code sql sm" style="font-size:13.5px"><span class="hl">create unique clustered index ix_v_sinif_ozet
+  on v_sinif_ozet(Sinif);</span></pre>
+      <div class="msg err" lang="en" style="font-size:13px">Msg 1939, Level 16 · Cannot create index on view 'v_sinif_ozet' because the view is not schema bound.</div>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span>Kalıp ve OLAP / OLTP. <button class="btn ghost back" data-goto="fViewIdx">↩ 03 · İndeksli view</button></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <p class="cap" style="font-weight:700">Her düzeltme bir sonraki engele çıkar <span class="pill i">Ek bilgi: 4512, 10138, 10125, 8662</span></p>
+      <ol class="steps" style="gap:8px">
+        <li class="frag" style="font-size:15px"><code>with schemabinding</code> yok → <b>Msg 1939</b>.</li>
+        <li class="frag" style="font-size:15px">Eklenip <code>from Ogrenciler</code> kalırsa → Msg 4512: iki parçalı ad şart, <code>dbo.Ogrenciler</code>.</li>
+        <li class="frag" style="font-size:15px">GROUP BY'lı indeksli view'de <code>COUNT(*)</code> olmaz → <code>COUNT_BIG(*)</code> (Msg 10138).</li>
+        <li class="frag" style="font-size:15px"><code>AVG</code> yasak (Msg 10125) → <b>SUM + COUNT_BIG sakla</b>, ortalamayı sorguda böl.</li>
+        <li class="frag" style="font-size:15px">Ortalama NULL alabilir → <code>sum(Ortalama)</code> Msg 8662 → <code>sum(isnull(…,0))</code>.</li>
+      </ol>
+      <div class="sol frag" style="font-size:15px"><span class="lbl">Sonuç</span>Beş düzeltmenin hepsi = labtaki <b>v_sehir_ozet</b> (sonraki slayt). Gruplama Sinif yerine Sehir.</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>indeksli view = schemabinding + dbo. + COUNT_BIG(*) + AVG yok + SUM'da NULL yok</div>
+</section>
+
+<section class="slide" id="fLabSehir" data-title="v_sehir_ozet: isnull ve ort_puan">
+  <div class="hd"><p class="eyebrow">05 · LAB6 <span class="src">LAB6</span> <span class="src">örnek veri</span></p>
+    <h2>v_sehir_ozet: isnull şart, ama NULL not 0 sayılır</h2></div>
+  <div class="g2" style="grid-template-columns:540px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13px">create view v_sehir_ozet <span class="hl">with schemabinding</span> as
+select sehir,<span class="hl">COUNT_BIG(*)</span> as ogr_sayisi,
+  <span class="hl">sum(isnull(ortalama,0))</span> as toplam_puan
+from <span class="hl">dbo.</span>Ogrenciler group by Sehir
+create unique clustered index ix_v_sehir_ozet
+  on v_sehir_ozet(sehir);</pre>
+      <table class="t cmp" lang="en" style="font-size:13.5px"><tr><th>index_name</th><th>index_description</th><th>index_keys</th></tr><tr><td class="m">ix_v_sehir_ozet</td><td>clustered, unique located on PRIMARY</td><td class="m">sehir</td></tr></table>
+      <p class="cap"><code>exec sp_helpindex 'v_sehir_ozet'</code> çıktısı: indeks oluştu.</p>
+      <div class="warn" style="font-size:14px"><b>isnull zorunlu:</b> indeksli view'de SUM nullable ifadeye uygulanamaz → Msg 8662. <code>coalesce</code> yetmez, SQL Server onu nullable sayar. <span class="pill i">Ek bilgi</span></div>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="self6">↩ isnull ↔ coalesce</button> <button class="btn ghost back" data-goto="agg">↩ 11 · AVG NULL'u atlar</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13px">select sehir,ogr_sayisi,(toplam_puan*1.0)/ogr_sayisi
+  as ort_puan from v_sehir_ozet</pre>
+      <table class="t cmp" style="font-size:14px">
+        <tr><th lang="en">sehir</th><th lang="en">ogr_sayisi</th><th lang="en">toplam_puan</th><th lang="en">ort_puan</th><th class="frag">AVG olsaydı</th></tr>
+        <tr style="background:var(--red-bg)"><td>Ankara</td><td class="m">3</td><td class="m">88+0+85 = 173</td><td class="m">≈ 57.67</td><td class="m frag with"><b>86.5</b></td></tr>
+        <tr><td>Istanbul</td><td class="m">3</td><td class="m">226</td><td class="m">≈ 75.33</td><td class="m frag with">75.33</td></tr>
+        <tr><td>Izmir</td><td class="m">2</td><td class="m">174</td><td class="m">87.0</td><td class="m frag with">87.0</td></tr>
+      </table>
+      <div class="warn frag" style="font-size:14px"><b>isnull'un bedeli:</b> Can'ın NULL notu 0 sayıldı, sayıda da var → Ankara 173 / 3 = 57.67. AVG NULL'u atlardı: 173 / 2 = 86.5.</div>
+      <div class="mq" style="min-height:0"><code>(toplam_puan)/ogr_sayisi   -- *1.0 olmasa?</code><span class="tap">tıkla</span><div class="ans"><b>Ankara 57:</b> int / bigint tam sayı bölmesidir, kesirli kısım atılır. <code>*1.0</code> ondalıklı bölme yaptırır.</div></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>ort = toplam*1.0 / sayı · isnull → NULL 0 sayılır · AVG NULL'u atlar</div>
+</section>
+
+<section class="slide" id="fLabCte" data-title="CTE: sınıf ortalamasının üstündekiler">
+  <div class="hd"><p class="eyebrow">05 · LAB6 <span class="src">LAB6</span> <span class="src">örnek veri (S2)</span></p>
+    <h2>CTE + JOIN: kendi sınıf ortalamasının üstündekiler</h2></div>
+  <div class="g2" style="grid-template-columns:530px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:9px">
+      <div class="note" style="font-size:14px"><span class="lbl">Hatırlatma</span><code>basarili</code> = tek sorguluk v_basarili_ogr: Burak 85, Ayşe 88, arda 90, Zeynep 95. <button class="btn ghost back" data-goto="fCteNe">↩ 04 · CTE</button></div>
+<pre class="code sql sm" style="font-size:13px">with sinif_ort as
+( select Sinif,<span class="hl">AVG(Ortalama*1.0)</span> as ort
+  from Ogrenciler group by Sinif )
+select o.ad,o.sinif,o.ortalama,so.ort from Ogrenciler o
+inner join sinif_ort so on o.Sinif = so.Sinif
+where <span class="hl">o.Ortalama &gt; so.ort</span></pre>
+      <div class="kv"><code>sinif_ort</code><b>9 → 233 / 3 = 77.666667 · 10 → 340 / 4 = 85.000000</b></div>
+      <div class="g2" style="grid-template-columns:1fr 1fr;gap:10px;align-items:start">
+        <div class="mq" style="min-height:0"><code>AVG(Ortalama) yazılsa?</code><span class="tap">tıkla</span><div class="ans" style="font-size:13.5px">Ortalama int → AVG int: 9. sınıf <b>77</b>. Not tam sayı olduğundan seçilen satırlar aynı, gösterilen ort yanlış → <code>*1.0</code> iyi pratik. <span class="pill i">Ek bilgi</span></div></div>
+        <div class="mq" style="min-height:0"><code>alt sorgu ile?</code><span class="tap">tıkla</span><div class="ans" style="font-size:13.5px"><code>where Ortalama &gt; (select avg(Ortalama*1.0) from Ogrenciler where Sinif = o.Sinif)</code>: aynı 4 satır, ama ort sütunu görünmez. <span class="pill i">Ek bilgi</span></div></div>
+      </div>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="sub1">↩ 14 · Alt sorgu</button> <button class="btn ghost back" data-goto="fCteVs">↩ CTE, view, alt sorgu</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp" style="font-size:14px">
+        <tr><th>ad</th><th>sınıf</th><th>ortalama</th><th lang="en">ort</th><th>&gt; ort?</th></tr>
+        <tr class="frag okr"><td>Ayşe</td><td class="m">10</td><td class="m">88</td><td class="m">85.000000</td><td><span class="pill ok">✓</span></td></tr>
+        <tr class="frag with"><td>Mehmet</td><td class="m">10</td><td class="m">72</td><td class="m">85.000000</td><td>✗</td></tr>
+        <tr class="frag with okr"><td>Zeynep</td><td class="m">10</td><td class="m">95</td><td class="m">85.000000</td><td><span class="pill ok">✓</span></td></tr>
+        <tr class="frag with"><td>Can</td><td class="m">10</td><td><span class="nul">NULL</span></td><td class="m">85.000000</td><td>✗ UNKNOWN</td></tr>
+        <tr class="frag with"><td>Burak</td><td class="m">10</td><td class="m">85</td><td class="m">85.000000</td><td>✗ eşit</td></tr>
+        <tr class="frag okr"><td>Elif</td><td class="m">9</td><td class="m">79</td><td class="m">77.666667</td><td><span class="pill ok">✓</span></td></tr>
+        <tr class="frag with"><td>Deniz</td><td class="m">9</td><td class="m">64</td><td class="m">77.666667</td><td>✗</td></tr>
+        <tr class="frag with okr"><td>arda</td><td class="m">9</td><td class="m">90</td><td class="m">77.666667</td><td><span class="pill ok">✓</span></td></tr>
+      </table>
+      <div class="warn frag" style="font-size:14px"><b>Çeldiriciler:</b> Burak 85 = 85, <code>&gt;</code> katı → girmez. Can NULL → UNKNOWN, AVG'ye de katılmaz (paydası 4).</div>
+      <div class="sol frag" style="font-size:15px"><span class="lbl">Sonuç</span><b>4 satır:</b> Ayşe, Zeynep, Elif, arda.</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>sinif_ort = sınıf → ort · join on Sinif · <code>o.Ortalama &gt; so.ort</code> (katı, NULL elenir)</div>
+</section>
+
+<section class="slide qs" id="fLabQ1" data-title="L1 · CHECK OPTION: dört komutun sonucu">
+  <div class="hd"><p class="eyebrow">Bölüm sorusu 1 / 3 · CHECK OPTION <span class="src">LAB6</span> <span class="src">örnek veri</span></p></div>
+  <p class="qtext">S1'de 9. sınıf: Elif (10), Burak (12), Deniz (13), arda (15). Dört komut sırayla çalışır. Her komutun mesajı ne, sonda <code>select count(*) from v_9sinif</code> kaç döner?</p>
+  <div class="qgrid">
+<pre class="code sql sm" style="font-size:13.5px">update v_9sinif_serbest set Sinif=10 where OgrenciID=12
+update v_9sinif set Sinif=10 where OgrenciID=12
+update v_9sinif set Sinif=10 where OgrenciID=10
+insert into v_9sinif values (17,'Ece','Tan',9,70)
+select count(*) from v_9sinif</pre>
+    <div class="mcq one">
+      <div class="opt"><b>a</b><span>② Msg 550 · ③ Msg 550 · ④ başarılı → 3</span></div>
+      <div class="opt ok"><b>b</b><span>② (0 rows affected) · ③ Msg 550 · ④ başarılı → 4</span></div>
+      <div class="opt"><b>c</b><span>② (0 rows affected) · ③ başarılı · ④ başarılı → 3</span></div>
+      <div class="opt"><b>d</b><span>② (0 rows affected) · ③ Msg 550 · ④ Msg 550 → 3</span></div>
+    </div>
+  </div>
+  <div class="g2 frag" style="grid-template-columns:1.3fr 1fr;align-items:start;gap:18px">
+    <table class="t cmp" style="font-size:14px"><tr><th>komut</th><th>mesaj</th><th lang="en">v_9sinif</th></tr>
+      <tr><td>① serbest, 12</td><td>(1 row affected): Burak 10'a geçer</td><td class="m">4 → 3</td></tr>
+      <tr><td>② check, 12</td><td>(0 rows affected), <b>hata yok</b>: 12 view'de değil</td><td class="m">3</td></tr>
+      <tr><td>③ check, 10</td><td><b>Msg 550</b>: Elif 9'da kalır</td><td class="m">3</td></tr>
+      <tr class="okr"><td>④ insert Ece, 9</td><td>(1 row affected): Sinif = 9 kontrolü geçer</td><td class="m">3 → 4</td></tr></table>
+    <div class="sol"><span class="lbl">Neden</span>Sonuç <b>4</b>: Elif, Deniz, arda, Ece. Kontrol: 4 − Burak = 3, ③ değişmez, + Ece = 4. ②'de Msg 550 beklemek en sık hata: check option yalnız view'in <b>gördüğü</b> satırlara uygulanır.</div>
+  </div>
+</section>
+
+<section class="slide qs" id="fLabQ2" data-title="L2 · v_sinif_ozet'e indeks olur mu?">
+  <div class="hd"><p class="eyebrow">Bölüm sorusu 2 / 3 · İndeksli view <span class="src">LAB6</span></p></div>
+  <p class="qtext">v_sinif_ozet = <code>Sinif, COUNT(*), AVG(Ortalama) from Ogrenciler group by Sinif</code> (schemabinding yok). Aşağıdaki komutun sonucu nedir?</p>
+  <div class="qgrid">
+<pre class="code sql sm">create unique clustered index
+  ix_v_sinif_ozet on v_sinif_ozet(Sinif);</pre>
+    <div class="mcq one">
+      <div class="opt"><b>a</b><span>İndeks oluşur, view sonucu diske yazılır</span></div>
+      <div class="opt ok"><b>b</b><span>Msg 1939: view schema bound değil</span></div>
+      <div class="opt"><b>c</b><span>Msg 1505: Sinif değerleri tekrar ediyor</span></div>
+      <div class="opt"><b>d</b><span>Msg 4406: view türetilmiş alan içeriyor</span></div>
+    </div>
+  </div>
+  <div class="msg err frag" lang="en" style="font-size:13.5px">Msg 1939, Level 16 · Cannot create index on view 'v_sinif_ozet' because the view is not schema bound.</div>
+  <div class="g2 frag" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+    <div class="sol" style="font-size:15px"><span class="lbl">İkinci aşama: yalnız schemabinding yeter mi?</span><b>Yetmez.</b> <code>dbo.Ogrenciler</code>, <code>COUNT_BIG(*)</code>, AVG yerine <code>sum(isnull(Ortalama,0))</code> gerekir → labtaki <b>v_sehir_ozet</b> kalıbı.</div>
+    <div class="warn" style="font-size:14.5px"><b>Çeldiriciler:</b> c) group by Sinif → her sınıf tek satır, tekrar yok (1505 <span class="pill i">Ek bilgi</span>). d) 4406 bir <b>yazma</b> hatasıdır, indeksle ilgisi yok.</div>
+  </div>
+</section>
+
+<section class="slide qs" id="fLabQ3" data-title="L3 · sinif_ort sorgusu kaç satır?">
+  <div class="hd"><p class="eyebrow">Bölüm sorusu 3 / 3 · CTE <span class="src">LAB6</span> <span class="src">örnek veri (S2)</span></p></div>
+  <p class="qtext">Lab sonu verisiyle <code>sinif_ort</code> sorgusu kaç satır döndürür? Hangileri, <code>ort</code> değerleri ne?</p>
+  <div class="qgrid" style="grid-template-columns:330px 1fr">
+    <table class="dt xs"><thead><tr><th>ad</th><th>Sinif</th><th class="num">Ortalama</th></tr></thead><tbody>
+      <tr><td>Ayşe</td><td class="num">10</td><td class="num">88</td></tr><tr><td>Mehmet</td><td class="num">10</td><td class="num">72</td></tr>
+      <tr><td>Zeynep</td><td class="num">10</td><td class="num">95</td></tr><tr><td>Can</td><td class="num">10</td><td class="num"><span class="nul">NULL</span></td></tr>
+      <tr><td>Burak</td><td class="num">10</td><td class="num">85</td></tr><tr><td>Elif</td><td class="num">9</td><td class="num">79</td></tr>
+      <tr><td>Deniz</td><td class="num">9</td><td class="num">64</td></tr><tr><td>arda</td><td class="num">9</td><td class="num">90</td></tr></tbody></table>
+<pre class="code sql sm" style="font-size:13.5px">with sinif_ort as
+( select Sinif,AVG(Ortalama*1.0) as ort
+  from Ogrenciler group by Sinif )
+select o.ad,o.sinif,o.ortalama,so.ort
+from Ogrenciler o inner join sinif_ort so
+on o.Sinif = so.Sinif where o.Ortalama &gt; so.ort</pre>
+  </div>
+  <div class="g2" style="grid-template-columns:1.2fr 1fr;gap:18px;align-items:start;margin-top:4px">
+    <ol class="steps" style="gap:6px">
+      <li class="frag" style="font-size:15px"><b>sinif_ort:</b> 9 → 79+64+90 = 233, 233/3 = <b>77.666667</b> · 10 → 88+72+95+85 = 340, 340/4 = <b>85.000000</b> (Can AVG'ye girmez).</li>
+      <li class="frag" style="font-size:15px"><b>Karşılaştır:</b> 10'da 88, 95 &gt; 85 · 9'da 79, 90 &gt; 77.67.</li>
+      <li class="frag" style="font-size:15px"><b>Elenen:</b> Mehmet, Deniz (altında) · Burak 85 = 85 (<code>&gt;</code> katı) · Can NULL → UNKNOWN.</li>
+    </ol>
+    <div class="col frag" style="gap:8px">
+      <div class="sol" style="font-size:15px"><span class="lbl">Sonuç</span><b>4 satır:</b> Ayşe 88, Zeynep 95, Elif 79, arda 90. İkinci yol: korelasyonlu alt sorgu da 2 + 2 = 4 verir.</div>
+      <div class="warn" style="font-size:14px"><b>Çeldiriciler:</b> 5 (Burak dahil) · 10. sınıf ort 68 (340/5, Can'ı paydaya katmak).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fLabDY" data-title="LAB6: doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">05 · LAB6 <span class="src">LAB6</span> <span class="src">örnek veri</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>LAB6: doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:9px;max-width:1000px">
+    <div class="dyr" data-a="Y"><p>1 · v_9sinif_serbest üzerinden <code>set Sinif = 10</code> yapılan UPDATE hata verir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: (1 row affected). Satır tabloda kalır, view'den sessizce kaybolur.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · WITH CHECK OPTION, view üzerinden yapılan DELETE'i de denetler.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: yalnız INSERT ve UPDATE sonucunu denetler; silinen satır zaten view'dedir. <span class="pill i">Ek bilgi</span></div></div>
+    <div class="dyr" data-a="Y"><p>3 · v_sehir_ozet'te <code>sum(ortalama)</code> (isnull'suz) yazılsaydı clustered index yine oluşturulurdu.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: Ortalama NULL alabilir → Msg 8662 (SUM of nullable expression). <span class="pill i">Ek bilgi</span></div></div>
+    <div class="dyr" data-a="Y"><p>4 · Örnek veride Ankara'nın ort_puan'ı (≈ 57.67), AVG(Ortalama) ile aynıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: isnull Can'ı 0 sayar (173/3). AVG NULL'u atlar: (88+85)/2 = 86.5.</div></div>
+    <div class="dyr" data-a="D"><p>5 · v_ogr_ilt'e Ali eklenince Sinif NULL olur ve v_sinif_ozet'te ayrı bir grup çıkar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: NULL | 1 | NULL satırı. Labtaki <code>delete … where Sinif is null</code> bu yüzden.</div></div>
+  </div>
+  <div class="tip" style="font-size:15.5px;margin-top:12px"><span class="lbl">Daha da kısası</span>serbest → kaçar · check → 550 · indeks → schemabinding + COUNT_BIG + isnull · isnull ≠ AVG</div>
+</section>
+
 <!-- parça: 90-tekrar.html -->
 <!-- FİNAL TEKRAR · DİKKAT 1 -->
-<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/3): kısıtlar">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 3 <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Kısıtlarda sık düşülen tuzaklar</h2></div>
+<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/4): kısıtlar">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 4 <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Kısıtlarda sık düşülen tuzaklar</h2></div>
   <div class="wg2">
     <div class="warn"><b>NO ACTION “hiçbir şey yapma” değildir</b>Referansı olan parent satırın silinmesini/güncellenmesini <strong>engeller</strong> (Msg 547, komut iptal). Referansı olmayan satır yine silinir: <code>delete from cinsiyet where id = 2</code> hatasız çalışır.</div>
     <div class="warn"><b>ADD CHECK eski satırları da denetler</b>Tek bir ihlal yeter, kural hiç oluşmaz (Msg 547). Hoca bu yüzden önce -57’yi 57 yaptı, sonra kuralı ekledi. İstisna: <code>with nocheck</code> <span class="pill i">Ek bilgi</span></div>
@@ -4599,8 +4934,8 @@ select * from SoyadliAdlar;</pre>
 </section>
 
 <!-- FİNAL TEKRAR · DİKKAT 2 + D/Y -->
-<section class="slide" id="fRev2" data-title="Dikkat (2/3): FK eylemleri, D/Y">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 3 <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Hata kodları, FK eylemleri ve doğru / yanlış</h2></div>
+<section class="slide" id="fRev2" data-title="Dikkat (2/4): FK eylemleri, D/Y">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 4 <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Hata kodları, FK eylemleri ve doğru / yanlış</h2></div>
   <div class="fRevG">
     <div class="col" style="gap:8px">
       <div class="warn"><b class="h">2627 ≠ 547</b>UNIQUE/PK ihlali <b>Msg 2627</b> (“Violation of UNIQUE KEY…”), CHECK/FK ihlali <b>Msg 547</b>. UNIQUE kolona yalnız <b>bir</b> NULL girer.</div>
@@ -4622,8 +4957,8 @@ select * from SoyadliAdlar;</pre>
 
 <!-- parça: 93-dikkat-view.html -->
 <!-- FİNAL TEKRAR · DİKKAT 3: View ve CTE -->
-<section class="slide" id="fRev3" data-title="Dikkat (3/3): View ve CTE">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 3 / 3 <span class="src">SQLQuery8</span> <span class="src">arkadaş notu</span></p><h2>View ve CTE'de sık düşülen tuzaklar</h2></div>
+<section class="slide" id="fRev3" data-title="Dikkat (3/4): View ve CTE">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 3 / 4 <span class="src">SQLQuery8</span> <span class="src">arkadaş notu</span></p><h2>View ve CTE'de sık düşülen tuzaklar</h2></div>
   <div class="wg2">
     <div class="warn"><b>View veri saklamaz</b>Her çağrıda sorgu çalışır; <code>drop view</code> tablodaki tek satırı bile silmez. Kopya tutan yalnız indeksli view.</div>
     <div class="warn"><b>View'de her sütunun adı olmalı</b>Adsız <code>count(*)</code> → Msg 4511. <code>[urun sayisi]</code> ile çağrılır; <code>'urun sayisi'</code> WHERE'de metindir (Msg 245). <span class="pill i">Ek bilgi</span></div>
@@ -4653,6 +4988,22 @@ select * from SoyadliAdlar;</pre>
   });
 })();
 </script>
+
+<!-- parça: 94-dikkat-lab6.html -->
+<!-- FİNAL TEKRAR · DİKKAT 4: LAB6 -->
+<section class="slide" id="fRev4" data-title="Dikkat (4/4): LAB6">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 4 / 4 <span class="src">LAB6</span></p><h2>LAB6'da sık düşülen tuzaklar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>CHECK OPTION yoksa satır sessizce kaçar</b><code>v_9sinif_serbest</code> üzerinden <code>Sinif = 10</code> başarılı: satır tabloda kalır, view'den kaybolur.</div>
+    <div class="warn"><b>CHECK OPTION ihlali = Msg 550, 0 satır</b>View'de <b>görünmeyen</b> satıra UPDATE hata değil, <code>(0 rows affected)</code>. DELETE denetlenmez. <span class="pill i">Ek bilgi</span></div>
+    <div class="warn"><b>View'den INSERT → gizli kolonlar NULL</b>Ali'nin Sinif'i NULL → v_sinif_ozet'te NULL grubu; temizlik <code>where Sinif is null</code> (<code>= null</code> 0 satır). NOT NULL kolon gizliyse Msg 515.</div>
+    <div class="warn"><b>Yazılır view = tek tablo, aggregate yok, hesaplı kolon yok</b><code>Ortalama*2</code>, COUNT / AVG'li view'e yazmak → Msg 4406.</div>
+    <div class="warn"><b>İndeks için önce schemabinding</b>Yoksa Msg 1939. Sonra <code>dbo.Tablo</code>, <code>COUNT_BIG(*)</code>, AVG yok (4512, 10138, 10125). <span class="pill i">Ek bilgi</span></div>
+    <div class="warn"><b>İndeksli view'de SUM nullable olamaz</b>Msg 8662 → <code>sum(isnull(x,0))</code>; coalesce yetmez <span class="pill i">Ek bilgi</span>. Bedeli: NULL = 0 → Ankara 57.67, AVG 86.5.</div>
+    <div class="warn"><b>Tam sayı bölmesi</b>int / int ve AVG(int) kesirli kısmı atar (233/3 → 77) → <code>*1.0</code>.</div>
+    <div class="warn"><b>COUNT(*) NULL'u sayar, AVG atlar</b>10. sınıfta 5 öğrenci, ortalama 4 kişiden 85. <code>&gt;</code> katıdır: ortalamaya eşit Burak “üstünde” değil.</div>
+  </div>
+</section>
 
 <!-- parça: 91-sorular.html -->
 <!-- FİNAL SORULAR · GİRİŞ -->
@@ -4867,6 +5218,7 @@ alter table TblMusteriler add constraint
     <div class="sol frag"><span class="lbl">Eylemi değiştirmek</span><code>alter constraint</code> diye bir sözdizimi yok: FK <b>drop + add</b> edilir. Drop için otomatik adı bilmek şart; hocanın <code>FK__…5EBF139D</code> adı başka makinede <b>Msg 3728</b> verir, ad <code>sp_helpconstraint 'TblMusteriler'</code> ile bulunur.</div>
   </div>
 </section>
+
 
 
 <!-- SON -->
@@ -6490,6 +6842,132 @@ if ($('k6avg')) $('k6avg').textContent = trunc6(overallAvg);
       r.classList.add('done');
     }); });
   });
+})();
+
+
+/* ================= final tezgâhları ================= */
+/* 05 · LAB6: D/Y (fLabDY) */
+(function(){
+  const s = $('fLabDY'); if (!s) return;
+  s.querySelectorAll('.dyr').forEach(function(r){
+    if (r.dataset.dyb) return; r.dataset.dyb = '1';
+    const bs = r.querySelectorAll('.dyb button');
+    bs.forEach(function(b){ b.addEventListener('click', function(){
+      const ok = b.textContent.trim() === r.dataset.a;
+      bs.forEach(function(x){ x.classList.remove('ok', 'no'); if (x.textContent.trim() === r.dataset.a) x.classList.add('ok'); });
+      if (!ok) b.classList.add('no');
+      r.classList.add('done');
+    }); });
+  });
+})();
+
+/* 05 · LAB6: tezgâh (fLabCheckBench) */
+(function(){
+  if (!$('fLabCheckBench')) return;
+  const K = ['OgrenciID', 'Ad', 'Soyad', 'Sinif', 'Sehir', 'Ortalama'];
+  const S1 = [[2, 'Ayşe', 'Yılmaz', 10, 'Ankara', 88], [4, 'Mehmet', 'Kaya', 10, 'Istanbul', 72], [7, 'Zeynep', 'Demir', 10, 'Izmir', 95],
+    [9, 'Can', 'Şahin', 10, 'Ankara', null], [10, 'Elif', 'Koç', 9, 'Izmir', 79], [12, 'Burak', 'Arslan', 9, 'Ankara', 85],
+    [13, 'Deniz', 'Aydın', 9, 'Istanbul', 64], [15, 'arda', 'Ak', 9, 'Istanbul', 90]];
+  const VN = {serbest: 'v_9sinif_serbest', check: 'v_9sinif'};
+  const CMD = [
+    ['upd12', v => 'update ' + v + ' set Sinif=10 where OgrenciID=12'],
+    ['upd10', v => 'update ' + v + ' set Sinif=10 where OgrenciID=10'],
+    ['ort10', v => 'update ' + v + ' set Ortalama=80 where OgrenciID=10'],
+    ['ins10', v => 'insert into ' + v + " values (17,'Ece','Tan',10,70)"],
+    ['ins9', v => 'insert into ' + v + " values (17,'Ece','Tan',9,70)"],
+    ['del13', v => 'delete from ' + v + ' where OgrenciID=13']];
+  const M550 = 'Msg 550, Level 16: The attempted insert or update failed because the target view … specifies WITH CHECK OPTION … one or more rows resulting from the operation did not qualify under the CHECK OPTION constraint.';
+  let st;
+  const inV = r => r.Sinif === 9;
+  function init(){ st = {vw: 'serbest', rows: S1.map(a => { const o = {}; K.forEach((k, i) => { o[k] = a[i]; }); return o; }), mark: null, seq: 0}; }
+  function defSql(){
+    let h = hlText('create view ' + VN[st.vw] + ' as\nselect OgrenciID,ad,Soyad,Sinif,Ortalama\nfrom Ogrenciler where Sinif = 9');
+    h += st.vw === 'check' ? '\n<b style="background:#f5c26b;color:#1f2433;border-radius:4px;padding:0 5px">with check option</b>' : '\n' + hlText('-- check option yok');
+    $('fLabDef').innerHTML = h;
+    $('fLabView').querySelectorAll('button').forEach(b => b.classList.toggle('sel-on', b.dataset.k === st.vw));
+    $('fLabCmd').innerHTML = CMD.map(c => '<button class="btn ghost mono" style="font-size:12.5px;padding:4px 10px" data-a="' + c[0] + '">' + esc(c[1](VN[st.vw])) + '</button>').join('');
+  }
+  const ch = (o, n) => '<s>' + esc(String(o)) + '</s>' + esc(String(n));
+  const isM = (r, k) => st.mark && st.mark.r === r && st.mark.k === k;
+  const opt = view => ({size: 'xs', empty: '(0 satır)',
+    rowCls: r => isM(r, 'new') ? 'new' : (isM(r, 'del') ? 'del' : (!view && inV(r) ? 'hit' : '')),
+    cell: (r, k) => isM(r, 'chg') && k === st.mark.col ? ch(st.mark.old, r[k]) : undefined,
+    cellCls: (r, k) => isM(r, 'chg') && k === st.mark.col ? 'chg' : ''});
+  function render(){
+    const shown = st.rows.slice();
+    if (st.mark && st.mark.k === 'del') shown.splice(st.mark.i, 0, st.mark.r);
+    $('fLabTbl').innerHTML = dt(K, shown, opt(false));
+    const v = st.rows.filter(inV);
+    $('fLabVn').innerHTML = VN[st.vw] + ' <em>· view sonucu, ' + v.length + ' satır</em>';
+    $('fLabRes').innerHTML = dt(['OgrenciID', 'Ad', 'Soyad', 'Sinif', 'Ortalama'], v, opt(true));
+  }
+  function run(a){
+    st.mark = null;
+    const V = VN[st.vw], chk = st.vw === 'check';
+    if (a === 'sel') {
+      render();
+      const v = st.rows.filter(inV);
+      return msg('fLabMsg', 'select * from ' + V + ' → ' + v.length + ' satır: ' + v.map(r => esc(r.Ad)).join(', ') + '. WHERE Sinif = 9 tabloda yeniden çalıştı.', 'inf');
+    }
+    if (a === 'upd12' || a === 'upd10' || a === 'ort10') {
+      const id = a === 'upd12' ? 12 : 10, col = a === 'ort10' ? 'Ortalama' : 'Sinif', val = a === 'ort10' ? 80 : 10;
+      const r = st.rows.find(x => x.OgrenciID === id);
+      if (!r || !inV(r)) {
+        render();
+        return msg('fLabMsg', affected(0) + ' · OgrenciID=' + id + (r ? ' tabloda var ama Sinif = ' + r.Sinif + ': view onu görmüyor, UPDATE ona ulaşmaz. <b>Hata yok</b>' + (chk ? ', check option devreye girmez.' : '.') : ' yok.'), 'inf');
+      }
+      if (chk && col === 'Sinif') { render(); return msg('fLabMsg', M550 + '<br>The statement has been terminated. · ' + esc(r.Ad) + ' tabloda 9. sınıfta kaldı, 0 satır değişti.', 'err'); }
+      const n0 = st.rows.filter(inV).length, old = r[col];
+      r[col] = val; st.mark = {k: 'chg', r: r, col: col, old: old}; render();
+      const n1 = st.rows.filter(inV).length;
+      return msg('fLabMsg', affected(1) + ' · ' + (col === 'Sinif'
+        ? esc(r.Ad) + " tabloda 10. sınıf oldu, view'den <b>sessizce kayboldu</b> (view " + n0 + ' → ' + n1 + ').'
+        : esc(r.Ad) + "'in notu 80 oldu; satır view'de kalıyor (Sinif = 9)" + (chk ? ', check option itiraz etmez.' : '.')), 'ok');
+    }
+    if (a === 'ins10' || a === 'ins9') {
+      const sn = a === 'ins9' ? 9 : 10;
+      if (st.rows.some(x => x.OgrenciID === 17)) { render(); return msg('fLabMsg', "Msg 2627, Level 14: Violation of PRIMARY KEY constraint … Cannot insert duplicate key in object 'dbo.Ogrenciler'. The duplicate key value is (17). · Ece zaten var, ↺ ile sıfırla. <span class=\"pill i\">Ek bilgi</span>", 'err'); }
+      if (chk && sn !== 9) { render(); return msg('fLabMsg', M550 + '<br>The statement has been terminated. · Ece eklenmedi: Sinif = 10, view\'in WHERE\'ini sağlamıyor.', 'err'); }
+      const r = {OgrenciID: 17, Ad: 'Ece', Soyad: 'Tan', Sinif: sn, Sehir: null, Ortalama: 70};
+      st.rows.push(r); st.mark = {k: 'new', r: r}; render();
+      return msg('fLabMsg', affected(1) + ' · ' + (sn === 9 ? "Ece tabloya girdi, view'de görünüyor." : "Ece tabloya girdi ama view'de <b>görünmüyor</b> (Sinif = 10).") + ' Sehir, VeliTelefon, Email → NULL.', 'ok');
+    }
+    if (a === 'del13') {
+      const i = st.rows.findIndex(x => x.OgrenciID === 13 && inV(x));
+      if (i < 0) { render(); return msg('fLabMsg', affected(0) + " · Deniz (13) view'de yok, zaten silindi.", 'inf'); }
+      const r = st.rows.splice(i, 1)[0]; st.mark = {k: 'del', r: r, i: i}; render();
+      return msg('fLabMsg', affected(1) + ' · Deniz tablodan silindi.' + (chk ? " Check option DELETE'i denetlemez: silinen satır zaten view'deydi. <span class=\"pill i\">Ek bilgi</span>" : ''), 'ok');
+    }
+  }
+  function lab(){
+    if (st.seq === 0) {
+      init(); defSql(); run('upd12'); st.seq = 1;
+      $('fLabMsg').innerHTML = '<b>1 / 2 · serbest:</b> ' + $('fLabMsg').innerHTML;
+      $('fLabSeq').textContent = 'LAB6 sırası ▶ 1 / 2';
+    } else {
+      st.vw = 'check'; defSql(); run('upd10'); st.seq = 0;
+      $('fLabMsg').innerHTML = '<b>2 / 2 · check:</b> ' + $('fLabMsg').innerHTML + "<br><b>Kodun doğru:</b> 12 artık view'de değil, bu yüzden check testinde 10 seçildi.";
+      $('fLabSeq').textContent = 'LAB6 sırası ▶ 2 / 2';
+    }
+  }
+  $('fLabView').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st.vw = b.dataset.k; st.mark = null; st.seq = 0; $('fLabSeq').textContent = 'LAB6 sırası ▶';
+    defSql(); render();
+    msg('fLabMsg', VN[st.vw] + ' seçildi' + (st.vw === 'check' ? ' (with check option).' : ' (check option yok).') + ' Tablo aynı: iki view aynı Ogrenciler\'e bakar.', 'inf');
+  });
+  $('fLabCmd').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st.seq = 0; $('fLabSeq').textContent = 'LAB6 sırası ▶'; run(b.dataset.a);
+  });
+  $('fLabExt').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const a = b.dataset.a;
+    if (a === 'reset') { init(); defSql(); render(); $('fLabSeq').textContent = 'LAB6 sırası ▶'; return msg('fLabMsg', 'Sıfırlandı: S1 (8 satır) · v_9sinif_serbest seçili.'); }
+    if (a === 'lab') return lab();
+    if (a === 'sel') return run('sel');
+  });
+  init(); defSql(); render();
 })();
 
 /* DERS-JS-SON */
