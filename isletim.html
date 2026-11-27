@@ -821,6 +821,20 @@ h4 .nt{text-transform:none;letter-spacing:0;font-size:13.5px}
 .fbd span.u{background:var(--blue);color:#fff;border-color:var(--blue)} .fbd span.f{background:var(--green-bg);color:var(--green);border-color:#bfe3cf} .fbd span.x{background:transparent;border-style:dashed;color:var(--muted)}
 .fq .t.cmp td,.fq .t.cmp th{padding:4px 9px}
 .fq .pan ul.pl li{font-size:15px}
+
+/* ---------- final ekleri ---------- */
+/* 09 · TLB */
+.fTg{display:grid;grid-template-columns:64px repeat(4,1fr);gap:4px}
+.fTg>*{height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:7px;font:700 14px var(--mono);font-style:normal}
+.fTg .l{color:var(--muted);font-size:12.5px;height:auto} .fTg i{background:var(--blue-bg);border:1.5px solid var(--line)} .fTg i.x{background:#eef1f6;color:var(--muted)}
+.fTg i b{font:800 11px var(--mono);border-radius:4px;padding:0 6px;color:#fff} .fTg i b.m{background:var(--red)} .fTg i b.h{background:var(--green)}
+#fTlGrid{display:grid;gap:3px;font:700 14px var(--mono)}
+#fTlGrid>*{height:31px;display:flex;align-items:center;justify-content:center;border-radius:6px;font-style:normal}
+#fTlGrid .l{justify-content:flex-end;padding-right:6px;font:600 12px var(--mono);color:var(--muted)}
+#fTlGrid .r{background:#eef1f6} #fTlGrid .r.cur{background:var(--ink);color:#fff} #fTlGrid .off{opacity:.35}
+#fTlGrid i{border:1.5px solid var(--line);background:#fff} #fTlGrid i.off{border-style:dashed}
+#fTlGrid i.m{background:var(--red-bg);border-color:var(--red);color:var(--red)} #fTlGrid i.h{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+#fTlGrid b.m{color:var(--red)} #fTlGrid b.h{color:var(--green)} #fTlGrid em{font:700 12.5px var(--mono);color:var(--red)}
 </style>
 </head>
 <body>
@@ -2878,7 +2892,7 @@ int main(void) {
   <div class="cover-text">
     <p class="eyebrow">İşletim Sistemleri · BIL303 · Final hazırlık · Hafta 7–10</p>
     <h1>Bilet oranından sayfa tablosuna <em>· final</em></h1>
-    <p class="lead">Vizeden sonraki sekiz bölüm: orantılı pay zamanlama, Linux CFS, adres alanı ve bellek API’si, base &amp; bounds, segmentasyon, boş alan yönetimi, paging. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
+    <p class="lead">Vizeden sonraki dokuz bölüm: orantılı pay zamanlama, Linux CFS, adres alanı ve bellek API’si, base &amp; bounds, segmentasyon, boş alan yönetimi, paging, TLB. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
     <div class="kh"><span><kbd>→</kbd>ilerlet</span><span><kbd>M</kbd>konu listesi (← → ile Vize/Final)</span><span><kbd>F</kbd>tam ekran</span></div>
   </div>
   <div class="cart" aria-hidden="true">
@@ -2907,15 +2921,15 @@ int main(void) {
     <div class="ag"><span class="num">06 · Hafta 9.3</span><h3>Segmentasyon</h3><p>Segment tablosu · üst 2 bit · negatif büyüyen stack · koruma · dış parçalanma</p></div>
     <div class="ag"><span class="num">07 · Hafta 9.4</span><h3>Boş alan yönetimi</h3><p>Bölme, birleştirme · header · gömülü free list · fit stratejileri · buddy</p></div>
     <div class="ag"><span class="num">08 · Hafta 10.0</span><h3>Paging’e giriş</h3><p>Sayfa ≠ çerçeve · VPN + offset · page table boyutu · PTE bitleri · bellek izi</p></div>
-    <div class="ag"><span class="num">!</span><h3>Final · Tekrar</h3><p>12 tuzak + D/Y tek yerde: stride, CFS dilimi, bounds, segment bitleri, 108/100</p></div>
-    <div class="ag q"><span class="num">✎</span><h3>12 soru</h3><p>Stride ve CFS hesabı, base &amp; bounds, segment, heap, fit, buddy, paging: → ile çözüm</p></div>
+    <div class="ag"><span class="num">09 · Hafta 10.1</span><h3>TLB</h3><p>Hit / miss · %70 dizi örneği · locality · donanım / OS yönetimi · ASID · LRU · MIPS girdisi</p><div class="lgs"><button class="lg e" data-goto="cs">vize: context switch</button></div></div>
+    <div class="ag q"><span class="num">! ✎</span><h3>Tekrar + 12 soru</h3><p>20 tuzak + D/Y · stride, CFS, bounds, segment, heap, paging hesabı: → ile çözüm</p></div>
   </div>
   <div class="legend">
-    <span class="lg x">Etkileşimli: 8 tezgâh (lottery, stride, CFS nice, CFS dilimi, base &amp; bounds, segment bitleri, fit, paging)</span>
+    <span class="lg x">Etkileşimli: 10 tezgâh (lottery, stride, CFS nice, CFS dilimi, base &amp; bounds, segment bitleri, fit, paging, TLB dizi, LRU)</span>
     <span class="lg w">Dikkat: slayttaki hatalar ve sık karıştırılanlar</span>
     <span class="lg e">Mavi düğme: vizedeki ilgili slayta atlar</span>
   </div>
-  <p class="cap"><b>Kapsam:</b> Hafta 7.0 (Lottery, Stride, CFS) ve Hafta 9.0–10.0 (bellek sanallaştırma). Hafta 6.1 MLFQ vizede anlatıldı; burada yalnız 1 slaytlık hatırlatma ve bağlantı var. Sıra derslerin sırasıdır; slayttaki hatalar “Slaytta hata” kutusuyla düzeltildi.</p>
+  <p class="cap"><b>Kapsam:</b> Hafta 7.0 (Lottery, Stride, CFS) ve Hafta 9.0–10.1 (bellek sanallaştırma). Hafta 6.1 MLFQ vizede anlatıldı; burada yalnız 1 slaytlık hatırlatma ve bağlantı var. Sıra derslerin sırasıdır; slayttaki hatalar “Slaytta hata” kutusuyla düzeltildi.</p>
 </section>
 
 <!-- parça: 01-orantili-pay.html -->
@@ -4187,7 +4201,7 @@ Register = AccessMemory(PhysAddr);</script></pre>
       <div class="pan" style="gap:6px"><h4>64 B örneği · VA 21</h4>
         <div class="kv"><code>VPN_MASK</code><b>0x30 = 110000</b><code>SHIFT = PFN_SHIFT</code><b>4</b><code>OFFSET_MASK</code><b>0x0F</b><code>(21 &amp; 0x30) &gt;&gt; 4</code><b>16 &gt;&gt; 4 = 1</b><code>(7 &lt;&lt; 4) | 5</code><b>117</b></div></div>
       <div class="warn small"><b>SHIFT sağa, PFN_SHIFT sola:</b> ikisi de offset bit sayısı (4); biri VPN'i çıkarır, öteki PFN'i yerine koyar.</div>
-      <div class="note small"><span class="lbl">Sonraki konu</span>Bu maliyeti TLB çözer. <button class="btn ghost sm" data-goto="fPgCevir">çeviri tezgâhı →</button></div>
+      <div class="note small"><span class="lbl">Sonraki konu</span>Bu maliyeti TLB çözer. <button class="btn ghost sm" data-goto="fPgCevir">çeviri tezgâhı →</button> <button class="btn ghost sm" data-goto="fTlbGiris">TLB →</button></div>
     </div>
   </div>
 </section>
@@ -4227,6 +4241,314 @@ jne  0x1024                # döngü başı</script></pre>
   </div>
 </section>
 
+<!-- parça: 09-tlb.html -->
+<!-- 09 · TLB · GİRİŞ -->
+<section class="slide" id="fTlbGiris" data-sec="09 · TLB" data-title="TLB: çeviri önbelleği">
+  <div class="hd"><p class="eyebrow">09 · TLB <span class="src">Hafta 10.1 · s.2–3</span></p><h2>TLB: popüler çevirileri tutan donanım önbelleği, hit'te page table'a gidilmez</h2></div>
+  <div class="split" style="grid-template-columns:1fr 400px">
+    <div class="col" style="gap:11px">
+      <p class="lead"><b>TLB</b> (translation lookaside buffer), MMU'nun içindeki küçük ve hızlı bir önbellektir: sık kullanılan <b>VPN → PFN</b> çevirilerini tutar. <b>Hit</b>'te PFN doğrudan TLB'den gelir; <b>miss</b>'te page table'a gidilir, çeviri TLB'ye yazılır.</p>
+      <div class="pan" style="gap:8px"><h4>Çeviri yolu</h4>
+        <div class="fNl"><div class="fNd">CPU<small>komut</small></div><span class="ar">VA →</span><div class="fNd on">TLB<small>MMU içinde</small></div></div>
+        <div class="fNl"><span class="ar">hit →</span><div class="fNd win">PA<small>PFN TLB'den</small></div><span class="ar">→</span><div class="fNd">bellek<small>veri</small></div></div>
+        <div class="fNl"><span class="ar">miss →</span><div class="fNd">page table<small>bellekte</small></div><span class="ar">→</span><div class="fNd">PA<small>+ TLB'ye yaz</small></div><span class="ar">→</span><div class="fNd">bellek<small>veri</small></div></div>
+      </div>
+      <div class="g2" style="gap:12px"><div class="stat"><b>1 erişim</b><span>hit: yalnız veri</span></div><div class="stat"><b>2+ erişim</b><span>miss: PTE + veri</span></div></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="tip small"><span class="lbl">Daha da kısası</span>VA → TLB'de VPN var mı? · hit → PFN hazır · miss → page table (bellek) → TLB'ye yaz</div>
+      <div class="warn small"><b>Şekil notu:</b> s.3'te page table MMU'nun içinde çizilmiş; aslında page table <b>bellektedir</b>, MMU'da yalnız TLB ve PTBR bulunur. <span class="pill i">Ek bilgi</span></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Paging'in +1 erişim bedeli ve 4 MB'lık tablonun bellekte durması TLB'yi gerekli kılar. <button class="btn ghost sm" data-goto="fPgYavas">+1 erişim →</button> <button class="btn ghost sm" data-goto="fPgBoyut">tablo boyutu →</button></div>
+      <div class="mq" style="min-height:0"><code>TLB'de çeviri yoksa adres geçersiz mi?</code><span class="tap">tıkla</span><div class="ans"><b>Hayır</b>, yalnız yavaş: page table'a gidilir. Geçersizlik PTE'nin <b>valid</b> bitine bakılarak anlaşılır.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · TLB · ALGORİTMA -->
+<section class="slide" id="fTlbAlg" data-title="Donanım yönetimli TLB algoritması">
+  <div class="hd"><p class="eyebrow">09 · TLB <span class="src">Hafta 10.1 · s.4–5</span></p><h2>Hit'te PFN TLB'den, miss'te tablodan: çeviri TLB'ye yazılır, komut yeniden denenir</h2></div>
+  <div class="split" style="grid-template-columns:1fr 380px">
+    <div class="col" style="gap:11px">
+<pre class="code sm" id="fTaCode"><script type="text/x-c">VPN = (VA & VPN_MASK) >> SHIFT;
+(Success, E) = TLB_Lookup(VPN);
+if (Success) PA = (E.PFN << SHIFT) | (VA & OFFSET_MASK);   // hit
+else { PTE = AccessMemory(PTBR + VPN * sizeof(PTE));       // miss: +1
+       if (!PTE.Valid) RaiseException(SEGFAULT);
+       else { TLB_Insert(VPN, PTE.PFN, PTE.ProtectBits); RetryInstruction(); } }</script></pre>
+      <ol class="steps">
+        <li class="frag"><b>VPN çıkar, TLB'de ara:</b> maskele, sağa kaydır → TLB_Lookup.</li>
+        <li class="frag"><b>Hit:</b> önce koruma bitleri kontrol edilir (izin yoksa PROTECTION_ERROR), sonra PA = PFN &lt;&lt; SHIFT | offset. Page table'a gidilmez.</li>
+        <li class="frag"><b>Miss:</b> PTE adresi = PTBR + VPN × sizeof(PTE) → PTE <b>bellekten</b> okunur (+1 erişim).</li>
+        <li class="frag"><b>Valid değilse</b> SEGFAULT; geçerliyse TLB_Insert + RetryInstruction → ikinci denemede <b>hit</b>.</li>
+      </ol>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="tip small"><span class="lbl">Daha da kısası</span>hit → koruma → PFN | offset · miss → PTE oku → valid? → TLB_Insert → retry → hit</div>
+      <div class="warn small"><b>Kaynakta hata:</b> s.5 satır 14 <code>RaiseException SEGFAULT)</code> parantez eksik → doğrusu <code>RaiseException(SEGFAULT)</code>.</div>
+      <div class="warn small"><b>İsim farkı:</b> s.4'teki PROTECTION_ERROR ile s.9'daki PROTECTION_FAULT aynı istisnadır.</div>
+      <div class="warn small"><b>Sıra:</b> önce PTE valid kontrol edilir, sonra TLB'ye yazılır; geçersiz çeviri TLB'ye girmez.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Miss yolu paging'deki çeviri kodunun aynısıdır. <button class="btn ghost sm" data-goto="fPgYavas">paging kodu →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · TLB · DİZİ ÖRNEĞİ -->
+<section class="slide" id="fTlbDizi" data-title="Dizi erişimi: %70 hit">
+  <div class="hd"><p class="eyebrow">09 · TLB <span class="src">Hafta 10.1 · s.6</span></p><h2>10 eleman, 3 sayfa: her sayfanın ilki miss, kalan 7 hit → %70</h2></div>
+  <div class="split" style="grid-template-columns:1fr 400px">
+    <div class="col" style="gap:11px">
+<pre class="code sm"><script type="text/x-c">int sum = 0;
+for (i = 0; i < 10; i++) sum += a[i];  // sayfa 16 B, a[0]: VPN 6 + 4</script></pre>
+      <div class="pan" style="gap:6px"><h4>Sanal adres alanı · 16 B sayfa · hücre 4 B</h4>
+        <div class="fTg">
+          <span class="l">VPN</span><span class="l">offset 00</span><span class="l">04</span><span class="l">08</span><span class="l">12</span>
+          <span class="l">6</span><i class="x">–</i><i>a[0]<b class="m frag" data-o="1">miss</b></i><i>a[1]<b class="h frag" data-o="1">hit</b></i><i>a[2]<b class="h frag" data-o="1">hit</b></i>
+          <span class="l">7</span><i>a[3]<b class="m frag" data-o="2">miss</b></i><i>a[4]<b class="h frag" data-o="2">hit</b></i><i>a[5]<b class="h frag" data-o="2">hit</b></i><i>a[6]<b class="h frag" data-o="2">hit</b></i>
+          <span class="l">8</span><i>a[7]<b class="m frag" data-o="3">miss</b></i><i>a[8]<b class="h frag" data-o="3">hit</b></i><i>a[9]<b class="h frag" data-o="3">hit</b></i><i class="x">–</i>
+        </div>
+      </div>
+      <div class="sol small frag" data-o="4"><span class="lbl">Sonuç</span>3 miss (a[0], a[3], a[7]) + 7 hit → <b>7 / 10 = %70</b>. Hit'ler aynı sayfadaki <b>komşu</b> elemanlardan gelir: <b>spatial locality</b>.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <ol class="steps">
+        <li class="frag" data-o="1"><b>a[0]</b> → VPN 6 TLB'de yok → <b>miss</b>: PTE okunur, TLB'ye yazılır. a[1], a[2] aynı sayfa → hit.</li>
+        <li class="frag" data-o="2"><b>a[3]</b> → VPN 7 → miss; a[4]–a[6] hit.</li>
+        <li class="frag" data-o="3"><b>a[7]</b> → VPN 8 → miss; a[8], a[9] hit.</li>
+      </ol>
+      <div class="kv"><code>miss</code><b>⌈(offset₀ + 4N) / sayfa⌉</b><code>(4 + 40) / 16</code><b>2,75 → 3</b></div>
+      <div class="warn small"><b>Şekil notu:</b> s.6'da VPN 02 etiketi atlanmış (00, 01, 03…); sonuç değişmez.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Paging izinde her iterasyonda PTE okunuyordu; TLB hit bu okumayı siler. <button class="btn ghost sm" data-goto="fPgIz">bellek izi →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · TLB · LOCALITY -->
+<section class="slide" id="fTlbLokal" data-title="Locality: temporal ve spatial">
+  <div class="hd"><p class="eyebrow">09 · TLB <span class="src">Hafta 10.1 · s.7</span></p><h2>TLB yerelliğe yaslanır: aynı yere tekrar (temporal), yanına (spatial)</h2></div>
+  <div class="g2" style="gap:14px">
+    <div class="card"><h3>Temporal locality · zamansal</h3><p>Yakın zamanda erişilen veri ya da komuta <b>kısa süre içinde yeniden</b> erişilir.</p>
+      <div class="fNl"><div class="fNd on">sayfa 7<small>1. erişim</small></div><span class="ar">… →</span><div class="fNd win">sayfa 7<small>2. erişim</small></div></div></div>
+    <div class="card"><h3>Spatial locality · uzamsal</h3><p>x adresine erişildiyse <b>x'e yakın</b> adreslere de erişilmesi olasıdır.</p>
+      <div class="fNl"><div class="fNd on">a[3]<small>1. erişim</small></div><span class="ar">→</span><div class="fNd win">a[4]<small>komşu · aynı sayfa</small></div></div></div>
+  </div>
+  <div class="g3" style="gap:12px;margin-top:14px">
+    <div class="mq" style="min-height:0"><code>a[0], a[1], a[2] sırayla okunuyor</code><span class="tap">tıkla: hangisi?</span><div class="ans"><b>Spatial:</b> komşu adresler aynı sayfada → %70'in kaynağı.</div></div>
+    <div class="mq" style="min-height:0"><code>Döngü ikinci kez çalışıyor, aynı sayfalar</code><span class="tap">tıkla: hangisi?</span><div class="ans"><b>Temporal:</b> çeviriler TLB'de duruyor → ikinci tur %100. <span class="pill i">Ek bilgi</span></div></div>
+    <div class="mq" style="min-height:0"><code>Döngü kodu (aynı komutlar) her turda getiriliyor</code><span class="tap">tıkla: hangisi?</span><div class="ans"><b>Temporal:</b> aynı komut sayfasına tekrar tekrar erişilir.</div></div>
+  </div>
+  <div class="g3" style="gap:12px;margin-top:14px">
+    <div class="tip small"><span class="lbl">Daha da kısası</span>aynı yere tekrar → temporal · yanına → spatial</div>
+    <div class="warn small"><b>%70 spatial'dandır:</b> temporal değil. Temporal ancak aynı sayfalar ikinci kez kullanılınca devreye girer.</div>
+    <div class="note small"><span class="lbl">Bağlantı</span>Context switch'te TLB'deki bu birikim boşa gider. <button class="btn ghost sm" data-goto="rr">vize: RR →</button></div>
+  </div>
+</section>
+
+<!-- 09 · TLB · DONANIM MI OS MU -->
+<section class="slide" id="fTlbKim" data-title="Miss'i kim çözer: donanım mı, OS mu">
+  <div class="hd"><p class="eyebrow">09 · TLB <span class="src">Hafta 10.1 · s.8–9</span></p><h2>x86'da donanım tabloyu yürür; RISC'te miss bir istisnadır, OS çözer</h2></div>
+  <div class="split" style="grid-template-columns:1fr 400px">
+    <div class="col" style="gap:11px">
+      <table class="t cmp">
+        <tr lang="en"><th></th><th>hardware-managed · CISC</th><th>software-managed · RISC</th></tr>
+        <tr><td>Miss'te</td><td>donanım PTBR'den page table'ı yürür</td><td><code>RaiseException(TLB_MISS)</code> → OS trap handler</td></tr>
+        <tr><td>Tabloyu kim bilmeli</td><td>donanım: biçim sabit</td><td>yalnız OS: biçim serbest</td></tr>
+        <tr><td>Esneklik <span class="pill i">Ek bilgi</span></td><td>düşük</td><td>yüksek: OS istediği yapıyı seçer</td></tr>
+        <tr><td>Örnek</td><td>Intel x86</td><td>MIPS, SPARC</td></tr>
+      </table>
+<pre class="code sm"><script type="text/x-c">(Success, E) = TLB_Lookup(VPN);
+if (Success) { if (CanAccess(E.ProtectBits))
+                  Register = AccessMemory((E.PFN << SHIFT) | Offset);
+               else RaiseException(PROTECTION_FAULT); }
+else RaiseException(TLB_MISS);   // donanım tabloya gitmez</script></pre>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>miss → TLB_MISS trap → OS: tabloya bak, TLB'ye yaz → return-from-trap → aynı komut → hit</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <ol class="steps">
+        <li class="frag"><b>Trap:</b> RaiseException(TLB_MISS) → ayrıcalık çekirdek kipine çıkar.</li>
+        <li class="frag"><b>Handler</b> page table'da çeviriyi bulur.</li>
+        <li class="frag"><b>Ayrıcalıklı komutla</b> çeviriyi TLB'ye yazar.</li>
+        <li class="frag"><b>return-from-trap</b> → kullanıcı kipine dönülür.</li>
+        <li class="frag"><b>Aynı komut</b> yeniden çalışır → bu kez <b>hit</b>.</li>
+      </ol>
+      <div class="warn small"><b>Dönüş farkı:</b> syscall'dan dönüşte <b>sonraki</b> komut (PC + 1), TLB miss'ten dönüşte <b>aynı</b> komut çalışır. <span class="pill i">Ek bilgi</span></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Handler'ın kodu da miss'e düşmemeli → unmapped bellekte ya da kalıcı (wired) TLB girdisinde durur. <span class="pill i">Ek bilgi</span> <button class="btn ghost sm" data-goto="trap">vize: trap →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · TLB · GİRDİ -->
+<section class="slide" id="fTlbGirdi" data-title="TLB girdisi, fully associative">
+  <div class="hd"><p class="eyebrow">09 · TLB <span class="src">Hafta 10.1 · s.10</span></p><h2>Bir çeviri TLB'nin herhangi bir satırında olabilir: hepsi paralel aranır</h2></div>
+  <div class="split" style="grid-template-columns:1fr 400px">
+    <div class="col" style="gap:12px">
+      <p class="lead">TLB <b>fully associative</b>tir (tamamen ilişkili): bir çeviri herhangi bir satırda durabilir, donanım tüm satırları <b>aynı anda</b> karşılaştırır.</p>
+      <div class="fPs"><i class="v" style="flex:4">VPN</i><i class="p" style="flex:4">PFN</i><i class="g" style="flex:2">valid</i><i class="g" style="flex:2">prot</i><i class="o" style="flex:2">ASID</i><i class="g" style="flex:2">dirty</i></div>
+      <div class="g3" style="gap:12px"><div class="stat"><b>32</b><span>girdi</span></div><div class="stat"><b>64</b><span>girdi</span></div><div class="stat"><b>128</b><span>girdi: tipik boyutlar</span></div></div>
+      <div class="card"><h3>Neden VPN de saklanır?</h3><p>Satır numarası VPN değildir; çeviri herhangi bir satırda olabilir. Aranan VPN, girdideki <b>VPN etiketiyle</b> (tag) karşılaştırılır.</p></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="tip small"><span class="lbl">Daha da kısası</span>girdi = VPN | PFN | bitler · her satır paralel aranır · VPN = etiket</div>
+      <div class="warn small"><b>TLB valid ≠ PTE valid:</b> PTE valid = 0 → adres sürecin değil, segfault. TLB valid = 0 → satır boş ya da geçersiz (flush bunu yapar). <span class="pill i">Ek bilgi</span></div>
+      <div class="mq" style="min-height:0"><code>Page table'da VPN neden saklanmaz?</code><span class="tap">tıkla</span><div class="ans">Çünkü <b>indeks VPN'dir</b>: PT[VPN]. TLB'de böyle bir sıra yok, VPN etiket olarak tutulmalı.</div></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>PTE bitleri: valid, protect, dirty. <button class="btn ghost sm" data-goto="fPgPte">PTE →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · TLB · ASID -->
+<section class="slide" id="fTlbAsid" data-title="Context switch ve ASID">
+  <div class="hd"><p class="eyebrow">09 · TLB <span class="src">Hafta 10.1 · s.11–15</span></p><h2>Aynı VPN 10, iki süreç: ASID olmadan TLB ayırt edemez</h2></div>
+  <div class="split" style="grid-template-columns:1fr 420px">
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr lang="en"><th>süreç</th><th>VPN</th><th>PFN</th><th>valid</th><th>prot</th><th class="frag" data-o="4">ASID</th></tr>
+        <tr class="frag" data-o="1"><td>A</td><td class="m">10</td><td class="m">100</td><td class="m">1</td><td class="m">rwx</td><td class="m frag" data-o="4">1</td></tr>
+        <tr class="frag" data-o="2"><td>B (context switch sonrası)</td><td class="m">10</td><td class="m">170</td><td class="m">1</td><td class="m">rwx</td><td class="m frag" data-o="4">2</td></tr>
+      </table>
+      <div class="warn small frag" data-o="3"><b>Hangisi kimin?</b> İki satırın VPN'i de 10. ASID yoksa B, A'nın girdisiyle eşleşip PFN 100'e (A'nın belleğine) erişebilir. (s.13)</div>
+      <div class="sol small frag" data-o="4"><span class="lbl">ASID</span>Address space identifier: eşleşme = <b>VPN + ASID</b>. A'nın satırı ASID 1, B'ninki ASID 2 → ikisi TLB'de birlikte durur. (s.14)</div>
+      <div class="pan frag" data-o="5" style="gap:6px"><h4>Paylaşım · s.15</h4>
+        <table class="t cmp">
+          <tr lang="en"><th>VPN</th><th>PFN</th><th>valid</th><th>prot</th><th>ASID</th></tr>
+          <tr class="hit"><td class="m">10</td><td class="m">101</td><td class="m">1</td><td class="m">rwx</td><td class="m">1</td></tr>
+          <tr class="hit"><td class="m">50</td><td class="m">101</td><td class="m">1</td><td class="m">rwx</td><td class="m">2</td></tr>
+        </table></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="card"><h3>Çözüm 1 · flush</h3><p>Context switch'te tüm satırlar valid = 0. Doğru ama pahalı: yeni süreç her sayfasında miss alır. <span class="pill i">Ek bilgi</span></p></div>
+      <div class="card"><h3>Çözüm 2 · ASID</h3><p>Her girdi sahibinin ASID'ini taşır; donanım VPN + ASID eşleştirir. Flush gerekmez.</p></div>
+      <div class="warn small"><b>Simetri:</b> aynı VPN → farklı PFN = sorun (ASID ya da flush). Farklı VPN → aynı PFN = <b>paylaşım</b>, fiziksel sayfa tasarrufu.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span><button class="btn ghost sm" data-goto="cs">vize: context switch →</button> <button class="btn ghost sm" data-goto="fSegProt">segment paylaşımı →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · TLB · LRU TEZGÂHI -->
+<section class="slide" id="fTlbLru" data-title="Tezgâh: LRU ile TLB değiştirme">
+  <div class="hd"><p class="eyebrow">09 · TLB <span class="src">Hafta 10.1 · s.16</span> <span class="pill i">Etkileşimli</span></p><h2>LRU en uzun süredir kullanılmayanı atar: 3 girdide 11 miss</h2></div>
+  <div class="split" style="grid-template-columns:1fr 300px">
+    <div class="col" style="gap:9px">
+      <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center">
+        <span class="lab">referans <input class="inp" id="fTlRef" value="7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1" style="width:330px"></span>
+        <span class="lab">girdi</span><div class="seg" id="fTlCap"><button class="btn ghost" data-v="2">2</button><button class="btn ghost sel-on" data-v="3">3</button><button class="btn ghost" data-v="4">4</button></div>
+      </div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center" id="fTlPre">
+        <button class="btn ghost sm" data-ref="7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1">s.16 dizisi</button>
+        <button class="btn ghost sm" data-ref="1 2 3 4 1 2 3 4">n + 1 döngü: 1 2 3 4 1 2 3 4</button>
+        <span style="flex:1"></span>
+        <button class="btn ghost sm" id="fTlBack">◂ Geri</button><button class="btn sm" id="fTlStep">İleri ▸</button><button class="btn ghost sm" id="fTlPlay">Oynat</button><button class="btn ghost sm" id="fTlReset">Sıfırla</button>
+      </div>
+      <div id="fTlGrid"></div>
+      <div class="msg sans inf" id="fTlMsg"></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="g3" style="gap:8px"><div class="stat"><b id="fTlMiss">0</b><span>miss</span></div><div class="stat"><b id="fTlHit">0</b><span>hit</span></div><div class="stat"><b id="fTlRate">–</b><span>hit oranı</span></div></div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>hit → en üste (MRU) · miss + dolu → en alttaki (LRU) çıkar · s.16: 11 miss / 6 hit</div>
+      <div class="warn small"><b>Kaynakta hata:</b> s.16 şeklindeki çerçeve sütunları LRU izine uymuyor (7 çıkarıldıktan sonra yeniden görünüyor). Doğru iz burada; sayı (11) doğru.</div>
+      <div class="note small"><span class="lbl">Diğer politika</span>Random. LRU, n girdili TLB'de n + 1 sayfalık döngüde <b>hep miss</b> verir (preset ile dene: 3 girdide 8 / 8). <span class="pill i">Ek bilgi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · TLB · MIPS -->
+<section class="slide" id="fTlbMips" data-title="Gerçek TLB girdisi: MIPS R4000">
+  <div class="hd"><p class="eyebrow">09 · TLB <span class="src">Hafta 10.1 · s.17</span></p><h2>MIPS R4000: 64 bitlik girdi, 19 bit VPN, 24 bit PFN → 64 GB</h2></div>
+  <div class="split" style="grid-template-columns:1fr 400px">
+    <div class="col" style="gap:10px">
+      <div class="fPs"><i class="v" style="flex:19">VPN · 19</i><i class="o b">G</i><i class="g" style="flex:4"></i><i class="o" style="flex:8">ASID · 8</i></div>
+      <div class="fPs"><i class="g" style="flex:3"></i><i class="p" style="flex:24">PFN · 24</i><i class="g" style="flex:3">C · 3</i><i class="g b">D</i><i class="g b">V</i></div>
+      <table class="t cmp">
+        <tr><th>alan</th><th>anlamı</th></tr>
+        <tr><td class="m">VPN 19</td><td>kullanıcı adres alanının sayfa numarası (etiket)</td></tr>
+        <tr><td class="m">G</td><td>global: tüm süreçlerde geçerli, ASID'e bakılmaz</td></tr>
+        <tr><td class="m">ASID 8</td><td>adres alanı kimliği → 256 adres alanı</td></tr>
+        <tr><td class="m">PFN 24</td><td>fiziksel çerçeve numarası</td></tr>
+        <tr><td class="m">C</td><td>coherence: sayfanın donanımca nasıl önbelleğe alınacağı</td></tr>
+        <tr><td class="m">D</td><td>dirty: sayfaya yazıldı mı</td></tr>
+        <tr><td class="m">V</td><td>valid: girdide geçerli bir çeviri var mı</td></tr>
+      </table>
+    </div>
+    <div class="col" style="gap:10px">
+      <ol class="steps">
+        <li class="frag"><b>VPN:</b> 32 − 12 = 20 bit; adres alanının yarısı çekirdeğe ayrılmış → kullanıcı için <b>19 bit</b>. <span class="pill i">Ek bilgi</span></li>
+        <li class="frag"><b>Bellek:</b> 2²⁴ sayfa × 2¹² B = 2³⁶ B = <b>64 GB</b>.</li>
+        <li class="frag"><b>Kontrol:</b> PA = PFN 24 + offset 12 = 36 bit → 2³⁶ = 64 GB ✓</li>
+      </ol>
+      <div class="warn small"><b>Kaynakta boşluk:</b> “64GB of main memory (   pages)” → <b>2²⁴</b> sayfa. <span class="pill i">Ek bilgi</span></div>
+      <div class="warn small"><b>G = 1</b> → ASID karşılaştırılmaz: paylaşılan / çekirdek sayfası.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>x86 PTE'siyle kıyas: TLB girdisinde reference / present yok, ASID var. <button class="btn ghost sm" data-goto="fPgPte">PTE şeridi →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · TLB · SORU 1 -->
+<section class="slide qs fq" id="fTlbS1" data-title="09 · Soru 1: LRU izi">
+  <div class="hd"><p class="eyebrow">09 · Soru 1 / 3 · TLB <span class="pill w">Hesaplı iz</span></p></div>
+  <p class="qtext">3 girdilik, başta boş, LRU kullanan TLB. Referans dizisi (VPN): <code>1 2 3 1 4 2 5 1 2 3</code>. a) Her erişim hit mi miss mi, miss'te kim çıkar? b) Toplam miss / hit, hit oranı, son TLB içeriği? c) TLB 4 girdili olsaydı miss sayısı?</p>
+  <div class="col" style="gap:10px">
+    <table class="t cmp">
+      <tr><th>ref</th><th>1</th><th>2</th><th>3</th><th>1</th><th>4</th><th>2</th><th>5</th><th>1</th><th>2</th><th>3</th></tr>
+      <tr><td>sonuç</td><td class="m frag" data-o="1">m</td><td class="m frag" data-o="2">m</td><td class="m frag" data-o="3">m</td><td class="m frag" data-o="4"><b>h</b></td><td class="m frag" data-o="5">m</td><td class="m frag" data-o="6">m</td><td class="m frag" data-o="7">m</td><td class="m frag" data-o="8">m</td><td class="m frag" data-o="9"><b>h</b></td><td class="m frag" data-o="10">m</td></tr>
+      <tr><td>çıkan</td><td class="m frag" data-o="1">–</td><td class="m frag" data-o="2">–</td><td class="m frag" data-o="3">–</td><td class="m frag" data-o="4">–</td><td class="m frag" data-o="5">2</td><td class="m frag" data-o="6">3</td><td class="m frag" data-o="7">1</td><td class="m frag" data-o="8">4</td><td class="m frag" data-o="9">–</td><td class="m frag" data-o="10">5</td></tr>
+      <tr><td>TLB (LRU → MRU)</td><td class="m frag" data-o="1">1</td><td class="m frag" data-o="2">1 2</td><td class="m frag" data-o="3">1 2 3</td><td class="m frag" data-o="4">2 3 1</td><td class="m frag" data-o="5">3 1 4</td><td class="m frag" data-o="6">1 4 2</td><td class="m frag" data-o="7">4 2 5</td><td class="m frag" data-o="8">2 5 1</td><td class="m frag" data-o="9">5 1 2</td><td class="m frag" data-o="10">1 2 3</td></tr>
+    </table>
+    <div class="g2" style="gap:10px 16px">
+      <div class="sol small frag" data-o="11"><span class="lbl">b · Sonuç</span><b>8 miss, 2 hit → %20</b>. Son TLB {1, 2, 3}; LRU → MRU sırası 1 2 3.</div>
+      <div class="sol small frag" data-o="12"><span class="lbl">c · 4 girdi</span>1m 2m 3m 1h 4m 2h 5m(−3) 1h 2h 3m(−4) → <b>6 miss, 4 hit → %40</b>. Girdi artınca 2 ve 1 artık atılmıyor.</div>
+    </div>
+    <div class="warn small frag" data-o="12"><b>Tuzak:</b> hit, girdinin yaşını sıfırlar (MRU'ya taşır). FIFO gibi “ilk gelen çıkar” denirse 4'ün geldiği adımda 1 atılır, iz bozulur.</div>
+  </div>
+</section>
+
+<!-- 09 · TLB · SORU 2 -->
+<section class="slide qs fq" id="fTlbS2" data-title="09 · Soru 2: dizi ve hit oranı">
+  <div class="hd"><p class="eyebrow">09 · Soru 2 / 3 · TLB <span class="pill w">Hesap</span></p></div>
+  <p class="qtext">Sayfa 32 B, int 4 B. <code>int a[20]</code>, a[0] VPN 3'ün offset 8'inde. <code>for (i = 0; i &lt; 20; i++) sum += a[i];</code> TLB başta boş, yeterince büyük.</p>
+  <div class="qgrid" style="grid-template-columns:400px 1fr">
+    <div class="pan"><ul class="pl">
+      <li>a) Hangi elemanlar hangi VPN'de?</li>
+      <li>b) Miss / hit sayısı, hit oranı?</li>
+      <li>c) Döngü hemen ikinci kez çalışırsa ikinci turun oranı ve iki turun toplamı? Hangi locality?</li>
+    </ul></div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag"><span class="lbl">a · Yerleşim</span>32 / 4 = 8 eleman / sayfa. VPN 3: a0–a5 (offset 8 … 28) · VPN 4: a6–a13 · VPN 5: a14–a19.</div>
+      <div class="sol small frag"><span class="lbl">b · İlk tur</span>miss = ⌈(8 + 80) / 32⌉ = ⌈2,75⌉ = 3 (a0, a6, a14) → <b>3 miss, 17 hit, %85</b>. Kaynak: <b>spatial</b> locality.</div>
+      <div class="sol small frag"><span class="lbl">c · İkinci tur</span>3 çeviri TLB'de duruyor → 20 / 20 = <b>%100</b> (temporal). Toplam 37 / 40 = <b>%92,5</b>.</div>
+      <div class="warn small frag"><b>Tuzak:</b> 20 × 4 / 32 = 2,5 → “3 sayfa” doğru çıkar ama tesadüfen; offset₀'ı katmadan hesap kayar (offset 28 olsaydı 4 sayfa).</div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · TLB · SORU 3 -->
+<section class="slide qs fq" id="fTlbS3" data-title="09 · Soru 3: ASID, MIPS, retry">
+  <div class="hd"><p class="eyebrow">09 · Soru 3 / 3 · TLB <span class="pill w">Kavram ve hesap</span></p></div>
+  <p class="qtext">Kısa cevap ver; <kbd>→</kbd> her şıkkın cevabını açar.</p>
+  <div class="qgrid" style="grid-template-columns:400px 1fr">
+    <div class="pan"><ul class="pl">
+      <li>a) A ve B'nin ikisi de VPN 10'u kullanıyor (A → PFN 100, B → PFN 170). ASID yokken context switch'te TLB'ye dokunulmazsa ne olur? İki çözüm?</li>
+      <li>b) MIPS R4000: 32-bit VA, 4 KB sayfa. VPN neden 19 bit? 24-bit PFN ile en fazla kaç sayfa, kaç GB fiziksel bellek?</li>
+      <li>c) Software-managed TLB'de miss'ten dönünce hangi komut çalışır?</li>
+    </ul></div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag"><span class="lbl">a · Karışıklık</span>B, A'nın (10 → 100) girdisiyle eşleşir, <b>A'nın belleğine</b> erişir: yanlış veri, koruma ihlali. Çözüm: context switch'te <b>flush</b> (valid = 0, pahalı) ya da <b>ASID</b> (VPN + ASID eşleşir).</div>
+      <div class="sol small frag"><span class="lbl">b · MIPS</span>32 − 12 = 20; adres alanının yarısı çekirdeğe ayrılmış → kullanıcı için <b>19 bit</b>. 2²⁴ sayfa × 4 KB = 2³⁶ B = <b>64 GB</b>.</div>
+      <div class="sol small frag"><span class="lbl">c · Retry</span>Trap'e sebep olan <b>aynı</b> komut yeniden çalışır, bu kez hit olur. Syscall dönüşünde ise sonraki komut (PC + 1).</div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · TLB · D / Y -->
+<section class="slide" id="fTlbDy" data-title="09 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">09 · TLB · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fTlbDyBox">
+    <div class="dyr" data-a="D"><p>1 · TLB hit'te çeviri için page table'a bellek erişimi yapılmaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">PFN doğrudan TLB girdisinden alınır; tek erişim veri içindir.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · Intel x86'da TLB miss'i OS'teki trap handler çözer.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">x86 <b>hardware-managed</b>: donanım tabloyu yürür. Trap handler RISC'te (software-managed).</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Dizi örneğindeki %70 hit oranı temporal locality sayesindedir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Aynı sayfadaki <b>komşu</b> elemanlar → <b>spatial</b>. Döngü ikinci kez çalışsaydı temporal.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · TLB miss trap'inden dönüşte, miss'e yol açan komutun bir sonrakinden devam edilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>Aynı</b> komut yeniden çalışır (bu kez hit). Sonrakinden devam sistem çağrısı dönüşüdür. <span class="pill i">Ek bilgi</span></div></div>
+    <div class="dyr" data-a="D"><p>5 · İki süreç farklı VPN'lerle aynı PFN'i paylaşabilir; TLB'de ASID'leri farklı iki satır olur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">s.15: (VPN 10, PFN 101, ASID 1) ve (VPN 50, PFN 101, ASID 2).</div></div>
+  </div>
+</section>
+
 <!-- parça: 90-tekrar.html -->
 <!-- FİNAL · TEKRAR · DİKKAT -->
 <section class="slide" id="fDikkat" data-sec="Final · Tekrar" data-title="Final · Dikkat: en sık karıştırılanlar">
@@ -4244,6 +4566,22 @@ jne  0x1024                # döngü başı</script></pre>
     <div class="warn"><b>malloc libc’dir, brk sistem çağrısı</b>malloc/free heap içini kullanıcı kipinde yönetir; yer yetmezse libc brk/sbrk/mmap ile OS’e gider. malloc ≠ syscall.</div>
     <div class="warn"><b>Header yüzünden free boyut almaz</b>free(ptr) boyutu ptr − 8’deki header’dan okur. malloc(100): heap’ten 108 B parça gider, çağırana 100 B döner (“108 returned” hatalı).</div>
     <div class="warn"><b>Best ≠ first, best ≠ “en iyi”</b>Best en küçük yeterli bloğu, first ilk yeterliyi alır. 10→30→20, istek 15: best 10→30→5, first 10→15→20. Best tam tarar, küçük artık bırakır.</div>
+  </div>
+</section>
+
+<!-- parça: 90b-dikkat-tlb.html -->
+<!-- FİNAL · TEKRAR · DİKKAT (2): TLB -->
+<section class="slide" id="fDikkat2" data-title="Final · Dikkat (2): TLB">
+  <div class="hd"><p class="eyebrow">Final · Tekrar</p><h2>Dikkat (2): TLB'de en sık karıştırılanlar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>TLB miss ≠ hata</b>Miss yalnız “çeviri önbellekte yok” demektir; çeviri page table'dan bulunur. Segfault yalnız PTE valid = 0 ise.</div>
+    <div class="warn"><b>%70 spatial, temporal değil</b>Aynı sayfanın komşu elemanları; ikinci tur (aynı sayfalar) temporal → %100. miss = ⌈(offset₀ + 4N) / sayfa⌉.</div>
+    <div class="warn"><b>x86 = hardware-managed</b>Donanım page table'ı yürür. RISC (MIPS) = software-managed: miss → RaiseException(TLB_MISS) → OS handler.</div>
+    <div class="warn"><b>Retry: aynı komut</b>TLB miss trap'inden dönüşte miss'e yol açan komut yeniden çalışır (bu kez hit); syscall'dan dönüşte sonraki komut (PC + 1).</div>
+    <div class="warn"><b>LRU ≠ FIFO</b>LRU en uzun süredir <b>kullanılmayanı</b>, FIFO en önce <b>yükleneni</b> atar; hit yaşı sıfırlar. s.16 şekli hatalı, doğru sayı 11 miss / 6 hit.</div>
+    <div class="warn"><b>Aynı VPN ↔ aynı PFN simetrisi</b>Aynı VPN, farklı PFN (iki süreç) = context switch sorunu → flush ya da ASID. Farklı VPN, aynı PFN = paylaşım (s.15, PFN 101).</div>
+    <div class="warn"><b>TLB valid ≠ PTE valid</b>TLB valid = 0: satır boş / geçersiz (flush bunu yapar). PTE valid = 0: adres sürecin değil → segfault.</div>
+    <div class="warn"><b>MIPS: 19 bit VPN, 24 bit PFN → 64 GB</b>20 değil 19: adres alanının yarısı çekirdeğin. Bellek = 2^PFN × sayfa = 2²⁴ × 4 KB = 2³⁶ = 64 GB; kaynaktaki “( pages)” = 2²⁴.</div>
   </div>
 </section>
 
@@ -4572,6 +4910,7 @@ jne  0x1024                # döngü başı</script></pre>
     </div>
   </div>
 </section>
+
 
 <!-- SON -->
 <section class="slide cover" data-title="Son">
@@ -6700,6 +7039,72 @@ const mcNf = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
   if (!$('fPyCode')) return;
   const M = [[], [0], [1], [2, 3], [4, 5]];
   onStep('fPgYavas', k => hl('fPyCode', M[Math.min(k, 4)]));
+})();
+
+
+/* ================= final tezgâhları ================= */
+/* ---------- 09 · TLB: algoritma satır vurgusu ---------- */
+(function(){
+  if (!$('fTaCode')) return;
+  const M = [[], [0, 1], [2], [3], [4, 5]];
+  onStep('fTlbAlg', k => hl('fTaCode', M[Math.min(k, 4)]));
+})();
+
+/* ---------- 09 · TLB: LRU tezgâhı ---------- */
+(function(){
+  const G = $('fTlGrid'), R = $('fTlRef'); if (!G || !R) return;
+  let cap = 3, refs = [], hist = [], k = 0;
+  function sim(){
+    refs = R.value.split(/[\s,;]+/).filter(Boolean).map(Number).filter(n => Number.isFinite(n)).slice(0, 20);
+    hist = []; const L = [];
+    refs.forEach(v => {
+      const i = L.indexOf(v), hit = i >= 0; let ev = null;
+      if (hit) L.splice(i, 1); else if (L.length >= cap) ev = L.pop();
+      L.unshift(v);
+      hist.push({v, hit, ev, L: L.slice()});
+    });
+    k = 0;
+  }
+  function draw(){
+    const n = refs.length;
+    G.style.gridTemplateColumns = '64px repeat(' + Math.max(n, 1) + ', 1fr)';
+    let h = '<span class="l">ref</span>';
+    hist.forEach((s, j) => h += '<span class="r' + (j >= k ? ' off' : '') + (j === k - 1 ? ' cur' : '') + '">' + s.v + '</span>');
+    for (let r = 0; r < cap; r++) {
+      h += '<span class="l">' + (r === 0 ? 'MRU' : r === cap - 1 ? 'LRU' : '') + '</span>';
+      hist.forEach((s, j) => {
+        const x = j < k ? s.L[r] : undefined;
+        const c = j >= k ? 'off' : (r === 0 ? (s.hit ? 'h' : 'm') : '');
+        h += '<i class="' + c + '">' + (x === undefined ? '' : x) + '</i>';
+      });
+    }
+    h += '<span class="l">sonuç</span>';
+    hist.forEach((s, j) => h += j < k ? '<b class="' + (s.hit ? 'h' : 'm') + '">' + (s.hit ? 'h' : 'm') + '</b>' : '<b></b>');
+    h += '<span class="l">çıkan</span>';
+    hist.forEach((s, j) => h += '<em>' + (j < k && s.ev !== null ? '−' + s.ev : '') + '</em>');
+    G.innerHTML = h;
+    const done = hist.slice(0, k), hits = done.filter(s => s.hit).length;
+    $('fTlMiss').textContent = k - hits; $('fTlHit').textContent = hits;
+    $('fTlRate').textContent = k ? '%' + Math.round(hits / k * 100) : '–';
+    if (!n) { setMsg('fTlMsg', 'wr', 'Referans dizisi boş: sayıları boşlukla ayırarak yaz.'); return; }
+    if (!k) { setMsg('fTlMsg', 'inf', 'TLB boş, ' + cap + ' girdi. <b>İleri ▸</b> ile ilk referansı işle.'); return; }
+    const s = hist[k - 1], ord = s.L.slice().reverse().join(' ');
+    const end = k === n ? ' · <b>bitti: ' + (k - hits) + ' miss / ' + hits + ' hit</b>' : '';
+    if (s.hit) setMsg('fTlMsg', 'ok', '<b>' + s.v + '</b> → <b>hit</b>, ' + s.v + ' en yeni (MRU) olur · LRU sırası ' + ord + end);
+    else if (s.ev !== null) setMsg('fTlMsg', 'err', '<b>' + s.v + '</b> → <b>miss</b>, TLB dolu: en uzun süredir kullanılmayan <b>' + s.ev + '</b> çıkarıldı · LRU sırası ' + ord + end);
+    else setMsg('fTlMsg', 'wr', '<b>' + s.v + '</b> → <b>miss</b>, boş satıra yazıldı · LRU sırası ' + ord + end);
+  }
+  const stop = () => tStop('tlbLru');
+  function fwd(){ if (k < refs.length) { k++; draw(); return true; } return false; }
+  $('fTlStep').onclick = () => { stop(); fwd(); };
+  $('fTlBack').onclick = () => { stop(); if (k > 0) { k--; draw(); } };
+  $('fTlReset').onclick = () => { stop(); k = 0; draw(); };
+  $('fTlPlay').onclick = () => { if (k >= refs.length) k = 0; draw(); tStart('tlbLru', () => { if (!fwd()) stop(); }, 600); };
+  R.addEventListener('change', () => { stop(); sim(); draw(); });
+  seg('fTlCap', v => { stop(); cap = +v; sim(); draw(); });
+  $('fTlPre').addEventListener('click', e => { const b = e.target.closest('[data-ref]'); if (!b) return; stop(); R.value = b.dataset.ref; sim(); draw(); });
+  onLeave('fTlbLru', stop);
+  sim(); draw();
 })();
 
 /* ================= gezinme ================= */
