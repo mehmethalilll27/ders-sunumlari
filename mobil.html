@@ -547,6 +547,85 @@ input[type=range]{accent-color:var(--blue);width:150px}
 .f4ar{font:600 13px/1.5 var(--mono);text-align:center;color:var(--soft)}
 .f4ar b{color:var(--blue)}
 ol.steps.f4h4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+/* ---------- final ekleri ---------- */
+/* F05 · Listeler */
+.f5vp{height:100%;overflow-y:auto;position:relative;scrollbar-width:thin}
+.f5sp{position:relative}
+.f5r{position:absolute;left:0;right:0;height:36px;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--sc);font-size:13px;background:var(--sf)}
+.f5r .av,.f5t .av{width:24px;height:24px;border-radius:50%;background:var(--pc);color:var(--opc);font:700 11px var(--mono);display:flex;align-items:center;justify-content:center;flex:none}
+.f5r .st{margin-left:auto;cursor:pointer;color:var(--osv);font-size:17px;border:none;background:none;padding:0 2px}
+.f5r .st.on{color:#d18a00}
+.f5r.nw{animation:f5nw .7s}
+@keyframes f5nw{from{background:var(--pc)}}
+.f5r.er{background:#c62828;color:#fff;font:700 12px var(--mono)}
+.f5stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.f5stats .stat b{font-size:24px}
+.f5ls .bd{padding:0;gap:0}
+.f5sw{margin-left:auto;border:none;background:none;font-size:20px;cursor:pointer;color:var(--os);padding:2px 6px;border-radius:999px}
+.f5sw:hover{background:rgba(0,0,0,.08)}
+.f5t{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #c9d3d0;font-size:13px}
+.f5t .bx{width:30px;height:30px;border:2.5px solid var(--osv);border-radius:7px;flex:none}
+.f5t .tx{flex:1;min-width:0} .f5t .tx b{display:block;font-weight:500}
+.f5t.oz .tx b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f5t small{color:var(--osv);font-size:11.5px;display:block} .f5t .pr{flex:none;color:var(--osv)}
+.f5ch{display:flex;align-items:center;flex-wrap:nowrap}
+.f5ch .u{padding:6px 9px;border-radius:8px;background:var(--blue-bg);border:1.5px solid var(--blue);font:700 14px var(--mono);color:var(--blue)}
+.f5ch .s{padding:3px 6px;margin:0 5px;border-radius:6px;background:var(--red-bg);color:var(--red);font:700 13px var(--mono)}
+.f5ch .s.h{background:var(--amber-bg);color:var(--amber);border:1.5px solid var(--amber)}
+/* F06 · Izgara ve yön: ızgara şeması, sütun hesaplayıcı, yatay şerit, sliver yığını */
+.f6svg text{font:600 14px 'Inter',sans-serif;fill:var(--ink)}
+.f6svg text.m{font:700 14px var(--mono)}
+.f6kv{grid-template-columns:auto 1fr;gap:7px 14px}
+.f6kv b{font-size:16px}
+.f6fr{position:relative;height:300px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden;transition:width .25s;flex:none}
+.f6fr .f6g{display:grid;transition:all .25s}
+.f6fr .f6g i{font:600 13px var(--mono);font-style:normal;background:var(--blue-bg);border:1px solid #c9d6f5;border-radius:6px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;color:var(--blue)}
+.f6fr.big .f6g i{background:var(--amber-bg);border-color:#efd7a8;color:#80500b}
+.f6fr.over .f6g i{background:var(--red-bg);border-color:#f0c4bb;color:var(--red)}
+.f6strip{display:flex;gap:10px;overflow-x:auto;flex:none;height:54px;padding-bottom:4px}
+.f6strip span{flex:none;width:78px;border-radius:10px;background:var(--teal-bg);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.f6gr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f6gr i{height:96px;border-radius:8px;background:#e4e7e6}
+.f6err{display:none;background:#c62828;color:#fff;font:700 13px/1.4 var(--mono);padding:12px;border-radius:6px;flex:1}
+.f6no .f6ok{display:none} .f6no .f6err{display:block}
+.f6sl{display:flex;flex-direction:column;gap:7px;border:2.5px dashed var(--ink);border-radius:14px;padding:12px;background:var(--card)}
+.f6sl div{border-radius:9px;padding:8px 12px;font-size:15px;display:flex;justify-content:space-between;gap:10px;border:1.5px solid var(--line);background:#fff}
+.f6sl div b{font-family:var(--mono);font-size:14.5px}
+.f6sl div span{color:var(--soft);font-size:14px}
+.f6sl .ad{border-color:var(--amber);background:var(--amber-bg)}
+/* F07 · Kaydırma denetimi: kaydırılan liste maketi (ölçek ½), kalan çubuğu, arama listesi */
+.ph.f7ph{height:390px}
+.f7sl{height:320px;overflow-y:auto;position:relative;background:#fff;overscroll-behavior:contain}
+.f7r{height:36px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #e3e8e6;font-size:13px;background:#fff}
+.f7r b{font-weight:700}
+.f7r small{margin-left:auto;color:var(--osv);font:600 11px var(--mono)}
+.f7sp{position:absolute;left:50%;bottom:16px;margin-left:-14px;z-index:3}
+.f7bar{position:relative;height:12px;border-radius:6px;background:#e9edf3;overflow:hidden}
+.f7bar i{position:absolute;left:0;top:0;bottom:0;background:var(--teal);transition:width .15s}
+.f7bar i.lo{background:var(--red)}
+.f7bar u{position:absolute;top:0;bottom:0;left:25%;width:2px;background:var(--ink)}
+.kv.f7kv{gap:2px 12px}
+.kv.f7kv b{font-size:16px}
+#f7iCon{height:112px}
+.f7in{margin:10px 12px 6px;display:flex;align-items:center;gap:6px;border:1.5px solid var(--osv);border-radius:6px;padding:6px 8px;background:#fff;flex:none}
+.f7in input{border:none;outline:none;font:500 13px 'Inter',sans-serif;width:100%;background:none;color:var(--os)}
+.f7al{flex:1;overflow-y:auto;min-height:0;background:#fff}
+.f7al .f7r{border-bottom:none}
+.f7al .f7r+.f7r{border-top:1px solid #cfd8d5}
+.f7none{padding:40px 0;text-align:center;color:var(--osv);font-size:14px}
+.f8tr td{font-size:14px}
+.f8tr td.bad{color:var(--red)}
+.f8tr td.good{color:var(--green)}
+.f8ph4{display:flex;gap:10px;align-items:flex-start}
+.f8ph4>div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--soft)}
+.f8ph4 .ph.sm{width:150px;height:250px;border-radius:22px}
+.f8ph4 .ph .bd{padding:8px;gap:6px}
+.f8ph4 .ph .ab{height:36px;font-size:13px}
+.f8circ{width:34px;height:34px;border-radius:50%;background:var(--pc);color:var(--opc);display:flex;align-items:center;justify-content:center;font:800 18px var(--mono);align-self:center}
+.f8fl{font:600 13.5px/1.6 var(--mono);color:var(--soft)}
+.f8fl b{color:var(--blue)}
+ol.steps.f8h4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 </style>
 </head>
 <body>
@@ -2295,14 +2374,18 @@ String enKisaKelime2(List<String> k) =>
 <!-- FİNAL KAPAK -->
 <section class="slide cover final" data-exam="final" data-sec="Final · Giriş" data-title="Final kapak" id="fkap">
   <div class="cover-text">
-    <p class="eyebrow">Mobil Programlama · Final hazırlık · Hafta 7</p>
-    <h1>Etkileşim ve Navigasyon <em>· final</em></h1>
-    <p class="lead">Hafta 7: düğmeler, jestler, geri bildirim, sayfa yığını. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
+    <p class="eyebrow">Mobil Programlama · Final hazırlık · Hafta 7–8</p>
+    <h1>Etkileşim, Navigasyon ve Listeler <em>· final</em></h1>
+    <p class="lead">Hafta 7: düğmeler, jestler, geri bildirim, sayfa yığını. Hafta 8: listeler, ızgara, kaydırma. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
     <div class="agg five" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0">
       <div class="ag"><span class="num">01</span><h3>Düğmeler</h3><p>türler, onPressed null</p></div>
       <div class="ag"><span class="num">02</span><h3>Jestler</h3><p>InkWell, SnackBar, dialog</p></div>
       <div class="ag"><span class="num">03</span><h3>Navigasyon</h3><p>yığın, push/pop, veri</p></div>
       <div class="ag"><span class="num">04</span><h3>Yığın yönetimi</h3><p>PopScope, sekmeler</p></div>
+      <div class="ag"><span class="num">05</span><h3>Listeler</h3><p>builder, separated</p></div>
+      <div class="ag"><span class="num">06</span><h3>Izgara</h3><p>GridView, sliver</p></div>
+      <div class="ag"><span class="num">07</span><h3>Kaydırma</h3><p>controller, sonsuz</p></div>
+      <div class="ag"><span class="num">08</span><h3>Etkileşim</h3><p>Dismissible, durumlar</p></div>
       <div class="ag q"><span class="num">TEKRAR</span><h3>Final tekrar</h3><p>en sık hatalar</p></div>
     </div>
     <div class="kh"><span><kbd>→</kbd>ilerlet</span><span><kbd>M</kbd>konu listesi (← → ile Vize/Final)</span></div>
@@ -3162,8 +3245,718 @@ print(Navigator.canPop(context));</script></pre>
 
 <!-- parça: 90-dikkat.html -->
 <!-- FİNAL · GENEL TEKRAR (1/2) -->
-<section class="slide" id="fdik" data-sec="Final · Tekrar" data-title="Final dikkat: en sık hatalar (1/2)">
-  <div class="hd"><p class="eyebrow">Final · Tekrar (1/2) <span class="src">Hafta 7</span></p><h2>Düğme, jest ve geri bildirim tuzakları</h2></div>
+
+
+
+<!-- parça: 05-listeler.html -->
+<!-- F05 · LİSTELER · tembellik tezgâhı -->
+<section class="slide" id="f5lazy" data-sec="05 · Listeler" data-title="Tembel oluşturma: neden builder?">
+  <div class="hd"><p class="eyebrow">05 · Listeler <span class="src">Hafta 8 · s.5</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>builder yalnız görüneni kurar: 10.000 kayıtta da onlarca satır</h2></div>
+  <div class="g2" style="grid-template-columns:236px 1fr;gap:24px">
+    <div class="col" style="gap:8px;align-items:center">
+      <div class="ph"><div class="ab" id="f5lAb">Ürünler</div><div class="bd" style="padding:0;gap:0"><div class="f5vp" id="f5lVp"><div class="f5sp" id="f5lSp"></div></div></div></div>
+      <p class="muted" style="font-size:14px;line-height:1.35;text-align:center">Ölçek ½: satır 72 px, görünür alan ≈ 720 px. Fareyle kaydır, ☆'a bas.</p>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="pan" style="gap:8px">
+        <div class="row"><span class="lab">mod</span><span class="seg" id="f5lM"><button class="btn ghost sm" data-v="col">SingleChildScrollView + Column (hepsi)</button><button class="btn ghost sm sel-on" data-v="bld">ListView.builder</button></span></div>
+        <div class="row"><span class="lab">cacheExtent</span><span class="seg" id="f5lC"><button class="btn ghost sm" data-v="0">0</button><button class="btn ghost sm sel-on" data-v="250">250 (varsayılan)</button><button class="btn ghost sm" data-v="500">500</button></span>
+          <span class="lab" style="margin-left:10px">itemCount</span><span class="seg" id="f5lN"><button class="btn ghost sm" data-v="50">50</button><button class="btn ghost sm sel-on" data-v="10000">10.000</button><button class="btn ghost sm" data-v="yok">yazılmadı (veri 50)</button></span></div>
+        <div class="row"><label class="sw"><input type="checkbox" id="f5lK"><i></i>durumu listede tut (Set)</label>
+          <button class="btn ghost sm" id="f5lGo" style="margin-left:auto">▼ kaydır</button><button class="btn ghost sm" id="f5lTop">⤒ başa dön</button></div>
+      </div>
+      <div class="f5stats">
+        <div class="stat"><b id="f5lLive">0</b><span>canlı satır (ağaçta)</span></div>
+        <div class="stat"><b id="f5lMade">0</b><span>toplam oluşturulan</span></div>
+        <div class="stat"><b id="f5lDel">0</b><span>silinen</span></div>
+        <div class="stat"><b id="f5lBand" style="font-size:19px">—</b><span>ağaçtaki aralık</span></div>
+      </div>
+      <div class="con" id="f5lCon" style="height:76px"></div>
+      <div class="warn small"><b>Slaytta "≈12 widget" ve "saniyeler / milisaniyeler" yazıyor:</b> sayılar temsili, ölçüm değil. Ağaçtaki satır = görünen + <code>cacheExtent</code> bandı (varsayılan 250 px, önde ve arkada). İlke: Column'un maliyeti <b>n</b> ile, builder'ınki <b>görünen satır</b> ile orantılı. <span class="pill i">Ek bilgi</span></div>
+      <div class="g2" style="gap:10px">
+        <div class="tip small"><span class="lbl">Daha da kısası</span>Column → n satırın hepsi · builder → görünen + bant · itemCount yaz · satırda durum tutma</div>
+        <div class="note small"><span class="lbl">Bağlantı</span>State elementte yaşar; satır silinince State de gider. <button class="btn ghost sm" data-goto="tri">Vize: üç ağaç →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- F05 · builder anatomisi -->
+<section class="slide" id="f5anat" data-title="ListView.builder anatomisi">
+  <div class="hd"><p class="eyebrow">05 · Listeler <span class="src">Hafta 8 · s.6</span> <span class="pill i">Tıkla</span></p>
+    <h2>Dört parametre: kaç öğe, nasıl kurulur, dış boşluk, kaydırma hissi</h2></div>
+  <div class="g2" style="grid-template-columns:1.3fr 1fr;gap:22px">
+    <div class="col" style="gap:12px">
+<pre class="code sm"><script type="text/x-dart">ListView.builder(
+  itemCount: urunler.length,  // kaç öğe⟪hl⟫
+  itemBuilder: (context, i) => ListTile(title: Text(urunler[i].ad)),⟪hl⟫
+  padding: const EdgeInsets.all(8),  // listenin dışı
+  physics: const BouncingScrollPhysics(),  // iOS: yaylanır
+)</script></pre>
+      <div class="warn"><b>itemCount &gt; urunler.length</b> → <code>urunler[i]</code> listenin sonunu aşar → <b>RangeError</b>. Küçük verilirse son kayıtlar hiç görünmez.</div>
+      <div class="tip"><span class="lbl">Daha da kısası</span>itemCount = uzunluk · itemBuilder(context, i) → satır widget'ı · i sıfırdan · padding dışta · physics = his</div>
+    </div>
+    <div class="g2" style="gap:12px;align-content:start">
+      <div class="mq"><code>itemBuilder kaç kez çalışır?</code><span class="tap">tıkla</span><div class="ans">Görünecek <b>her satır</b> için; kaydırdıkça aynı <code>i</code> için yeniden çağrılabilir → içine sıralama, süzme, ağ isteği koyma.</div></div>
+      <div class="mq"><code>i nereden başlar? itemCount ne olmalı?</code><span class="tap">tıkla</span><div class="ans"><code>i</code> <b>sıfırdan</b> başlar, veriye <code>urunler[i]</code> ile ulaşılır. itemCount = <code>urunler.length</code>.</div></div>
+      <div class="mq"><code>padding neyin boşluğu?</code><span class="tap">tıkla</span><div class="ans">Listenin <b>dış</b> kenar boşluğu. Satırın iç boşluğunu satırın kendisi verir.</div></div>
+      <div class="mq"><code>physics ne değiştirir?</code><span class="tap">tıkla</span><div class="ans">Kaydırma hissi: <b>Bouncing</b> iOS gibi yaylanır, <b>Clamping</b> Android gibi sonda durur. Vermek zorunlu değil, varsayılan platforma göre seçilir. <span class="pill i">Ek bilgi</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- F05 · separated -->
+<section class="slide" id="f5sep" data-title="separated: araya ayırıcı">
+  <div class="hd"><p class="eyebrow">05 · Listeler <span class="src">Hafta 8 · s.7</span></p>
+    <h2>separated: ayırıcı öğelerin arasına girer, n öğe → n−1 ayırıcı</h2></div>
+  <div class="g2" style="grid-template-columns:1.05fr 1fr;gap:22px">
+<pre class="code sm"><script type="text/x-dart">ListView.separated(
+  itemCount: urunler.length,
+  itemBuilder: (context, i) => UrunSatiri(urunler[i]),
+  separatorBuilder: (context, i) => const Divider(height: 1),⟪hl⟫
+)</script></pre>
+    <div class="col" style="gap:10px">
+      <div class="warn small"><b>Slaytta "iki ayrı builder çalıştırır; gerekmiyorsa kullanmayın" yazıyor, doğrusu:</b> separated <b>tek</b> tembel builder kurar (2n−1 çocuk: çift sıra → öğe, tek sıra → ayırıcı); fark ihmal edilir. Seçim <b>anlamsal</b>: araya bir şey girecekse separated. <span class="pill i">Ek bilgi</span></div>
+      <p class="small soft">Gerçek kısıt: separated'da <code>itemExtent</code> yok. <span class="pill i">Ek bilgi</span> Uçlarda çizgi istenirse liste bir Container ile çerçevelenir.</p>
+    </div>
+  </div>
+  <div class="col" style="gap:14px;margin-top:16px">
+    <div class="pan frag" style="gap:8px"><span class="lab">liste_ornekleri · 5 ürün → 4 Divider · 9 çocuk (2n−1)</span>
+      <div class="f5ch"><span class="u">ü0</span><span class="s">s0</span><span class="u">ü1</span><span class="s">s1</span><span class="u">ü2</span><span class="s">s2</span><span class="u">ü3</span><span class="s">s3</span><span class="u">ü4</span></div></div>
+    <div class="pan frag" style="gap:8px"><span class="lab">8 ürün · separatorBuilder: (c, i) =&gt; i == 4 ? BolumBasligi('Diğer ürünler') : SizedBox(height: 8)</span>
+      <div class="f5ch"><span class="u">ü0</span><span class="s">s0</span><span class="u">ü1</span><span class="s">s1</span><span class="u">ü2</span><span class="s">s2</span><span class="u">ü3</span><span class="s">s3</span><span class="u">ü4</span><span class="s h">s4 · Diğer ürünler</span><span class="u">ü5</span><span class="s">s5</span><span class="u">ü6</span><span class="s">s6</span><span class="u">ü7</span></div>
+      <p class="small">Ayırıcı <code>i</code> = <code>i</code>. ile <code>i+1</code>. öğe arası → başlık <b>ü4 ile ü5</b> (5. ile 6. ürün) arasında; 7 ayırıcıdan 1'i başlık, 6'sı boşluk. 1 ürün → 0 ayırıcı.</p></div>
+  </div>
+</section>
+
+<!-- F05 · hangi kurucu -->
+<section class="slide" id="f5ctor" data-title="Hangi ListView kurucusu?">
+  <div class="hd"><p class="eyebrow">05 · Listeler <span class="src">Hafta 8 · s.8</span> <span class="pill i">Tıkla</span></p>
+    <h2>Kurucu seçimi: satır sayısını biliyor musun, araya bir şey girecek mi?</h2></div>
+  <div class="g3" style="gap:12px">
+    <div class="mq"><code>ListView(children: [ … ])</code><span class="tap">tıkla: ne zaman, tembel mi?</span><div class="ans">Satırlar <b>az ve sabit</b> (ayarlar sayfasındaki yedi satır). Widget'ların hepsi baştan kurulur.</div></div>
+    <div class="mq ok"><code>ListView.builder</code><span class="tap">tıkla: ne zaman, tembel mi?</span><div class="ans">Çok, değişken ya da <b>bilinmeyen</b> sayı (sunucu listeleri). <b>Tembel</b>, ilk tercih.</div></div>
+    <div class="mq"><code>ListView.separated</code><span class="tap">tıkla: ne zaman, tembel mi?</span><div class="ans">builder ile aynı, <b>araya</b> ayırıcı ya da başlık koyar. Tembel.</div></div>
+    <div class="mq"><code>ListView.custom</code><span class="tap">tıkla: ne zaman, tembel mi?</span><div class="ans">Satırların oluşturulup geri dönüştürülmesini <b>kendin yönetirsin</b>. İleri düzey, bu derste gerekmez.</div></div>
+    <div class="mq"><code>GridView.builder</code><span class="tap">tıkla: ne zaman, tembel mi?</span><div class="ans">Satırlar alt alta değil <b>ızgara</b> biçiminde. Tembellik aynen çalışır (06 · Izgara).</div></div>
+    <div class="tip" style="align-self:stretch"><span class="lbl">Daha da kısası</span>Hocanın kuralı: kaç satır olacağını kodu yazarken <b>saymıyorsan builder</b>. Kısa başlayıp uzayan liste en sık performans sorunu.</div>
+  </div>
+  <div class="warn small" style="margin-top:14px"><b>Slaytta "ListView(children): hepsi bir anda oluşturulur" yazıyor, doğrusu (kısmen):</b> widget <b>nesnelerinin</b> hepsi baştan kurulur, ama ListView yine yalnız görünenleri yerleştirir ve çizer; Column hepsini yerleştirir. Sonuç aynı: uzun listede <code>children</code> kullanma. <span class="pill i">Ek bilgi</span></div>
+</section>
+
+<!-- F05 · ListTile ↔ UrunSatiri -->
+<section class="slide" id="f5row" data-title="Hazır satır mı, kendi satırın mı?">
+  <div class="hd"><p class="eyebrow">05 · Listeler <span class="src">Hafta 8 · s.9–10, 12–13</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>ListTile yetmezse satır ayrı bir StatelessWidget olur</h2></div>
+  <div class="g2" style="grid-template-columns:236px 1fr;gap:24px">
+    <div class="col" style="gap:8px;align-items:center">
+      <div class="ph f5ls"><div class="ab"><span id="f5rTtl">ListTile</span><button class="f5sw" id="f5rSw" title="Satır tasarımını değiştir">⇄</button></div><div class="bd" id="f5rBd"></div></div>
+      <p class="muted" style="font-size:14px;text-align:center">liste_ornekleri.dart · ⇄'ya bas: <code>_ozelSatir</code> tersine döner</p>
+    </div>
+    <div class="col" style="gap:10px">
+<pre class="code xs"><script type="text/x-dart">return InkWell(onTap: () {},                  // en dışta: tüm satır tıklanır
+  child: Padding(padding: const EdgeInsets.all(12),
+    child: Row(children: [
+      const Icon(Icons.inventory_2_outlined, size: 40),
+      const SizedBox(width: 12),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [⟪hl⟫
+        Text(urun.ad, maxLines: 1, overflow: TextOverflow.ellipsis),
+        Text(urun.stok > 0 ? '${urun.stok} adet' : 'Stokta yok')])),
+      const SizedBox(width: 12),
+      Text('${urun.fiyat} TL')])));</script></pre>
+      <div class="g3" style="gap:10px">
+        <div class="note small"><span class="lbl">Bağlantı</span>ListTile'ın dört alanı: leading · title · subtitle · trailing; onTap → dalga hazır. <button class="btn ghost sm" data-goto="act">Vize: ListTile →</button></div>
+        <div class="warn small"><b>Expanded zorunlu:</b> yoksa Row metne sınırsız genişlik verir → uzun ad <b>taşar</b>; ellipsis tek başına yetmez. <button class="btn ghost sm" data-goto="ovf">Vize: Taşma →</button></div>
+        <div class="tip small"><span class="lbl">InkWell en dışta</span>Padding'in dışında olur; içte olursa kenar boşlukları tıklanmaz. <button class="btn ghost sm" data-goto="f2ink">InkWell →</button></div>
+      </div>
+      <p class="small soft"><code>selected: true</code> vurgu verir; onaylı/anahtarlı sürüm CheckboxListTile, SwitchListTile. Üç satırdan uzun yazı, büyük görsel, özel düzen → ListTile yetmez. Ayrı sınıf: okunur kod, <code>const</code>, ayrı test.</p>
+    </div>
+  </div>
+</section>
+
+<!-- F05 · performans -->
+<section class="slide" id="f5perf" data-title="Uzun listede performans">
+  <div class="hd"><p class="eyebrow">05 · Listeler <span class="src">Hafta 8 · s.11</span> <span class="pill i">Tıkla</span></p>
+    <h2>Uzun listede beş kural, önce ölç</h2></div>
+  <div class="g3" style="gap:12px">
+    <div class="mq"><code>1 · itemBuilder hafif</code><span class="tap">tıkla</span><div class="ans">Kaydırdıkça sürekli çağrılır. Sıralama, süzme, biçimlendirme, ağ isteği <b>bir kez</b> ve listenin dışında.</div></div>
+    <div class="mq"><code>2 · const kullan</code><span class="tap">tıkla</span><div class="ans">Değişmeyen parçalar (simge, boşluk) yeniden kurulmaz, karşılaştırma hızlı.</div></div>
+    <div class="mq"><code>3 · cacheWidth / cacheHeight</code><span class="tap">tıkla</span><div class="ans">Büyük resim belleği doldurur; boyut verilirse Flutter <b>küçültülmüş</b> hâlini saklar.</div></div>
+    <div class="mq"><code>4 · itemExtent</code><span class="tap">tıkla</span><div class="ans">Bütün satırlar <b>aynı boydaysa</b> kaydırma hesabı çok hızlı. builder ve <code>ListView()</code>'da var, separated'da yok. <span class="pill i">Ek bilgi</span></div></div>
+    <div class="mq"><code>5 · Sığ ağaç</code><span class="tap">tıkla</span><div class="ans">Satırdaki widget sayısı doğrudan maliyet; gereksiz Container/Padding katmanlarını sil.</div></div>
+    <div class="mq ok"><code>Ölçmeden iyileştirme yok</code><span class="tap">tıkla</span><div class="ans"><b>Flutter DevTools</b> performans sekmesi hangi karenin neden geciktiğini gösterir (ödev 6).</div></div>
+  </div>
+  <div class="note small" style="margin-top:14px"><span class="lbl">Bağlantı</span>Vizedeki "build saf ve hızlı, içinde ağ isteği yok" kuralı itemBuilder için de geçerli. <button class="btn ghost sm" data-goto="sl">Vize: build sözleşmesi →</button></div>
+  <p class="small soft" style="margin-top:10px"><span class="pill i">Ek bilgi</span> Hoca "const parçalar kaydırırken yeniden oluşturulmaz" diyor: const widget <b>nesnesi</b> yeniden kurulmaz, ama satır önbellek bandına yeniden girince elementi yine kurulur. Etki gerçek ama küçük.</p>
+</section>
+
+<!-- F05 · SORU 1–2 -->
+<section class="slide qs" id="f5q1" data-title="05 · S1–S2 · separated ve satır izi">
+  <div class="hd"><p class="eyebrow">05 · Soru 1–2 / 3 · separated ve satır izi</p></div>
+  <div class="qgrid" style="gap:22px">
+    <div class="col" style="gap:9px">
+      <p class="qtext" style="font-size:18px"><b>S1.</b> <code>ListView.separated</code>, 8 ürün. separatorBuilder kaç kez çağrılır, toplam kaç çocuk, başlık hangi iki ürün arasında?</p>
+<pre class="code xs"><script type="text/x-dart">separatorBuilder: (c, i) => i == 4
+    ? BolumBasligi('Diğer ürünler') : SizedBox(height: 8),</script></pre>
+      <div class="sol frag small"><span class="lbl">Çağrı</span>Ayırıcı yalnız aralara: n − 1 = <b>7</b> kez (i = 0…6).</div>
+      <div class="sol frag small"><span class="lbl">Çocuk</span>8 öğe + 7 ayırıcı = <b>15</b> = 2n − 1.</div>
+      <div class="sol frag small"><span class="lbl">Başlık</span>Sıra: ü0 s0 ü1 s1 ü2 s2 ü3 s3 ü4 <b>s4</b> ü5 … → <b>5. ile 6. ürün</b> arası (0 tabanlı 4 ile 5). 1 başlık, 6 boşluk.</div>
+    </div>
+    <div class="col" style="gap:9px">
+      <p class="qtext" style="font-size:18px"><b>S2.</b> liste_ornekleri.dart açılıyor, sonra ⇄ düğmesine 1 kez basılıyor. Her adımda AppBar başlığı, 'Taşınabilir SSD 1 TB' satırının alt metni ve ayırıcı sayısı?</p>
+      <table class="t cmp frag"><tr><th>adım</th><th>başlık</th><th>SSD alt metni</th><th>ayırıcı</th></tr>
+        <tr><td>açılış</td><td class="m">'ListTile'</td><td class="m">'0 adet'</td><td class="m">4</td></tr>
+        <tr class="hit"><td>1 basış</td><td class="m">'Özel satır'</td><td class="m">'Stokta yok'</td><td class="m">4</td></tr></table>
+      <div class="sol frag small"><span class="lbl">Neden</span>ListTile subtitle <code>'${u.stok} adet'</code> → '0 adet'; UrunSatiri <code>stok &gt; 0 ? … : 'Stokta yok'</code>. separated iki modda da 5 ürün → 4 Divider.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F05 · SORU 3 + DOĞRU / YANLIŞ -->
+<section class="slide" id="f5dy" data-title="05 · S3 ve Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">05 · Soru 3 / 3 · Doğru / Yanlış</p><h2>Liste kurulumu: doğru mu, yanlış mı?</h2></div>
+  <div class="g2" style="grid-template-columns:440px 1fr;gap:22px;align-items:start">
+    <div class="mc" data-a="2"><p class="mcq"><b>3</b>Sunucudan gelen, sayısı bilinmeyen ürün listesi için doğru kurulum hangisi?</p><div class="mco ls"><button>SingleChildScrollView + Column</button><button>ListView(children: …)</button><button>ListView.builder + itemCount</button><button>itemCount'suz ListView.builder</button></div><div class="mce">Tembel builder ve <code>itemCount: urunler.length</code>. A ve B hepsini baştan kurar; D liste sonunda <code>urunler[i]</code> ile RangeError.</div></div>
+    <div class="col" style="gap:8px">
+      <div class="dyr" data-a="Y"><p>ListView.builder ekrandan çıkan satırın State'ini korur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Banttan çıkan satır silinir, State de gider; saklanacak bilgi listenin dışında tutulur.</div></div>
+      <div class="dyr" data-a="Y"><p>ListView.separated n öğe için n ayırıcı çizer.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">n − 1; uçlarda ayırıcı yok.</div></div>
+      <div class="dyr" data-a="D"><p>itemCount yazılmazsa Flutter listeyi sonsuz sayar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Sonsuz kaydırma yapmıyorsan say; yoksa veri bitince RangeError.</div></div>
+      <div class="dyr" data-a="D"><p>Satırdaki metin Expanded ile sarılmazsa uzun ad taşma hatası verebilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Row sınırsız genişlik verir; genişlik sınırı Expanded'dan gelir.</div></div>
+      <div class="dyr" data-a="Y"><p>separated iki ayrı liste kurduğu için builder'dan belirgin biçimde yavaştır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Tek tembel builder (2n − 1 çocuk); fark ihmal edilir.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- parça: 06-izgara-yon.html -->
+<!-- 06 · IZGARA VE YÖN -->
+<section class="slide" id="f6grid" data-sec="06 · Izgara ve yön" data-title="GridView.builder ve gridDelegate">
+  <div class="hd"><p class="eyebrow">06 · Izgara ve yön <span class="src">Hafta 8 · s.15</span></p>
+    <h2>Izgaranın biçimini gridDelegate belirler</h2></div>
+  <div class="g2" style="grid-template-columns:572px 1fr;gap:22px">
+    <div class="col" style="gap:12px">
+<pre class="code sm"><script type="text/x-dart">GridView.builder(itemCount: urunler.length,
+  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(⟪hl⟫
+    crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12,
+    childAspectRatio: 3 / 4),             // genişlik / yükseklik
+  itemBuilder: (context, i) => UrunKarti(urunler[i]))</script></pre>
+      <p class="cap">Tembellik ListView.builder ile aynı. <code>gridDelegate</code> <b>zorunlu</b> (required). Dikey ızgarada ana eksen dikey: <b>main</b> = satırlar arası, <b>cross</b> = sütunlar arası.</p>
+      <ol class="steps">
+        <li class="frag">Ekran 390, padding 12 iki yanda: <b class="mono">W = 390 − 24 = 366</b></li>
+        <li class="frag">2 sütun arasında 1 boşluk: <b class="mono">366 − 12 = 354</b></li>
+        <li class="frag">İki sütuna böl: <b class="mono">354 / 2 = 177 px</b> genişlik</li>
+        <li class="frag">Oran 3/4 = en / boy: <b class="mono">177 ÷ (3/4) = 236 px</b> yükseklik</li>
+      </ol>
+    </div>
+    <div class="col" style="gap:12px">
+      <svg class="f6svg" viewBox="0 0 520 330" width="520" height="330" aria-label="2 sütunlu ızgara şeması">
+        <defs><marker id="f6ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+        <rect x="10" y="10" width="360" height="310" rx="16" style="fill:#fff;stroke:var(--ink);stroke-width:2.5"/>
+        <rect x="184" y="21" width="11" height="218" style="fill:var(--amber-bg);stroke:var(--amber)"/>
+        <rect x="21" y="239" width="337" height="11" style="fill:var(--teal-bg);stroke:var(--teal)"/>
+        <rect x="21" y="21" width="163" height="218" rx="8" style="fill:var(--blue-bg);stroke:var(--blue)"/>
+        <rect x="195" y="21" width="163" height="218" rx="8" style="fill:var(--blue-bg);stroke:var(--blue)"/>
+        <rect x="21" y="250" width="163" height="70" rx="8" style="fill:var(--blue-bg);stroke:var(--blue)"/>
+        <rect x="195" y="250" width="163" height="70" rx="8" style="fill:var(--blue-bg);stroke:var(--blue)"/>
+        <line x1="28" y1="140" x2="177" y2="140" marker-start="url(#f6ar)" marker-end="url(#f6ar)" style="stroke:var(--ink);stroke-width:1.6"/>
+        <text class="m" x="102" y="130" text-anchor="middle">en 177</text>
+        <line x1="276" y1="28" x2="276" y2="232" marker-start="url(#f6ar)" marker-end="url(#f6ar)" style="stroke:var(--ink);stroke-width:1.6"/>
+        <text class="m" x="284" y="135">boy 236</text>
+        <line x1="195" y1="60" x2="382" y2="60" style="stroke:var(--amber);stroke-width:1.5"/>
+        <text x="386" y="56">crossAxisSpacing</text><text x="386" y="75">↔ 12 · sütun arası</text>
+        <line x1="358" y1="245" x2="382" y2="245" style="stroke:var(--teal);stroke-width:1.5"/>
+        <text x="386" y="241">mainAxisSpacing</text><text x="386" y="260">↕ 12 · satır arası</text>
+        <text x="386" y="150">childAspectRatio</text><text x="386" y="169">= en / boy = 3/4</text>
+      </svg>
+      <div class="tip"><span class="lbl">Daha da kısası</span>GridView.builder + gridDelegate (zorunlu) · crossAxisCount · mainAxisSpacing ↕ · crossAxisSpacing ↔ · <b>childAspectRatio = en / boy</b>, verilmezse <b>1.0</b> (kare). İçerik sığmıyorsa önce orana bak.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="f6col" data-title="Sütun sayısı: Fixed · MaxExtent · elle">
+  <div class="hd"><p class="eyebrow">06 · Izgara ve yön <span class="src">Hafta 8 · s.16, s.20–22</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Fixed sütunu sabitler, MaxExtent hücreyi sınırlar</h2></div>
+  <div class="row" style="gap:12px">
+    <span class="lab">ekran <input type="range" id="f6W" min="320" max="1280" value="390" style="width:190px"></span>
+    <span class="seg" id="f6Pre"><button class="btn ghost sm" data-w="390">390</button><button class="btn ghost sm" data-w="484">484</button><button class="btn ghost sm" data-w="834">834</button><button class="btn ghost sm" data-w="1200">1200</button></span>
+    <span class="seg" id="f6Del"><button class="btn ghost tog" data-v="fix">Fixed(2)</button><button class="btn ghost tog sel-on" data-v="max">MaxExtent(220)</button><button class="btn ghost tog" data-v="man">Elle 600/840</button></span>
+  </div>
+  <div class="g2" style="grid-template-columns:500px 1fr;gap:24px;margin-top:4px">
+    <div class="col" style="gap:9px">
+      <div class="kv f6kv">
+        <code>ekran</code><b id="f6kE">390 px</b>
+        <code>W = ekran − 24</code><b id="f6kW">366 px</b>
+        <code id="f6kF">n = ⌈W / (220 + 12)⌉</code><b id="f6kN">2</b>
+        <code>en = (W − 12(n−1)) / n</code><b id="f6kC">177 px</b>
+        <code>boy = en ÷ (3/4)</code><b id="f6kH">236 px</b>
+        <code>24 öğe</code><b id="f6kR">12 satır</b>
+      </div>
+      <div class="msg sans" id="f6Msg"></div>
+      <p class="small"><span class="pill i">Flutter kaynağı</span> MaxExtent: <code>n = ⌈W / (max + s)⌉</code>, s = crossAxisSpacing. Hücre ≤ max + s/n (2 sütunda en çok 226). Hücre ≤ max garantisi <code>⌈(W + s)/(max + s)⌉</code> isterdi; Flutter bir eksik sütunu seçer.</p>
+    </div>
+    <div class="col" style="gap:6px">
+      <p class="cap mono" id="f6Lb"></p>
+      <div class="f6fr" id="f6Fr"><div class="f6g" id="f6G"></div></div>
+    </div>
+  </div>
+  <div class="g2" style="grid-template-columns:1fr 430px;gap:16px;margin-top:10px">
+    <div class="warn small"><b>"Hep 220" değil:</b> MaxExtent'te hücre <b>yaklaşık en çok</b> 220: 390 → 177 · 834 → 193.5 · 484 → 224. 220 sabit genişlik değil, hücre eninin üst sınırı.</div>
+    <div class="note small"><span class="lbl">Bağlantı</span>Elle kuralın 600/840 eşikleri vize 5. haftada. Izgara bir paneldeyse LayoutBuilder. <button class="btn ghost sm" data-goto="resp">Vize: Duyarlı →</button></div>
+  </div>
+</section>
+
+<section class="slide" id="f6yat" data-title="Yatay liste: yükseklik zorunlu">
+  <div class="hd"><p class="eyebrow">06 · Izgara ve yön <span class="src">Hafta 8 · s.17, s.21</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Yatay listeye yükseklik vermek zorunlu</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 300px;gap:30px">
+    <div class="col" style="gap:12px">
+<pre class="code sm"><script type="text/x-dart">SizedBox(height: 180,                    // yatay listede ZORUNLU⟪hl⟫
+  child: ListView.builder(scrollDirection: Axis.horizontal,
+    itemCount: kategoriler.length,
+    itemBuilder: (context, i) => Padding(padding: const EdgeInsets.only(right: 12),
+      child: KategoriKarti(kategoriler[i]))))</script></pre>
+      <p class="cap">Yatay liste çapraz eksende (yükseklik) olabildiğince yer ister; Column sınırsız yükseklik verir → <b class="mono">Horizontal viewport was given unbounded height</b>. Çalışan kodda <code>height: 86</code> + padding 12 (slaytta 180).</p>
+      <div class="g3" style="gap:12px">
+        <div class="mq"><b>Nerede kullanılır?</b><span class="tap">tıkla</span><div class="ans">Kategori şeridi, öne çıkanlar, hikâye satırı. Çoğu zaman dikey bir listenin içinde.</div></div>
+        <div class="mq"><b>Kartlar arası boşluk?</b><span class="tap">tıkla</span><div class="ans">Ayırıcı yerine her karta <code>Padding(only(right: 12))</code>: daha kolay.</div></div>
+        <div class="mq"><b>Dikey içinde yatay: çakışır mı?</b><span class="tap">tıkla</span><div class="ans">Hayır. Yönler farklı; her liste kendi yönünü yönetir.</div></div>
+      </div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Sınırsız kısıt vize 4. haftada. <button class="btn ghost sm" data-goto="cons">Vize: Kısıtlar →</button></div>
+    </div>
+    <div class="col" style="gap:10px;align-items:center">
+      <span class="seg" id="f6ySb"><button class="btn ghost tog sel-on" data-v="var">SizedBox var</button><button class="btn ghost tog" data-v="yok">SizedBox yok</button></span>
+      <div class="ph" id="f6yPh">
+        <div class="ab">Genişliğe göre</div>
+        <div class="bd">
+          <div class="f6strip f6ok"><span>Ses</span><span>Klavye</span><span>Depolama</span><span>Şarj</span><span>Kablo</span><span>Çanta</span></div>
+          <div class="f6gr f6ok"><i></i><i></i><i></i><i></i></div>
+          <div class="f6err">Horizontal viewport was given unbounded height.<br><br>Viewports expand in the cross axis to fill their container…</div>
+        </div>
+      </div>
+      <p class="cap" style="text-align:center">Şerit yana kaydırılır (fare / dokunmatik).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="f6nest" data-title="İç içe liste: shrinkWrap'in bedeli">
+  <div class="hd"><p class="eyebrow">06 · Izgara ve yön <span class="src">Hafta 8 · s.18</span></p>
+    <h2>shrinkWrap çalışır ama tembelliği bitirir</h2></div>
+  <div class="note small"><span class="lbl">Bağlantı</span>Column içinde ListView → <span class="mono">Vertical viewport was given unbounded height</span>; Expanded çözümü vizede. Yeni olan: shrinkWrap'in bedeli ve physics. <button class="btn ghost sm" data-goto="ovf">Vize: Taşma →</button></div>
+  <div class="g2" style="grid-template-columns:1fr 470px;gap:24px;margin-top:12px">
+    <table class="t cmp">
+      <tr><th>Kurulum</th><th>Tembel mi?</th><th>Ne zaman</th></tr>
+      <tr class="hit"><td class="m">Expanded(child: ListView)</td><td><span class="pill ok">evet</span></td><td>Column içinde liste kalan yüksekliği alır. <b>Tercih edilen.</b></td></tr>
+      <tr><td class="m">shrinkWrap: true<br>+ NeverScrollable…</td><td><span class="pill no">hayır</span></td><td>Yüksekliği bulmak için <b>bütün satırlar ölçülür</b>. Dışta başka kaydırma varsa ve iç liste birkaç satırsa.</td></tr>
+      <tr><td class="m">CustomScrollView</td><td><span class="pill ok">evet</span></td><td>Başlık + ızgara + liste tek kaydırmada (sonraki slayt).</td></tr>
+    </table>
+    <div class="col" style="gap:10px">
+<pre class="code sm"><script type="text/x-dart">ListView.builder(
+  shrinkWrap: true,                 // tembellik biter⟪hl⟫
+  physics: const NeverScrollableScrollPhysics(),
+  itemCount: 5, itemBuilder: …)</script></pre>
+      <p class="cap"><b>physics: Never</b> iç listenin kaydırmasını kapatır; dıştaki kaydırır. Kapatılmazsa iki kaydırma çakışır.</p>
+      <div class="sol frag small"><span class="lbl">ic_ice_ve_sliver · Öne çıkanlar</span>5 satır shrinkWrap → hepsi ölçülür ama az: <b>kabul edilebilir</b>.</div>
+      <div class="warn frag small"><b>Tümü · 40 satır:</b> shrinkWrap → 40'ının hepsi baştan kurulur. Kodda bilerek konmuş kötü örnek ("tembel yükleme performansı azalır").</div>
+    </div>
+  </div>
+  <div class="tip" style="margin-top:12px"><span class="lbl">Daha da kısası</span>Column › ListView → unbounded · Expanded (tercih) · shrinkWrap = tembellik biter, yalnız kısa ve sayısı belli liste · iç liste physics: Never · daha iyisi CustomScrollView</div>
+</section>
+
+<section class="slide" id="f6sliv" data-title="CustomScrollView ve Sliver">
+  <div class="hd"><p class="eyebrow">06 · Izgara ve yön <span class="src">Hafta 8 · s.19</span></p>
+    <h2>CustomScrollView: sliver'lar tek kaydırmada</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 480px;gap:26px">
+    <div class="col" style="gap:12px">
+      <p class="lead" style="font-size:19px"><b>Sliver</b>: kaydırma alanında duran ve kaydırırken nasıl davranacağına kendi karar veren parça. İç içe liste kurmadan alt alta dizilir; tembellik korunur.</p>
+<pre class="code sm"><script type="text/x-dart">CustomScrollView(slivers: [
+  const SliverAppBar(expandedHeight: 180, pinned: true,
+    flexibleSpace: FlexibleSpaceBar(title: Text('Ürünler'))),
+  const SliverToBoxAdapter(child: Baslik('Tümü')), // sarılır⟪hl⟫
+  SliverList.builder(itemCount: 40, itemBuilder: …),
+])</script></pre>
+      <div class="warn small"><b>slivers'a düz widget konmaz:</b> Text, Padding gibi sıradan widget önce <code>SliverToBoxAdapter</code> ile sarılır. Yoksa çalışma anında <span class="mono">RenderViewport expected a child of type RenderSliver</span> <span class="pill i">Ek bilgi</span></div>
+      <p class="small"><b>pinned: true</b> → başlık küçülür ama ekranda kalır. Kodda fark: <code>expandedHeight: 160</code> (slaytta 180) ve araya <code>SliverGrid.builder</code> (2 sütun, oran 2, 4 öğe) eklenmiş; FAB 'İç içe yol' ↔ 'Sliver yolu'.</p>
+    </div>
+    <div class="col" style="gap:8px">
+      <p class="cap mono">CustomScrollView · tek kaydırma · ic_ice_ve_sliver</p>
+      <div class="f6sl">
+        <div class="frag"><b>SliverAppBar</b><span>pinned · kaydırınca küçülür</span></div>
+        <div class="frag ad"><b>SliverToBoxAdapter</b><span>Baslik('Öne çıkanlar')</span></div>
+        <div class="frag" style="min-height:70px"><b>SliverGrid.builder</b><span>2 sütun · 4 öğe · tembel</span></div>
+        <div class="frag ad"><b>SliverToBoxAdapter</b><span>Baslik('Tümü')</span></div>
+        <div class="frag" style="min-height:96px"><b>SliverList.builder</b><span>40 satır · yalnız görünenler kurulur</span></div>
+      </div>
+      <p class="cap frag">Sarı = düz widget'ın sarıldığı adaptör. Hepsi aynı kaydırmayı paylaşır; iç içe kaydırma yok.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="f6q1" data-title="06 · S1–S2 · Sütun ve hücre hesabı">
+  <div class="hd"><p class="eyebrow">06 · Soru 1–2 / 3 · Sütun ve hücre hesabı <span class="src">Hafta 8 · s.16, s.20</span></p></div>
+  <p class="qtext">izgara_ornekleri: padding 12 (W = ekran − 24), spacing 12, childAspectRatio 3/4. <b>S1</b> MaxCrossAxisExtent(220): 390 ve 834 px'te sütun sayısı ve hücre genişliği? 834'te elle kural (<code>&gt;=840 ? 4 : &gt;=600 ? 3 : 2</code>) kaç sütun? <b>S2</b> FixedCrossAxisCount(2): 390 ve 834'te hücre en × boy?</p>
+  <div class="qgrid">
+    <div class="col" style="gap:8px">
+      <div class="sol frag small"><span class="lbl">S1 · 390</span>W = 366 · n = ⌈366 / 232⌉ = ⌈1.58⌉ = <b>2</b> · en = (366 − 12) / 2 = <b>177 px</b>. Sağlama: 1 sütunda 366 &gt; 220.</div>
+      <div class="sol frag small"><span class="lbl">S1 · 834</span>W = 810 · n = ⌈810 / 232⌉ = ⌈3.49⌉ = <b>4</b> · en = (810 − 36) / 4 = <b>193.5 px</b>. Sağlama: 3 sütunda (810 − 24) / 3 = 262 &gt; 220.</div>
+      <div class="sol frag small"><span class="lbl">S1 · elle 834</span>834 ≥ 840 değil, ≥ 600 → <b>3 sütun</b> (hücre 262 px). Kural ekranın genişliğine bakar.</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="sol frag small"><span class="lbl">S2 · 390</span>en = (366 − 12) / 2 = 177 · boy = 177 ÷ 3/4 = 236 → <b>177 × 236</b>. Burada MaxExtent ile aynı.</div>
+      <div class="sol frag small"><span class="lbl">S2 · 834</span>en = (810 − 12) / 2 = 399 · boy = 399 × 4/3 = 532 → <b>399 × 532</b>.</div>
+      <div class="sol frag small"><span class="lbl">Sonuç</span>Fixed'te kart tablette 2.25 kat genişler ("aşırı büyür"); MaxExtent'te 193.5 × 258 kalır. Hocanın MaxExtent'i sağlam bulma gerekçesi.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="f6dy" data-title="06 · S3 ve Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">06 · Soru 3 / 3 · Doğru / Yanlış <span class="src">Hafta 8 · s.15–19</span></p><h2>Yatay liste sorusu ve doğru mu, yanlış mı?</h2></div>
+  <div class="g2" style="grid-template-columns:440px 1fr;gap:22px">
+    <div class="col" style="gap:10px">
+      <div class="mc" data-a="1"><p class="mcq"><b>3</b>Column içinde, SizedBox ile sarılmamış <code>ListView.builder(scrollDirection: Axis.horizontal, …)</code> ne olur?</p><div class="mco ls"><button>İçeriği kadar yükseklik alır</button><button>Horizontal viewport was given unbounded height</button><button>RenderFlex overflowed</button><button>Yatay kaydırma dikey listeyle çakışır</button></div><div class="mce">Yatay liste çapraz eksende (yükseklik) yer ister; Column sınırsız verir. Çözüm SizedBox(height).</div></div>
+      <div class="sol frag small"><span class="lbl">Neden B</span>A shrinkWrap olmadan olmaz; C taşma hatası (Row/Column), D yönler farklı olduğu için olmaz.</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="dyr" data-a="Y"><p><code>shrinkWrap: true</code> listenin tembelliğini korur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yüksekliği bulmak için bütün satırlar ölçülür; tembellik biter.</div></div>
+      <div class="dyr" data-a="D"><p><code>childAspectRatio</code> verilmezse hücreler karedir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Varsayılan 1.0: en = boy.</div></div>
+      <div class="dyr" data-a="Y"><p>MaxCrossAxisExtent'te hücre genişliği her ekranda tam 220 px'tir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yaklaşık en çok 220: 390'da 177, 834'te 193.5.</div></div>
+      <div class="dyr" data-a="Y"><p>Dikey listenin içindeki yatay liste kaydırma çakışmasına yol açar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yönler farklı; her biri kendi yönünü yönetir.</div></div>
+      <div class="dyr" data-a="D"><p><code>slivers</code> listesine bir Text doğrudan konamaz; SliverToBoxAdapter ile sarılır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Sıradan widget önce adaptörle sliver'a çevrilir.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- parça: 07-kaydirma.html -->
+<!-- F07 · SCROLLCONTROLLER -->
+<section class="slide" id="f7sc" data-sec="07 · Kaydırma denetimi" data-title="ScrollController ve başa dön">
+  <div class="hd"><p class="eyebrow">07 · Kaydırma denetimi <span class="src">Hafta 8 · s.24</span></p>
+    <h2>Dinleyici her olayda çalışır, setState yalnız değer değişince</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 1fr;gap:22px">
+    <div class="col" style="gap:10px">
+<pre class="code sm"><script type="text/x-dart">_kaydirma.addListener(_kaydirmayiIzle);   // initState
+void _kaydirmayiIzle() {
+  final bool g = _kaydirma.offset > 300;
+  if (g != _basaDon) setState(() => _basaDon = g); ⟪hl⟫
+}
+onPressed: () => _kaydirma.animateTo(0, /* 300 ms */ …)</script></pre>
+      <div class="g2" style="gap:12px">
+        <div class="mq ok"><code>animateTo(0) ↔ jumpTo(0)</code><span class="tap">tıkla: fark?</span><div class="ans"><b>animateTo</b> süre + eğriyle yumuşak kayar; <b>jumpTo</b> anında zıplar. Kullanıcı yerini şaşırmasın diye başa dönüşte animateTo.</div></div>
+        <div class="mq wr"><code>Koşulsuz setState?</code><span class="tap">tıkla: ne olur?</span><div class="ans">Dinleyici saniyede onlarca kez çalışır → her olayda tüm sayfa yeniden çizilir, uygulama takılır. Koşul derleme şartı değil, <b>gerekli iyi pratik</b>.</div></div>
+      </div>
+      <div class="warn small"><b>Slaytta “ScrollController da bir dinleyicidir” yazıyor, doğrusu:</b> dinleyici değil, <b>dinlenendir</b>: bir <code>ChangeNotifier</code>; <code>addListener</code> ile eklenenleri o tutar. Vardığı sonuç (dispose gerekli) doğru. <span class="pill i">Ek bilgi</span></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th>offset</th><th>g (&gt; 300)</th><th>g ≠ _basaDon?</th><th>setState</th><th>FAB</th></tr>
+        <tr class="frag"><td class="m">0</td><td class="m">false</td><td>hayır</td><td>—</td><td>gizli</td></tr>
+        <tr class="frag"><td class="m">150</td><td class="m">false</td><td>hayır</td><td>—</td><td>gizli</td></tr>
+        <tr class="frag hit"><td class="m">320</td><td class="m">true</td><td>evet</td><td><b>1</b></td><td>görünür</td></tr>
+        <tr class="frag"><td class="m">450</td><td class="m">true</td><td>hayır</td><td>—</td><td>görünür</td></tr>
+        <tr class="frag hit"><td class="m">280</td><td class="m">false</td><td>evet</td><td><b>2</b></td><td>gizli</td></tr>
+      </table>
+      <div class="sol frag small"><span class="lbl">Sonuç</span>Dinleyici <b>5</b> kez, setState yalnız <b>2</b> kez (320’de açılır, 280’de kapanır).</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Kendi oluşturduğun controller’ı <code>dispose()</code> et: önce <code>_kaydirma.dispose()</code>, sonra <code>super.dispose()</code>. Derleme koşulu değil, <b>iyi pratik</b> (unutulursa kaynak sızar). <button class="btn ghost sm" data-goto="f4not">Final: dispose →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- F07 · SONSUZ KAYDIRMA TEZGÂHI -->
+<section class="slide" id="f7inf" data-title="Sonsuz kaydırma: kalan < 300">
+  <div class="hd"><p class="eyebrow">07 · Kaydırma denetimi <span class="src">Hafta 8 · s.25</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Sona 300 px kala sonraki sayfayı iste, ama tek istek</h2></div>
+  <div style="display:grid;grid-template-columns:224px 330px 1fr;gap:20px;align-items:start">
+    <div class="col" style="gap:6px">
+      <div class="ph f7ph">
+        <div class="ab">Ürünler</div>
+        <div class="f7sl" id="f7iLst"></div>
+        <span class="spin f7sp" id="f7iSp"></span>
+        <div class="fab" id="f7iFab" style="font-weight:800;font-size:20px">↑</div>
+      </div>
+      <p class="cap">Listeyi fareyle kaydır. Ölçek ½: 72 px satır ekranda 36 px; sayılar model değerleri (görünür 640, sayfa 20 satır).</p>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="pan" style="gap:7px">
+        <h4>Canlı durum · model px</h4>
+        <div class="kv f7kv">
+          <code>offset</code><b id="f7vOff">0</b>
+          <code>maxScrollExtent</code><b id="f7vMax">0</b>
+          <code>kalan = max − offset</code><b id="f7vKal">0</b>
+        </div>
+        <div class="f7bar"><i id="f7vBar"></i><u></u></div>
+        <div class="kv f7kv">
+          <code>_yukleniyor</code><b id="f7vYuk">false</b>
+          <code>_devamVar</code><b id="f7vDev">true</b>
+          <code>_sayfa</code><b id="f7vSay">1</b>
+          <code>dinleyici çağrısı</code><b id="f7vDl">0</b>
+          <code>setState (FAB)</code><b id="f7vSs">0</b>
+          <code>gönderilen istek</code><b id="f7vReq">0</b>
+        </div>
+      </div>
+      <div class="pan" style="gap:8px">
+        <label class="sw"><input type="checkbox" id="f7iLock" checked><i></i>!_yukleniyor kontrolü</label>
+        <label class="sw"><input type="checkbox" id="f7iUnc"><i></i>koşulsuz setState</label>
+        <div class="row"><button class="btn ghost sm" id="f7iRst">Baştan</button></div>
+      </div>
+    </div>
+    <div class="col" style="gap:10px">
+<pre class="code xs"><script type="text/x-dart">void _dinle() {
+  final double kalan = _kaydirma.position.maxScrollExtent
+      - _kaydirma.offset;
+  if (kalan < 300 && !_yukleniyor && _devamVar) ⟪hl⟫
+    _sonrakiSayfayiYukle();   // _yukleniyor = true → await getir
+}</script></pre>
+      <div class="con" id="f7iCon"></div>
+      <div class="warn small"><b>İlk sayfa ekranı doldurmazsa</b> <code>maxScrollExtent = 0</code>: kaydırma yok, dinleyici hiç çalışmaz, 2. sayfa gelmez. <span class="pill i">Ek bilgi</span></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>await sonrası <code>if (!mounted) return;</code>, sonra addAll · <code>_sayfa++</code> · <code>_devamVar = yeni.isNotEmpty</code>. <button class="btn ghost sm" data-goto="f2dlg">Final: mounted →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- F07 · ARAMA -->
+<section class="slide" id="f7ara" data-title="Arama: görünümü süz">
+  <div class="hd"><p class="eyebrow">07 · Kaydırma denetimi <span class="src">Hafta 8 · s.26</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Arama: kaynak listeye dokunma, görünümü getter’la süz</h2></div>
+  <div style="display:grid;grid-template-columns:1fr 224px;gap:24px;align-items:start">
+    <div class="col" style="gap:10px">
+<pre class="code xs"><script type="text/x-dart">List<Urun> get _gorunen => _sorgu.isEmpty ? _tumu ⟪hl⟫
+    : _tumu.where((u) => u.ad.toLowerCase()
+        .contains(_sorgu.toLowerCase())).toList();
+TextField(onChanged: (d) => setState(() => _sorgu = d))   // yalnız sorgu
+ListView.separated(itemCount: _gorunen.length, …)</script></pre>
+      <div class="row"><span class="lab">Hazır sorgu</span><span class="row" id="f7aBtns" style="gap:6px"><button class="btn ghost sm" data-q="1">"1"</button><button class="btn ghost sm" data-q="4">"4"</button><button class="btn ghost sm" data-q="ÜRÜN">"ÜRÜN"</button><button class="btn ghost sm" data-q="x">"x"</button><button class="btn ghost sm" data-q="">temizle</button></span></div>
+      <div class="msg" id="f7aCnt"></div>
+      <div class="g3" style="gap:12px">
+        <div class="mq ok"><code>Arama silinince liste nasıl geri gelir?</code><span class="tap">tıkla</span><div class="ans"><b>Tek doğru kaynak:</b> <code>_tumu</code> hiç değişmez, yalnız gösterilecekler seçilir; <code>_sorgu</code> boşalınca getter <code>_tumu</code>’yu verir.</div></div>
+        <div class="mq wr"><code>_gorunen ayrı State alanı olsa?</code><span class="tap">tıkla</span><div class="ans"><b>Türetilmiş değer</b> saklanmaz: iki kopya tutulursa (silme, ekleme sonrası) birbirinden kopar.</div></div>
+        <div class="mq ok"><code>Süzme her çizimde baştan çalışır?</code><span class="tap">tıkla</span><div class="ans">Evet. Birkaç bin kayda kadar sorun yok; daha büyükte sonucu sakla ya da <b>debounce</b> (yazmayı bıraktıktan 300 ms sonra ara).</div></div>
+      </div>
+      <div class="g2" style="grid-template-columns:1.4fr 1fr;gap:12px">
+        <div class="warn small"><b>Türkçe harf:</b> <code>toLowerCase</code> dil kuralı bilmez: <code>'IŞIK'.toLowerCase()</code> → <code>'işik'</code> (I → i, ı değil), bu yüzden “ışık” araması bulamaz. <span class="pill i">Ek bilgi</span></div>
+        <div class="note small"><span class="lbl">Bağlantı</span>Görünüm durumdan türetilir. <button class="btn ghost sm" data-goto="decl">Vize: bildirimsel →</button></div>
+      </div>
+    </div>
+    <div class="ph">
+      <div class="ab">Ürünler</div>
+      <div class="f7in"><span class="ic" style="width:16px;height:16px;color:var(--osv)">⌕</span><input id="f7aIn" type="text" autocomplete="off" placeholder="Ürün ara"></div>
+      <div class="f7al" id="f7aLst"></div>
+    </div>
+  </div>
+</section>
+
+<!-- F07 · SORU 1–2 -->
+<section class="slide qs" id="f7q1" data-title="07 · S1–S2 · Dinleyici ve kalan">
+  <div class="hd"><p class="eyebrow">07 · Soru 1–2 / 3 · Dinleyici ve kalan hesabı</p></div>
+  <div class="qgrid" style="gap:26px;margin-top:6px">
+    <div class="col" style="gap:8px">
+      <p class="small"><b>S1 · iz.</b> Eşik 300, <code>if (g != _basaDon) setState(…)</code>. Offset sırası 0, 150, 320, 450, 280. Dinleyici kaç kez çalışır, setState kaç kez, FAB hangi değerlerde görünür? Koşul kaldırılsaydı setState kaç kez?</p>
+      <div class="sol frag small"><span class="lbl">Dinleyici · 5</span>Her kaydırma olayında bir kez: 5 offset → 5 çağrı.</div>
+      <div class="sol frag small"><span class="lbl">setState · 2</span>g sırası F, F, T, T, F → değişim yalnız 320’de (F→T) ve 280’de (T→F).</div>
+      <div class="sol frag small"><span class="lbl">FAB · 320 ve 450</span>Koşul kalkınca her olayda setState → <b>5</b> kez.</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <p class="small"><b>S2 · hesap.</b> Sayfa 20 satır × 72 px, görünür alan 640 px, eşik 300. <code>maxScrollExtent</code>? Offset 480 ve 520’de yükleme başlar mı? Yükleme sürerken offset 560 olursa? 2. sayfa gelince offset 520’de kalan?</p>
+      <div class="sol frag small"><span class="lbl">max = 800</span>20 × 72 = 1440 px içerik − 640 görünür = 800.</div>
+      <div class="sol frag small"><span class="lbl">480 hayır · 520 evet</span>480 → kalan 320 (≥ 300) · 520 → kalan 280 &lt; 300 → yükle.</div>
+      <div class="sol frag small"><span class="lbl">560 → istek yok</span>Kalan 240 &lt; 300, ama <code>_yukleniyor</code> true → ikinci istek gitmez.</div>
+      <div class="sol frag small"><span class="lbl">max 2240 · kalan 1720</span>40 × 72 = 2880 − 640 = 2240; 2240 − 520 = 1720.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F07 · SORU 3 + DOĞRU / YANLIŞ -->
+<section class="slide" id="f7dy" data-title="07 · S3 ve Doğru / yanlış">
+  <div class="hd"><p class="eyebrow">07 · Soru 3 / 3 ve Doğru / Yanlış</p><h2>Arama sayısı ve doğru mu, yanlış mı?</h2></div>
+  <div class="g2" style="grid-template-columns:440px 1fr;gap:22px;align-items:start">
+    <div class="mc" data-a="1"><p class="mcq"><b>3</b>main.dart’ta ('Ürün 1'…'Ürün 40') arama kutusuna “1” yazılınca kaç satır ve kaç ayırıcı? Sonra kutu temizlenince kaç satır?</p><div class="mco ls"><button>1 satır · 0 ayırıcı / 40</button><button>13 satır · 12 ayırıcı / 40</button><button>13 satır · 13 ayırıcı / 27</button><button>11 satır · 10 ayırıcı / 40</button></div><div class="mce">1, 10–19, 21, 31 = 13 satır; separated → 12 ayırıcı. <code>_tumu</code> değişmediği için temizlenince 40.</div></div>
+    <div class="col" style="gap:9px">
+      <div class="dyr" data-a="Y"><p>ScrollController bir dinleyicidir (listener).</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Dinlenendir: bir ChangeNotifier; dinleyicileri o tutar.</div></div>
+      <div class="dyr" data-a="Y"><p><code>jumpTo</code> konuma yumuşak bir animasyonla gider.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Anında zıplar; yumuşak olan <code>animateTo</code>.</div></div>
+      <div class="dyr" data-a="Y"><p><code>_gorunen</code> ayrı bir State alanı olarak saklanmalıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Türetilmiş değer: getter ile her çizimde hesaplanır.</div></div>
+      <div class="dyr" data-a="D"><p><code>_devamVar</code> olmazsa son sayfadan sonra da istek gönderilmeye devam eder.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Boş sayfa gelince durduran bayrak odur.</div></div>
+      <div class="dyr" data-a="Y"><p>Dart’ta <code>'I'.toLowerCase()</code> sonucu <code>'ı'</code>dır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Sonuç <code>'i'</code>; toLowerCase dil kuralı bilmez.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- parça: 08-etkilesim-durum.html -->
+<!-- F08 · DISMISSIBLE -->
+<section class="slide" id="f8dis" data-sec="08 · Liste etkileşimleri" data-title="Dismissible: key ve onay">
+  <div class="hd"><p class="eyebrow">08 · Liste etkileşimleri <span class="src">Hafta 8 · s.27</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Dismissible: satırın kimliği indeks değil, kaydın id'si</h2></div>
+  <div class="g2" style="grid-template-columns:480px 1fr;gap:20px">
+    <div class="col" style="gap:9px">
+<pre class="code xs"><script type="text/x-dart">Dismissible(
+  key: ValueKey(u.id),  // indeks değil ⟪hl⟫
+  direction: DismissDirection.endToStart,
+  confirmDismiss: (d) => _onayIste(),
+  onDismissed: (d) => setState(() => _tumu.remove(u)),
+  child: UrunSatiri(u))</script></pre>
+      <div class="warn small"><b>Slaytta "key vermezseniz" yazıyor, doğrusu:</b> key kurucuda <b>required</b>, verilmezse kod <b>derlenmez</b> <span class="pill i">Ek bilgi</span>. Gerçek tuzak yanlış key: <code>ValueKey(i)</code>.</div>
+    </div>
+    <div class="col" style="gap:6px">
+      <span class="lab">[A, B, C, D] · B silinir · anahtar → durum</span>
+      <table class="t cmp f8tr">
+        <tr><th></th><th><code>ValueKey(id)</code></th><th><code>ValueKey(i)</code></th></tr>
+        <tr class="frag"><td>Başlangıç</td><td class="m">A=7 · B=3 · C=9 · D=1</td><td class="m">A=0 · B=1 · C=2 · D=3</td></tr>
+        <tr class="frag"><td>B kaydırılır</td><td>B'nin State'i "kapanmış"</td><td>B'nin State'i "kapanmış" (anahtar 1)</td></tr>
+        <tr class="frag"><td>Yeniden kurulur</td><td class="good">A, C, D kendi anahtarıyla eşleşir</td><td class="bad">C indeks 1'e kayar, anahtarı 1 olur → B'nin kapanmış State'ini devralır</td></tr>
+        <tr class="frag"><td>Sonuç</td><td class="good"><b>A, C, D</b> ✓</td><td class="bad"><b>A, D</b> ✗ · debug'da <i>"A dismissed Dismissible widget is still part of the tree"</i> hatası; hata olmasa da C'nin satırı kapanmış/boş → C silinmiş gibi görünür <span class="pill i">Ek bilgi</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="g3" style="gap:10px;margin-top:10px">
+    <div class="mq ok"><code>confirmDismiss</code><span class="tap">tıkla: dönen değer</span><div class="ans"><b>true</b> → silinir. <b>false</b> / <b>null</b> → satır geri kayar. <button class="btn ghost sm" data-goto="f2dlg">showDialog →</button></div></div>
+    <div class="mq wr"><code>onDismissed'te kaydı silmezsen</code><span class="tap">tıkla: ne olur?</span><div class="ans">Liste ile ekran uyuşmaz, hata alınırsın <span class="pill i">Ek bilgi</span>. Kayıt <b>burada</b> silinir.</div></div>
+    <div class="mq ok"><code>direction: endToStart</code><span class="tap">tıkla: hangi yön?</span><div class="ans"><b>Sağdan sola</b> kaydırma. <code>background</code> kaydırırken görünen kırmızı alan.</div></div>
+  </div>
+</section>
+
+<!-- F08 · REFRESH -->
+<section class="slide" id="f8ref" data-title="RefreshIndicator: Future bitene kadar">
+  <div class="hd"><p class="eyebrow">08 · Liste etkileşimleri <span class="src">Hafta 8 · s.28</span> <span class="pill i">Tıkla</span></p>
+    <h2>RefreshIndicator: gösterge, onRefresh'in Future'ı bitene kadar döner</h2></div>
+  <div class="g2" style="grid-template-columns:540px 1fr;gap:22px">
+    <div class="col" style="gap:10px">
+<pre class="code sm"><script type="text/x-dart">RefreshIndicator(
+  onRefresh: () async {
+    final yeni = await servis.getir();
+    if (!mounted) return;  // her await sonrası ⟪hl⟫
+    setState(() => _urunler..clear()..addAll(yeni));
+  }, child: ListView.builder(…))</script></pre>
+      <div class="tip"><span class="lbl">Daha da kısası</span>onRefresh = Future döndüren işlev · önce clear, sonra addAll (yoksa kayıt iki kez) · çocuk kaydırılabilir olmalı.</div>
+      <p class="small">main.dart'ta <code>controller:</code> verildiği için kısa listede çekme çalışmaz → <code>physics: AlwaysScrollableScrollPhysics()</code> <span class="pill i">Ek bilgi</span>.</p>
+    </div>
+    <div class="col" style="gap:9px">
+      <span class="lab">Derlenir mi, ne olur?</span>
+      <div class="mq ok"><code>onRefresh: _yukle</code><span class="tap">tıkla</span><div class="ans"><b>Doğru.</b> <code>Future&lt;void&gt; _yukle() async</code> verilir; gösterge iş bitince kapanır.</div></div>
+      <div class="mq no"><code>onRefresh: () { _yukle(); }</code><span class="tap">tıkla</span><div class="ans"><b>Derlenmez:</b> tür <code>Future&lt;void&gt; Function()</code>; düz işlev Future döndürmez <span class="pill i">Ek bilgi</span>.</div></div>
+      <div class="mq wr"><code>onRefresh: () async { _yukle(); }</code><span class="tap">tıkla</span><div class="ans"><b>Derlenir ama</b> işi <b>await etmiyor</b> → gösterge hemen kaybolur.</div></div>
+      <div class="warn small"><b>Slaytta "hata yakalamazsanız gösterge sonsuza kadar dönebilir" yazıyor, doğrusu (kısmen):</b> Future hata ile bitse de gösterge kapanır; sonsuz dönen, Future <b>hiç bitmezse</b> ya da <code>_yukleniyor</code> hata yüzünden false olmazsa gövdedeki daire. Çözüm: <code>try/catch/finally</code> <span class="pill i">Ek bilgi</span>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F08 · DÖRT DURUM -->
+<section class="slide" id="f8dur" data-title="Dört durum: yükleniyor, hata, boş, dolu">
+  <div class="hd"><p class="eyebrow">08 · Liste etkileşimleri <span class="src">Hafta 8 · s.29</span></p>
+    <h2>Bir liste ekranının dört hâli var; yalnız dolusunu tasarlama</h2></div>
+  <div class="g2" style="grid-template-columns:640px 1fr;gap:22px">
+    <div class="f8ph4">
+      <div class="frag"><div class="ph sm"><div class="ab">Ürünler</div><div class="bd"><div class="ctr"><div class="spin"></div></div></div></div>1 · yükleniyor</div>
+      <div class="frag"><div class="ph sm"><div class="ab">Ürünler</div><div class="bd"><div class="ctr"><div class="f8circ">!</div><div class="ttl" style="font-size:13px">Bağlantı kurulamadı</div><div class="fbtn" style="padding:6px 12px;font-size:12px">Yeniden dene</div></div></div></div>2 · hata</div>
+      <div class="frag"><div class="ph sm"><div class="ab">Ürünler</div><div class="bd"><div class="ctr"><div class="f8circ">0</div><div class="ttl" style="font-size:13px">Henüz ürün yok</div><div class="sub">Eklemek için + düğmesi</div></div></div></div>3 · boş</div>
+      <div class="frag"><div class="ph sm"><div class="ab">Ürünler</div><div class="bd"><div class="lt"><span class="av">1</span><div><b>Ürün 1</b><small>100 TL</small></div></div><div class="lt"><span class="av">2</span><div><b>Ürün 2</b><small>125 TL</small></div></div><div class="lt"><span class="av">3</span><div><b>Ürün 3</b><small>150 TL</small></div></div></div></div>4 · dolu</div>
+    </div>
+    <div class="col" style="gap:9px">
+<pre class="code xs"><script type="text/x-dart">if (_yukleniyor) return Yukleniyor();
+if (_hata != null) return BilgiDurumu(…, yenidenDene);
+if (_urunler.isEmpty) return BilgiDurumu(…);
+return ListView.builder(…);  // sıra önemli ⟪hl⟫</script></pre>
+      <div class="warn small"><b>Sıra tuzağı:</b> <code>isEmpty</code> önce gelirse, yüklenirken liste boş olduğundan "Henüz ürün yok" yanıp söner.</div>
+      <p class="small"><b>BilgiDurumu</b> Flutter bileşeni değil, kendi yazdığın (simge + başlık + eylem). main.dart'ta <b>hata hâli yok</b> (ödev 1); "Sonuç bulunamadı" boş ile arama-sonuçsuzu birleştiriyor <span class="pill i">Ek bilgi</span>.</p>
+      <div class="note small"><span class="lbl">Bağlantı</span>Yükleniyor/dolu ayrımı vizedeki koşullu gösterimle aynı. <button class="btn ghost sm" data-goto="decl">Vize: deklaratif →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- F08 · BÜTÜNLEŞİK ÖRNEK -->
+<section class="slide" id="f8urun" data-title="Bütünleşik örnek: ürün listesi">
+  <div class="hd"><p class="eyebrow">08 · Bütünleşik örnek <span class="src">Hafta 8 · s.30–33 · main.dart</span> <span class="pill i">Ek bilgi: kod tuzakları</span></p>
+    <h2>Ürün listesi: yükle, çek, kaydır-sil, başa dön</h2></div>
+  <div class="g2" style="grid-template-columns:500px 1fr;gap:20px">
+    <div class="col" style="gap:9px">
+      <div class="pan f8fl"><div><b>initState</b> → _yukle() → _govde()<br><b>_govde</b> → RefreshIndicator<br>&nbsp;› ListView.separated › Dismissible › ListTile<br><b>FAB</b> ↔ <b>_basaDon</b> (offset &gt; 300)</div></div>
+      <div class="warn small"><b>Kodda fark:</b> slaytta eşik 400, kodda 300; PDF'te confirmDismiss yok, kodda AlertDialog var; hata hâli yok (ödev).</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <span class="lab">Uçtan uca iz</span>
+      <ol class="steps" style="gap:8px">
+        <li>Açılış: 1 sn daire → <b>40 satır</b>, 'Ürün 1' 100 TL … 'Ürün 40' <b>1075 TL</b>, 39 ayırıcı</li>
+        <li class="frag">'Ürün 3' sola → kutu → <b>Sil</b> (true) → satır gider, SnackBar <b>'Ürün 3 silindi'</b>, 39 satır, avatarlar 1, 2, <b>4</b> (numara <code>id + 1</code>)</li>
+        <li class="frag"><b>İptal</b> (false) ya da kutu dışı (null) → satır geri kayar, SnackBar yok</li>
+        <li class="frag">Aşağı çek → <code>_yukle</code> → 40 ürün yeniden üretilir → <b>silinen Ürün 3 geri gelir</b></li>
+        <li class="frag">offset &gt; 300 → <code>_basaDon</code> → FAB çıkar → <code>animateTo(0, 300 ms)</code></li>
+      </ol>
+    </div>
+  </div>
+  <div class="g3" style="gap:10px;margin-top:6px">
+    <div class="mq wr"><code>_gorunen getter</code><span class="tap">tıkla</span><div class="ans">Her <code>itemBuilder</code> çağrısında yeniden süzülür → build'de ağır iş. Çözüm: <code>final g = _gorunen;</code> bir kez.</div></div>
+    <div class="mq wr"><code>Çekip yenileyince</code><span class="tap">tıkla</span><div class="ans"><code>_yukle</code> önce <code>_yukleniyor = true</code> yapar: liste ve gösterge ağaçtan çıkar, kaydırma başa döner.</div></div>
+    <div class="mq wr"><code>Boş aramada FAB</code><span class="tap">tıkla</span><div class="ans">FAB açıkken sonuçsuz arama: <code>_basaDon</code> true kalır, bağlı olmayan controller'da <code>animateTo</code> hata verir → <code>hasClients</code>.</div></div>
+  </div>
+</section>
+
+<!-- F08 · ALTI HATA -->
+<section class="slide" id="f8hat" data-title="Altı yaygın hata">
+  <div class="hd"><p class="eyebrow">08 · Hata ayıklama <span class="src">Hafta 8 · s.34</span> <span class="pill i">Tıkla</span></p>
+    <h2>Belirtiden hataya: listelerde altı klasik</h2></div>
+  <div class="g3" style="gap:12px">
+    <div class="mq wr"><code>1 · Liste açılırken takılıyor, bellek şişiyor</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>Uzun listede Column:</b> bütün satırlar bir anda oluşur. → <code>ListView.builder</code>.</div></div>
+    <div class="mq wr"><code>2 · Kırmızı ekran: unbounded height</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>Column içinde ListView:</b> yükseklik sınırsız. → <code>Expanded</code> (ya da bilerek <code>shrinkWrap</code>).</div></div>
+    <div class="mq wr"><code>3 · Silince başka satır silinmiş gibi</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>Yanlış key:</b> indeks ya da tekrarlı değer (hiç verilmezse derlenmez). → <code>ValueKey(id)</code>.</div></div>
+    <div class="mq wr"><code>4 · Kaydırma takılıyor</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>itemBuilder'da ağır iş:</b> sıralama, süzme her seferinde. → Bir kez, listenin dışında.</div></div>
+    <div class="mq wr"><code>5 · Kaydırırken kare düşüyor</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>Dinleyicide setState:</b> saniyede onlarca kez. → Yalnız izlenen değer değişince.</div></div>
+    <div class="mq wr"><code>6 · Bomboş ekran</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>Yalnız dolu durum:</b> yükleniyor/boş/hata unutulmuş. → Dört durumu tasarla.</div></div>
+  </div>
+  <span class="lab" style="margin-top:14px">Teşhis sırası</span>
+  <ol class="steps f8h4" style="margin-top:8px">
+    <li class="frag">Kaç satır var?</li>
+    <li class="frag">Hepsi birden mi oluşuyor?</li>
+    <li class="frag">Kaydırmayı kim yönetiyor?</li>
+    <li class="frag">Her satırın kimliği var mı?</li>
+  </ol>
+</section>
+
+<!-- F08 · SORU 1 -->
+<section class="slide qs" id="f8q1" data-title="08 · S1 · Dismissible key izi">
+  <div class="hd"><p class="eyebrow">08 · Soru 1 / 3 · Dismissible key izi</p></div>
+  <p class="qtext">Liste <code>[A(id 7), B(id 3), C(id 9), D(id 1)]</code>; B kaydırılıp silinir. (a) <code>key: ValueKey(u.id)</code> (b) <code>key: ValueKey(i)</code> iken ekranda ne görünür, neden?</p>
+  <div class="qgrid" style="grid-template-columns:420px 1fr">
+<pre class="code sm"><script type="text/x-dart">itemBuilder: (c, i) {
+  final u = liste[i];
+  return Dismissible(
+    key: ValueKey(u.id), // (a)
+    // key: ValueKey(i), // (b)
+    …);</script></pre>
+    <div class="col" style="gap:8px">
+      <div class="sol frag small"><span class="lbl">(a) · A, C, D</span>Anahtarlar kayıt id'si: A=7, C=9, D=1 kendi State'leriyle eşleşir.</div>
+      <div class="sol frag small"><span class="lbl">(b) · neden bozulur</span>B'nin anahtarı 1'di. Silince C indeks 1'e kayar, <b>aynı anahtarı</b> alır ve B'nin "kapanmış" State'ini devralır.</div>
+      <div class="sol frag"><span class="lbl">(b) · sonuç</span>Debug'da <i>"A dismissed Dismissible widget is still part of the tree"</i> hatası; hata olmasa da C'nin satırı kapanmış/boş → ekranda <b>A, D</b>, C silinmiş gibi görünür.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F08 · SORU 2-3 -->
+<section class="slide qs" id="f8q2" data-title="08 · S2–S3 · Onay ve onRefresh">
+  <div class="hd"><p class="eyebrow">08 · Soru 2–3 / 3 · Onay ve onRefresh</p></div>
+  <div class="qgrid" style="grid-template-columns:1fr 1fr;gap:22px">
+    <div class="col" style="gap:8px">
+      <p class="qtext" style="font-size:17px"><b>S2.</b> main.dart'ta 'Ürün 3' sola kaydırılıyor. Kutuda (a) Sil (b) İptal (c) kutu dışına dokunma. confirmDismiss değeri, satırın durumu, SnackBar? Sonra liste aşağı çekilirse?</p>
+      <div class="sol frag small"><span class="lbl">(a) Sil · true</span>Satır silinir, SnackBar <b>'Ürün 3 silindi'</b>.</div>
+      <div class="sol frag small"><span class="lbl">(b) İptal · false</span>Satır geri kayar, SnackBar yok.</div>
+      <div class="sol frag small"><span class="lbl">(c) Kutu dışı · null</span>Satır geri kayar.</div>
+      <div class="sol frag small"><span class="lbl">Aşağı çekince</span><code>_yukle</code> → 40 ürün yeniden gelir, Ürün 3 geri döner.</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="mc" data-a="1"><p class="mcq"><b>S3</b>onRefresh için doğru olan hangisi?</p><div class="mco ls"><button>() { _yukle(); }</button><button>_yukle  (Future&lt;void&gt; _yukle() async)</button><button>() async { _yukle(); }</button><button>null</button></div><div class="mce">B. A derlenmez; C derlenir ama gösterge hemen kaybolur (await yok); D derlenmez, onRefresh required.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- F08 · DOĞRU / YANLIŞ -->
+<section class="slide" id="f8dy" data-title="08 · Doğru / yanlış">
+  <div class="hd"><p class="eyebrow">08 · Liste etkileşimleri · Doğru / Yanlış</p><h2>Doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:9px">
+    <div class="dyr" data-a="Y"><p>Dismissible'a key verilmeden de kod derlenir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">key kurucuda required; verilmezse derlenmez. Asıl tuzak indeks key'i.</div></div>
+    <div class="dyr" data-a="D"><p><code>confirmDismiss</code> false döndürürse satır eski yerine geri kayar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">null da öyle (kutu dışına dokunmak).</div></div>
+    <div class="dyr" data-a="D"><p><code>onDismissed</code> içinde kayıt listeden silinmezse liste ile ekran uyuşmaz ve hata alınır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Kayıt silme yeri onDismissed'tir.</div></div>
+    <div class="dyr" data-a="Y"><p>Liste ekranında yalnız dolu durumu tasarlamak yeterlidir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yükleniyor, boş ve hata durumları da gerekir.</div></div>
+    <div class="dyr" data-a="D"><p>RefreshIndicator'ın göstergesi onRefresh'in Future'ı bitene kadar döner.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Bu yüzden işi await etmek gerekir.</div></div>
+  </div>
+</section>
+
+<!-- parça: 91-dikkat-h8.html -->
+<section class="slide" id="fdik" data-sec="Final · Tekrar" data-title="Final dikkat: en sık hatalar (1/3)">
+  <div class="hd"><p class="eyebrow">Final · Tekrar (1/3) <span class="src">Hafta 7</span></p><h2>Düğme, jest ve geri bildirim tuzakları</h2></div>
   <div class="wg2">
     <div class="warn"><b>onPressed null = devre dışı</b><code>() {}</code> düğmeyi etkin bırakır. Parametre <code>VoidCallback</code> ise null verilemez → <code>VoidCallback?</code>.</div>
     <div class="warn"><b>Tek birincil</b>Ekranda bir FilledButton, bir FAB; vazgeç Text/Outlined, satır silme IconButton + tooltip.</div>
@@ -3177,8 +3970,8 @@ print(Navigator.canPop(context));</script></pre>
 </section>
 
 <!-- FİNAL · GENEL TEKRAR (2/2) -->
-<section class="slide" id="fdik2" data-title="Final dikkat: en sık hatalar (2/2)">
-  <div class="hd"><p class="eyebrow">Final · Tekrar (2/2) <span class="src">Hafta 7</span></p><h2>Navigasyon ve yığın tuzakları</h2></div>
+<section class="slide" id="fdik2" data-title="Final dikkat: en sık hatalar (2/3)">
+  <div class="hd"><p class="eyebrow">Final · Tekrar (2/3) <span class="src">Hafta 7</span></p><h2>Navigasyon ve yığın tuzakları</h2></div>
   <div class="wg2">
     <div class="warn"><b>Geri tuşu → null, boş string değil</b><code>final String? s = await push&lt;String&gt;(…)</code>; <code>push&lt;String&gt;</code> ile <code>MaterialPageRoute&lt;String&gt;</code> eş yazılır.</div>
     <div class="warn"><b>push ≠ pushReplacement</b>Girişten ana ekrana pushReplacement; köke dönmek <code>popUntil((r) =&gt; r.isFirst)</code>; kökte pop'tan önce canPop.</div>
@@ -3187,12 +3980,29 @@ print(Navigator.canPop(context));</script></pre>
   </div>
 </section>
 
+<!-- FİNAL · GENEL TEKRAR (3/3) -->
+<section class="slide" id="fdik3" data-title="Final dikkat: listeler ve kaydırma (3/3)">
+  <div class="hd"><p class="eyebrow">Final · Tekrar (3/3) <span class="src">Hafta 8</span></p><h2>Liste, ızgara ve kaydırma tuzakları</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>Builder + itemCount</b>Column / <code>ListView(children)</code> n satırı baştan kurar; builder görünen bandı. itemCount yoksa liste sonsuz → <code>RangeError</code>.</div>
+    <div class="warn"><b>Satır durumu satırda yaşamaz</b>Ekrandan çıkan satırın State'i silinir; seçili/favori bilgisi listenin dışında.</div>
+    <div class="warn"><b>separated: n öğe → n−1 ayırıcı</b>Uçlarda yok; "iki kat maliyet" yok; itemExtent yalnız builder'da.</div>
+    <div class="warn"><b>Row'da uzun metin</b><code>Expanded</code> + ellipsis; InkWell satırın en dışında.</div>
+    <div class="warn"><b>Column › ListView</b><code>Expanded</code>; shrinkWrap tembelliği bitirir. Yatay listeye <code>SizedBox(height)</code> zorunlu.</div>
+    <div class="warn"><b>MaxCrossAxisExtent</b>n = ⌈W / (max + s)⌉, W = ekran − padding; hücre yaklaşık en çok max. Fixed sütunu sabitler. Elle: 600/840.</div>
+    <div class="warn"><b>Sliver'a düz widget</b><code>SliverToBoxAdapter</code>; iç içe liste yerine tek CustomScrollView.</div>
+    <div class="warn"><b>ScrollController dinlenendir</b>Dinleyicide yalnız değer değişince setState; dispose et; bağlı değilken animateTo hata.</div>
+    <div class="warn"><b>Sonsuz kaydırma</b>kalan &lt; eşik · <code>!_yukleniyor</code> · <code>_devamVar</code> · await sonrası mounted.</div>
+    <div class="warn"><b>Dismissible · Refresh · durumlar</b>key = <code>ValueKey(id)</code>; false/null geri kayar; kaydı onDismissed'te sil. onRefresh Future ister. Yükleniyor → hata → boş → dolu.</div>
+  </div>
+</section>
+
 <!-- SON -->
 <section class="slide cover" data-title="Son">
   <div class="cover-text">
     <p class="eyebrow">Son</p>
-    <h1>Bitti. Vize (Hafta 1–5) ve final (Hafta 7) konuları burada.</h1>
-    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd>. Etkileşimli slaytlar: yaklaşım yolları, katmanlar, hot reload, pubspec kuralları, main.dart, derlenir mi kartları, operatörler, kapsam, null safety, koleksiyonlar, sınıflar, switch, döngü tezgâhı, sayı tahmin oyunu, bloklama, olay döngüsü, await ve Future.wait zaman çizelgeleri, Stream, bildirimsel arayüz, üç ağaç, context, Container, tema, kısıtlar, Row / Column, Expanded, taşma, Stack, duyarlı tasarım. Final: düğme türleri, jestler ve geri bildirim, Navigator yığını, veri taşıma, yığın yönetimi.</p>
+    <h1>Bitti. Vize (Hafta 1–5) ve final (Hafta 7–8) konuları burada.</h1>
+    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd>. Etkileşimli slaytlar: yaklaşım yolları, katmanlar, hot reload, pubspec kuralları, main.dart, derlenir mi kartları, operatörler, kapsam, null safety, koleksiyonlar, sınıflar, switch, döngü tezgâhı, sayı tahmin oyunu, bloklama, olay döngüsü, await ve Future.wait zaman çizelgeleri, Stream, bildirimsel arayüz, üç ağaç, context, Container, tema, kısıtlar, Row / Column, Expanded, taşma, Stack, duyarlı tasarım. Final: düğme türleri, jestler ve geri bildirim, Navigator yığını, veri taşıma, yığın yönetimi, listeler ve tembellik, ızgara sütun hesabı, sonsuz kaydırma, Dismissible.</p>
   </div>
 </section>
 
@@ -5083,6 +5893,218 @@ print(Navigator.canPop(context));</script></pre>
   draw();
 })();
 
+
+/* ================= final tezgâhları ================= */
+/* ===== F05 · builder tembellik tezgâhı + satır değiştirici ===== */
+(function(){
+  if (!$('f5lazy')) return;
+  var vp = $('f5lVp'), sp = $('f5lSp'), con = $('f5lCon');
+  var RH = 36, VH = 360, mode = 'bld', ce = 250, nSel = '10000', keep = false;
+  var live = {}, made = 0, del = 0, ext = {}, est = {}, errAt = -1, raf = 0;
+  function dataLen(){ return nSel === 'yok' ? 50 : +nSel; }
+  function total(){
+    if (mode === 'col') return dataLen();
+    if (nSel !== 'yok') return +nSel;
+    return errAt >= 0 ? errAt + 1 : 100000;
+  }
+  function store(){ return (keep || mode === 'col') ? ext : est; }
+  function mkRow(i){
+    var r = document.createElement('div');
+    r.style.top = (i * RH) + 'px';
+    if (i >= dataLen()) { r.className = 'f5r er'; r.textContent = 'RangeError (index): ' + i; return r; }
+    var on = !!store()[i];
+    r.className = 'f5r nw';
+    r.innerHTML = '<span class="av">' + (i + 1) + '</span><span>Ürün ' + (i + 1) + '</span><button class="st' + (on ? ' on' : '') + '" data-i="' + i + '">' + (on ? '★' : '☆') + '</button>';
+    return r;
+  }
+  function stats(a, b){
+    var n = Object.keys(live).length;
+    $('f5lLive').textContent = mode === 'col' ? fmtN(total()) : n;
+    $('f5lMade').textContent = mode === 'col' ? fmtN(total()) : fmtN(made);
+    $('f5lDel').textContent = mode === 'col' ? 0 : fmtN(del);
+    $('f5lBand').textContent = mode === 'col' ? '0–' + fmtN(total() - 1) : (n ? '#' + a + '–#' + b : '—');
+  }
+  function fmtN(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function update(){
+    var st = vp.scrollTop, band = ce / 2, tot = total();
+    var a = Math.max(0, Math.floor((st - band) / RH)), b = Math.min(tot - 1, Math.ceil((st + VH + band) / RH) - 1);
+    if (mode === 'bld' && nSel === 'yok' && errAt < 0 && b >= 50) {
+      errAt = 50; b = 50; sp.style.height = (51 * RH) + 'px'; stop();
+      conAdd(con, 'itemBuilder(context, 50) → urunler[50]', 'm', 4);
+      conAdd(con, 'RangeError (index): Invalid value: Not in inclusive range 0..49: 50', 'e', 4);
+      conAdd(con, 'itemCount yok → liste sonsuz sanıldı; veri bitince liste durdu.', 'y', 4);
+    }
+    Object.keys(live).forEach(function(k){
+      k = +k; if (k >= a && k <= b) return;
+      sp.removeChild(live[k]); delete live[k];
+      if (mode !== 'bld') return;
+      del++;
+      if (est[k]) { delete est[k]; conAdd(con, '#' + k + ' banttan çıktı → State silindi, ★ kayboldu', 'e', 4); }
+    });
+    for (var i = a; i <= b; i++) if (!live[i]) { live[i] = mkRow(i); sp.appendChild(live[i]); if (mode === 'bld') made++; }
+    stats(a, b);
+  }
+  function stop(){ if (raf) cancelAnimationFrame(raf); raf = 0; $('f5lGo').textContent = '▼ kaydır'; }
+  function step(){
+    vp.scrollTop += 8;
+    if (vp.scrollTop + vp.clientHeight >= sp.offsetHeight - 1) { stop(); return; }
+    raf = requestAnimationFrame(step);
+  }
+  function reset(){
+    stop(); sp.innerHTML = ''; live = {}; made = del = 0; ext = {}; est = {}; errAt = -1;
+    sp.style.height = (total() * RH) + 'px'; vp.scrollTop = 0; conClear(con); update();
+    var ilk = Object.keys(live).length;
+    if (mode === 'col') {
+      conAdd(con, 'Column(children: urunler.map(…)) → ilk çizim: ' + fmtN(total()) + ' satır (hepsi)', 'y', 4);
+      conAdd(con, nSel === 'yok' ? 'Column’da itemCount yok; 50 kaydın hepsi kuruldu.' : 'Hiçbiri silinmez → ★ kaybolmaz, ama açılış n ile büyür.', 'm', 4);
+    } else if (nSel === 'yok') {
+      conAdd(con, 'ListView.builder(itemCount yok) → ilk çizim: ' + ilk + ' satır · veri 50 kayıt', 'g', 4);
+    } else {
+      conAdd(con, 'ListView.builder(itemCount: ' + fmtN(+nSel) + ') → ilk çizim: ' + ilk + ' satır (cacheExtent ' + ce + ')', 'g', 4);
+      if (!keep) conAdd(con, '☆ işaretle, uzağa kaydır, geri gel: işaret durur mu?', 'm', 4);
+    }
+  }
+  vp.addEventListener('scroll', update);
+  sp.addEventListener('click', function(e){
+    var b = e.target.closest('.st'); if (!b) return;
+    var i = +b.dataset.i, s = store(), on = !s[i];
+    if (on) s[i] = true; else delete s[i];
+    b.classList.toggle('on', on); b.textContent = on ? '★' : '☆';
+    if (on) conAdd(con, '#' + i + ' ★ · ' + ((keep || mode === 'col') ? 'listede (Set) tutuluyor' : 'satırın State’inde'), 'm', 4);
+  });
+  seg('f5lM', function(v){ mode = v; reset(); });
+  seg('f5lC', function(v){ ce = +v; reset(); });
+  seg('f5lN', function(v){ nSel = v; reset(); });
+  $('f5lK').addEventListener('change', function(){ keep = this.checked; reset(); });
+  $('f5lGo').addEventListener('click', function(){ if (raf) { stop(); return; } this.textContent = '■ dur'; raf = requestAnimationFrame(step); });
+  $('f5lTop').addEventListener('click', function(){ stop(); vp.scrollTop = 0; update(); });
+  ENTER.f5lazy = function(){ update(); };
+  LEAVE.f5lazy = stop;
+  reset();
+
+  /* ListTile ↔ UrunSatiri */
+  var U = [['Kablosuz Kulaklık Pro Maks', 12, 1249], ['Mekanik Klavye', 5, 2190], ['USB-C Çoklayıcı', 23, 749], ['Taşınabilir SSD 1 TB', 0, 3450], ['Kablosuz Şarj Pedi', 41, 599]];
+  var oz = false;
+  function rows(){
+    $('f5rTtl').textContent = oz ? 'Özel satır' : 'ListTile';
+    $('f5rBd').innerHTML = U.map(function(u, i){
+      return oz
+        ? '<div class="f5t oz"><span class="bx"></span><span class="tx"><b>' + esc(u[0]) + '</b><small>' + (u[1] > 0 ? u[1] + ' adet' : 'Stokta yok') + '</small></span><span class="pr" style="color:inherit">' + u[2] + ' TL</span></div>'
+        : '<div class="f5t"><span class="av">' + (i + 1) + '</span><span class="tx"><b>' + esc(u[0]) + '</b><small>' + u[1] + ' adet</small></span><span class="pr">' + u[2] + ' TL</span></div>';
+    }).join('');
+  }
+  $('f5rSw').addEventListener('click', function(){ oz = !oz; rows(); flash($('f5rTtl')); });
+  rows();
+})();
+/* ===== F06 · sütun hesaplayıcı + yatay liste ===== */
+(function(){
+  if (!$('f6col')) return;
+  var MAX = 220, S = 12, PAD = 24, SC = 0.45, lastN = 0;
+  function f(x){ return (Math.round(x * 10) / 10).toString(); }
+  function upd(){
+    var E = +$('f6W').value, W = E - PAD, m = segVal('f6Del'), n, fl, fv;
+    if (m === 'max') { var q = W / (MAX + S); n = Math.max(1, Math.ceil(q)); fl = 'n = ⌈W / (220 + 12)⌉'; fv = '⌈' + W + ' / 232⌉ = ⌈' + q.toFixed(2) + '⌉ = ' + n; }
+    else if (m === 'fix') { n = 2; fl = 'n = crossAxisCount'; fv = '2 (ekrandan bağımsız)'; }
+    else { n = E >= 840 ? 4 : E >= 600 ? 3 : 2; fl = 'n = ekran ≥ 840 ? 4 : ≥ 600 ? 3 : 2'; fv = E + (E >= 840 ? ' ≥ 840 → 4' : E >= 600 ? ' ≥ 600 → 3' : ' < 600 → 2'); }
+    var cw = (W - S * (n - 1)) / n, ch = cw * 4 / 3, rows = Math.ceil(24 / n);
+    $('f6kE').textContent = E + ' px';
+    $('f6kW').textContent = E + ' − 24 = ' + W + ' px';
+    $('f6kF').textContent = fl;
+    $('f6kN').textContent = fv;
+    $('f6kC').textContent = (n > 1 ? '(' + W + ' − ' + S * (n - 1) + ') / ' + n : W + ' / 1') + ' = ' + f(cw) + ' px';
+    $('f6kH').textContent = f(cw) + ' × 4/3 = ' + f(ch) + ' px';
+    $('f6kR').textContent = n + ' sütunda ' + rows + ' satır';
+    if (n !== lastN) { flash($('f6kN')); flash($('f6kC')); lastN = n; }
+    var over = m === 'max' && cw > MAX, big = cw > 260;
+    var fr = $('f6Fr'); fr.style.width = Math.round(E * SC) + 'px';
+    fr.classList.toggle('over', over); fr.classList.toggle('big', big && !over);
+    var g = $('f6G'); g.style.padding = (12 * SC) + 'px'; g.style.gap = (S * SC) + 'px';
+    g.style.gridTemplateColumns = 'repeat(' + n + ', ' + (cw * SC).toFixed(1) + 'px)';
+    g.style.gridAutoRows = (ch * SC).toFixed(1) + 'px';
+    var h = ''; for (var i = 1; i <= 24; i++) h += '<i>' + i + '</i>'; g.innerHTML = h;
+    $('f6Lb').textContent = 'önizleme · ekran ' + E + ' px · ' + n + ' sütun · hücre ' + f(cw) + ' × ' + f(ch);
+    var msg = $('f6Msg');
+    if (over) setMsg(msg, 'wr', 'Hücre ' + f(cw) + ' px, 220\'yi aştı: Flutter ⌈W/232⌉ ile bir az sütun seçti. Aşım en çok s/n = ' + f(S / n) + ' px.');
+    else if (m === 'max') setMsg(msg, 'ok', 'MaxExtent: hücre ≤ 220 kaldı. Ekran genişledikçe sütun artar, kart aşırı büyümez.');
+    else if (m === 'fix') setMsg(msg, big ? 'wr' : 'inf', big ? 'Fixed(2): kart büyüyor, ' + f(cw) + ' × ' + f(ch) + '. Tablette dev kartlar.' : 'Fixed(2): her ekranda 2 sütun. 390\'da MaxExtent ile aynı (177 × 236).');
+    else setMsg(msg, 'inf', 'Elle: ekran genişliği 600/840 eşiklerine bakar. Hücre ' + f(cw) + ' px; sınır yok.');
+  }
+  $('f6W').addEventListener('input', upd);
+  each('#f6Pre button', function(b){ b.addEventListener('click', function(){ $('f6W').value = b.dataset.w; upd(); }); });
+  seg('f6Del', upd);
+  upd();
+  if ($('f6ySb')) seg('f6ySb', function(v){ $('f6yPh').classList.toggle('f6no', v === 'yok'); });
+})();
+/* ===== F07 · kaydırma izleyici + arama ===== */
+(function(){
+  if (!$('f7inf')) return;
+  var S = 0.5, ROW = 72, VIS = 640, ESIK = 300, BOY = 20;
+  var lst = $('f7iLst'), con = $('f7iCon'), fab = $('f7iFab'), ts = [], st;
+  ['touchstart', 'touchend'].forEach(function(t){ lst.addEventListener(t, function(e){ e.stopPropagation(); }, {passive: true}); });
+  function maxE(){ return Math.max(0, st.n * ROW - VIS); }
+  function off(){ return Math.min(maxE(), Math.max(0, Math.round(lst.scrollTop / S))); }
+  function put(id, v, cls){ var b = $(id), s = String(v); if (b.textContent !== s) { b.textContent = s; flash(b); } b.className = cls || ''; }
+  function draw(){
+    var o = off(), m = maxE(), k = m - o;
+    put('f7vOff', o); put('f7vMax', m); put('f7vKal', k, k < ESIK ? 'er' : 'ok');
+    var bar = $('f7vBar'); bar.style.width = Math.min(k, 1200) / 1200 * 100 + '%'; bar.classList.toggle('lo', k < ESIK);
+    put('f7vYuk', st.yuk, st.yuk ? 'er' : 'nl'); put('f7vDev', st.devam, st.devam ? 'nl' : 'er');
+    put('f7vSay', st.sayfa); put('f7vDl', st.dl); put('f7vSs', st.ss, st.ss === st.dl && st.dl > 2 ? 'er' : '');
+    put('f7vReq', st.req);
+    fab.style.display = st.basa ? 'flex' : 'none';
+    $('f7iSp').style.display = st.yuk ? '' : 'none';
+  }
+  function getir(){
+    var p = st.sayfa, cift = st.yuk;
+    st.yuk = true; st.req++;
+    conAdd(con, (cift ? 'ÇİFT İSTEK! ' : '') + 'getir(sayfa: ' + p + ')…', cift ? 'e' : 'm', 6);
+    ts.push(setTimeout(function(){
+      var gelen = p >= 3 ? 0 : BOY, eski = maxE(), h = '';
+      for (var i = 0; i < gelen; i++) h += '<div class="f7r"><b>Ürün ' + ((p - 1) * BOY + i + 1) + '</b><small>#' + (st.n + i) + '</small></div>';
+      lst.insertAdjacentHTML('beforeend', h);
+      st.n += gelen; st.sayfa++; st.devam = gelen > 0; st.yuk = false;
+      conAdd(con, gelen ? 'sayfa ' + p + ': 20 geldi · max ' + eski + ' → ' + maxE() : 'sayfa ' + p + ': boş liste → _devamVar = false', gelen ? 'g' : 'e', 6);
+      draw();
+    }, 800));
+  }
+  lst.addEventListener('scroll', function(){
+    st.dl++;
+    var o = off(), g = o > ESIK;
+    if ($('f7iUnc').checked || g !== st.basa) { st.ss++; st.basa = g; }
+    if (maxE() - o < ESIK && st.devam && (!st.yuk || !$('f7iLock').checked)) getir();
+    draw();
+  }, {passive: true});
+  fab.addEventListener('click', function(){
+    conAdd(con, 'animateTo(0) · 300 ms, easeOut', '', 6);
+    lst.scrollTo({top: 0, behavior: 'smooth'});
+  });
+  function reset(){
+    ts.forEach(clearTimeout); ts = [];
+    st = {n: 0, sayfa: 1, yuk: false, devam: true, basa: false, dl: 0, ss: 0, req: 0};
+    lst.innerHTML = ''; lst.scrollTop = 0; conClear(con);
+    conAdd(con, 'initState → ilk sayfa', '', 6);
+    getir(); draw();
+  }
+  $('f7iRst').onclick = reset;
+  $('f7iLock').addEventListener('change', reset);
+  ENTER.f7inf = reset;
+  LEAVE.f7inf = function(){ ts.forEach(clearTimeout); ts = []; st.yuk = false; draw(); };
+  reset(); LEAVE.f7inf();
+
+  /* --- f7ara · arama süzgeci --- */
+  var inp = $('f7aIn'), box = $('f7aLst'), tumu = [];
+  for (var i = 0; i < 40; i++) tumu.push({ad: 'Ürün ' + (i + 1), fiyat: 100 + i * 25});
+  function ara(){
+    var q = inp.value, g = q ? tumu.filter(function(u){ return u.ad.toLowerCase().indexOf(q.toLowerCase()) >= 0; }) : tumu;
+    box.innerHTML = g.length ? g.map(function(u){ return '<div class="f7r"><b>' + esc(u.ad) + '</b><small>' + u.fiyat + ' TL</small></div>'; }).join('') : '<div class="f7none">Sonuç bulunamadı</div>';
+    box.scrollTop = 0;
+    setMsg($('f7aCnt'), g.length ? 'inf' : 'wr', '_sorgu = \'' + esc(q) + '\' → _gorunen.length = <b>' + g.length + '</b> · Divider: <b>' + Math.max(0, g.length - 1) + '</b> · _tumu.length = 40');
+  }
+  inp.addEventListener('input', ara);
+  each('#f7aBtns button', function(b){ b.onclick = function(){ inp.value = b.getAttribute('data-q'); ara(); }; });
+  ara();
+})();
+
 /* ---------- gezinme ---------- */
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var n = slides.length, cur = 0;
@@ -5091,7 +6113,7 @@ print(Navigator.canPop(context));</script></pre>
   slides.forEach(function(s, k){
     if (s.dataset.exam === 'final') finalDone = true;
     var pg = document.createElement('div'); pg.className = 'pg'; pg.textContent = (k + 1) + ' / ' + n; s.appendChild(pg);
-    if (k > 0) { var f = document.createElement('div'); f.className = 'foot'; f.textContent = 'Mobil Programlama · ' + (finalDone ? 'Final · Hafta 7' : 'Hafta 1–5'); s.appendChild(f); }
+    if (k > 0) { var f = document.createElement('div'); f.className = 'foot'; f.textContent = 'Mobil Programlama · ' + (finalDone ? 'Final · Hafta 7–8' : 'Hafta 1–5'); s.appendChild(f); }
     if (s.classList.contains('qs') && s.querySelector('.frag')) { var h = document.createElement('span'); h.className = 'qhint'; h.textContent = '→ ile çözümü aç'; s.appendChild(h); }
   });
   function frags(s){ return Array.prototype.slice.call(s.querySelectorAll('.frag')); }
