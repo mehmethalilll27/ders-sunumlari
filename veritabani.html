@@ -3756,14 +3756,15 @@ where d.DoktorID = 1;</pre>
 
 <!-- FİNAL YOL HARİTASI -->
 <section class="slide" id="fYol" data-title="Final yol haritası">
-  <div class="hd"><p class="eyebrow">Final yol haritası <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span> <span class="src">SQLQuery8</span> <span class="src">LAB6</span></p><h2>Final: 5 bölüm + tekrar + sorular</h2></div>
+  <div class="hd"><p class="eyebrow">Final yol haritası <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span> <span class="src">SQLQuery8</span> <span class="src">LAB6</span> <span class="src">SQLQuery9</span></p><h2>Final: 6 bölüm + tekrar + sorular</h2></div>
   <div class="g4" style="gap:10px">
     <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">01</span><h3 style="font-size:16px">Kısıtlar: CHECK, UNIQUE</h3><p style="font-size:13px">6 tür · CHECK: önce veriyi düzelt · constraint adı · lookup + FK · DEFAULT · UNIQUE, tek NULL</p></div>
     <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">02</span><h3 style="font-size:16px">FK referans eylemleri</h3><p style="font-size:13px">NO ACTION · CASCADE · SET NULL · SET DEFAULT · drop + add · tezgâh</p></div>
     <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">03</span><h3 style="font-size:16px">View: saklanan SELECT</h3><p style="font-size:13px">sütun / satır güvenliği · view'e yazma · Msg 4406 · indeksli view</p></div>
     <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">04</span><h3 style="font-size:16px">CTE (WITH)</h3><p style="font-size:13px">tek sorguluk ad · ; kuralı · kapsam · view farkı</p></div>
     <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">05</span><h3 style="font-size:16px">LAB6: OkulDB'de view ve CTE</h3><p style="font-size:13px">view'den insert → NULL · CHECK OPTION (Msg 550) · indeks: Msg 1939 · isnull · CTE + JOIN</p></div>
-    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Final · Tekrar</h3><p style="font-size:13px">29 tuzak (Dikkat) + doğru / yanlış</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fSpNe"><span class="num">06</span><h3 style="font-size:16px">Stored Procedure</h3><p style="font-size:13px">exec · GO'suz create → Msg 217 · parametre sırası · alter (= → &lt;=) · encryption · OUTPUT · or 1=1</p></div>
+    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Final · Tekrar</h3><p style="font-size:13px">37 tuzak (Dikkat) + doğru / yanlış</p></div>
     <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">✎</span><h3 style="font-size:16px">Final · Sorular</h3><p style="font-size:13px">12 soru: iz sürme, hata mesajı, test</p></div>
   </div>
   <div class="note"><span class="lbl">Bağlantı</span>Final konuları vizedeki şu slaytların üstüne kurulu. Tıkla, vize slaytına git:
@@ -3783,7 +3784,7 @@ where d.DoktorID = 1;</pre>
     <span class="lg w">Dikkat: tuzak</span>
     <span class="lg e">Vizeden bağlantı</span>
   </div>
-  <div class="tip"><span class="lbl">Daha da kısası</span>kısıt = ihlal eden komut iptal · FK eylemi = parent değişince child'a ne olur · view = saklanan SELECT · CTE = tek sorguluk with · check option = view'den kaçış yok</div>
+  <div class="tip"><span class="lbl">Daha da kısası</span>kısıt = ihlal eden komut iptal · FK eylemi = parent değişince child'a ne olur · view = saklanan SELECT · CTE = tek sorguluk with · check option = view'den kaçış yok · SP: exec + GO</div>
 </section>
 
 <!-- parça: 01-kisitlar.html -->
@@ -4918,11 +4919,415 @@ on o.Sinif = so.Sinif where o.Ortalama &gt; so.ort</pre>
   </div>
   <div class="tip" style="font-size:15.5px;margin-top:12px"><span class="lbl">Daha da kısası</span>serbest → kaçar · check → 550 · indeks → schemabinding + COUNT_BIG + isnull · isnull ≠ AVG</div>
 </section>
+<!-- parça: 06-sp.html -->
+<!-- 06 · Stored Procedure (D-K01–D-K11) -->
+<section class="slide" id="fSpNe" data-sec="06 · Stored Procedure" data-title="Stored procedure: adlı T-SQL bloğu">
+  <div class="hd"><p class="eyebrow">06 · Stored Procedure <span class="src">SQLQuery9</span></p>
+    <h2>Stored procedure: adla saklanan, derlenmiş T-SQL bloğu</h2></div>
+  <div class="g2" style="grid-template-columns:540px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:10px">
+      <p style="font-size:16.5px">Bir ya da birçok T-SQL komutu bir <b>ad</b> altında veritabanında saklanır. İlk çalışmada derlenir, <b>yürütme planı önbellekte</b> kalır; parametre alır, <code>exec ad</code> ile çağrılır.</p>
+<pre class="code sql sm">create procedure up_MusteriGetir
+AS
+BEGIN
+    select * from TblMusteriler
+END</pre>
+      <div class="warn" style="font-size:14.5px"><b>Önek:</b> hoca <code>up_</code> (user procedure) kullanıyor. <code>sp_</code> sistem SP'lerinindir (<code>sp_helpconstraint</code>, <code>sp_helpindex</code>); kendi SP'ne vermemek <b>iyi pratik</b>, önce master'da aranır. <span class="pill i">Ek bilgi</span></div>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>View de saklanan bir sorgudur ama tek SELECT. <button class="btn ghost back" data-goto="fViewNe">↩ 03 · View: saklanan SELECT</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="card" style="padding:10px 16px"><h3 style="font-size:17px;margin-bottom:4px">Neden SP? <span class="pill i">Ek bilgi</span></h3>
+        <ul class="pl sm" style="gap:3px">
+          <li style="font-size:14.5px"><b>Tekrar kullanım:</b> kod bir kez yazılır, her yerden çağrılır</li>
+          <li style="font-size:14.5px"><b>Ağ trafiği:</b> sunucuya yalnız <code>exec ad</code> gider</li>
+          <li style="font-size:14.5px"><b>Plan önbelleği:</b> her seferinde yeniden derlenmez</li>
+          <li style="font-size:14.5px"><b>Güvenlik:</b> <code>GRANT EXECUTE</code>, tabloya yetki gerekmez</li>
+          <li style="font-size:14.5px"><b>Parametre:</b> girdi değer olarak gider → injection'a karşı <button class="btn ghost back" data-goto="fSpInj">↪ or 1=1</button></li>
+        </ul></div>
+      <table class="t cmp frag" style="font-size:14px"><tr><th></th><th lang="en">view</th><th lang="en">stored procedure</th></tr>
+        <tr><td>içerik</td><td>tek SELECT</td><td>çok komut + parametre</td></tr>
+        <tr><td>kullanım</td><td>FROM'da, tablo gibi</td><td><code>exec</code> ile</td></tr>
+        <tr><td>yazma</td><td>view üzerinden (kurallı)</td><td>gövdede INSERT / UPDATE / DELETE</td></tr></table>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>SP = adlı T-SQL bloğu → bir kez derlenir, plan önbellekte · parametre alır · exec ile çağrılır</div>
+</section>
+
+<section class="slide" id="fSpCagir" data-title="Çağırmanın üç yolu ve DROP">
+  <div class="hd"><p class="eyebrow">06 · Stored Procedure <span class="src">SQLQuery9</span></p>
+    <h2>Üç çağrı biçimi aynı işi yapar; yalın ad yalnız batch başında</h2></div>
+  <div class="g2" style="grid-template-columns:540px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm"><span class="frag">up_MusteriGetir</span>
+<span class="frag">exec up_MusteriGetir</span>
+<span class="frag">execute up_MusteriGetir</span></pre>
+      <table class="t cmp" style="font-size:14px"><tr><th>yazım</th><th>batch başında</th><th>batch ortasında</th></tr>
+        <tr><td class="m">up_MusteriGetir</td><td>✓</td><td>✗ hata / yanlış yorum</td></tr>
+        <tr class="okr"><td class="m">exec …</td><td>✓</td><td>✓</td></tr>
+        <tr><td class="m">execute …</td><td>✓</td><td>✓</td></tr></table>
+      <div class="mq no" style="min-height:0"><code>select * from TblMusteriler
+up_MusteriGetir      -- birlikte çalışırsa?</code><span class="tap">tıkla</span><div class="ans">Yalın ad batch'in ilk ifadesi değil → prosedür çağrılmaz: hata verir ya da önceki komutun parçası sanılır. <b>exec zorunlu.</b></div></div>
+      <div class="warn" style="font-size:14px"><b>Kaynaktaki <code>execute</code> satırı eksik:</b> s.13 yalnız yazım biçimini gösteriyor; çalışanı <code>execute up_MusteriGetir</code>. IntelliSense = SSMS özelliği, SQL kuralı değil.</div>
+    </div>
+    <div class="col" style="gap:9px">
+      <p class="cap" style="font-weight:700">Silmek: DROP</p>
+<pre class="code sql sm">drop proc [dbo].[up_MusteriGetir]
+drop procedure up_MusteriGetir</pre>
+      <p class="cap">proc = procedure · <code>[dbo]</code> = varsayılan şema · <code>[ ]</code> adı korur</p>
+      <div class="mq no" style="min-height:0"><code>iki satır birlikte çalışırsa?</code><span class="tap">tıkla</span><div class="ans">İlki siler, ikincisi <b>Msg 3701</b>: Cannot drop the procedure … because it does not exist. Varsa sil: <code>drop procedure if exists</code> (2016+). <span class="pill i">Ek bilgi</span></div></div>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Batch = birlikte gönderilen komutlar, GO ile ayrılır. <button class="btn ghost back" data-goto="ddl-db">↩ GO: batch nedir</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>ad · exec · execute = aynı · yalın ad yalnız batch başında · exec her yerde (iyi pratik) · drop proc = drop procedure</div>
+</section>
+
+<section class="slide" id="fSpGo" data-title="CREATE PROCEDURE batch'te ilk, gövde GO'ya kadar">
+  <div class="hd"><p class="eyebrow">06 · Stored Procedure <span class="src">SQLQuery9</span></p>
+    <h2>Gövde GO'da biter: GO'suz create kendini çağırır</h2></div>
+  <div class="g2" style="grid-template-columns:520px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:9px">
+      <div class="mq no" style="min-height:0"><code>use VT_ALISVERIS
+select * from TblMusteriler
+create procedure up_MusteriGetir …   -- hepsi birlikte F5?</code><span class="tap">tıkla</span><div class="ans"><b>Msg 111:</b> 'CREATE/ALTER PROCEDURE' must be the first statement in a query batch. Create bloğunu seç ya da önüne <code>GO</code>.</div></div>
+<pre class="code sql sm" style="font-size:13.5px">create procedure up_MusteriGetir
+AS
+BEGIN
+    select * from TblMusteriler
+END
+<span class="hl">exec up_MusteriGetir</span></pre>
+      <p class="cap">s.5-12 birlikte seçilip çalıştırılırsa: GO yok → son satır da gövdeye girer.</p>
+      <div class="warn" style="font-size:14px"><b>Kaynakta GO yok:</b> hoca her bloğu seçerek çalıştırıyor; seçim = batch. Hata değil, alışkanlık.</div>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="fLabGiris">↩ create view'de de Msg 111</button> <button class="btn ghost back" data-goto="fCteKural">↩ CTE: ; ve batch</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <ol class="steps">
+        <li class="frag" style="font-size:15px">CREATE <b>başarılı</b>, ama tablo <b>listelenmez</b>: exec satırı çalışmadı, gövdeye girdi.</li>
+        <li class="frag" style="font-size:15px">Sonra <code>exec up_MusteriGetir</code> → SELECT çalışır, ardından SP <b>kendini</b> çağırır.</li>
+        <li class="frag" style="font-size:15px">Her çağrı 1 seviye iner; 32'yi aşınca:</li>
+        <li class="frag" style="font-size:15px"><div class="msg err" lang="en" style="font-size:13px">Msg 217, Level 16: Maximum stored procedure, function, trigger, or view nesting level exceeded (limit 32).</div><span class="pill i">Ek bilgi: mesaj metni</span></li>
+      </ol>
+      <div class="sol frag" style="font-size:15px"><b>Çözüm:</b> END'den sonra <code>GO</code>, ya da yalnız create bloğunu seçip çalıştır. BEGIN…END gövdeyi bitirmez; yalnız okunurluk (<b>iyi pratik</b>, zorunlu değil).</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>create proc batch'te ilk → değilse Msg 111 · gövde GO'da biter · GO'suz create + exec → özyineleme → Msg 217</div>
+</section>
+
+<section class="slide" id="fSpYas" data-title="yas kolonu: UPDATE + CASE, WHERE neden var?">
+  <div class="hd"><p class="eyebrow">06 · Stored Procedure <span class="src">SQLQuery9</span> <span class="src">örnek veri</span></p>
+    <h2>yas kolonu: tek UPDATE, satıra göre değer (CASE)</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:26px;align-items:start">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm">alter table tblmusteriler add yas int
+update TblMusteriler
+SET yas = CASE id when 1 then 25 when 2 then 30
+          when 3 then 42 when 5 then 27 when 10 then 53
+          END
+<span class="hl">where id in (1,2,3,5,10)</span></pre>
+      <p class="cap">Sonraki slaytlardaki parametreli SP'ler bu kolonu kullanır: cinsId + yas.</p>
+      <div class="mq no" style="min-height:0"><code>where satırı silinse?</code><span class="tap">tıkla</span><div class="ans">CASE'te <b>ELSE yok</b> → listede olmayan id'ler için NULL. İlk çalıştırmada fark görünmez (kolon zaten NULL) ama elle verilmiş bir yaş, tekrar çalıştırınca silinir · mesaj (5 rows affected) yerine (10 rows affected).</div></div>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Kolon eklenince eski satırlar NULL alır. <button class="btn ghost back" data-goto="fLookup">↩ add kolon → NULL</button></div>
+    </div>
+    <div class="col" style="gap:6px">
+      <table class="dt sm"><thead><tr><th class="num">id</th><th>isim</th><th class="num">yas<small>add sonrası</small></th><th class="num frag">yas<small>update sonrası</small></th></tr></thead><tbody>
+        <tr><td class="num">1</td><td>Ali</td><td class="num"><span class="nul">NULL</span></td><td class="num chg frag with">25</td></tr>
+        <tr><td class="num">2</td><td>Veli</td><td class="num"><span class="nul">NULL</span></td><td class="num chg frag with">30</td></tr>
+        <tr><td class="num">3</td><td>Ayşe</td><td class="num"><span class="nul">NULL</span></td><td class="num chg frag with">42</td></tr>
+        <tr><td class="num">4</td><td>Adnan</td><td class="num"><span class="nul">NULL</span></td><td class="num frag with"><span class="nul">NULL</span></td></tr>
+        <tr><td class="num">5</td><td>Tevfik</td><td class="num"><span class="nul">NULL</span></td><td class="num chg frag with">27</td></tr>
+        <tr><td class="num">6</td><td>Sezen</td><td class="num"><span class="nul">NULL</span></td><td class="num frag with"><span class="nul">NULL</span></td></tr>
+        <tr><td class="num">7</td><td>Ayhan</td><td class="num"><span class="nul">NULL</span></td><td class="num frag with"><span class="nul">NULL</span></td></tr>
+        <tr><td class="num">8</td><td>Mehmet</td><td class="num"><span class="nul">NULL</span></td><td class="num frag with"><span class="nul">NULL</span></td></tr>
+        <tr><td class="num">9</td><td>Elif</td><td class="num"><span class="nul">NULL</span></td><td class="num frag with"><span class="nul">NULL</span></td></tr>
+        <tr><td class="num">10</td><td>Kemal</td><td class="num"><span class="nul">NULL</span></td><td class="num chg frag with">53</td></tr>
+      </tbody></table>
+      <p class="cap">Kaynakta veri yok; adlar bölüm 01'deki müşteriler, yaşlar derste verilen değerler.</p>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>add kolon → hepsi NULL · CASE id → satıra göre değer · where id in → yalnız listedekiler · ELSE yok → NULL</div>
+</section>
+
+<section class="slide" id="fSpParam" data-title="Input parametre: konumsal sıra = tanım sırası">
+  <div class="hd"><p class="eyebrow">06 · Stored Procedure <span class="src">SQLQuery9</span> <span class="src">örnek veri</span></p>
+    <h2>Input parametre: konumsal çağrıda sıra = tanım sırası</h2></div>
+  <div class="g2" style="grid-template-columns:520px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13.5px">create procedure up_MusteriGetir_CinsiyetVeYasaGore
+<span class="hl">    @Cins int, @Yas int</span>
+AS
+BEGIN
+    select * from TblMusteriler
+    where yas = @Yas And cinsId = @Cins END</pre>
+      <p class="cap"><code>@</code> ile başlar · tip zorunlu · <code>declare</code> yazılmaz · varsayılan yön input</p>
+      <div class="warn" style="font-size:14.5px"><b>Sıra karışırsa hata yok:</b> iki parametre de int → SQL Server fark etmez, boş sonuç döner. <b>Boş sonuç ≠ hata.</b></div>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span>Parametre, SP'ye dışarıdan verilen değişkendir. <button class="btn ghost back" data-goto="var6">↩ DECLARE @: değişken</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp" style="font-size:14px"><tr><th>çağrı</th><th>eşleme</th><th>sonuç</th></tr>
+        <tr class="frag okr"><td class="m">exec … 2,30</td><td>@Cins=2, @Yas=30</td><td><b>1 satır</b>: Veli</td></tr>
+        <tr class="frag"><td class="m">exec … 3,27</td><td>@Cins=3, @Yas=27</td><td><b>0 satır</b>: 27 yaşındaki Tevfik'in cinsId'si 1</td></tr>
+        <tr class="frag"><td class="m" style="color:var(--red)">exec … 30,2</td><td>@Cins=30, @Yas=2</td><td><b>0 satır, hata yok</b></td></tr>
+        <tr class="frag"><td class="m">exec … @Yas=30, @Cins=2</td><td>isimli <span class="pill i">Ek bilgi</span></td><td>1 satır: Veli</td></tr></table>
+      <div class="mq" style="min-height:0"><code>@Yas int = 30 yazılırsa?</code><span class="tap">tıkla</span><div class="ans">Varsayılan değer: <code>exec … 2</code> → @Yas = 30 → Veli. Varsayılanı olmayan parametre eksikse Msg 201. İsimliden sonra konumsal yazılamaz. <span class="pill i">Ek bilgi</span></div></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>konumsal → tanım sırası (2,30 = Cins 2, Yas 30) · ters → 0 satır, hata yok · isimli @Ad=değer → sıra serbest</div>
+</section>
+
+<section class="slide" id="fSpAlter" data-title="ALTER: = yerine <=, sonuç büyür">
+  <div class="hd"><p class="eyebrow">06 · Stored Procedure <span class="src">SQLQuery9</span> <span class="src">örnek veri</span></p>
+    <h2>ALTER: <code style="font-size:.85em">=</code> yerine <code style="font-size:.85em">&lt;=</code>, aynı çağrı daha çok satır getirir</h2></div>
+  <div class="g2" style="grid-template-columns:520px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13.5px">alter procedure up_MusteriGetir_CinsiyetVeYasaGore
+    @Cins int, @Yas int
+WITH ENCRYPTION        -- → sonraki slayt
+AS
+    select * from TblMusteriler
+<span class="hl">    where yas &lt;= @Yas And cinsId = @Cins</span></pre>
+      <p class="cap">alter = tanımı <b>baştan</b> yaz (parametreler dahil); yalnız değişen satır yazılmaz.</p>
+      <div class="warn" style="font-size:14.5px"><b>NULL yaş hiç gelmez:</b> Mehmet (cinsId 2, yas NULL) → <code>NULL &lt;= 30</code> UNKNOWN → satır elenir.</div>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="fViewGuv">↩ alter view da yetkileri korur</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t cmp" style="font-size:14.5px"><tr><th>çağrı</th><th>= (create)</th><th class="frag">&lt;= (alter)</th></tr>
+        <tr class="okr"><td class="m">2,30</td><td>1 · Veli</td><td class="frag with"><b>2</b> · Ali 25, Veli 30</td></tr>
+        <tr><td class="m">1,42</td><td>1 · Ayşe</td><td class="frag with"><b>2</b> · Ayşe, Tevfik</td></tr>
+        <tr><td class="m">2,53</td><td>1 · Kemal</td><td class="frag with"><b>3</b> · Ali, Veli, Kemal</td></tr>
+        <tr><td class="m">3,27</td><td>0</td><td class="frag with"><b>0</b> · Adnan'ın yaşı NULL</td></tr></table>
+      <div class="sol" style="font-size:14.5px"><span class="lbl">Neden alter</span>drop + create yetkileri (<code>GRANT EXECUTE</code>) siler; alter korur = <b>iyi pratik</b>. Olmayan SP'ye alter → hata; var olana create → Msg 2714 · <code>CREATE OR ALTER</code> (2016 SP1+). <span class="pill i">Ek bilgi</span></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>alter proc = tanımı baştan yaz · yetkiler kalır · = → &lt;= → daha çok satır · NULL yaş hiç gelmez</div>
+</section>
+
+<section class="slide" id="fSpEnc" data-title="WITH ENCRYPTION: SP çalışır, kodu okunmaz">
+  <div class="hd"><p class="eyebrow">06 · Stored Procedure <span class="src">SQLQuery9</span></p>
+    <h2>WITH ENCRYPTION: SP çalışır, kodu okunmaz</h2></div>
+  <div class="g2" style="grid-template-columns:520px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13.5px">alter procedure up_MusteriGetir_CinsiyetVeYasaGore
+    @Cins int, @Yas int
+<span class="hl">WITH ENCRYPTION</span>
+AS …</pre>
+      <p class="cap">Yeri: parametrelerden sonra, <b>AS'ten önce</b>.</p>
+<pre class="code sql sm" style="font-size:13.5px"><span class="frag" data-o="1">sp_helptext up_MusteriGetir_CinsiyetVeYasaGore</span>
+<span class="frag" data-o="2">sp_helptext sp_creatediagram</span></pre>
+      <div class="mq ok" style="min-height:0"><code>Şifreli SP çalışır mı?  exec … 2,30</code><span class="tap">tıkla</span><div class="ans"><b>Evet:</b> 2 satır (Ali, Veli; alter'daki &lt;= ile). Yalnız metin gizlenir.</div></div>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span>sp_helptext de bir sistem SP'si. <button class="btn ghost back" data-goto="fAd">↩ sp_helpconstraint</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="card frag" data-o="1" style="padding:10px 14px"><h3 style="font-size:15.5px;margin-bottom:6px">① şifreli SP</h3><div class="msg inf" lang="en" style="font-size:13px">The text for object 'up_MusteriGetir_CinsiyetVeYasaGore' is encrypted.</div></div>
+      <div class="card frag" data-o="2" style="padding:10px 14px"><h3 style="font-size:15.5px;margin-bottom:6px">② şifresiz sistem SP'si</h3>
+        <table class="dt xs"><thead><tr><th>Text</th></tr></thead><tbody>
+          <tr><td>CREATE PROCEDURE dbo.sp_creatediagram</td></tr>
+          <tr><td>&nbsp;&nbsp;( @diagramname sysname,</td></tr>
+          <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;@owner_id int = null, …</td></tr>
+          <tr><td>…</td></tr></tbody></table>
+        <p class="cap" style="margin-top:4px">Kod satır satır görünür; diyagram desteği açılınca oluşur. <span class="pill i">Ek bilgi</span></p></div>
+      <div class="warn frag" data-o="3" style="font-size:14px"><b>Kendi kopyanı sakla:</b> şifreyi çözen standart komut yok; kaynak dosya yoksa SP'yi değiştirmek = baştan yazmak <span class="pill i">Ek bilgi</span>. Kaldırmak: WITH ENCRYPTION'sız alter.</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>with encryption (AS'ten önce) → sp_helptext "is encrypted" · SP çalışır · kodu geri alınamaz → kopyanı sakla</div>
+</section>
+
+<section class="slide" id="fSpOut" data-title="OUTPUT parametre: tanımda ve çağrıda">
+  <div class="hd"><p class="eyebrow">06 · Stored Procedure <span class="src">SQLQuery9</span> <span class="src">örnek veri</span></p>
+    <h2>OUTPUT parametre: hem tanımda hem çağrıda yazılır</h2></div>
+  <div class="g2" style="grid-template-columns:540px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13px">create proc up_CinsiyeteGoreMusteriSayisi
+<span class="hl">    @cins int, @musteriSayisi int output</span>
+AS BEGIN
+    select @musteriSayisi = COUNT(*)
+    from TblMusteriler where cinsId = @cins
+END</pre>
+<pre class="code sql sm" style="font-size:13px">declare @MusteriSayisi int
+<span class="hl">exec up_CinsiyeteGoreMusteriSayisi 2, @MusteriSayisi output</span>
+print 'Müşteri Sayısı: ' + cast(@MusteriSayisi as varchar)</pre>
+      <div class="warn" style="font-size:14px"><b>cast zorunlu:</b> int + metin → Msg 245 (metin int'e çevrilmeye çalışılır) · uzunluksuz <code>varchar</code> = varchar(30). <span class="pill i">Ek bilgi</span></div>
+      <p class="cap">RETURN ise yalnız tek bir int döndürür (durum kodu, <code>exec @r = proc</code>); değer döndürmek için OUTPUT. <span class="pill i">Ek bilgi</span></p>
+    </div>
+    <div class="col" style="gap:9px">
+      <ol class="steps">
+        <li class="frag" style="font-size:15px">COUNT(*) cinsId = 2 → Ali, Veli, Mehmet, Kemal = <b>4</b></li>
+        <li class="frag" style="font-size:15px"><code>select @x = …</code> sonucu ekrana değil <b>değişkene</b> yazar</li>
+        <li class="frag" style="font-size:15px">Çağrıdaki <code>output</code> → değer <code>@MusteriSayisi</code>'ye geri kopyalanır</li>
+        <li class="frag" style="font-size:15px">Messages: <b>Müşteri Sayısı: 4</b></li>
+      </ol>
+      <div class="mq no" style="min-height:0"><code>çağrıda output silinirse?</code><span class="tap">tıkla</span><div class="ans"><b>Hata yok.</b> @MusteriSayisi NULL kalır → <code>'Müşteri Sayısı: ' + NULL</code> = NULL → print <b>boş satır</b>.</div></div>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="var6">↩ declare, print, select @x = …</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>output tanımda + çağrıda · declare → exec … @x output → print · çağrıda unutulursa NULL → print boş</div>
+</section>
+
+<section class="slide" id="fSpBench" data-title="Tezgâh: SP'yi çağır">
+  <div class="hd"><p class="eyebrow">06 · Stored Procedure <span class="src">SQLQuery9</span> <span class="src">örnek veri</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Tezgâh: SP'yi çağır, hangi satırlar gelir?</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:24px">
+    <div class="col" style="gap:8px">
+      <div class="tw"><span class="tn">TblMusteriler <em>· örnek veri · mavi = son çağrının sonucu</em></span><div id="fSpTbl" style="min-height:254px"></div></div>
+      <div class="livesql" id="fSpDef" style="font-size:13px;padding:8px 12px"></div>
+      <div class="livesql" id="fSpCall" style="font-size:13px;padding:8px 12px;min-height:0"></div>
+      <div class="tip" style="font-size:14px"><span class="lbl">Daha da kısası</span>konumsal → tanım sırası · ters → 0 satır, hata yok · &lt;= → daha çok satır · output çağrıda yoksa print boş</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="ctl" style="gap:5px">
+        <label>tanım</label>
+        <div class="row" id="fSpOp" style="gap:6px"><button class="btn ghost tog" data-k="eq">create ( = )</button><button class="btn ghost tog" data-k="le">alter ( &lt;= )</button></div>
+        <label>@Cins</label>
+        <div class="row" id="fSpCins" style="gap:6px"><button class="btn ghost tog" data-k="1">1</button><button class="btn ghost tog" data-k="2">2</button><button class="btn ghost tog" data-k="3">3</button></div>
+        <label>@Yas</label>
+        <div class="row" id="fSpYasB" style="gap:6px"><button class="btn ghost tog" data-k="25">25</button><button class="btn ghost tog" data-k="27">27</button><button class="btn ghost tog" data-k="30">30</button><button class="btn ghost tog" data-k="42">42</button><button class="btn ghost tog" data-k="53">53</button></div>
+        <label>çağrı biçimi</label>
+        <div class="row" id="fSpMode" style="gap:6px"><button class="btn ghost tog" data-k="pos">konumsal</button><button class="btn ghost tog" data-k="named">isimli</button><button class="btn ghost tog" data-k="swap">sıra karışık</button></div>
+        <div class="row" id="fSpAct" style="gap:6px;margin-top:2px"><button class="btn" data-a="run">▶ çalıştır</button><button class="btn ghost" data-a="reset">↺ Sıfırla</button></div>
+        <label style="margin-top:4px">OUTPUT · up_CinsiyeteGoreMusteriSayisi (@Cins seçimiyle)</label>
+        <div class="row" id="fSpOutTog" style="gap:6px"><button class="btn ghost tog" data-k="on">çağrıda output var</button><button class="btn ghost tog" data-k="off">output yok</button><button class="btn" data-a="print">▶ declare + exec + print</button></div>
+        <div class="livesql" id="fSpPrint" style="font-size:12.5px;padding:7px 12px;min-height:0"></div>
+      </div>
+      <div class="msg" id="fSpMsg" style="font-size:13px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fSpInj" data-title="SQL injection: or 1=1 WHERE'i patlatır">
+  <div class="hd"><p class="eyebrow">06 · Stored Procedure <span class="src">SQLQuery9</span> <span class="src">örnek veri</span></p>
+    <h2>or 1=1: WHERE her satırda doğru, tüm tablo gelir</h2></div>
+  <div class="g2" style="grid-template-columns:500px 1fr;gap:26px;align-items:start">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13.5px">select * from TblMusteriler where id = 3
+<span class="hl">select * from TblMusteriler where id = 3 or 1=1</span></pre>
+      <p class="cap">s.81'deki yorum: “where patladı gg”.</p>
+      <div class="frag">
+        <table class="dt xs"><thead><tr><th class="num">id</th><th>isim</th><th>soyisim</th><th class="num">cinsId</th><th class="num">yas</th></tr></thead><tbody>
+          <tr class="hit"><td class="num">3</td><td>Ayşe</td><td>BİLİR</td><td class="num">1</td><td class="num">42</td></tr></tbody></table>
+        <p class="cap">① <code>id = 3</code> → 1 satır</p></div>
+      <div class="msg err frag" style="font-size:13.5px">② <code>id = 3 or 1=1</code> → <b>10 satır</b>: Ali … Kemal, tüm tablo. <code>X or TRUE</code> = TRUE.</div>
+      <div class="mq" style="min-height:0"><code>and 1=1 olsaydı?</code><span class="tap">tıkla</span><div class="ans">Yine <b>1 satır</b> (Ayşe): 1=1 AND'de etkisiz.</div></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <p class="cap" style="font-weight:700">Saldırı nasıl olur? <span class="pill i">Ek bilgi</span></p>
+      <ol class="steps">
+        <li class="frag" style="font-size:15px">Uygulama sorguyu metinle kurar: <code>"… where id = " + girdi</code></li>
+        <li class="frag" style="font-size:15px">Saldırgan kutuya <code>3 or 1=1</code> yazar → girdi <b>kod</b> olur.</li>
+        <li class="frag" style="font-size:15px">Parametreli SP: <code>create proc up_MusteriBul @id int AS select * from TblMusteriler where id = @id</code> → <code>exec up_MusteriBul '3 or 1=1'</code> → <b>Msg 8114</b> (varchar → int çevrilemez); değer kod olarak yorumlanmaz.</li>
+      </ol>
+      <div class="warn" style="font-size:14px"><b>SP tek başına korumaz:</b> gövdede <code>exec('… where id = ' + @x)</code> (dinamik SQL) yine açık; koruyan, parametrenin <b>değer</b> olarak kullanılması (<code>sp_executesql</code> + parametre). <span class="pill i">Ek bilgi</span></div>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="fSpNe">↩ SP avantajı: güvenlik</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>or 1=1 → her satır TRUE → tüm tablo · girdi metne yapıştırılırsa kod olur · parametre = değer, kod değil</div>
+</section>
+
+<section class="slide qs" id="fSpQ1" data-title="S1 · 2,30 ve 30,2: kaç satır?">
+  <div class="hd"><p class="eyebrow">06 · Soru 1 / 3 · Parametre sırası <span class="src">SQLQuery9</span> <span class="src">örnek veri</span></p></div>
+  <p class="qtext" style="font-size:21px">① <code>exec … 2,30</code> ② <code>exec … 30,2</code> kaç satır döndürür? ③ <code>alter</code> ile <code>=</code> → <code>&lt;=</code> yapıldıktan sonra <code>exec … 2,30</code> kaç satır?</p>
+  <div class="qgrid" style="grid-template-columns:400px 1fr">
+    <table class="dt xs"><thead><tr><th class="num">id</th><th>isim</th><th class="num">cinsId</th><th class="num">yas</th></tr></thead><tbody>
+      <tr><td class="num">1</td><td>Ali</td><td class="num">2</td><td class="num">25</td></tr>
+      <tr><td class="num">2</td><td>Veli</td><td class="num">2</td><td class="num">30</td></tr>
+      <tr><td class="num">3</td><td>Ayşe</td><td class="num">1</td><td class="num">42</td></tr>
+      <tr><td class="num">4</td><td>Adnan</td><td class="num">3</td><td class="num"><span class="nul">NULL</span></td></tr>
+      <tr><td class="num">5</td><td>Tevfik</td><td class="num">1</td><td class="num">27</td></tr>
+      <tr><td class="num">6</td><td>Sezen</td><td class="num">1</td><td class="num"><span class="nul">NULL</span></td></tr>
+      <tr><td class="num">7</td><td>Ayhan</td><td class="num"><span class="nul">NULL</span></td><td class="num"><span class="nul">NULL</span></td></tr>
+      <tr><td class="num">8</td><td>Mehmet</td><td class="num">2</td><td class="num"><span class="nul">NULL</span></td></tr>
+      <tr><td class="num">9</td><td>Elif</td><td class="num">1</td><td class="num"><span class="nul">NULL</span></td></tr>
+      <tr><td class="num">10</td><td>Kemal</td><td class="num">2</td><td class="num">53</td></tr></tbody></table>
+    <div class="col" style="gap:10px">
+<pre class="code sql sm" style="font-size:13px">create procedure up_MusteriGetir_CinsiyetVeYasaGore
+    @Cins int, @Yas int
+AS
+select * from TblMusteriler where yas = @Yas And cinsId = @Cins</pre>
+      <div class="mcq one">
+        <div class="opt"><b>a</b><span>1 · 1 · 1</span></div>
+        <div class="opt ok"><b>b</b><span>1 · 0 · 2</span></div>
+        <div class="opt"><b>c</b><span>1 · Msg hata · 2</span></div>
+        <div class="opt"><b>d</b><span>0 · 0 · 3</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="g2 frag" style="grid-template-columns:1.25fr 1fr;align-items:start;gap:18px">
+    <table class="t cmp" style="font-size:13.5px"><tr><th>çağrı</th><th>eşleme</th><th>eşleşen</th></tr>
+      <tr><td class="m">① 2,30 · =</td><td>@Cins=2, @Yas=30</td><td>Veli → <b>1</b></td></tr>
+      <tr><td class="m">② 30,2 · =</td><td>@Cins=30, @Yas=2</td><td>cinsId 30 yok → <b>0</b>, hata yok</td></tr>
+      <tr class="okr"><td class="m">③ 2,30 · &lt;=</td><td>cinsId 2: Ali 25, Veli 30, Mehmet NULL, Kemal 53</td><td>Ali, Veli → <b>2</b></td></tr></table>
+    <div class="sol" style="font-size:14.5px"><span class="lbl">İki yoldan</span>Cevap <b>b</b>. Kontrol: yaşı ≤ 30 dolu satırlar {Ali 25, Veli 30, Tevfik 27} → cinsId 2 olanlar Ali, Veli = 2 ✓. Mehmet NULL (UNKNOWN), Kemal 53 &gt; 30. Ters sıra hata vermez (c), Mehmet'i saymak d.</div>
+  </div>
+</section>
+
+<section class="slide qs" id="fSpQ2" data-title="S2 · output'suz çağrının print çıktısı">
+  <div class="hd"><p class="eyebrow">06 · Soru 2 / 3 · OUTPUT <span class="src">SQLQuery9</span> <span class="src">örnek veri</span></p></div>
+  <p class="qtext">Tanımda <code>@musteriSayisi int output</code> var, ama çağrıda <code>output</code> <b>unutuldu</b>. Messages'ta ne görünür?</p>
+  <div class="qgrid">
+<pre class="code sql sm" style="font-size:13px">declare @MusteriSayisi int
+exec up_CinsiyeteGoreMusteriSayisi 2, @MusteriSayisi
+print 'Müşteri Sayısı: ' + cast(@MusteriSayisi as varchar)</pre>
+    <div class="mcq one">
+      <div class="opt"><b>a</b><span>Müşteri Sayısı: 4</span></div>
+      <div class="opt"><b>b</b><span>Müşteri Sayısı: 0</span></div>
+      <div class="opt ok"><b>c</b><span>boş satır</span></div>
+      <div class="opt"><b>d</b><span>Msg hata: output parametre eksik</span></div>
+    </div>
+  </div>
+  <div class="g2 frag" style="grid-template-columns:1.2fr 1fr;align-items:start;gap:18px">
+    <ol class="steps">
+      <li style="font-size:15px">SP içinde COUNT(*) = 4 hesaplanır, ama çağrıda <code>output</code> yok → değer <b>geri kopyalanmaz</b>.</li>
+      <li style="font-size:15px"><code>@MusteriSayisi</code> declare'deki gibi <b>NULL</b> kalır; hata yok.</li>
+      <li style="font-size:15px"><code>'Müşteri Sayısı: ' + NULL</code> = NULL → print <b>boş satır</b> basar.</li>
+    </ol>
+    <div class="col" style="gap:9px">
+      <div class="sol" style="font-size:14.5px"><span class="lbl">Karşılaştır</span>Cevap <b>c</b>. <code>output</code> yazılsaydı: cinsId = 2 → {1, 2, 8, 10} = Ali, Veli, Mehmet, Kemal = 4 → <b>Müşteri Sayısı: 4</b> (a).</div>
+      <div class="warn" style="font-size:14px"><b>d tuzağı:</b> SQL Server eksik <code>output</code> için uyarmaz; sonuç sessizce NULL.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fSpQ3" data-title="S3 · GO'suz create sonra exec">
+  <div class="hd"><p class="eyebrow">06 · Soru 3 / 3 · GO ve batch <span class="src">SQLQuery9</span></p></div>
+  <p class="qtext" style="font-size:21px">6 satır <b>hep birlikte</b> seçilip çalıştırılıyor (GO yok). Bu çalıştırmada ve sonra tek başına <code>exec up_MusteriGetir</code> çalıştırılınca ne olur?</p>
+  <div class="qgrid" style="grid-template-columns:400px 1fr">
+<pre class="code sql sm">create procedure up_MusteriGetir
+AS
+BEGIN
+    select * from TblMusteriler
+END
+exec up_MusteriGetir</pre>
+    <div class="mcq one">
+      <div class="opt"><b>a</b><span>Msg 111: CREATE batch'in ilk ifadesi değil</span></div>
+      <div class="opt"><b>b</b><span>SP oluşur, tablo hemen listelenir; sonraki exec de normal 10 satır</span></div>
+      <div class="opt ok"><b>c</b><span>SP oluşur, tablo listelenmez; sonraki exec'te SP kendini çağırır → Msg 217</span></div>
+      <div class="opt"><b>d</b><span>Msg 2714: SP zaten var</span></div>
+    </div>
+  </div>
+  <div class="g2 frag" style="grid-template-columns:1.3fr 1fr;align-items:start;gap:18px">
+    <ol class="steps">
+      <li style="font-size:15px">GO yok → batch sonuna kadar her şey gövde: <code>exec up_MusteriGetir</code> gövdenin <b>son satırı</b>.</li>
+      <li style="font-size:15px">Create batch'in ilk ifadesi → Msg 111 yok; SP oluşur, hiçbir şey listelenmez.</li>
+      <li style="font-size:15px">Sonraki exec: select → kendini çağır → … 32 seviye → <b>Msg 217</b>.</li>
+    </ol>
+    <div class="sol" style="font-size:14.5px"><span class="lbl">Neden</span>Cevap <b>c</b>. Gövde END'de değil batch sonunda biter. Çözüm: END'den sonra <code>GO</code>. d yanlış: SP ilk kez oluşturuluyor.</div>
+  </div>
+</section>
+
+<section class="slide" id="fSpDY" data-title="Stored procedure: doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">06 · Stored Procedure <span class="src">SQLQuery9</span> <span class="src">örnek veri</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Stored procedure: doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:9px;max-width:1000px">
+    <div class="dyr" data-a="Y"><p>1 · <code>exec up_MusteriGetir_CinsiyetVeYasaGore 30,2</code> hata verir, çünkü sıra yanlış.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: iki parametre de int; @Cins = 30 olur → 0 satır, hata yok.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · WITH ENCRYPTION eklenen SP artık çalıştırılamaz, yalnız sp_helptext ile okunabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış, tam tersi: SP çalışır; sp_helptext “… is encrypted” der.</div></div>
+    <div class="dyr" data-a="D"><p>3 · OUTPUT parametresi çağrıda <code>output</code> yazılmazsa hata alınmaz ama değişken NULL kalır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: değer geri kopyalanmaz; <code>'…' + NULL</code> → print boş satır.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · <code>exec</code>'siz yalın ad, batch'in herhangi bir satırında SP'yi çağırır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: yalnız batch'in ilk ifadesiyse. Ortada <code>exec</code> zorunlu.</div></div>
+    <div class="dyr" data-a="D"><p>5 · Örnek veride <code>select * from TblMusteriler where id = 3 or 1=1</code> 10 satır döndürür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: 1=1 her satırda TRUE → tüm tablo (10 satır).</div></div>
+  </div>
+  <div class="tip" style="font-size:15.5px;margin-top:12px"><span class="lbl">Daha da kısası</span>ters sıra → 0 satır, hata yok · şifreli SP çalışır · output unutulursa NULL · yalın ad yalnız batch başında · or 1=1 → tüm tablo</div>
+</section>
 
 <!-- parça: 90-tekrar.html -->
 <!-- FİNAL TEKRAR · DİKKAT 1 -->
-<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/4): kısıtlar">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 4 <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Kısıtlarda sık düşülen tuzaklar</h2></div>
+<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/5): kısıtlar">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 5 <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Kısıtlarda sık düşülen tuzaklar</h2></div>
   <div class="wg2">
     <div class="warn"><b>NO ACTION “hiçbir şey yapma” değildir</b>Referansı olan parent satırın silinmesini/güncellenmesini <strong>engeller</strong> (Msg 547, komut iptal). Referansı olmayan satır yine silinir: <code>delete from cinsiyet where id = 2</code> hatasız çalışır.</div>
     <div class="warn"><b>ADD CHECK eski satırları da denetler</b>Tek bir ihlal yeter, kural hiç oluşmaz (Msg 547). Hoca bu yüzden önce -57’yi 57 yaptı, sonra kuralı ekledi. İstisna: <code>with nocheck</code> <span class="pill i">Ek bilgi</span></div>
@@ -4934,8 +5339,8 @@ on o.Sinif = so.Sinif where o.Ortalama &gt; so.ort</pre>
 </section>
 
 <!-- FİNAL TEKRAR · DİKKAT 2 + D/Y -->
-<section class="slide" id="fRev2" data-title="Dikkat (2/4): FK eylemleri, D/Y">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 4 <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Hata kodları, FK eylemleri ve doğru / yanlış</h2></div>
+<section class="slide" id="fRev2" data-title="Dikkat (2/5): FK eylemleri, D/Y">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 5 <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Hata kodları, FK eylemleri ve doğru / yanlış</h2></div>
   <div class="fRevG">
     <div class="col" style="gap:8px">
       <div class="warn"><b class="h">2627 ≠ 547</b>UNIQUE/PK ihlali <b>Msg 2627</b> (“Violation of UNIQUE KEY…”), CHECK/FK ihlali <b>Msg 547</b>. UNIQUE kolona yalnız <b>bir</b> NULL girer.</div>
@@ -4957,8 +5362,8 @@ on o.Sinif = so.Sinif where o.Ortalama &gt; so.ort</pre>
 
 <!-- parça: 93-dikkat-view.html -->
 <!-- FİNAL TEKRAR · DİKKAT 3: View ve CTE -->
-<section class="slide" id="fRev3" data-title="Dikkat (3/4): View ve CTE">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 3 / 4 <span class="src">SQLQuery8</span> <span class="src">arkadaş notu</span></p><h2>View ve CTE'de sık düşülen tuzaklar</h2></div>
+<section class="slide" id="fRev3" data-title="Dikkat (3/5): View ve CTE">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 3 / 5 <span class="src">SQLQuery8</span> <span class="src">arkadaş notu</span></p><h2>View ve CTE'de sık düşülen tuzaklar</h2></div>
   <div class="wg2">
     <div class="warn"><b>View veri saklamaz</b>Her çağrıda sorgu çalışır; <code>drop view</code> tablodaki tek satırı bile silmez. Kopya tutan yalnız indeksli view.</div>
     <div class="warn"><b>View'de her sütunun adı olmalı</b>Adsız <code>count(*)</code> → Msg 4511. <code>[urun sayisi]</code> ile çağrılır; <code>'urun sayisi'</code> WHERE'de metindir (Msg 245). <span class="pill i">Ek bilgi</span></div>
@@ -4991,8 +5396,8 @@ on o.Sinif = so.Sinif where o.Ortalama &gt; so.ort</pre>
 
 <!-- parça: 94-dikkat-lab6.html -->
 <!-- FİNAL TEKRAR · DİKKAT 4: LAB6 -->
-<section class="slide" id="fRev4" data-title="Dikkat (4/4): LAB6">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 4 / 4 <span class="src">LAB6</span></p><h2>LAB6'da sık düşülen tuzaklar</h2></div>
+<section class="slide" id="fRev4" data-title="Dikkat (4/5): LAB6">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 4 / 5 <span class="src">LAB6</span></p><h2>LAB6'da sık düşülen tuzaklar</h2></div>
   <div class="wg2">
     <div class="warn"><b>CHECK OPTION yoksa satır sessizce kaçar</b><code>v_9sinif_serbest</code> üzerinden <code>Sinif = 10</code> başarılı: satır tabloda kalır, view'den kaybolur.</div>
     <div class="warn"><b>CHECK OPTION ihlali = Msg 550, 0 satır</b>View'de <b>görünmeyen</b> satıra UPDATE hata değil, <code>(0 rows affected)</code>. DELETE denetlenmez. <span class="pill i">Ek bilgi</span></div>
@@ -5002,6 +5407,21 @@ on o.Sinif = so.Sinif where o.Ortalama &gt; so.ort</pre>
     <div class="warn"><b>İndeksli view'de SUM nullable olamaz</b>Msg 8662 → <code>sum(isnull(x,0))</code>; coalesce yetmez <span class="pill i">Ek bilgi</span>. Bedeli: NULL = 0 → Ankara 57.67, AVG 86.5.</div>
     <div class="warn"><b>Tam sayı bölmesi</b>int / int ve AVG(int) kesirli kısmı atar (233/3 → 77) → <code>*1.0</code>.</div>
     <div class="warn"><b>COUNT(*) NULL'u sayar, AVG atlar</b>10. sınıfta 5 öğrenci, ortalama 4 kişiden 85. <code>&gt;</code> katıdır: ortalamaya eşit Burak “üstünde” değil.</div>
+  </div>
+</section>
+<!-- parça: 95-dikkat-sp.html -->
+<!-- FİNAL TEKRAR · DİKKAT 5: STORED PROCEDURE -->
+<section class="slide" id="fRev5" data-title="Dikkat (5/5): Stored procedure">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 5 / 5 <span class="src">SQLQuery9</span></p><h2>Stored procedure'de sık düşülen tuzaklar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>Yalın ad yalnız batch başında</b><code>up_MusteriGetir</code> tek başına çalışır; önünde komut varsa çağrılmaz (hata / yanlış yorum). <code>exec</code> / <code>execute</code> her yerde; tek başına <code>execute</code> satırı eksik.</div>
+    <div class="warn"><b>CREATE PROCEDURE batch'in ilk ifadesi</b><code>use</code> / <code>select</code> ile birlikte F5 → <b>Msg 111</b>. Create bloğunu seç ya da önüne <code>GO</code>.</div>
+    <div class="warn"><b>Gövde END'de değil GO'da biter</b>GO'suz create + <code>exec up_MusteriGetir</code> → çağrı gövdeye girer; CREATE başarılı ama çalıştırınca SP kendini çağırır → <b>Msg 217</b> (limit 32).</div>
+    <div class="warn"><b>Konumsal çağrı = tanım sırası</b><code>2,30</code> → @Cins=2, @Yas=30 (1 satır); <code>30,2</code> <b>hata vermez</b>, 0 satır. İsimli <code>@Yas=30, @Cins=2</code> sırayı önemsizleştirir. <span class="pill i">Ek bilgi</span></div>
+    <div class="warn"><b>ALTER = tanımı baştan yaz, yetkiler kalır</b><code>=</code> → <code>&lt;=</code> ile <code>2,30</code> 1 → 2 satır. NULL yaş (<code>NULL &lt;= 30</code>) hiç gelmez.</div>
+    <div class="warn"><b>WITH ENCRYPTION AS'ten önce</b>sp_helptext → “… is encrypted”; SP çalışmaya devam eder; kodu geri alınamaz → kendi kopyanı sakla.</div>
+    <div class="warn"><b>OUTPUT iki yerde: tanımda ve çağrıda</b>Çağrıda unutulursa hata yok, değişken NULL → <code>'…' + NULL</code> = NULL → print boş satır. int'i metne eklemek için <code>cast</code> (yoksa Msg 245). <span class="pill i">Ek bilgi</span></div>
+    <div class="warn"><b>or 1=1 WHERE'i patlatır</b>Tüm tablo (örnek veride 10 satır). Parametre değer olarak gider (<code>@id int</code> ← <code>'3 or 1=1'</code> → Msg 8114); SP içinde dinamik SQL yine açık. <span class="pill i">Ek bilgi</span></div>
   </div>
 </section>
 
@@ -5218,6 +5638,9 @@ alter table TblMusteriler add constraint
     <div class="sol frag"><span class="lbl">Eylemi değiştirmek</span><code>alter constraint</code> diye bir sözdizimi yok: FK <b>drop + add</b> edilir. Drop için otomatik adı bilmek şart; hocanın <code>FK__…5EBF139D</code> adı başka makinede <b>Msg 3728</b> verir, ad <code>sp_helpconstraint 'TblMusteriler'</code> ile bulunur.</div>
   </div>
 </section>
+
+
+
 
 
 
@@ -6968,6 +7391,101 @@ if ($('k6avg')) $('k6avg').textContent = trunc6(overallAvg);
     if (a === 'sel') return run('sel');
   });
   init(); defSql(); render();
+})();
+
+
+/* ================= final tezgâhları ================= */
+/* 06 · SP: anahtar kelimeler + renklendirme */
+(function(){
+  if (!$('fSpNe') || typeof KW === 'undefined') return;
+  'procedure proc begin end output execute encryption case when then else return'.split(' ').forEach(w => KW.add(w));
+  document.querySelectorAll('section[id^="fSp"] pre.sql').forEach(p => highlight(p));
+})();
+
+/* 06 · SP: D/Y (fSpDY) */
+(function(){
+  const s = $('fSpDY'); if (!s) return;
+  s.querySelectorAll('.dyr').forEach(function(r){
+    if (r.dataset.dyb) return; r.dataset.dyb = '1';
+    const bs = r.querySelectorAll('.dyb button');
+    bs.forEach(function(b){ b.addEventListener('click', function(){
+      const ok = b.textContent.trim() === r.dataset.a;
+      bs.forEach(function(x){ x.classList.remove('ok', 'no'); if (x.textContent.trim() === r.dataset.a) x.classList.add('ok'); });
+      if (!ok) b.classList.add('no');
+      r.classList.add('done');
+    }); });
+  });
+})();
+
+/* 06 · SP: tezgâh (fSpBench) */
+(function(){
+  if (!$('fSpBench')) return;
+  const MUS0 = [[1, 'Ali', 'KAYA', 2, 25], [2, 'Veli', 'DAGLI', 2, 30], [3, 'Ayşe', 'BİLİR', 1, 42], [4, 'Adnan', 'Coşkun', 3, null],
+    [5, 'Tevfik', 'Görel', 1, 27], [6, 'Sezen', 'Aksu', 1, null], [7, 'Ayhan', 'Aksu', null, null], [8, 'Mehmet', 'Yılmaz', 2, null],
+    [9, 'Elif', 'Şahin', 1, null], [10, 'Kemal', 'Öztürk', 2, 53]].map(a => ({id: a[0], isim: a[1], soyisim: a[2], cins: a[3], yas: a[4]}));
+  const COLS = [{k: 'id', t: 'id', num: true}, {k: 'isim', t: 'isim'}, {k: 'soyisim', t: 'soyisim'}, {k: 'cins', t: 'cinsId', num: true}, {k: 'yas', t: 'yas', num: true}];
+  const SP = 'up_MusteriGetir_CinsiyetVeYasaGore', SP2 = 'up_CinsiyeteGoreMusteriSayisi';
+  const OPB = 'background:#f5c26b;color:#1f2433;border-radius:4px;padding:0 5px';
+  let st;
+  function init(){ st = {op: 'eq', c: 2, y: 30, mode: 'pos', out: 'on', hits: null}; }
+  function eff(){ return st.mode === 'swap' ? {C: st.y, Y: st.c} : {C: st.c, Y: st.y}; }
+  function callSql(){
+    if (st.mode === 'named') return 'exec ' + SP + ' @Yas=' + st.y + ', @Cins=' + st.c;
+    if (st.mode === 'swap') return 'exec ' + SP + ' ' + st.y + ',' + st.c;
+    return 'exec ' + SP + ' ' + st.c + ',' + st.y;
+  }
+  function sync(){
+    const sel = (id, v) => $(id).querySelectorAll('button[data-k]').forEach(b => b.classList.toggle('sel-on', b.dataset.k === String(v)));
+    sel('fSpOp', st.op); sel('fSpCins', st.c); sel('fSpYasB', st.y); sel('fSpMode', st.mode); sel('fSpOutTog', st.out);
+    const op = st.op === 'eq' ? '=' : '<=';
+    $('fSpDef').innerHTML = hlText((st.op === 'eq' ? 'create' : 'alter') + ' procedure ' + SP + '\n    @Cins int, @Yas int\nAS\nselect * from TblMusteriler\nwhere yas ')
+      + '<b style="' + OPB + '">' + esc(op) + '</b>' + hlText(' @Yas And cinsId = @Cins');
+    $('fSpCall').innerHTML = hlText(callSql());
+  }
+  function render(){
+    $('fSpTbl').innerHTML = dt(COLS, MUS0, {size: 'xs', rowCls: r => st.hits && st.hits.indexOf(r) >= 0 ? 'hit' : ''});
+  }
+  function run(){
+    const e = eff();
+    st.hits = MUS0.filter(r => r.cins === e.C && r.yas !== null && (st.op === 'eq' ? r.yas === e.Y : r.yas <= e.Y));
+    render();
+    const n = st.hits.length, nulls = MUS0.filter(r => r.cins === e.C && r.yas === null);
+    let t = n ? affected(n) + ' · ' + st.hits.map(r => esc(r.isim) + ' (' + r.yas + ')').join(', ') : '(0 satır) · <b>hata yok</b>: boş sonuç';
+    t += '<br>@Cins = ' + e.C + ', @Yas = ' + e.Y + ' · where yas ' + esc(st.op === 'eq' ? '=' : '<=') + ' ' + e.Y + ' and cinsId = ' + e.C + '.';
+    if (st.mode === 'swap') t += ' Yaş önce yazıldı: @Cins = ' + st.y + ', @Yas = ' + st.c + ' oldu; cinsId ' + st.y + ' olan müşteri yok. Tipler aynı (int) → hata yok.';
+    if (st.mode === 'named') t += ' İsimli: sıra önemsiz, konumsal ile aynı sonuç. <span class="pill i">Ek bilgi</span>';
+    if (st.mode !== 'swap' && nulls.length) t += ' ' + nulls.map(r => esc(r.isim)).join(', ') + ' (yas NULL) gelmez: NULL karşılaştırması UNKNOWN.';
+    msg('fSpMsg', t, n ? 'ok' : 'inf');
+  }
+  function print(){
+    const cnt = MUS0.filter(r => r.cins === st.c).length;
+    const call = 'exec ' + SP2 + ' ' + st.c + ', @MusteriSayisi' + (st.out === 'on' ? ' output' : '');
+    if (st.out === 'on') {
+      $('fSpPrint').innerHTML = hlText(call) + '\n<span class="c">Messages:</span> <b>Müşteri Sayısı: ' + cnt + '</b>';
+      msg('fSpMsg', 'COUNT(*) cinsId = ' + st.c + ' → ' + MUS0.filter(r => r.cins === st.c).map(r => esc(r.isim)).join(', ') + ' = ' + cnt + ' · output → değer @MusteriSayisi\'ye kopyalandı.', 'ok');
+    } else {
+      $('fSpPrint').innerHTML = hlText(call) + '\n<span class="c">Messages:</span> ⏎ <span class="c">(boş satır)</span>';
+      msg('fSpMsg', "@MusteriSayisi NULL kaldı → 'Müşteri Sayısı: ' + NULL = NULL → print boş satır. <b>Hata yok.</b>", 'inf');
+    }
+  }
+  function idle(){ $('fSpPrint').innerHTML = '<span class="c">-- ▶ declare + exec + print ile Messages çıktısını gör</span>'; }
+  $('fSpBench').querySelector('.ctl').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const row = b.parentNode.id;
+    if (b.dataset.a === 'run') return run();
+    if (b.dataset.a === 'print') return print();
+    if (b.dataset.a === 'reset') { init(); sync(); render(); idle(); return msg('fSpMsg', 'Sıfırlandı: create ( = ) · @Cins 2 · @Yas 30 · konumsal. ▶ çalıştır.'); }
+    const k = b.dataset.k; if (!k) return;
+    if (row === 'fSpOp') st.op = k;
+    else if (row === 'fSpCins') st.c = +k;
+    else if (row === 'fSpYasB') st.y = +k;
+    else if (row === 'fSpMode') st.mode = k;
+    else if (row === 'fSpOutTog') { st.out = k; sync(); idle(); return msg('fSpMsg', k === 'on' ? 'Çağrıda output var: değer geri kopyalanır.' : 'Çağrıda output yok: SP sayar ama değişkene geri yazılmaz.'); }
+    st.hits = null; sync(); render();
+    msg('fSpMsg', 'Çağrı: ' + esc(callSql()) + ' · ▶ çalıştır.');
+  });
+  init(); sync(); render(); idle();
+  msg('fSpMsg', 'Bir tanım, @Cins, @Yas ve çağrı biçimi seç; ▶ çalıştır. Hangi satırlar maviye döner?');
 })();
 
 /* DERS-JS-SON */
