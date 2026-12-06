@@ -2456,6 +2456,21 @@ order by … [asc | desc]</code></div>
   </div>
 </section>
 
+<!-- ÖDEV-1 ŞEMA -->
+<section class="slide" id="odevSema" data-title="ÖDEV-1: ODEV1 şeması">
+  <div class="hd"><p class="eyebrow">ÖDEV-1 · ODEV1 veritabanı <span class="src">ödev verisi</span></p><h2>ODEV1: önce şemayı oku</h2></div>
+  <div class="g3">
+    <div class="fb"><small>Yazarlar · 11 satır</small><code><b>yazar_id</b> PK<br>isim, soyisim<br>dogum_yili int<br>vefat_yili int · <b>NULL = hayatta</b></code></div>
+    <div class="fb"><small>Uyeler · 11 satır</small><code><b>uye_adi</b> PK (ör. deniz88)<br>isim, soyisim<br>e_posta (NULL olabilir)<br>cinsiyet 'E' / 'K'</code></div>
+    <div class="fb hl"><small>Personel · 16 satır</small><code><b>id</b> PK<br>isim, soyisim<br>cinsiyet 'E' / 'K'<br>yas int, maas int<br>ulke: Turkiye, Amerika, Almanya,<br>Fransa, Ingiltere</code></div>
+  </div>
+  <div class="g3">
+    <div class="tip" style="font-size:15px"><span class="lbl">Yazım</span>Veride Türkçe karakter yok: <code>'Turkiye'</code>, <code>'oglu'</code>. Bayan = <code>cinsiyet = 'K'</code>, erkek = <code>'E'</code>.</div>
+    <div class="tip" style="font-size:15px"><span class="lbl">NULL</span>Hayatta olan yazarın <code>vefat_yili</code> NULL → <code>is null</code> ile aranır.</div>
+    <div class="tip" style="font-size:15px"><span class="lbl">Tablolar ilişkisiz</span>Üç tablo birbirine FK ile bağlı değil; ÖDEV-1’de JOIN yok, her soru tek tablo.</div>
+  </div>
+</section>
+
 <!-- Ö1 -->
 <section class="slide qs" data-title="Ö1 · Hayatta / 1910">
   <div class="hd"><p class="eyebrow">ÖDEV-1 · Soru 1 / 17 · WHERE, NULL</p></div>
@@ -4410,8 +4425,8 @@ where tuk.kategori = 'BİSKÜVİ'</pre></div>
     <div class="col" style="gap:8px">
       <p class="cap" style="font-weight:700">Doğru mu, yanlış mı?</p>
       <div class="dyr" data-a="Y"><p>1 · View, verisini ayrı bir tabloda saklar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: her çağrıda sorgu çalışır. Kopya tutan yalnız indeksli view.</div></div>
-      <div class="dyr" data-a="D"><p>2 · vwDeneme'ye yapılan insert, tblDeneme'ye eklenir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: view yalnız kapı, satır gerçek tabloya gider.</div></div>
-      <div class="dyr" data-a="Y"><p>3 · vwDeneme2'ye ('Faruk') eklenince soyad boş metin ('') olur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: NULL olur. soyad NOT NULL olsaydı Msg 515, satır eklenmezdi.</div></div>
+      <div class="dyr" data-a="D"><p>2 · <code>select * from tblDeneme</code> ile tanımlı bir view'e yapılan insert, tblDeneme tablosuna eklenir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: view yalnız kapı, satır gerçek tabloya gider.</div></div>
+      <div class="dyr" data-a="Y"><p>3 · tblDeneme(ad, soyad) üzerinde yalnız <code>ad</code>'ı gösteren view'e <code>('Faruk')</code> eklenince soyad boş metin ('') olur. (soyad NOT NULL değil, DEFAULT yok.)</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: NULL olur. soyad NOT NULL olsaydı Msg 515, satır eklenmezdi.</div></div>
       <div class="dyr" data-a="Y"><p>4 · count(*) sütununa ad vermeden view oluşturulabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: Msg 4511, her sütunun adı olmalı. <span class="pill i">Ek bilgi</span></div></div>
     </div>
   </div>
@@ -4450,9 +4465,14 @@ select kategori_id, count(*) … group by …</code><span class="tap">count(*) i
 
 <section class="slide qs" id="fViewQ1" data-title="V1 · tblDeneme'nin son hâli">
   <div class="hd"><p class="eyebrow">Bölüm sorusu 1 / 2 · <span lang="en">View</span> <span class="src">SQLQuery8</span></p></div>
-  <p class="qtext">tblDeneme = (Ali, Kaya), (Fatma, Dağlı), (Veli, Dursun). Dört komut sırayla çalışınca <code>select * from tblDeneme</code> ne döndürür?</p>
+  <p class="qtext">Tablo ve iki view aşağıdaki gibi oluşturuldu. Alttaki dört komut sırayla çalışınca <code>select * from tblDeneme</code> ne döndürür?</p>
   <div class="qgrid">
-<pre class="code sql sm">-- vwDeneme = select * · vwDeneme2 = select ad
+<pre class="code sql sm" style="font-size:12.5px">create table tblDeneme (ad varchar(20), soyad varchar(20))
+insert into tblDeneme values
+  ('Ali','Kaya'),('Fatma','Dağlı'),('Veli','Dursun')
+create view vwDeneme  as select * from tblDeneme
+create view vwDeneme2 as select ad from tblDeneme
+-- dört komut:
 insert into vwDeneme values ('Nilay','Kurt')
 update vwDeneme set ad = 'Haydar' where ad = 'Ali'
 delete vwDeneme where ad = 'Veli'
@@ -4467,9 +4487,16 @@ insert into vwDeneme2 values ('Faruk')</pre>
 
 <section class="slide qs" id="fViewQ2" data-title="V2 · ('Oyuncak', 5) eklenir mi?">
   <div class="hd"><p class="eyebrow">Bölüm sorusu 2 / 2 · <span lang="en">View</span> <span class="src">SQLQuery8</span></p></div>
-  <p class="qtext">vwKategoriyeGoreUrunSayisi = kategori + <code>count(*) as 'urun sayisi'</code>, join + group by. Aşağıdaki komutun sonucu nedir?</p>
+  <p class="qtext">View aşağıdaki gibi tanımlı. Alttaki insert komutunun sonucu nedir?</p>
   <div class="qgrid">
-<pre class="code sql sm">use VT_ALISVERIS
+<pre class="code sql sm" style="font-size:13px">create view vwKategoriyeGoreUrunSayisi as
+select TblUrunKategori.kategori,
+       count(*) as 'urun sayisi'
+from TblUrunKategori inner join TblUrunler
+  on TblUrunKategori.id = TblUrunler.urun_kategori_id
+group by TblUrunKategori.kategori
+
+use VT_ALISVERIS
 insert into vwKategoriyeGoreUrunSayisi
 values ('Oyuncak',5)   -- MANTIĞA AYKIRI</pre>
     <div class="mcq one"><div class="opt"><b>a</b><span>Oyuncak kategorisi TblUrunKategori'ye eklenir</span></div><div class="opt"><b>b</b><span>Oyuncak kategorisine 5 ürün eklenir</span></div><div class="opt ok"><b>c</b><span>Msg 4406: view türetilmiş (derived) alan içeriyor</span></div><div class="opt"><b>d</b><span>Msg 547: FK ihlali</span></div></div>
@@ -4834,13 +4861,23 @@ where <span class="hl">o.Ortalama &gt; so.ort</span></pre>
 
 <section class="slide qs" id="fLabQ1" data-title="L1 · CHECK OPTION: dört komutun sonucu">
   <div class="hd"><p class="eyebrow">Bölüm sorusu 1 / 3 · CHECK OPTION <span class="src">LAB6</span> <span class="src">örnek veri</span></p></div>
-  <p class="qtext">S1'de 9. sınıf: Elif (10), Burak (12), Deniz (13), arda (15). Dört komut sırayla çalışır. Her komutun mesajı ne, sonda <code>select count(*) from v_9sinif</code> kaç döner?</p>
+  <p class="qtext" style="font-size:19px">Ogrenciler'de 9. sınıf: Elif (10), Burak (12), Deniz (13), arda (15). İki view aşağıdaki gibi tanımlı, sonra dört komut sırayla çalışır. Her komutun mesajı ne, sonda <code>select count(*) from v_9sinif</code> kaç döner?</p>
   <div class="qgrid">
-<pre class="code sql sm" style="font-size:13.5px">update v_9sinif_serbest set Sinif=10 where OgrenciID=12
+    <div class="col" style="gap:6px">
+<pre class="code sql sm" style="font-size:12.5px">create view v_9sinif_serbest as
+select OgrenciID,ad,Soyad,Sinif,Ortalama
+from Ogrenciler where Sinif = 9
+
+create view v_9sinif as
+select OgrenciID,ad,Soyad,Sinif,Ortalama
+from Ogrenciler where Sinif = 9
+with check option</pre>
+<pre class="code sql sm" style="font-size:12.5px">update v_9sinif_serbest set Sinif=10 where OgrenciID=12
 update v_9sinif set Sinif=10 where OgrenciID=12
 update v_9sinif set Sinif=10 where OgrenciID=10
 insert into v_9sinif values (17,'Ece','Tan',9,70)
 select count(*) from v_9sinif</pre>
+    </div>
     <div class="mcq one">
       <div class="opt"><b>a</b><span>② Msg 550 · ③ Msg 550 · ④ başarılı → 3</span></div>
       <div class="opt ok"><b>b</b><span>② (0 rows affected) · ③ Msg 550 · ④ başarılı → 4</span></div>
@@ -4860,9 +4897,15 @@ select count(*) from v_9sinif</pre>
 
 <section class="slide qs" id="fLabQ2" data-title="L2 · v_sinif_ozet'e indeks olur mu?">
   <div class="hd"><p class="eyebrow">Bölüm sorusu 2 / 3 · İndeksli view <span class="src">LAB6</span></p></div>
-  <p class="qtext">v_sinif_ozet = <code>Sinif, COUNT(*), AVG(Ortalama) from Ogrenciler group by Sinif</code> (schemabinding yok). Aşağıdaki komutun sonucu nedir?</p>
+  <p class="qtext">View aşağıdaki gibi oluşturuldu, ardından indeks komutu çalıştırıldı. İndeks komutunun sonucu nedir?</p>
   <div class="qgrid">
-<pre class="code sql sm">create unique clustered index
+<pre class="code sql sm">create view v_sinif_ozet as
+select Sinif,
+       COUNT(*)      as OgrenciSayisi,
+       AVG(Ortalama) as SinifOrtalamasi
+from Ogrenciler group by Sinif;
+
+create unique clustered index
   ix_v_sinif_ozet on v_sinif_ozet(Sinif);</pre>
     <div class="mcq one">
       <div class="opt"><b>a</b><span>İndeks oluşur, view sonucu diske yazılır</span></div>
@@ -4911,11 +4954,11 @@ on o.Sinif = so.Sinif where o.Ortalama &gt; so.ort</pre>
   <div class="hd"><p class="eyebrow">05 · LAB6 <span class="src">LAB6</span> <span class="src">örnek veri</span> <span class="pill i">Etkileşimli</span></p>
     <h2>LAB6: doğru mu, yanlış mı?</h2></div>
   <div class="col" style="gap:9px;max-width:1000px">
-    <div class="dyr" data-a="Y"><p>1 · v_9sinif_serbest üzerinden <code>set Sinif = 10</code> yapılan UPDATE hata verir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: (1 row affected). Satır tabloda kalır, view'den sessizce kaybolur.</div></div>
+    <div class="dyr" data-a="Y"><p>1 · <code>where Sinif = 9</code> olan, WITH CHECK OPTION'sız bir view üzerinden <code>set Sinif = 10</code> yapılan UPDATE hata verir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: (1 row affected). Satır tabloda kalır, view'den sessizce kaybolur.</div></div>
     <div class="dyr" data-a="Y"><p>2 · WITH CHECK OPTION, view üzerinden yapılan DELETE'i de denetler.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: yalnız INSERT ve UPDATE sonucunu denetler; silinen satır zaten view'dedir. <span class="pill i">Ek bilgi</span></div></div>
-    <div class="dyr" data-a="Y"><p>3 · v_sehir_ozet'te <code>sum(ortalama)</code> (isnull'suz) yazılsaydı clustered index yine oluşturulurdu.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: Ortalama NULL alabilir → Msg 8662 (SUM of nullable expression). <span class="pill i">Ek bilgi</span></div></div>
-    <div class="dyr" data-a="Y"><p>4 · Örnek veride Ankara'nın ort_puan'ı (≈ 57.67), AVG(Ortalama) ile aynıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: isnull Can'ı 0 sayar (173/3). AVG NULL'u atlar: (88+85)/2 = 86.5.</div></div>
-    <div class="dyr" data-a="D"><p>5 · v_ogr_ilt'e Ali eklenince Sinif NULL olur ve v_sinif_ozet'te ayrı bir grup çıkar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: NULL | 1 | NULL satırı. Labtaki <code>delete … where Sinif is null</code> bu yüzden.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · İndeksli (schemabinding'li) view'de NULL alabilen bir kolon için isnull'suz <code>sum(ortalama)</code> yazılırsa unique clustered index yine oluşturulur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: Ortalama NULL alabilir → Msg 8662 (SUM of nullable expression). <span class="pill i">Ek bilgi</span></div></div>
+    <div class="dyr" data-a="Y"><p>4 · Notu NULL olan öğrenci varken <code>sum(isnull(Ortalama,0))*1.0 / count_big(*)</code> ile bulunan ortalama, <code>AVG(Ortalama)</code> ile aynı çıkar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: isnull NULL'u 0 sayar, satır paydada da kalır. AVG NULL'u toplamdan da paydadan da atar. Örn. 88, NULL, 85 → 173/3 ≈ 57.67, AVG = 173/2 = 86.5.</div></div>
+    <div class="dyr" data-a="D"><p>5 · Sinif kolonunu göstermeyen bir view'den insert yapılınca yeni satırın Sinif'i NULL olur ve <code>group by Sinif</code> sonucunda ayrı bir NULL grubu çıkar. (Sinif NULL alabilir, DEFAULT yok.)</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: NULL | 1 | NULL satırı (LAB6'da Ali). Labtaki <code>delete … where Sinif is null</code> bu yüzden.</div></div>
   </div>
   <div class="tip" style="font-size:15.5px;margin-top:12px"><span class="lbl">Daha da kısası</span>serbest → kaçar · check → 550 · indeks → schemabinding + COUNT_BIG + isnull · isnull ≠ AVG</div>
 </section>
@@ -5222,7 +5265,7 @@ print 'Müşteri Sayısı: ' + cast(@MusteriSayisi as varchar)</pre>
 
 <section class="slide qs" id="fSpQ1" data-title="S1 · 2,30 ve 30,2: kaç satır?">
   <div class="hd"><p class="eyebrow">06 · Soru 1 / 3 · Parametre sırası <span class="src">SQLQuery9</span> <span class="src">örnek veri</span></p></div>
-  <p class="qtext" style="font-size:21px">① <code>exec … 2,30</code> ② <code>exec … 30,2</code> kaç satır döndürür? ③ <code>alter</code> ile <code>=</code> → <code>&lt;=</code> yapıldıktan sonra <code>exec … 2,30</code> kaç satır?</p>
+  <p class="qtext" style="font-size:21px">SP aşağıda tanımlı. ① <code>exec up_MusteriGetir_CinsiyetVeYasaGore 2,30</code> ② aynı SP <code>30,2</code> ile kaç satır döndürür? ③ <code>alter</code> ile <code>yas = @Yas</code> → <code>yas &lt;= @Yas</code> yapıldıktan sonra <code>2,30</code> kaç satır?</p>
   <div class="qgrid" style="grid-template-columns:400px 1fr">
     <table class="dt xs"><thead><tr><th class="num">id</th><th>isim</th><th class="num">cinsId</th><th class="num">yas</th></tr></thead><tbody>
       <tr><td class="num">1</td><td>Ali</td><td class="num">2</td><td class="num">25</td></tr>
@@ -5259,11 +5302,19 @@ select * from TblMusteriler where yas = @Yas And cinsId = @Cins</pre>
 
 <section class="slide qs" id="fSpQ2" data-title="S2 · output'suz çağrının print çıktısı">
   <div class="hd"><p class="eyebrow">06 · Soru 2 / 3 · OUTPUT <span class="src">SQLQuery9</span> <span class="src">örnek veri</span></p></div>
-  <p class="qtext">Tanımda <code>@musteriSayisi int output</code> var, ama çağrıda <code>output</code> <b>unutuldu</b>. Messages'ta ne görünür?</p>
+  <p class="qtext">SP aşağıdaki gibi tanımlı; çağrıda <code>output</code> <b>unutuldu</b>. TblMusteriler'de cinsId = 2 olan 4 müşteri var. Messages'ta ne görünür?</p>
   <div class="qgrid">
+    <div class="col" style="gap:6px">
+<pre class="code sql sm" style="font-size:13px">create proc up_CinsiyeteGoreMusteriSayisi
+    @cins int, @musteriSayisi int output
+AS BEGIN
+    select @musteriSayisi = COUNT(*)
+    from TblMusteriler where cinsId = @cins
+END</pre>
 <pre class="code sql sm" style="font-size:13px">declare @MusteriSayisi int
 exec up_CinsiyeteGoreMusteriSayisi 2, @MusteriSayisi
 print 'Müşteri Sayısı: ' + cast(@MusteriSayisi as varchar)</pre>
+    </div>
     <div class="mcq one">
       <div class="opt"><b>a</b><span>Müşteri Sayısı: 4</span></div>
       <div class="opt"><b>b</b><span>Müşteri Sayısı: 0</span></div>
@@ -5315,11 +5366,11 @@ exec up_MusteriGetir</pre>
   <div class="hd"><p class="eyebrow">06 · Stored Procedure <span class="src">SQLQuery9</span> <span class="src">örnek veri</span> <span class="pill i">Etkileşimli</span></p>
     <h2>Stored procedure: doğru mu, yanlış mı?</h2></div>
   <div class="col" style="gap:9px;max-width:1000px">
-    <div class="dyr" data-a="Y"><p>1 · <code>exec up_MusteriGetir_CinsiyetVeYasaGore 30,2</code> hata verir, çünkü sıra yanlış.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: iki parametre de int; @Cins = 30 olur → 0 satır, hata yok.</div></div>
+    <div class="dyr" data-a="Y"><p>1 · <code>@Cins int, @Yas int</code> sırasıyla tanımlı bir SP <code>exec … 30,2</code> diye (yaş önce) çağrılırsa, sıra yanlış olduğu için hata verir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: iki parametre de int; @Cins = 30 olur → 0 satır, hata yok.</div></div>
     <div class="dyr" data-a="Y"><p>2 · WITH ENCRYPTION eklenen SP artık çalıştırılamaz, yalnız sp_helptext ile okunabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış, tam tersi: SP çalışır; sp_helptext “… is encrypted” der.</div></div>
     <div class="dyr" data-a="D"><p>3 · OUTPUT parametresi çağrıda <code>output</code> yazılmazsa hata alınmaz ama değişken NULL kalır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: değer geri kopyalanmaz; <code>'…' + NULL</code> → print boş satır.</div></div>
     <div class="dyr" data-a="Y"><p>4 · <code>exec</code>'siz yalın ad, batch'in herhangi bir satırında SP'yi çağırır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: yalnız batch'in ilk ifadesiyse. Ortada <code>exec</code> zorunlu.</div></div>
-    <div class="dyr" data-a="D"><p>5 · Örnek veride <code>select * from TblMusteriler where id = 3 or 1=1</code> 10 satır döndürür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: 1=1 her satırda TRUE → tüm tablo (10 satır).</div></div>
+    <div class="dyr" data-a="D"><p>5 · <code>select * from TblMusteriler where id = 3 or 1=1</code> tablodaki bütün satırları döndürür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: 1=1 her satırda TRUE, OR'un bir tarafı TRUE → tüm tablo (örnek veride 10 satır).</div></div>
   </div>
   <div class="tip" style="font-size:15.5px;margin-top:12px"><span class="lbl">Daha da kısası</span>ters sıra → 0 satır, hata yok · şifreli SP çalışır · output unutulursa NULL · yalın ad yalnız batch başında · or 1=1 → tüm tablo</div>
 </section>
@@ -5351,9 +5402,9 @@ exec up_MusteriGetir</pre>
     </div>
     <div class="col" style="gap:7px">
       <div class="dyr" data-a="Y"><p>1 · SQL Server’da UNIQUE kolona iki NULL girilebilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yalnız bir NULL; ikincisi Msg 2627. (PostgreSQL birden çok NULL’a izin verir.)</div></div>
-      <div class="dyr" data-a="Y"><p>2 · FK CASCADE’e çevrilince daha önce silinmiş Mersin’in öğrencileri de silinir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Geriye dönük çalışmaz: 15, 16 NULL kalır, delete 0 satır.</div></div>
+      <div class="dyr" data-a="Y"><p>2 · Parent satır ON DELETE SET NULL varken silinmişse, FK sonradan CASCADE’e çevrilince o parent’a bağlı olan child satırlar da silinir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Geriye dönük çalışmaz: child satırların FK’si zaten NULL, onlara dokunulmaz (LAB5’te Mersinli 15, 16 NULL kalır).</div></div>
       <div class="dyr" data-a="D"><p>3 · NO ACTION, referansı olan parent satırın silinmesini engeller.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Msg 547 (REFERENCE constraint), hiçbir satır silinmez.</div></div>
-      <div class="dyr" data-a="Y"><p>4 · <code>on update set default</code> varken Ankara → Angora olunca öğrenci Angora olur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><code>'Istanbul'</code>’a çekilir; Angora’ya taşıyan CASCADE.</div></div>
+      <div class="dyr" data-a="Y"><p>4 · FK <code>on update set default</code> iken parent’ın PK’si Ankara → Angora yapılınca, Ankara’ya bağlı child satırların FK kolonu Angora olur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: FK kolonu kendi DEFAULT’una çekilir (LAB5’te <code>'Istanbul'</code>); Angora’ya taşıyan CASCADE.</div></div>
       <div class="dyr" data-a="D"><p>5 · CHECK, NULL değeri reddetmez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Koşul UNKNOWN → geçer sayılır <span class="pill i">Ek bilgi</span>; NULL’ı NOT NULL engeller.</div></div>
       <div class="dyr" data-a="Y"><p>6 · Otomatik adlı bir constraint, adı bilinmeden drop edilebilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Ad şart; <code>sp_helpconstraint</code> ile bulunur.</div></div>
     </div>
@@ -5456,7 +5507,7 @@ alter table tblurunler add constraint
 <!-- F2 -->
 <section class="slide qs" id="fQ2" data-title="F2 · '05321000' hangi hatayı verir?">
   <div class="hd"><p class="eyebrow">Final sorusu 2 / 12 · CHECK, hata mesajı <span class="src">LAB5</span></p></div>
-  <p class="qtext">ck_o_ort ve ck_o_tel eklendikten sonra aşağıdaki update çalışıyor. Ekranda hangi mesaj çıkar, hangi kural tetiklenir, numara değişir mi?</p>
+  <p class="qtext">Ogrenciler'de <code>ck_o_ort</code> (Ortalama 0–100 arası) zaten var; aşağıda <code>ck_o_tel</code> eklenip ardından update çalışıyor. Ekranda hangi mesaj çıkar, hangi kural tetiklenir, numara değişir mi?</p>
   <div class="qgrid">
 <pre class="code sql sm">alter table Ogrenciler add constraint ck_o_tel
 check(VeliTelefon like '05%' and len(VeliTelefon)=11);
@@ -5535,7 +5586,9 @@ values ('Ayhan','Aksu',…,NULL)</pre>
 <!-- F6 -->
 <section class="slide qs" id="fQ6" data-title="F6 · A-101 tekrar: 2627 mi 547 mi?">
   <div class="hd"><p class="eyebrow">Final sorusu 6 / 12 · UNIQUE, hata mesajı <span class="src">LAB5</span></p></div>
-  <p class="qtext">siniflar: (9, A-101), (10, A-102), (11, B-201), (12, B-202). <code>un_snf_derslik</code> eklendikten sonra <code>update siniflar set derslik = 'A-101' where sinif = 10</code> çalışınca ne olur?</p>
+  <p class="qtext">siniflar(<b>sinif</b> PK, ogretmen, derslik) tablosunda derslikler: 9 → A-101, 10 → A-102, 11 → B-201, 12 → B-202. İki komut sırayla çalışınca ikincisinde ne olur?</p>
+<pre class="code sql sm">alter table siniflar add constraint un_snf_derslik unique (derslik);
+update siniflar set derslik = 'A-101' where sinif = 10;</pre>
   <div class="mcq"><div class="opt"><b>a</b><span>Msg 547: CHECK ihlali</span></div><div class="opt ok"><b>b</b><span>Msg 2627: Violation of UNIQUE KEY constraint</span></div><div class="opt"><b>c</b><span>Güncellenir, iki sınıf A-101 olur</span></div><div class="opt"><b>d</b><span>Msg 3728: constraint bulunamadı</span></div></div>
   <div class="msg err frag fQmsg" lang="en">Msg 2627, Level 14 · Violation of UNIQUE KEY constraint 'un_snf_derslik'. Cannot insert duplicate key in object 'dbo.siniflar'. The duplicate key value is (A-101). The statement has been terminated.</div>
   <div class="g2 frag" style="grid-template-columns:1fr 1fr;align-items:start;gap:18px">
@@ -5558,7 +5611,7 @@ values ('Ayhan','Aksu',…,NULL)</pre>
 <!-- F8 -->
 <section class="slide qs" id="fQ8" data-title="F8 · Mersin silinemez: mesajı tamamla">
   <div class="hd"><p class="eyebrow">Final sorusu 8 / 12 · NO ACTION, hata mesajı <span class="src">LAB5</span></p></div>
-  <p class="qtext">sehirler’e Mersin (33), Ogrenciler’e iki Mersinli öğrenci (15, 16) eklendi. fk_ogr_seh henüz NO ACTION. <code>delete from sehirler where plaka = 33</code> hangi mesajı verir? Boşlukları doldur.</p>
+  <p class="qtext">Şema: <code>sehirler(plaka, <b>sehir</b> PK)</code>, <code>fk_ogr_seh</code> = <code>Ogrenciler(Sehir) references sehirler(sehir)</code>. sehirler’e Mersin (33), Ogrenciler’e iki Mersinli öğrenci (15, 16) eklendi. fk_ogr_seh henüz NO ACTION (eylem yazılmamış). <code>delete from sehirler where plaka = 33</code> hangi mesajı verir? Boşlukları doldur.</p>
   <div class="msg err fQmsg" lang="en">Msg 547, Level 16 · The DELETE statement conflicted with the <span class="fBl"><span class="frag" data-o="1">REFERENCE</span></span> constraint "<span class="fBl"><span class="frag" data-o="2">fk_ogr_seh</span></span>". The conflict occurred in database "OkulDB", table "dbo.<span class="fBl"><span class="frag" data-o="3">Ogrenciler</span></span>", column '<span class="fBl"><span class="frag" data-o="3">Sehir</span></span>'. The statement has been terminated.</div>
   <div class="g2 frag" data-o="4" style="grid-template-columns:1fr 1fr;align-items:start;gap:18px">
     <div class="sol"><span class="lbl">Okuma</span><b>REFERENCE</b>: parent satır silinirken/güncellenirken çakışma. Mesaj, engelleyen <b>child</b> tabloyu ve kolonu söyler: Ogrenciler.Sehir. Hiçbir satır silinmez, iki tablo da değişmez.</div>
@@ -5569,7 +5622,7 @@ values ('Ayhan','Aksu',…,NULL)</pre>
 <!-- F9 -->
 <section class="slide qs" id="fQ9" data-title="F9 · SET NULL ve CASCADE'de Mersin">
   <div class="hd"><p class="eyebrow">Final sorusu 9 / 12 · SET NULL, CASCADE, iz <span class="src">LAB5</span></p></div>
-  <p class="qtext">Başlangıç: sehirler’de Mersin (33), Ogrenciler’de 15 ve 16 Mersinli. <code>delete from sehirler where plaka = 33</code> çalışınca FK eylemine göre tablolar ne olur?</p>
+  <p class="qtext">Şema: <code>sehirler(plaka, <b>sehir</b> PK)</code>, <code>fk_ogr_seh</code> = <code>Ogrenciler(Sehir) references sehirler(sehir)</code>. Başlangıç: sehirler’de Mersin (33), Ogrenciler’de 15 ve 16 Mersinli. <code>delete from sehirler where plaka = 33</code> çalışınca FK eylemine göre tablolar ne olur?</p>
   <table class="t cmp"><tr><th>fk_ogr_seh</th><th>sehirler’de Mersin</th><th>15 Deniz Kurt</th><th>16 Cem Tas</th></tr>
     <tr><td class="m">no action</td><td>kalır</td><td>Mersin</td><td>Mersin</td></tr>
     <tr class="frag" data-o="1"><td class="m">on delete set null</td><td><b>silinir</b></td><td>Sehir = <span class="nul">NULL</span></td><td>Sehir = <span class="nul">NULL</span></td></tr>
@@ -5585,7 +5638,7 @@ values ('Ayhan','Aksu',…,NULL)</pre>
 <!-- F10 -->
 <section class="slide qs" id="fQ10" data-title="F10 · Ankara → Angora, SET DEFAULT">
   <div class="hd"><p class="eyebrow">Final sorusu 10 / 12 · SET DEFAULT, iz <span class="src">LAB5</span></p></div>
-  <p class="qtext">fk_ogr_seh: <code>on delete set null on update set default</code>; Sehir kolonunda <code>df_ogr_sh = 'Istanbul'</code>. <code>update sehirler set sehir = 'Angora' where plaka = 6</code> sonrası 2 numaralı (Ankaralı) öğrencinin Sehir değeri?</p>
+  <p class="qtext">Şema: <code>sehirler(plaka, <b>sehir</b> PK)</code>, <code>fk_ogr_seh</code> = <code>Ogrenciler(Sehir) references sehirler(sehir)</code>. Eylemler: <code>on delete set null on update set default</code>; Sehir kolonunda <code>df_ogr_sh = 'Istanbul'</code>. <code>update sehirler set sehir = 'Angora' where plaka = 6</code> sonrası 2 numaralı (Ankaralı) öğrencinin Sehir değeri?</p>
   <div class="mcq"><div class="opt"><b>a</b><span>Angora</span></div><div class="opt"><b>b</b><span>Ankara</span></div><div class="opt ok"><b>c</b><span>Istanbul</span></div><div class="opt"><b>d</b><span>NULL</span></div></div>
   <div class="g2" style="grid-template-columns:1.15fr 1fr;align-items:start;gap:18px">
     <ol class="steps">
