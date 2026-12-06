@@ -39,8 +39,6 @@ kbd{display:inline-block;font-size:14px;background:#fff;border:1px solid var(--l
 .slide::before{content:"";position:absolute;left:72px;top:0;bottom:0;border-left:2px solid rgba(207,63,44,.25)}
 .pg{position:absolute;right:64px;bottom:20px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .foot{position:absolute;left:100px;bottom:20px;font-size:14px;color:var(--muted)}
-.author{position:absolute;right:64px;top:13px;font-size:13px;color:var(--muted);letter-spacing:.01em;white-space:nowrap;z-index:2}
-.author b{color:var(--ink);font-weight:700}
 
 .bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:12px;color:#c9cfdb;font-size:14px}
 .bar button{background:#2a2f3a;border:1px solid #3a4150;color:#e8ecf4;min-width:42px;height:36px;padding:0 12px;border-radius:8px;cursor:pointer;font-size:15px}
@@ -7550,7 +7548,6 @@ let _exF = 'vize';
 slides.forEach((s, k) => {
   if (s.dataset.exam) _exF = s.dataset.exam;
   const pg = document.createElement('div'); pg.className = 'pg'; pg.textContent = (k + 1) + ' / ' + n; s.appendChild(pg);
-  const au = document.createElement('div'); au.className = 'author'; au.innerHTML = 'Hazırlayan: <b>Mehmet Halil MUĞULDAY</b>'; s.appendChild(au);
   if (k > 0) { const f = document.createElement('div'); f.className = 'foot'; f.textContent = 'Veritabanı Sistemleri · ' + (s.querySelector('h1') && s.dataset.title === 'Son' ? 'Vize + Final' : _exF === 'final' ? 'Final' : 'Vize') + ' hazırlık'; s.appendChild(f); }
   if (s.classList.contains('qs') && s.querySelector('.frag')) { const h = document.createElement('span'); h.className = 'qhint'; h.textContent = '→ ile çözümü aç'; s.appendChild(h); }
 });
