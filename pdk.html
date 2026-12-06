@@ -1816,8 +1816,12 @@ b) <span class="nt">&lt;decl&gt;</span> → <span class="nt">&lt;type&gt;</span>
 
 <!-- S6 -->
 <section class="slide qs" data-title="S6 · Özellik grameri">
-  <div class="hd"><p class="eyebrow">Soru 6 / 9 · özellik grameri · Örnek 3.6</p></div>
-  <p class="qtext" style="font-size:20px">Örnek 3.6’daki özellik gramerinde A <b>int</b>, B <b>real</b> olsun. <code>A = A + B</code> için ağacı süsleyiniz (hesap sırasıyla). Önbiçim sonucu nedir? A real, B int olsaydı?</p>
+  <div class="hd"><p class="eyebrow">Soru 6 / 9 · özellik grameri</p></div>
+  <p class="qtext" style="font-size:20px">Aşağıdaki özellik gramerinde A <b>int</b>, B <b>real</b> olsun. <code>A = A + B</code> için ağacı süsleyiniz (hesap sırasıyla). Önbiçim sonucu nedir? A real, B int olsaydı?</p>
+<pre class="code xs"><span class="n">1</span> &lt;assign&gt; → &lt;var&gt; = &lt;expr&gt;          &lt;expr&gt;.expected_type ← &lt;var&gt;.actual_type
+<span class="n">2</span> &lt;expr&gt; → &lt;var&gt;[2] + &lt;var&gt;[3]      actual_type ← ikisi de int ise int, değilse real · önbiçim: actual_type == expected_type
+<span class="n">3</span> &lt;expr&gt; → &lt;var&gt;                  actual_type ← &lt;var&gt;.actual_type · aynı önbiçim
+<span class="n">4</span> &lt;var&gt; → A | B | C               &lt;var&gt;.actual_type ← look-up(&lt;var&gt;.string)</pre>
   <div class="qgrid">
     <div class="col">
       <div class="sol frag"><span class="lbl">1 · İçsel</span><code>&lt;var&gt;.actual_type ← look-up(A) = <b>int</b></code></div>
@@ -1836,9 +1840,14 @@ b) <span class="nt">&lt;decl&gt;</span> → <span class="nt">&lt;type&gt;</span>
 <!-- S7 -->
 <section class="slide qs" id="q7S" data-title="S7 · Denotasyonel: M_bin">
   <div class="hd"><p class="eyebrow">Soru 7 / 9 · denotasyonel semantik</p></div>
-  <p class="qtext" style="font-size:20px">M<sub>bin</sub> tanımını kullanarak <code>'1011'</code> ikili sayısının gösterdiği nesneyi ayrıştırma ağacının her düğümünde bulunuz. Aynı yöntemle M<sub>dec</sub>(<code>'407'</code>)?</p>
+  <p class="qtext" style="font-size:20px">Aşağıdaki M<sub>bin</sub> tanımını kullanarak <code>'1011'</code> ikili sayısının gösterdiği nesneyi ayrıştırma ağacının her düğümünde bulunuz. Aynı yöntemle M<sub>dec</sub>(<code>'407'</code>)?</p>
   <div class="split" style="grid-template-columns:1fr 470px;gap:18px;flex:1;min-height:0">
     <div class="col" style="gap:9px">
+<pre class="code xs"><span class="nt">&lt;bin_num&gt;</span> → <span class="tm">'0'</span> | <span class="tm">'1'</span> | <span class="nt">&lt;bin_num&gt;</span> <span class="tm">'0'</span> | <span class="nt">&lt;bin_num&gt;</span> <span class="tm">'1'</span>
+M<sub>bin</sub>(<span class="tm">'0'</span>) = 0   M<sub>bin</sub>(<span class="tm">'1'</span>) = 1
+M<sub>bin</sub>(<span class="nt">&lt;bin_num&gt;</span> <span class="tm">'0'</span>) = 2 * M<sub>bin</sub>(<span class="nt">&lt;bin_num&gt;</span>)
+M<sub>bin</sub>(<span class="nt">&lt;bin_num&gt;</span> <span class="tm">'1'</span>) = 2 * M<sub>bin</sub>(<span class="nt">&lt;bin_num&gt;</span>) + 1
+M<sub>dec</sub>(<span class="tm">'0'</span>..<span class="tm">'9'</span>) = 0..9   M<sub>dec</sub>(<span class="nt">&lt;dec_num&gt;</span> <span class="tm">'d'</span>) = 10 * M<sub>dec</sub>(<span class="nt">&lt;dec_num&gt;</span>) + d</pre>
       <div class="sol frag"><span class="lbl">Yaprak</span>M<sub>bin</sub>('1') = <b>1</b></div>
       <div class="sol frag"><span class="lbl">'10'</span>M<sub>bin</sub>(&lt;bin_num&gt; '0') = 2 × 1 = <b>2</b></div>
       <div class="sol frag"><span class="lbl">'101'</span>M<sub>bin</sub>(&lt;bin_num&gt; '1') = 2 × 2 + 1 = <b>5</b></div>
@@ -2639,6 +2648,7 @@ c)  {x &gt; <span class="n">10</span>}  a = x / <span class="n">2</span> + <span
 <section class="slide qs" id="fCikti" data-title="Çıktıyı tahmin et: (sum + 47) / total">
   <div class="hd"><p class="eyebrow">03 · Durum diyagramları ve front.c · çıktı tahmini <span class="src">Hafta 5 · s.23</span></p></div>
   <p class="qtext">front.c’ye girdi olarak <code>(sum + 47) / total</code> verildi. Her <code>lex()</code> çağrısı bir satır basar. Ekrana basılan satırları sırasıyla yazınız.</p>
+  <div class="note small"><span class="lbl">front.c kuralları</span><code>getChar()</code>: bir karakter okur, <code>nextChar</code>’a koyar, <code>charClass</code>’ı belirler (LETTER 0 · DIGIT 1 · diğer UNKNOWN 99; dosya bitince EOF). <code>addChar()</code>: <code>nextChar</code>’ı lexeme’e ekler. <code>getNonBlank()</code>: boşlukları atlar. <code>lex()</code>: LETTER → harf/rakam bitene dek okur, IDENT (11) · DIGIT → rakam bitene dek, INT_LIT (10) · UNKNOWN → <code>lookup</code>: <code>( ) + - * /</code> → 25 26 21 22 23 24, başka her karakter → <code>addChar()</code> ve EOF (-1) · dosya bitmişse EOF. Her <code>lex()</code> sonunda <code>Next token is: &lt;kod&gt; Next lexeme is &lt;lexeme&gt;</code> basar. main: <code>getChar(); do { lex(); } while (nextToken != EOF);</code></div>
   <div class="split" style="grid-template-columns:1fr 300px;gap:20px;align-items:start">
     <table class="t cmp" style="font-size:14px">
       <tr><th>#</th><th>nextChar · sınıf</th><th>dal</th><th>basılan satır</th></tr>
@@ -3032,13 +3042,13 @@ c)  {x &gt; <span class="n">10</span>}  a = x / <span class="n">2</span> + <span
   <div class="g2" style="gap:8px 16px">
     <div class="dyr" data-a="Y"><p>1 · Sözcüksel çözümleyicinin matematiksel modeli yığıtlı otomattır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Sonlu otomat (düzenli gramer). Yığıtlı otomat ayrıştırıcının modeli.</div></div>
     <div class="dyr" data-a="D"><p>2 · <code>while (sayac &lt;= 100) sayac++;</code> deyimi 9 token’dır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">while · ( · sayac · &lt;= · 100 · ) · sayac · ++ · ; → en uzun eşleşmeyle 9.</div></div>
-    <div class="dyr" data-a="Y"><p>3 · front.c, <code>x = 1</code> girdisinde <code>=</code> için ASSIGN_OP (20) basar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><code>=</code> lookup’ın default dalına düşer: <code>-1 =</code> basılır, tarama durur.</div></div>
-    <div class="dyr" data-a="D"><p>4 · Karakter sınıfı LETTER (0) ile token kodu IDENT (11) farklı şeylerdir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Sınıf diyagramın yayını seçer; kod çıktıda basılan token kategorisidir.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · lookup tablosunda yalnız <code>( ) + - * /</code> bulunan, tanınmayan karakterde EOF döndüren front.c tarzı bir tarayıcı, <code>x = 1</code> girdisinde <code>=</code> için ASSIGN_OP (20) basar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><code>=</code> lookup’ın default dalına düşer: <code>-1 =</code> basılır, tarama durur.</div></div>
+    <div class="dyr" data-a="D"><p>4 · Bir tarayıcıda karakter sınıfı (ör. LETTER) ile token kodu (ör. IDENT) farklı şeylerdir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Sınıf diyagramın yayını seçer; kod çıktıda basılan token kategorisidir.</div></div>
     <div class="dyr" data-a="Y"><p>5 · Aşağıdan yukarı ayrıştırıcı en sağdan türetmeyi izler.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">En sağdan türetmenin <b>tersini</b> izler; yapraktan başlar, kök en son.</div></div>
     <div class="dyr" data-a="D"><p>6 · Yukarıdan aşağı ayrıştırıcı ağacı preorder sırasında kurar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Kökten başlar, en soldan türetmenin sırasıyla (önce-kök).</div></div>
-    <div class="dyr" data-a="Y"><p>7 · <code>(a + b</code> girdisindeki hatayı <code>lex()</code> yakalar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><code>factor()</code>: <code>)</code> beklerken EOF görür, <code>error()</code> çağırır.</div></div>
+    <div class="dyr" data-a="Y"><p>7 · Özyinelemeli iniş ayrıştırıcıda, kapanış parantezi eksik <code>(a + b</code> girdisindeki hatayı tarayıcı (<code>lex()</code>) yakalar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><code>factor()</code>: <code>)</code> beklerken EOF görür, <code>error()</code> çağırır.</div></div>
     <div class="dyr" data-a="D"><p>8 · Özyinelemeli inişte EBNF’teki <code>{ }</code> bir while döngüsüne dönüşür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><code>while (nextToken == ADD_OP || nextToken == SUB_OP) { lex(); term(); }</code></div></div>
-    <div class="dyr" data-a="Y"><p>9 · <code>(sum + 47) / total</code> izinde <code>/</code> için yeni bir <code>term()</code> çağrılır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Dıştaki term’in while döngüsü <code>lex()</code> yapıp <code>factor()</code> çağırır. Enter term toplam 3 kez.</div></div>
+    <div class="dyr" data-a="Y"><p>9 · Özyinelemeli inişte <code>&lt;term&gt; → &lt;factor&gt; {(* | /) &lt;factor&gt;}</code> kuralı için, bir terimde <code>/</code> görülünce yeni bir <code>term()</code> çağrısı açılır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Açılmaz: dıştaki term’in while döngüsü <code>lex()</code> yapıp <code>factor()</code> çağırır. Örnek: <code>(sum + 47) / total</code> izinde Enter term toplam 3 kez.</div></div>
     <div class="dyr" data-a="D"><p>10 · Derleyici ayrıştırıcıları gramerlerin bir alt kümesiyle çalışır ama O(n) zamanda.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Her belirsiz olmayan gramer için çalışan genel ayrıştırıcı O(n³).</div></div>
   </div>
   <button class="btn ghost cxAll cxtop">Tüm cevapları göster / gizle</button>
@@ -3081,7 +3091,7 @@ c)  {x &gt; <span class="n">10</span>}  a = x / <span class="n">2</span> + <span
 <!-- fS1 -->
 <section class="slide qs" id="fS1" data-title="F1 · Token sayma ve sembol tablosu">
   <div class="hd"><p class="eyebrow">Final sorusu 1 / 12 · token sayma ve sembol tablosu <span class="src">Hafta 5 · s.15–16</span></p></div>
-  <p class="qtext fqt">a) Birinci deyim kaç token’dan, kaç karakterden (boşluklar dahil) oluşur? b) Tarama bitince sembol tablosunda kaç kayıt olur? c) İkinci deyimin token dizisini ve sembol tablosunu yazınız.</p>
+  <p class="qtext fqt">a) Birinci deyim kaç token’dan, kaç karakterden (boşluklar dahil) oluşur? b) Tarama bitince sembol tablosunda kaç kayıt olur (tabloya yalnız tanımlayıcılar girer; aynı ad ikinci kez yeni kayıt açmaz)? c) İkinci deyimin token dizisini ve sembol tablosunu yazınız.</p>
 <pre class="code" style="font-size:18px;align-self:flex-start">1)  <span class="k">while</span> (sayac &lt;= <span class="n">100</span>) sayac++;
 2)  Toplam = ogrSayisi * <span class="n">20</span> + Toplam;</pre>
   <div class="qgrid">
@@ -3119,6 +3129,7 @@ c)  {x &gt; <span class="n">10</span>}  a = x / <span class="n">2</span> + <span
 <section class="slide qs" id="fS3" data-title="F3 · sum+ izi">
   <div class="hd"><p class="eyebrow">Final sorusu 3 / 12 · getChar ve addChar izi <span class="src">Hafta 5 · s.20, s.22</span></p></div>
   <p class="qtext fqt">front.c’nin girdisi <code>sum+</code>. main’in ilk <code>getChar()</code> çağrısından <code>lex()</code>’in ilk token’ı döndürmesine kadar her çağrıdan sonra <code>nextChar</code>, <code>charClass</code> ve <code>lexeme</code> ne olur? <code>lex()</code> dönünce <code>+</code> nerededir?</p>
+  <div class="note small"><span class="lbl">front.c kuralları</span><code>getChar()</code>: bir karakter okur, <code>nextChar</code>’a koyar, <code>charClass</code>’ı belirler (LETTER 0 · DIGIT 1 · diğer UNKNOWN 99; dosya bitince EOF). <code>addChar()</code>: <code>nextChar</code>’ı lexeme’e ekler. <code>getNonBlank()</code>: boşlukları atlar. <code>lex()</code>: LETTER → harf/rakam bitene dek okur, IDENT (11) · DIGIT → rakam bitene dek, INT_LIT (10) · UNKNOWN → <code>lookup</code>: <code>( ) + - * /</code> → 25 26 21 22 23 24, başka her karakter → <code>addChar()</code> ve EOF (-1) · dosya bitmişse EOF. Her <code>lex()</code> sonunda <code>Next token is: &lt;kod&gt; Next lexeme is &lt;lexeme&gt;</code> basar. main: <code>getChar(); do { lex(); } while (nextToken != EOF);</code></div>
   <div class="split" style="grid-template-columns:1fr 430px;gap:18px;align-items:start">
     <table class="t fq">
       <tr><th>#</th><th>Çağrı</th><th>nextChar</th><th>charClass</th><th>lexeme</th></tr>
@@ -3140,6 +3151,7 @@ c)  {x &gt; <span class="n">10</span>}  a = x / <span class="n">2</span> + <span
 <section class="slide qs" id="fS4" data-title="F4 · front.c çıktısı">
   <div class="hd"><p class="eyebrow">Final sorusu 4 / 12 · front.c çıktısı <span class="src">Hafta 5 · s.22–23</span></p></div>
   <p class="qtext fqt">front.in dosyasında <code>(sum + 47) / total</code> yazıyor. front.c’nin bastığı satırları sırayla yazınız. Kaç satır basılır?</p>
+  <div class="note small"><span class="lbl">front.c kuralları</span><code>getChar()</code>: bir karakter okur, <code>nextChar</code>’a koyar, <code>charClass</code>’ı belirler (LETTER 0 · DIGIT 1 · diğer UNKNOWN 99; dosya bitince EOF). <code>addChar()</code>: <code>nextChar</code>’ı lexeme’e ekler. <code>getNonBlank()</code>: boşlukları atlar. <code>lex()</code>: LETTER → harf/rakam bitene dek okur, IDENT (11) · DIGIT → rakam bitene dek, INT_LIT (10) · UNKNOWN → <code>lookup</code>: <code>( ) + - * /</code> → 25 26 21 22 23 24, başka her karakter → <code>addChar()</code> ve EOF (-1) · dosya bitmişse EOF. Her <code>lex()</code> sonunda <code>Next token is: &lt;kod&gt; Next lexeme is &lt;lexeme&gt;</code> basar. main: <code>getChar(); do { lex(); } while (nextToken != EOF);</code></div>
   <div class="split" style="grid-template-columns:1fr 330px;gap:18px;align-items:start">
     <table class="t fq">
       <tr><th>lex()</th><th>Başta nextChar</th><th>Dal</th><th>Basılan satır</th></tr>
@@ -3164,6 +3176,7 @@ c)  {x &gt; <span class="n">10</span>}  a = x / <span class="n">2</span> + <span
 <section class="slide qs" id="fS5" data-title="F5 · x = 1 tuzağı">
   <div class="hd"><p class="eyebrow">Final sorusu 5 / 12 · lookup ve = tuzağı <span class="src">Hafta 5 · s.21–22</span></p></div>
   <p class="qtext fqt">front.c iki ayrı girdiyle çalıştırılıyor. Her biri için çıktıyı yazınız. front.c ASSIGN_OP (20) kodunu hiç basar mı?</p>
+  <div class="note small"><span class="lbl">front.c kuralları</span><code>getChar()</code>: bir karakter okur, <code>nextChar</code>’a koyar, <code>charClass</code>’ı belirler (LETTER 0 · DIGIT 1 · diğer UNKNOWN 99; dosya bitince EOF). <code>addChar()</code>: <code>nextChar</code>’ı lexeme’e ekler. <code>getNonBlank()</code>: boşlukları atlar. <code>lex()</code>: LETTER → harf/rakam bitene dek okur, IDENT (11) · DIGIT → rakam bitene dek, INT_LIT (10) · UNKNOWN → <code>lookup</code>: <code>( ) + - * /</code> → 25 26 21 22 23 24, başka her karakter → <code>addChar()</code> ve EOF (-1) · dosya bitmişse EOF. Her <code>lex()</code> sonunda <code>Next token is: &lt;kod&gt; Next lexeme is &lt;lexeme&gt;</code> basar. main: <code>getChar(); do { lex(); } while (nextToken != EOF);</code> (EOF dönünce döngü biter)</div>
 <pre class="code" style="font-size:18px;align-self:flex-start">a)  x = <span class="n">1</span>          b)  toplam - <span class="n">3</span> ;</pre>
   <div class="qgrid">
     <div class="col" style="gap:9px">
@@ -3244,6 +3257,7 @@ c)  {x &gt; <span class="n">10</span>}  a = x / <span class="n">2</span> + <span
 <section class="slide qs" id="fS9" data-title="F9 · Enter/Exit izi">
   <div class="hd"><p class="eyebrow">Final sorusu 9 / 12 · özyinelemeli iniş izi <span class="src">Hafta 5 · s.33–35</span></p></div>
   <p class="qtext fqt" style="font-size:18px"><code>expr</code>, <code>term</code>, <code>factor</code> ile <code>(sum + 47) / total</code> ayrıştırılıyor (main önce <code>lex()</code>, sonra <code>expr()</code>). a) Enter &lt;expr&gt;, &lt;term&gt;, &lt;factor&gt; kaçar kez basılır, iz kaç satır? b) <code>/</code> görülünce yeni <code>term()</code> açılır mı? c) Girdi <code>(a + b</code> olsaydı hatayı hangi fonksiyon yakalardı?</p>
+  <div class="note small"><span class="lbl">Kurallar</span><code>&lt;expr&gt; → &lt;term&gt; {(+ | -) &lt;term&gt;}</code> · <code>&lt;term&gt; → &lt;factor&gt; {(* | /) &lt;factor&gt;}</code> · <code>&lt;factor&gt; → id | int_constant | ( &lt;expr&gt; )</code>. Her fonksiyon girişte <code>Enter &lt;x&gt;</code>, çıkışta <code>Exit &lt;x&gt;</code> basar; <code>lex()</code> her çağrıda <code>Next token is: … Next lexeme is …</code> basar; terminal beklenenle uyuşmazsa <code>error()</code>.</div>
   <div class="split" style="grid-template-columns:auto 1fr;gap:16px;align-items:start">
     <div class="row" style="gap:10px;align-items:start;flex-wrap:nowrap">
 <pre class="code xs"><span class="frag">Next token is: 25 Next lexeme is (
@@ -4091,7 +4105,7 @@ list = <span class="r">"a"</span>;</pre>
 <!-- 10 · SORU 2 -->
 <section class="slide qs" id="gS10b" data-title="10 · Soru: tezgâh programını izle">
   <div class="hd"><p class="eyebrow">10 · Soru 2 / 3 · Bellek izi <span class="src">Hafta 6 · s.28</span></p></div>
-  <p class="qtext fqt">Tezgâhtaki C programı için: a) <code>adim(5)</code> ve <code>adim(1)</code> ne döndürür? b) <code>toplam</code> kaç olur? c) <code>free(h)</code> sonrası h ve H1’in durumu nedir? d) main bitince hâlâ yaşayan değişkenler hangileri?</p>
+  <p class="qtext fqt">Aşağıdaki C programı için: a) <code>adim(5)</code> ve <code>adim(1)</code> ne döndürür? b) <code>toplam</code> kaç olur? c) <code>free(h)</code> sonrası h ve <code>malloc</code>’un ayırdığı hücrenin (H1) durumu nedir? d) main bitince hâlâ yaşayan değişkenler hangileri?</p>
   <div class="qgrid" style="grid-template-columns:400px 1fr">
 <pre class="code" style="font-size:14.5px;line-height:1.5"><span class="k">int</span> toplam;
 <span class="k">int</span> adim(<span class="k">int</span> k) {
@@ -4328,10 +4342,10 @@ list = <span class="r">"a"</span>;</pre>
   <div class="hd"><p class="eyebrow">11 · Soru 3 / 3 · Doğru / yanlış <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
   <div class="g2" style="gap:10px 16px">
     <div class="dyr" data-a="Y"><p>1 · Statik kapsamda yerel olmayan değişken, çağıran altprogramda aranır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Statik ebeveynde (metinde saran kapsamda) aranır. Çağırana bakmak dinamik kapsamdır.</div></div>
-    <div class="dyr" data-a="Y"><p>2 · sub2’nin statik ebeveyni sub1’dir, çünkü sub1 sub2’yi çağırır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Statik ebeveyn <b>big</b>: sub2 big’in içinde yazılmış. sub1 çağırır ama sarmaz.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · Bir altprogramın statik ebeveyni, onu çağıran altprogramdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Statik ebeveyn, altprogramı metinde saran altprogramdır. Çağıran dinamik ebeveyndir. Örnek: sub2 big’in içinde yazılmışsa, onu sub1 çağırsa bile statik ebeveyni <b>big</b>’dir.</div></div>
     <div class="dyr" data-a="D"><p>3 · Dinamik kapsamda aynı başvuru farklı çağrılarda farklı değişkene bağlanabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">big → sub1 → sub2’de x = 7, big → sub2’de x = 3.</div></div>
     <div class="dyr" data-a="D"><p>4 · Dinamik kapsamda yerel olmayanlara başvurular statik olarak tip denetlenemez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Hangi değişkene gidileceği çalışma zamanında belli olur; derleyici tipi bilemez.</div></div>
-    <div class="dyr" data-a="D"><p>5 · big → sub2 çağrı sırasında iki kural aynı x’i bulur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Statikte statik ebeveyn big, dinamikte çağıran big: ikisi de x = 3.</div></div>
+    <div class="dyr" data-a="D"><p>5 · big içinde <code>x = 3</code> tanımlıdır; sub1 (kendi <code>x = 7</code>’si var) ve sub2 (x’e başvurur, kendi x’i yok) de big’in içinde yazılmıştır. big doğrudan sub2’yi çağırırsa statik ve dinamik kapsam sub2’de aynı x’i (3) bulur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Statikte statik ebeveyn big, dinamikte çağıran big: ikisi de x = 3.</div></div>
     <div class="dyr" data-a="D"><p>6 · Perl ve Bash’teki <code>local</code> dinamik kapsam örneğidir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Bugün dinamik kapsamın yaşadığı yerler; APL, SNOBOL4 ve ilk LISP’ler de dinamik.</div></div>
   </div>
   <button class="btn ghost cxAll cxtop">Tüm cevapları göster / gizle</button>
@@ -4495,7 +4509,7 @@ $gday = $GLOBALS[<span class="r">'day'</span>];</pre>
     <div class="dyr" data-a="Y"><p>3 · Python'da global değişkeni fonksiyonda okumak için <code>global</code> gerekir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yalnız atama için gerekir; okumak serbest.</div></div>
     <div class="dyr" data-a="D"><p>4 · C#'ta blokta bildirilen değişkenin kapsamı tüm bloktur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Ama yine de kullanılmadan önce bildirilmelidir.</div></div>
     <div class="dyr" data-a="D"><p>5 · static yerel değişkenin kapsamı fonksiyon, yaşamı tüm programdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Kapsam ≠ yaşam süresi.</div></div>
-    <div class="dyr" data-a="Y"><p>6 · printheader çalışırken compute'un sum'ı yığıttan silinmiştir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Silinmez: yaşıyor, yalnız görünmüyor.</div></div>
+    <div class="dyr" data-a="Y"><p>6 · Bir altprogram, yerel değişkeni olan başka bir altprogramı çağırdığında, çağıranın yerel değişkenleri çağrı sürerken yığıttan silinir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Silinmez: yaşıyor, yalnız görünmüyor.</div></div>
   </div>
   <button class="btn ghost cxAll cxtop">Tüm cevapları göster / gizle</button>
 </section>
@@ -4674,7 +4688,7 @@ ort = top / OGR;</pre>
   <div class="g2" style="gap:8px 16px">
     <div class="dyr" data-a="D"><p>1 · Başvuru ortamı, bir deyimde görünen tüm isimlerin kümesidir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Tanım bu.</div></div>
     <div class="dyr" data-a="Y"><p>2 · Etkin altprogram, çalışması bitmiş altprogramdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Başlamış ama <b>bitmemiş</b> olandır.</div></div>
-    <div class="dyr" data-a="Y"><p>3 · sub2'deki <code>global g</code> iç fonksiyon sub3'e de geçer.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Geçmez; sub3'te <code>g = 11</code> yeni yerel yaratır.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Python'da bir fonksiyonda <code>global g</code> bildirilirse, onun içindeki iç fonksiyondaki <code>g = 11</code> ataması da global g'ye yazar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Geçmez; iç fonksiyonda <code>g = 11</code> yeni bir yerel g yaratır (orada da <code>global g</code> gerekir).</div></div>
     <div class="dyr" data-a="D"><p>4 · <code>nonlocal</code> dıştaki (global olmayan) kapsamın değişkenine atamayı sağlar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Evet; sub3'ün sub2'deki c'ye atama yapması gibi.</div></div>
     <div class="dyr" data-a="D"><p>5 · İsimlendirilmiş sabit okunabilirliği ve değiştirilebilirliği artırır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Tek yerden değişir, adı anlam taşır.</div></div>
   </div>
@@ -5488,7 +5502,7 @@ myTuple[<span class="n">0</span>] = <span class="n">5</span>        <span class=
 
 <section class="slide qs" id="vS18b" data-title="18 · Soru 2: hesap">
   <div class="hd"><p class="eyebrow">18 · Soru 2 / 2 · offset, küme, demet <span class="src">Hafta 7 · s.32–37</span></p></div>
-  <p class="qtext fqt">a) 64 bit: <code>struct{int no; char* isim; double ortalama;}</code> offset'ler ve sizeof? b) <code>a=[1,3,5]</code>, <code>b=[3,4]</code>: a+b, a*b, a−b, 4 in a? c) <code>r:=[1,3,5]</code> (eleman 0..9) bit vektörü? d) <code>bolum,kalan = bol(17,5)</code>?</p>
+  <p class="qtext fqt">a) 64 bit, her alan kendi boyutunun katına hizalı: <code>struct{int no; char* isim; double ortalama;}</code> offset'ler ve sizeof? b) Küme işlemleri (+ birleşim, * kesişim, − fark) ile <code>a=[1,3,5]</code>, <code>b=[3,4]</code>: a+b, a*b, a−b, 4 in a? c) <code>r:=[1,3,5]</code> (eleman 0..9) bit vektörü? d) <code>bolum,kalan = bol(17,5)</code>?</p>
   <div class="qgrid">
     <div class="col" style="gap:10px">
       <div class="sol frag"><span class="lbl">a) 0, 8, 16 · sizeof = 24</span>no +0 (4) · 4 bayt padding · isim +8 (8) · ortalama +16 (8). 4 + 8 + 8 = 20 değil.</div>
@@ -5703,7 +5717,7 @@ printf(<span class="r">"p:%d r:%d"</span>, *p, *r);</pre>
   <div class="g2" style="gap:8px 16px">
     <div class="dyr" data-a="D"><p>1 · <code>delete</code> sonrası aynı adresi tutan gösterici sarkan göstergedir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Tanım bu (Kod 6.32'de s2).</div></div>
     <div class="dyr" data-a="Y"><p>2 · Sarkan gösterge ve bellek sızıntısı aynı sorundur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Biri <b>nesnesiz gösterici</b>, öbürü <b>göstericisiz nesne</b>.</div></div>
-    <div class="dyr" data-a="Y"><p>3 · <code>delete s1; s1 = NULL;</code> s2 gibi takma adları da korur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yalnız s1 NULL olur; s2 hâlâ 5000'i gösterir, sarkar.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Aynı hücreyi gösteren iki gösterge (s1, s2) varken <code>delete s1; s1 = NULL;</code> s2’yi de sarkmaktan korur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yalnız s1 NULL olur; s2 hâlâ 5000'i gösterir, sarkar.</div></div>
     <div class="dyr" data-a="Y"><p>4 · <code>p = r</code> gösterilen değerleri kopyalar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>Adresi</b> kopyalar; değer kopyası <code>*p = *r</code> olurdu.</div></div>
     <div class="dyr" data-a="D"><p>5 · Çöp toplayıcılı dilde de mantıksal sızıntı olabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">GC yalnız erişilemeyeni toplar; tutulan ama kullanılmayan nesne kalır.</div></div>
   </div>

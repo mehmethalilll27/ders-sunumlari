@@ -2549,13 +2549,21 @@ SepetDugmesi(onEkle: () => _bildir('Sepet'), metin: "Sepet Çıkar"),</script></
 <!-- F01 · SORU 1 -->
 <section class="slide qs" id="f1q1" data-title="01 · S1 · Düğmeler sayfası izi">
   <div class="hd"><p class="eyebrow">01 · Soru 1 / 3 · Kod izleme</p></div>
-  <p class="qtext">dugmeler.dart açıldı: <code>_etkin = true</code>, <code>_son = 'Henüz hiçbir düğmeye dokunulmadı'</code>. Sırayla şunlar yapılıyor. Her adımdan sonra <code>_son</code> nedir?</p>
-  <div class="qgrid" style="grid-template-columns:640px 1fr">
+  <p class="qtext">Düğmeler sayfası açıldı: <code>_etkin = true</code>, <code>_son = 'Henüz hiçbir düğmeye dokunulmadı'</code>. Sırayla şunlar yapılıyor. Her adımdan sonra <code>_son</code> nedir?</p>
+  <div class="qgrid" style="grid-template-columns:700px 1fr">
     <div class="col" style="gap:10px">
-<pre class="code xs"><script type="text/x-dart">void _bildir(String ad) => setState(() => _son = '$ad çalıştı');
+<pre class="code xs"><script type="text/x-dart">class SepetDugmesi extends StatelessWidget { // alanlar: VoidCallback onEkle, String metin
+  Widget build(BuildContext c) => FilledButton.icon(onPressed: onEkle,
+      icon: const Icon(Icons.shopping_cart_outlined), label: Text(metin));
+}
+void _bildir(String ad) => setState(() => _son = '$ad çalıştı');
 final VoidCallback? kosullu = _etkin ? () => _bildir('Koşullu eylem') : null;
-IconButton(tooltip: 'Yenile', onPressed: () => _bildir('IconButton'), …),
+// AppBar'da:
+IconButton(tooltip: 'Yenile', icon: const Icon(Icons.refresh),
+    onPressed: () => _bildir('IconButton')),
+// gövdede:
 FilledButton.tonal(onPressed: () => _bildir('tonal'), child: const Text('Taslak')),
+OutlinedButton(onPressed: kosullu, child: const Text('Koşullu eylem')),
 SwitchListTile(value: _etkin, onChanged: (bool d) => setState(() => _etkin = d)),
 SepetDugmesi(onEkle: () => _bildir('Sepet'), metin: "Sepet Çıkar"),</script></pre>
       <ol class="steps"><li>“Taslak”a bas</li><li>Switch’i kapat</li><li>“Koşullu eylem”e bas</li><li>AppBar’daki Yenile simgesine bas</li><li>Switch’i aç</li><li>“Sepet Çıkar”a bas</li></ol>
@@ -2827,14 +2835,14 @@ _cubuk(onay == true ? 'Silindi' : 'Vazgeçildi');</script></pre>
 <!-- 02 · Soru 1 -->
 <section class="slide qs" id="f2q" data-title="02 · S1 · Dialog dönüş değeri">
   <div class="hd"><p class="eyebrow">02 · Soru 1 / 3 · showDialog dönüş değeri</p></div>
-  <p class="qtext">atolye.dart <code>_sil</code>: kutu açıldıktan sonra kullanıcı (a) <b>Sil</b>'e basar, (b) <b>Vazgeç</b>'e basar, (c) <b>kutunun dışına</b> dokunur. Her durumda <code>onay</code> ne olur, SnackBar ne yazar?</p>
+  <p class="qtext">Bir <code>_sil</code> işlevinde kutu açıldıktan sonra kullanıcı (a) <b>Sil</b>'e basar, (b) <b>Vazgeç</b>'e basar, (c) <b>kutunun dışına</b> dokunur. Her durumda <code>onay</code> ne olur, SnackBar ne yazar?</p>
   <div class="qgrid" style="grid-template-columns:1.65fr 1fr">
 <pre class="code xs"><script type="text/x-dart">final bool? onay = await showDialog<bool>(context: context,
   builder: (c) => AlertDialog(title: const Text('Silinsin mi?'), actions: [
     TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Vazgeç')),
     FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Sil'))]));
 if (!mounted) return;
-_cubuk(onay == true ? 'Silindi' : 'Vazgeçildi');</script></pre>
+_cubuk(onay == true ? 'Silindi' : 'Vazgeçildi');   // _cubuk: SnackBar gösterir</script></pre>
     <div class="col">
       <div class="sol frag"><span class="lbl">(a) Sil</span><code>pop(c, true)</code> → onay = <b>true</b> → <code>true == true</code> → <b>'Silindi'</b>.</div>
       <div class="sol frag"><span class="lbl">(b) Vazgeç</span><code>pop(c, false)</code> → onay = <b>false</b> → <b>'Vazgeçildi'</b>.</div>
@@ -2987,7 +2995,13 @@ setState(() => _baslik = yeniBaslik);</script></pre>
 <!-- F03 · SORU 2 -->
 <section class="slide qs" id="f3q2" data-title="03 · S2 · Dönüş değeri ve kurucu">
   <div class="hd"><p class="eyebrow">03 · Soru 2 / 3 · Dönüş değeri <span class="src">Hafta 7</span></p></div>
-  <p class="qtext"><code>_duzenle()</code> açıldı; kullanıcı (a) 'Sunumu bitir' yazıp Kaydet'e basar (b) AppBar geri okuna basar. <code>yeniBaslik</code> ve <code>_baslik</code> ne olur?</p>
+  <p class="qtext">Aşağıdaki kod çalışıyor (<code>_baslik</code> başta başka bir metin). Düzenleme sayfasında kullanıcı (a) 'Sunumu bitir' yazıp Kaydet'e basar (Kaydet, <code>Navigator.pop(context, yazılanMetin)</code> çağırır) (b) AppBar geri okuna basar (pop değersiz çağrılır). <code>yeniBaslik</code> ve <code>_baslik</code> ne olur?</p>
+<pre class="code xs"><script type="text/x-dart">final String? yeniBaslik = await Navigator.push<String>(
+  context, MaterialPageRoute<String>(
+    builder: (_) => DuzenleSayfasi(baslik: _baslik)));
+if (!mounted) return;
+if (yeniBaslik == null) return;
+setState(() => _baslik = yeniBaslik);</script></pre>
   <div class="col">
     <div class="sol frag"><span class="lbl">(a) Kaydet</span><code>yeniBaslik</code> = 'Sunumu bitir' → <code>_baslik</code> güncellenir.</div>
     <div class="sol frag"><span class="lbl">(b) Geri oku</span><code>yeniBaslik</code> = <b>null</b> → <code>return</code>, <code>_baslik</code> <b>değişmez</b>.</div>
@@ -3201,14 +3215,38 @@ print(Navigator.canPop(context));</script></pre>
 <!-- F04 · SORU 2 -->
 <section class="slide qs" id="f4q2" data-title="04 · S2 · Notlar izi">
   <div class="hd"><p class="eyebrow">04 · Soru 2 / 3 · Notlar uygulaması izi</p></div>
-  <p class="qtext">notlar.dart (PopScope’lu sürüm), liste <code>['Sunumu bitir']</code>. Sırayla şunlar yapılıyor. Son liste ve gösterilen SnackBar nedir?</p>
-  <div class="qgrid" style="grid-template-columns:520px 1fr">
+  <p class="qtext">Notlar uygulaması: liste <code>_notlar = ['Sunumu bitir']</code>. FAB <code>_duzenle()</code>, satıra dokunmak <code>_duzenle(indeks: i)</code>, çöp kutusu <code>_sil(i)</code> çağırır; düzenleme sayfasındaki Kaydet <code>_kaydet</code>'i çağırır. Sırayla şunlar yapılıyor; son liste ve SnackBar nedir?</p>
+  <div class="qgrid" style="grid-template-columns:660px 1fr">
+<pre class="code xs" style="font-size:12.5px;line-height:1.35;padding:8px 12px"><script type="text/x-dart">Future<void> _duzenle({int? indeks}) async {
+  final String? sonuc = await Navigator.push<String>(context,
+    MaterialPageRoute<String>(builder: (_) => DuzenleSayfasi(
+      baslangic: indeks == null ? '' : _notlar[indeks])));
+  if (!mounted || sonuc == null) return;
+  setState(() { if (indeks == null) { _notlar.add(sonuc); }
+                else { _notlar[indeks] = sonuc; } });
+}
+Future<void> _sil(int indeks) async {
+  final bool? onay = await showDialog<bool>(/* Sil → true, Vazgeç → false */);
+  if (!mounted || onay != true) return;
+  final String silinen = _notlar[indeks];
+  setState(() => _notlar.removeAt(indeks));
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text('$silinen silindi')));
+}
+// DuzenleSayfasi
+void _kaydet() {
+  final String metin = _denetleyici.text.trim();
+  if (metin.isEmpty) return;
+  Navigator.pop(context, metin);
+}
+// Metin değiştiyse geri tuşu (PopScope) "Çık / Düzenlemeye dön" kutusu açar.
+// "Çık" seçilince:  Navigator.pop(context);   // değer verilmez</script></pre>
+    <div class="col" style="gap:8px">
     <ol class="steps">
       <li>FAB → “Ödevleri oku” yaz → Kaydet</li>
       <li>0. satıra dokun → metni değiştir → geri tuşu → kutuda “Çık”</li>
       <li>İndeks 1’deki satırın çöp kutusu → kutuda “Sil”</li>
     </ol>
-    <div class="col" style="gap:8px">
       <div class="sol frag small"><span class="lbl">1 · ['Sunumu bitir', 'Ödevleri oku']</span><code>pop('Ödevleri oku')</code> → sonuç null değil, <code>indeks == null</code> → <code>add</code>.</div>
       <div class="sol frag small"><span class="lbl">2 · değişmez</span>Değişiklik var → canPop false → kutu. “Çık” → <code>Navigator.pop(context)</code> değersiz → sonuç <b>null</b> → <code>return</code>. Değiştirilen metin <b>kaydedilmez</b>.</div>
       <div class="sol frag small"><span class="lbl">3 · ['Sunumu bitir']</span>İndeks 1 = 'Ödevleri oku'. <code>onay = true</code> → <code>silinen = _notlar[1]</code> → <code>removeAt(1)</code>.</div>
@@ -3397,14 +3435,29 @@ print(Navigator.canPop(context));</script></pre>
   <div class="qgrid" style="gap:22px">
     <div class="col" style="gap:9px">
       <p class="qtext" style="font-size:18px"><b>S1.</b> <code>ListView.separated</code>, 8 ürün. separatorBuilder kaç kez çağrılır, toplam kaç çocuk, başlık hangi iki ürün arasında?</p>
-<pre class="code xs"><script type="text/x-dart">separatorBuilder: (c, i) => i == 4
-    ? BolumBasligi('Diğer ürünler') : SizedBox(height: 8),</script></pre>
+<pre class="code xs"><script type="text/x-dart">// BolumBasligi: bölüm başlığı gösteren bir widget
+ListView.separated(itemCount: 8,
+  separatorBuilder: (c, i) => i == 4
+    ? BolumBasligi('Diğer ürünler') : SizedBox(height: 8),
+  itemBuilder: (c, i) => UrunSatiri(urun: urunler[i]))</script></pre>
       <div class="sol frag small"><span class="lbl">Çağrı</span>Ayırıcı yalnız aralara: n − 1 = <b>7</b> kez (i = 0…6).</div>
       <div class="sol frag small"><span class="lbl">Çocuk</span>8 öğe + 7 ayırıcı = <b>15</b> = 2n − 1.</div>
       <div class="sol frag small"><span class="lbl">Başlık</span>Sıra: ü0 s0 ü1 s1 ü2 s2 ü3 s3 ü4 <b>s4</b> ü5 … → <b>5. ile 6. ürün</b> arası (0 tabanlı 4 ile 5). 1 başlık, 6 boşluk.</div>
     </div>
     <div class="col" style="gap:9px">
-      <p class="qtext" style="font-size:18px"><b>S2.</b> liste_ornekleri.dart açılıyor, sonra ⇄ düğmesine 1 kez basılıyor. Her adımda AppBar başlığı, 'Taşınabilir SSD 1 TB' satırının alt metni ve ayırıcı sayısı?</p>
+      <p class="qtext" style="font-size:18px"><b>S2.</b> 5 ürünlük bir liste açılıyor ('Taşınabilir SSD 1 TB' ürününün stoku 0, diğerlerinin stoku 0'dan büyük), sonra ⇄ düğmesine 1 kez basılıyor. Her adımda AppBar başlığı, 'Taşınabilir SSD 1 TB' satırının alt metni ve ayırıcı sayısı?</p>
+<pre class="code xs"><script type="text/x-dart">bool _ozelSatir = false;
+// ⇄: setState(() => _ozelSatir = !_ozelSatir)
+AppBar(title: Text(_ozelSatir ? 'Özel satır' : 'ListTile'))
+ListView.separated(itemCount: 5,
+  separatorBuilder: (c, i) => const Divider(height: 1),
+  itemBuilder: (c, i) { final u = urunler[i];
+    return _ozelSatir
+      ? UrunSatiri(urun: u)
+      : ListTile(title: Text(u.ad),
+          subtitle: Text('${u.stok} adet')); })
+// UrunSatiri alt metni:
+// Text(u.stok > 0 ? '${u.stok} adet' : 'Stokta yok')</script></pre>
       <table class="t cmp frag"><tr><th>adım</th><th>başlık</th><th>SSD alt metni</th><th>ayırıcı</th></tr>
         <tr><td>açılış</td><td class="m">'ListTile'</td><td class="m">'0 adet'</td><td class="m">4</td></tr>
         <tr class="hit"><td>1 basış</td><td class="m">'Özel satır'</td><td class="m">'Stokta yok'</td><td class="m">4</td></tr></table>
@@ -3593,7 +3646,7 @@ print(Navigator.canPop(context));</script></pre>
 
 <section class="slide qs" id="f6q1" data-title="06 · S1–S2 · Sütun ve hücre hesabı">
   <div class="hd"><p class="eyebrow">06 · Soru 1–2 / 3 · Sütun ve hücre hesabı <span class="src">Hafta 8 · s.16, s.20</span></p></div>
-  <p class="qtext">izgara_ornekleri: padding 12 (W = ekran − 24), spacing 12, childAspectRatio 3/4. <b>S1</b> MaxCrossAxisExtent(220): 390 ve 834 px'te sütun sayısı ve hücre genişliği? 834'te elle kural (<code>&gt;=840 ? 4 : &gt;=600 ? 3 : 2</code>) kaç sütun? <b>S2</b> FixedCrossAxisCount(2): 390 ve 834'te hücre en × boy?</p>
+  <p class="qtext">Dikey GridView: padding 12 (W = ekran − 24), spacing 12, childAspectRatio 3/4. <b>S1</b> MaxCrossAxisExtent(220): 390 ve 834 px'te sütun sayısı ve hücre genişliği? 834'te elle kural (<code>&gt;=840 ? 4 : &gt;=600 ? 3 : 2</code>) kaç sütun? <b>S2</b> FixedCrossAxisCount(2): 390 ve 834'te hücre en × boy?</p>
   <div class="qgrid">
     <div class="col" style="gap:8px">
       <div class="sol frag small"><span class="lbl">S1 · 390</span>W = 366 · n = ⌈366 / 232⌉ = ⌈1.58⌉ = <b>2</b> · en = (366 − 12) / 2 = <b>177 px</b>. Sağlama: 1 sütunda 366 &gt; 220.</div>
@@ -3747,13 +3800,21 @@ ListView.separated(itemCount: _gorunen.length, …)</script></pre>
   <div class="hd"><p class="eyebrow">07 · Soru 1–2 / 3 · Dinleyici ve kalan hesabı</p></div>
   <div class="qgrid" style="gap:26px;margin-top:6px">
     <div class="col" style="gap:8px">
-      <p class="small"><b>S1 · iz.</b> Eşik 300, <code>if (g != _basaDon) setState(…)</code>. Offset sırası 0, 150, 320, 450, 280. Dinleyici kaç kez çalışır, setState kaç kez, FAB hangi değerlerde görünür? Koşul kaldırılsaydı setState kaç kez?</p>
+      <p class="small"><b>S1 · iz.</b> Dinleyici ScrollController'a eklenmiş (<code>_basaDon</code> başta false; FAB yalnız <code>_basaDon</code> true iken görünür). Offset sırası 0, 150, 320, 450, 280. Dinleyici kaç kez çalışır, setState kaç kez, FAB hangi değerlerde görünür? <code>if (g != _basaDon)</code> koşulu kaldırılsaydı setState kaç kez?</p>
+<pre class="code xs"><script type="text/x-dart">void _kaydirmayiIzle() {
+  final bool g = _kaydirma.offset > 300;
+  if (g != _basaDon) setState(() => _basaDon = g);
+}</script></pre>
       <div class="sol frag small"><span class="lbl">Dinleyici · 5</span>Her kaydırma olayında bir kez: 5 offset → 5 çağrı.</div>
       <div class="sol frag small"><span class="lbl">setState · 2</span>g sırası F, F, T, T, F → değişim yalnız 320’de (F→T) ve 280’de (T→F).</div>
       <div class="sol frag small"><span class="lbl">FAB · 320 ve 450</span>Koşul kalkınca her olayda setState → <b>5</b> kez.</div>
     </div>
     <div class="col" style="gap:8px">
-      <p class="small"><b>S2 · hesap.</b> Sayfa 20 satır × 72 px, görünür alan 640 px, eşik 300. <code>maxScrollExtent</code>? Offset 480 ve 520’de yükleme başlar mı? Yükleme sürerken offset 560 olursa? 2. sayfa gelince offset 520’de kalan?</p>
+      <p class="small"><b>S2 · hesap.</b> Her sayfa 20 satır × 72 px, görünür alan 640 px; <code>_yukleniyor</code> başta false, istek sürerken true; <code>_devamVar</code> true. Dinleyici aşağıdaki kodu çalıştırıyor. <code>maxScrollExtent</code>? Offset 480 ve 520’de yükleme başlar mı? Yükleme sürerken offset 560 olursa? 2. sayfa gelip listeye eklenince offset 520’de kalan?</p>
+<pre class="code xs"><script type="text/x-dart">final double kalan =
+    _kaydirma.position.maxScrollExtent - _kaydirma.offset;
+if (kalan < 300 && !_yukleniyor && _devamVar)
+  _sonrakiSayfayiYukle();</script></pre>
       <div class="sol frag small"><span class="lbl">max = 800</span>20 × 72 = 1440 px içerik − 640 görünür = 800.</div>
       <div class="sol frag small"><span class="lbl">480 hayır · 520 evet</span>480 → kalan 320 (≥ 300) · 520 → kalan 280 &lt; 300 → yükle.</div>
       <div class="sol frag small"><span class="lbl">560 → istek yok</span>Kalan 240 &lt; 300, ama <code>_yukleniyor</code> true → ikinci istek gitmez.</div>
@@ -3766,12 +3827,12 @@ ListView.separated(itemCount: _gorunen.length, …)</script></pre>
 <section class="slide" id="f7dy" data-title="07 · S3 ve Doğru / yanlış">
   <div class="hd"><p class="eyebrow">07 · Soru 3 / 3 ve Doğru / Yanlış</p><h2>Arama sayısı ve doğru mu, yanlış mı?</h2></div>
   <div class="g2" style="grid-template-columns:440px 1fr;gap:22px;align-items:start">
-    <div class="mc" data-a="1"><p class="mcq"><b>3</b>main.dart’ta ('Ürün 1'…'Ürün 40') arama kutusuna “1” yazılınca kaç satır ve kaç ayırıcı? Sonra kutu temizlenince kaç satır?</p><div class="mco ls"><button>1 satır · 0 ayırıcı / 40</button><button>13 satır · 12 ayırıcı / 40</button><button>13 satır · 13 ayırıcı / 27</button><button>11 satır · 10 ayırıcı / 40</button></div><div class="mce">1, 10–19, 21, 31 = 13 satır; separated → 12 ayırıcı. <code>_tumu</code> değişmediği için temizlenince 40.</div></div>
+    <div class="mc" data-a="1"><p class="mcq"><b>3</b>Adları 'Ürün 1'…'Ürün 40' olan 40 ürün <code>ListView.separated</code> ile listeleniyor (satırlar arasına ayırıcı). Arama, adı yazılan metni içeren ürünleri gösterir; <code>_tumu</code> 40 ürünün tam listesidir ve değişmez. Arama kutusuna “1” yazılınca kaç satır ve kaç ayırıcı? Sonra kutu temizlenince kaç satır?</p><div class="mco ls"><button>1 satır · 0 ayırıcı / 40</button><button>13 satır · 12 ayırıcı / 40</button><button>13 satır · 13 ayırıcı / 27</button><button>11 satır · 10 ayırıcı / 40</button></div><div class="mce">1, 10–19, 21, 31 = 13 satır; separated → 12 ayırıcı. <code>_tumu</code> değişmediği için temizlenince 40.</div></div>
     <div class="col" style="gap:9px">
       <div class="dyr" data-a="Y"><p>ScrollController bir dinleyicidir (listener).</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Dinlenendir: bir ChangeNotifier; dinleyicileri o tutar.</div></div>
       <div class="dyr" data-a="Y"><p><code>jumpTo</code> konuma yumuşak bir animasyonla gider.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Anında zıplar; yumuşak olan <code>animateTo</code>.</div></div>
-      <div class="dyr" data-a="Y"><p><code>_gorunen</code> ayrı bir State alanı olarak saklanmalıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Türetilmiş değer: getter ile her çizimde hesaplanır.</div></div>
-      <div class="dyr" data-a="D"><p><code>_devamVar</code> olmazsa son sayfadan sonra da istek gönderilmeye devam eder.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Boş sayfa gelince durduran bayrak odur.</div></div>
+      <div class="dyr" data-a="Y"><p>Arama sorgusundan süzülerek hesaplanan görünür liste, ayrı bir State alanında saklanmalıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Başka alanlardan hesaplanabilen türetilmiş değer saklanmaz: getter ile her çizimde hesaplanır. Örnek: <code>_gorunen</code> = <code>_tumu</code>'nun <code>_sorgu</code>'ya göre süzülmüşü.</div></div>
+      <div class="dyr" data-a="D"><p>Sayfa sayfa yüklenen listede “daha sayfa var mı” bayrağı tutulmazsa, son sayfadan sonra da istek gönderilmeye devam eder.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Boş sayfa gelince durduran bayrak odur (örnekte <code>_devamVar = yeni.isNotEmpty</code>).</div></div>
       <div class="dyr" data-a="Y"><p>Dart’ta <code>'I'.toLowerCase()</code> sonucu <code>'ı'</code>dır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Sonuç <code>'i'</code>; toLowerCase dil kuralı bilmez.</div></div>
     </div>
   </div>
@@ -3910,13 +3971,14 @@ return ListView.builder(…);  // sıra önemli ⟪hl⟫</script></pre>
 <section class="slide qs" id="f8q1" data-title="08 · S1 · Dismissible key izi">
   <div class="hd"><p class="eyebrow">08 · Soru 1 / 3 · Dismissible key izi</p></div>
   <p class="qtext">Liste <code>[A(id 7), B(id 3), C(id 9), D(id 1)]</code>; B kaydırılıp silinir. (a) <code>key: ValueKey(u.id)</code> (b) <code>key: ValueKey(i)</code> iken ekranda ne görünür, neden?</p>
-  <div class="qgrid" style="grid-template-columns:420px 1fr">
+  <div class="qgrid" style="grid-template-columns:640px 1fr">
 <pre class="code sm"><script type="text/x-dart">itemBuilder: (c, i) {
   final u = liste[i];
   return Dismissible(
     key: ValueKey(u.id), // (a)
     // key: ValueKey(i), // (b)
-    …);</script></pre>
+    onDismissed: (_) => _sil(u),   // id'si u.id olan kaydı listeden çıkarır
+    child: ListTile(title: Text(u.ad)));</script></pre>
     <div class="col" style="gap:8px">
       <div class="sol frag small"><span class="lbl">(a) · A, C, D</span>Anahtarlar kayıt id'si: A=7, C=9, D=1 kendi State'leriyle eşleşir.</div>
       <div class="sol frag small"><span class="lbl">(b) · neden bozulur</span>B'nin anahtarı 1'di. Silince C indeks 1'e kayar, <b>aynı anahtarı</b> alır ve B'nin "kapanmış" State'ini devralır.</div>
@@ -3930,7 +3992,20 @@ return ListView.builder(…);  // sıra önemli ⟪hl⟫</script></pre>
   <div class="hd"><p class="eyebrow">08 · Soru 2–3 / 3 · Onay ve onRefresh</p></div>
   <div class="qgrid" style="grid-template-columns:1fr 1fr;gap:22px">
     <div class="col" style="gap:8px">
-      <p class="qtext" style="font-size:17px"><b>S2.</b> main.dart'ta 'Ürün 3' sola kaydırılıyor. Kutuda (a) Sil (b) İptal (c) kutu dışına dokunma. confirmDismiss değeri, satırın durumu, SnackBar? Sonra liste aşağı çekilirse?</p>
+      <p class="qtext" style="font-size:17px"><b>S2.</b> 'Ürün 1'…'Ürün 40' listesinde 'Ürün 3' sola kaydırılıyor. Kutuda (a) Sil (b) İptal (c) kutu dışına dokunma. confirmDismiss değeri, satırın durumu, SnackBar? Sonra liste aşağı çekilirse?</p>
+<pre class="code xs"><script type="text/x-dart">RefreshIndicator(onRefresh: _yukle,
+  child: ListView.separated(itemCount: _gorunen.length,
+    itemBuilder: (c, i) { final u = _gorunen[i];
+      return Dismissible(key: ValueKey(u.id),
+        confirmDismiss: (d) => showDialog<bool>(
+            context: context, builder: kutu),
+        onDismissed: (_) => _sil(u),
+        child: ListTile(title: Text(u.ad))); }))
+// kutu: İptal → pop(false), Sil → pop(true)
+// _sil: kaydı listeden çıkarır,
+//   SnackBar(Text('${u.ad} silindi'))
+// _yukle: 1 sn bekler, _tumu'nu temizler,
+//   40 ürünü yeniden ekler</script></pre>
       <div class="sol frag small"><span class="lbl">(a) Sil · true</span>Satır silinir, SnackBar <b>'Ürün 3 silindi'</b>.</div>
       <div class="sol frag small"><span class="lbl">(b) İptal · false</span>Satır geri kayar, SnackBar yok.</div>
       <div class="sol frag small"><span class="lbl">(c) Kutu dışı · null</span>Satır geri kayar.</div>
