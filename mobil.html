@@ -626,6 +626,54 @@ ol.steps.f4h4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .f8fl{font:600 13.5px/1.6 var(--mono);color:var(--soft)}
 .f8fl b{color:var(--blue)}
 ol.steps.f8h4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+/* ---------- final ekleri ---------- */
+/* F09 · HTTP istekleri */
+.f9fl{display:flex;align-items:center;gap:8px}
+.f9fl .bx{border:2px solid var(--ink);border-radius:10px;padding:7px 13px;background:var(--card);font-weight:700;font-size:15px;white-space:nowrap}
+.f9fl .bx small{display:block;font-weight:500;font-size:12.5px;color:var(--soft)}
+.f9fl .ar{flex:1;display:flex;flex-direction:column;align-items:center;font:600 13px var(--mono);color:var(--blue);gap:3px;min-width:0;white-space:nowrap}
+.f9fl .ar .bk{color:var(--green)}
+.f9mq .mq{min-height:0}
+.f9ph .bd{padding:8px;gap:6px}
+.f9ph .lt{padding:5px 8px}
+.f9out{font:500 10.5px/1.4 var(--mono);white-space:pre-wrap;color:var(--os);overflow:hidden;flex:1;min-height:0}
+.f9wr{display:flex;flex-wrap:wrap;gap:5px}
+.f9wr .fbtn{padding:5px 9px;font-size:11px;align-self:auto}
+.f9lp{height:4px;background:var(--pc);position:relative;overflow:hidden;border-radius:2px;flex:none}
+.f9lp::after{content:"";position:absolute;left:-40%;width:40%;height:100%;background:var(--p);animation:f9lp 1s linear infinite}
+@keyframes f9lp{to{left:100%}}
+.f9rec{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;font:600 13.5px var(--mono)}
+.f9rec span{color:var(--soft)} .f9rec .ch{color:#80500b} .f9rec .ke{color:var(--green)} .f9rec .bo{color:var(--red)}
+.f9op{font:700 13px var(--mono);color:var(--blue)}
+/* F10 · JSON ve modeller */
+.f10mq .mq{min-height:0}
+.f10ch{display:flex;flex-direction:column;gap:3px}
+.f10ch div{border:1.5px solid var(--line);border-radius:9px;padding:5px 10px;font:600 13.5px var(--mono);background:var(--card);text-align:center}
+.f10ch i{text-align:center;color:var(--muted);font-style:normal;font-size:12px;line-height:1}
+.f10ch div.ok{border-color:var(--green);background:var(--green-bg);color:#16583d}
+.f10t td.ok{color:var(--green);font-weight:600} .f10t td.no{color:var(--red);font-weight:600}
+.f10ta{width:100%;height:170px;font:13px/1.45 var(--mono);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;resize:none;background:#fff;color:var(--ink)}
+.f10tt td{padding:4px 10px} .f10tt code{font-size:12px;white-space:nowrap;background:none;padding:0}
+.f10tt .r{font:600 12.5px var(--mono);margin-top:1px} .f10tt .r.ok{color:var(--green)} .f10tt .r.er{color:var(--red)} .f10tt .r.nr{color:var(--muted)}
+.f10tt tr.er td{background:var(--red-bg)} .f10tt tr.nr td{opacity:.55}
+.f10ph{width:262px}
+.f10ph .lt{align-items:flex-start;padding:7px 9px} .f10ph .lt small{display:block;line-height:1.35}
+.f10js{font:500 10.5px/1.4 var(--mono);color:var(--os);word-break:break-all}
+.f10hr{height:1px;background:#c9d1ce;margin:2px 0;flex:none}
+/* F11 · FutureBuilder ve servis */
+.f11g{display:grid;grid-template-columns:224px 318px 1fr;gap:18px;align-items:start}
+.kv.f11kv{gap:2px 12px;grid-template-columns:auto 1fr auto 1fr}
+.kv.f11kv b{font-size:15px}
+.f11ph .bd{overflow:hidden}
+.f11ph .lt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.f11ph .ctr .sub{font-size:13px;max-width:170px}
+.f11ph .fbtn{padding:6px 14px;font-size:12px}
+.f11st{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.f11st li{font-size:14.5px}
+.f11ly{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.f11ly .card{gap:5px;padding:12px 14px}
+.f11ly .card p{font-size:14.5px}
 </style>
 </head>
 <body>
@@ -2374,10 +2422,10 @@ String enKisaKelime2(List<String> k) =>
 <!-- FİNAL KAPAK -->
 <section class="slide cover final" data-exam="final" data-sec="Final · Giriş" data-title="Final kapak" id="fkap">
   <div class="cover-text">
-    <p class="eyebrow">Mobil Programlama · Final hazırlık · Hafta 7–8</p>
-    <h1>Etkileşim, Navigasyon ve Listeler <em>· final</em></h1>
-    <p class="lead">Hafta 7: düğmeler, jestler, geri bildirim, sayfa yığını. Hafta 8: listeler, ızgara, kaydırma. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
-    <div class="agg five" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0">
+    <p class="eyebrow">Mobil Programlama · Final hazırlık · Hafta 7–9</p>
+    <h1>Etkileşim, Navigasyon, Listeler ve Ağ <em>· final</em></h1>
+    <p class="lead">Hafta 7: düğmeler, jestler, geri bildirim, sayfa yığını. Hafta 8: listeler, ızgara, kaydırma. Hafta 9: http istekleri, JSON ve modeller, FutureBuilder. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
+    <div class="agg five" style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0">
       <div class="ag"><span class="num">01</span><h3>Düğmeler</h3><p>türler, onPressed null</p></div>
       <div class="ag"><span class="num">02</span><h3>Jestler</h3><p>InkWell, SnackBar, dialog</p></div>
       <div class="ag"><span class="num">03</span><h3>Navigasyon</h3><p>yığın, push/pop, veri</p></div>
@@ -2386,6 +2434,9 @@ String enKisaKelime2(List<String> k) =>
       <div class="ag"><span class="num">06</span><h3>Izgara</h3><p>GridView, sliver</p></div>
       <div class="ag"><span class="num">07</span><h3>Kaydırma</h3><p>controller, sonsuz</p></div>
       <div class="ag"><span class="num">08</span><h3>Etkileşim</h3><p>Dismissible, durumlar</p></div>
+      <div class="ag"><span class="num">09</span><h3>HTTP</h3><p>GET/POST, durum kodu</p></div>
+      <div class="ag"><span class="num">10</span><h3>JSON</h3><p>fromJson, null</p></div>
+      <div class="ag"><span class="num">11</span><h3>FutureBuilder</h3><p>servis, hâller</p></div>
       <div class="ag q"><span class="num">TEKRAR</span><h3>Final tekrar</h3><p>en sık hatalar</p></div>
     </div>
     <div class="kh"><span><kbd>→</kbd>ilerlet</span><span><kbd>M</kbd>konu listesi (← → ile Vize/Final)</span></div>
@@ -4029,9 +4080,745 @@ return ListView.builder(…);  // sıra önemli ⟪hl⟫</script></pre>
   </div>
 </section>
 
+<!-- parça: 09-http-istekleri.html -->
+<!-- F09 · İSTEMCİ, SUNUCU, http PAKETİ -->
+<section class="slide" id="f9ag" data-sec="09 · HTTP istekleri" data-title="İstemci, sunucu ve http paketi">
+  <div class="hd"><p class="eyebrow">09 · HTTP istekleri <span class="src">Hafta 9 · s.2–6</span> <span class="pill i">Tıkla</span></p>
+    <h2>Uygulama sunucudan veri ister, cevap bir metin olarak gelir</h2></div>
+  <div class="f9fl">
+    <div class="bx">Uygulama<small>istemci (telefon)</small></div>
+    <div class="ar"><span>GET /posts ⟶</span><span class="bk frag">⟵ 200 + JSON metni</span></div>
+    <div class="bx">Sunucu<small>API: /posts, /users …</small></div>
+    <div class="ar"><span>sorgu ⟶</span><span class="bk frag with">⟵ kayıtlar</span></div>
+    <div class="bx">Veritabanı<small>sunucunun içinde</small></div>
+  </div>
+  <div class="g2" style="grid-template-columns:540px 1fr;gap:22px;margin-top:14px">
+    <div class="col" style="gap:9px">
+      <span class="lab">Kurulum: üç adım + import</span>
+<pre class="code xs"><script type="text/x-dart">// 1) pubspec.yaml › dependencies:   http: ^1.2.0
+// 2) terminal:  flutter pub get
+// 3) android/app/src/main/AndroidManifest.xml, <application> üstüne:
+<uses-permission android:name="android.permission.INTERNET"/> ⟪hl⟫
+import 'package:http/http.dart' as http;   // http.get, http.post …</script></pre>
+      <div class="warn small"><b>Slaytta "izin yoksa istek sessizce başarısız olur" yazıyor, doğrusu:</b> sessiz değil, <code>SocketException: Failed host lookup</code> fırlar ve "internet yok" sanılır. <span class="pill i">Ek bilgi</span> Debug manifestinde izin hazır olduğu için <code>flutter run</code> çalışır, <strong>release</strong> APK'da istek bozulur.</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>istemci → GET /posts → sunucu (API) → 200 + JSON metni → <code>await</code> ile beklenir · <code>as http</code> zorunlu değil, ad çakışmasını önleyen iyi pratik</div>
+    </div>
+    <div class="col f9mq" style="gap:9px">
+      <div class="mq ok"><code>API nedir?</code><span class="tap">tıkla</span><div class="ans">Sunucunun dışarı açtığı <b>adres listesi</b>: <code>/posts</code> gönderiler, <code>/users</code> kullanıcılar. Alışverişin kuralları <b>HTTP</b>'dir.</div></div>
+      <div class="mq ok"><code>Neden düz metin (JSON)?</code><span class="tap">tıkla</span><div class="ans">Telefon ve sunucu farklı dil ve işletim sistemi kullanır; ortak zemin <b>metindir</b>. Gelen şey nesne değil <b>String</b>, çözülmesi gerekir.</div></div>
+      <div class="mq wr"><code>Neden await?</code><span class="tap">tıkla</span><div class="ans">Ağ işi her zaman <b>gecikir</b>; sonuç bir <code>Future</code>'dır. <button class="btn ghost sm" data-goto="fut">Vize: Future →</button></div></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>pubspec, girinti ve <code>^</code> kuralı vizede. <button class="btn ghost sm" data-goto="proj">Vize: pubspec →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- F09 · GET VE RESPONSE -->
+<section class="slide" id="f9get" data-title="GET ve Response: önce statusCode">
+  <div class="hd"><p class="eyebrow">09 · HTTP istekleri <span class="src">Hafta 9 · s.7–8</span> <span class="pill i">Tıkla</span></p>
+    <h2>GET: önce durum koduna bak, sonra gövdeyi çöz</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:22px">
+    <div class="col" style="gap:9px">
+<pre class="code sm"><script type="text/x-dart">const kTemel = 'https://jsonplaceholder.typicode.com';
+final adres = Uri.parse('$kTemel/posts/1');   // String değil, Uri
+final http.Response yanit = await http.get(adres); ⟪hl⟫
+print(yanit.statusCode);   // 200
+print(yanit.body);         // JSON yazılmış bir String</script></pre>
+      <div class="con"><span class="o g">200</span><span class="o">{"userId": 1, "id": 1, "title": "sunt aut facere …", "body": "quia et …"}</span></div>
+      <p class="small" style="line-height:1.45"><b>body bir String'tir</b>, Map değil: <code>jsonDecode</code> gerekir. <b>Uri.parse</b> yalnız sözdizimi bozuk adreste hata verir; alan adı yanlışsa istek anında <code>SocketException</code>, yol yanlışsa 404 gelir. <span class="pill i">Ek bilgi</span> Sunucu charset yazmazsa "ı, ş" bozulur → <code>utf8.decode(yanit.bodyBytes)</code>.</p>
+      <div class="note small"><span class="lbl">Bağlantı</span><code>await</code> unutulursa elde yanıt değil <code>Future&lt;Response&gt;</code> olur. <button class="btn ghost sm" data-goto="aw">Vize: await →</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="g2 f9mq" style="gap:9px">
+        <div class="mq ok"><code>2xx · başarılı</code><span class="tap">tıkla: örnekler</span><div class="ans"><b>200</b> OK · <b>201</b> Created (POST) · <b>204</b> No Content (gövde boş).</div></div>
+        <div class="mq"><code>3xx · yönlendirme</code><span class="tap">tıkla: örnekler</span><div class="ans">301, 302: kayıt başka adreste. http paketi çoğunu <b>kendisi izler</b>.</div></div>
+        <div class="mq wr"><code>4xx · istemci hatası</code><span class="tap">tıkla: kim hatalı?</span><div class="ans"><b>Sen</b>: 400 bozuk istek · 401 kimlik yok · 403 yetki yok · <b>404</b> bulunamadı.</div></div>
+        <div class="mq no"><code>5xx · sunucu hatası</code><span class="tap">tıkla: kim hatalı?</span><div class="ans"><b>Sunucu</b>: 500 iç hata · 502 · 503 hizmet yok. Gövde çoğu zaman <b>HTML</b> hata sayfası.</div></div>
+      </div>
+      <div class="warn"><b>Kural: önce statusCode, sonra body.</b> 404 ve 500 de birer <strong>yanıttır</strong>; http paketi istisna fırlatmaz, <code>throw</code>'u sen yazarsın. Ters sırada HTML hata sayfasını JSON sanıp <code>FormatException</code> alırsın.</div>
+      <div class="kv"><code>statusCode</code><span class="small">int · 200, 404 …</span><code>body</code><span class="small">String · gövde metni</span><code>bodyBytes</code><span class="small">baytlar · resim, PDF</span><code>headers</code><span class="small">Map&lt;String, String&gt; · content-type</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- F09 · TEZGÂH: HANGİ DAL ÇALIŞIR? -->
+<section class="slide" id="f9dal" data-title="timeout ve hata: hangi dal çalışır?">
+  <div class="hd"><p class="eyebrow">09 · HTTP istekleri <span class="src">Hafta 9 · s.9</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>İstek simülatörü: senaryoyu seç, hangi dalın çalıştığını izle</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:20px">
+    <div class="col" style="gap:8px">
+      <div class="pan" style="gap:7px;padding:10px 14px">
+        <div class="seg" id="f9dSc"><button class="btn ghost sel-on" data-v="ok">200 + JSON</button><button class="btn ghost" data-v="c201">201 (POST)</button><button class="btn ghost" data-v="n404">404 + {}</button><button class="btn ghost" data-v="e500">500 + HTML</button><button class="btn ghost" data-v="slow">sunucu 15 s sessiz</button><button class="btn ghost" data-v="air">uçak modu</button></div>
+        <div class="row" style="gap:16px"><label class="sw"><input type="checkbox" id="f9dT" checked><i></i>timeout</label><label class="sw"><input type="checkbox" id="f9dD" checked><i></i>statusCode denetimi</label><label class="sw"><input type="checkbox" id="f9dG"><i></i>genel catch üstte</label></div>
+      </div>
+      <pre class="code xs" id="f9dCode"></pre>
+      <div class="warn small"><b>Slaytta "süre dolarsa istek iptal edilir" yazıyor, doğrusu:</b> <code>timeout</code> yalnız <strong>beklemeyi</strong> bitirir; istek arka planda sürebilir, geç gelen yanıt yok sayılır. <button class="btn ghost sm" data-goto="cc">Vize: timeout →</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="row" style="align-items:flex-start;gap:14px;flex-wrap:nowrap">
+        <div class="ph sm f9ph"><div class="ab">Gönderiler</div><div class="bd" id="f9dBd"></div></div>
+        <div class="col" style="gap:9px;flex:1">
+          <div class="kv"><code>süre</code><b id="f9dSure">0 s</b><code>durum kodu</code><b id="f9dKod">–</b><code>çalışan dal</code><b id="f9dDal">–</b></div>
+          <div class="con" id="f9dCon" style="height:150px"></div>
+          <p class="cap"><code>TimeoutException</code> → dart:async · <code>SocketException</code> → dart:io (web'de yok, <code>ClientException</code>) <span class="pill i">Ek bilgi</span></p>
+        </div>
+      </div>
+      <div class="msg sans" id="f9dMsg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- F09 · POST -->
+<section class="slide" id="f9post" data-title="POST: gövde metindir">
+  <div class="hd"><p class="eyebrow">09 · HTTP istekleri <span class="src">Hafta 9 · s.10</span> <span class="pill i">Tıkla</span></p>
+    <h2>POST: Map'i jsonEncode ile metne çevir, başlıkta JSON olduğunu söyle</h2></div>
+  <div class="g2" style="grid-template-columns:580px 1fr;gap:22px">
+    <div class="col" style="gap:9px">
+<pre class="code sm"><script type="text/x-dart">final y = await http.post(Uri.parse('$kTemel/posts'),
+  headers: {'Content-Type': 'application/json; charset=UTF-8'}, ⟪hl⟫
+  body: jsonEncode(<String, dynamic>{ ⟪hl⟫
+    'title': 'Merhaba', 'body': 'Deneme', 'userId': 1,
+  }),
+);</script></pre>
+      <div class="con"><span class="o g">201</span><span class="o">{"title": "Merhaba", "body": "Deneme", "userId": 1, "id": 101}</span></div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>post(adres, headers: Content-Type json, body: jsonEncode(map)) → <b>201 Created</b> + kayıt (yeni id) · jsonEncode ↔ jsonDecode, ikisi de <code>dart:convert</code></div>
+      <div class="warn small"><b>201 de başarıdır:</b> POST sonrası <code>statusCode != 200</code> denetimi başarılı kaydı hata sayar → 200–299 aralığına bak.</div>
+    </div>
+    <div class="col f9mq" style="gap:9px">
+      <span class="lab">Ne olur? (veri bir Map&lt;String, dynamic&gt;)</span>
+      <div class="mq ok"><code>headers: JSON  ·  body: jsonEncode(veri)</code><span class="tap">tıkla</span><div class="ans">Doğru yol: gövde JSON metni gider, <b>201</b> + kayıt döner.</div></div>
+      <div class="mq wr"><code>body: veri   (başlık yok)</code><span class="tap">tıkla</span><div class="ans">Map <b>form</b> olarak gider: <code>title=Merhaba&amp;userId=1</code>, JSON değil. Değerler String olmalı; <code>'userId': 1</code> (int) → <b>tür hatası</b>.</div></div>
+      <div class="mq no"><code>headers: JSON  ·  body: veri</code><span class="tap">tıkla</span><div class="ans"><code>StateError</code>: JSON başlıklı isteğe form alanı konamaz.</div></div>
+      <div class="warn small"><b>Slaytta "body Map kabul etmez" yazıyor, doğrusu:</b> <code>Map&lt;String, String&gt;</code> kabul eder ama <strong>form</strong> (urlencoded) olarak gönderir. <span class="pill i">Ek bilgi</span> JSON göndermek için <code>jsonEncode</code> <strong>zorunlu</strong>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F09 · PUT, PATCH, METOTLAR -->
+<section class="slide" id="f9put" data-title="PUT, PATCH ve metotlar">
+  <div class="hd"><p class="eyebrow">09 · HTTP istekleri <span class="src">Hafta 9 · s.11–12</span></p>
+    <h2>PUT kaydın tamamını yazar, PATCH yalnız gönderilen alanı</h2></div>
+  <div class="g3" style="gap:14px;grid-template-columns:1fr 1.15fr 1.15fr">
+    <div class="pan" style="gap:6px;padding:10px 14px"><h4>Sunucuda <code style="text-transform:none">/posts/1</code></h4>
+      <div class="f9rec"><b>id</b><span>1</span><b>title</b><span>"A"</span><b>body</b><span>"B"</span><b>userId</b><span>1</span></div></div>
+    <div class="pan frag" style="gap:6px;padding:10px 14px"><span class="f9op">PATCH /posts/1 · {"title": "C"}</span>
+      <div class="f9rec"><b>id</b><span class="ke">1 · dokunulmadı</span><b>title</b><span class="ch">"C" · değişti</span><b>body</b><span class="ke">"B" · dokunulmadı</span><b>userId</b><span class="ke">1 · dokunulmadı</span></div></div>
+    <div class="pan frag" style="gap:6px;padding:10px 14px"><span class="f9op">PUT /posts/1 · {"id": 1, "title": "D"}</span>
+      <div class="f9rec"><b>id</b><span>1</span><b>title</b><span class="ch">"D" · değişti</span><b>body</b><span class="bo">boşaldı</span><b>userId</b><span class="bo">boşaldı</span></div></div>
+  </div>
+  <p class="small frag" style="margin:8px 0">Güncellenecek kaydı <b>adres</b> söyler: <code>/posts/1</code> (yeni kayıt açan POST <code>/posts</code>'a gider). PUT'ta bu yüzden gövdeye <b>bütün alanlar</b> yazılır.</p>
+  <table class="t cmp">
+    <tr><th>Metot</th><th>Ne yapar</th><th>Sunucuyu değiştirir mi</th><th>Aynı isteği 2 kez atınca</th><th>Tipik kod</th></tr>
+    <tr><td class="m">get</td><td>okur</td><td>hayır</td><td>aynı sonuç</td><td class="m">200</td></tr>
+    <tr><td class="m">post</td><td>yeni kayıt oluşturur</td><td>evet</td><td><b>iki kayıt</b> oluşur</td><td class="m">201</td></tr>
+    <tr><td class="m">put</td><td>kaydın tamamını değiştirir</td><td>evet</td><td>aynı sonuç</td><td class="m">200</td></tr>
+    <tr><td class="m">patch</td><td>yalnız gönderilen alanları değiştirir</td><td>evet</td><td>genelde aynı, garanti değil</td><td class="m">200</td></tr>
+    <tr><td class="m">delete</td><td>siler</td><td>evet</td><td>kayıt zaten yok</td><td class="m">200 / 204</td></tr>
+  </table>
+  <p class="cap" style="margin-top:6px"><span class="pill i">Ek bilgi</span> Tekrarı sonucu değiştirmeyen metot <b>idempotent</b>: GET, PUT, DELETE; POST değil. jsonplaceholder sahte sunucudur: kaydetmiş gibi yanıt verir, kaydetmez.</p>
+</section>
+
+<!-- F09 · istek_ornekleri.dart -->
+<section class="slide" id="f9app" data-title="istek_ornekleri.dart izi">
+  <div class="hd"><p class="eyebrow">09 · HTTP istekleri <span class="src">Hafta 9 · s.13–15</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>istek_ornekleri.dart: beş düğme, tek ortak iskelet</h2></div>
+  <div class="g2" style="grid-template-columns:240px 1fr;gap:24px">
+    <div class="col" style="gap:8px;align-items:center">
+      <div class="ph f9ph">
+        <div class="ab">http istekleri</div>
+        <div class="bd">
+          <div class="f9wr" id="f9aBtns"><button class="fbtn" data-v="get">GET /posts/1</button><button class="fbtn" data-v="post">POST /posts</button><button class="fbtn" data-v="put">PUT /posts/1</button><button class="fbtn" data-v="patch">PATCH /posts/1</button><button class="fbtn" data-v="to">Zaman aşımı</button></div>
+          <div class="f9lp" id="f9aLp" style="visibility:hidden"></div>
+          <div class="f9out" id="f9aOut">Bir düğmeye basın.</div>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" id="f9aAir"><i></i>uçak modu</label>
+    </div>
+    <div class="col" style="gap:9px">
+<pre class="code xs"><script type="text/x-dart">Future<void> _calistir(Future<String> Function() istek) async {
+  setState(() { _calisiyor = true; _cikti = 'İstek gönderiliyor...'; });
+  String sonuc;
+  try { sonuc = await istek(); }
+  on TimeoutException { sonuc = 'Zaman aşımı: sunucu süresinde yanıt vermedi.'; }
+  on SocketException { sonuc = 'Bağlantı yok: internet erişimini kontrol edin.'; }
+  catch (e) { sonuc = 'Beklenmeyen hata: $e'; }
+  if (!mounted) return;            // sayfa kapandıysa setState yok ⟪hl⟫
+  setState(() { _calisiyor = false; _cikti = sonuc; });
+}
+// düğme: FilledButton(onPressed: _calisiyor ? null : () => _calistir(istek), …) ⟪hl⟫
+// kullanım: _dugme('GET /posts/1', _get)   → işlevin kendisi, parantez yok</script></pre>
+      <div class="g2" style="gap:10px">
+        <div class="note small"><span class="lbl">Bağlantı</span>İstek sürerken <code>onPressed: null</code> → çift POST olmaz. <button class="btn ghost sm" data-goto="f1bas">Final: kilit →</button></div>
+        <div class="note small"><span class="lbl">Bağlantı</span>await sürerken sayfa kapanabilir → <code>mounted</code>. <button class="btn ghost sm" data-goto="f2dlg">Final: mounted →</button></div>
+      </div>
+      <div class="kv"><code>GET</code><span class="small">Durum: 200 + gönderi 1</span><code>POST</code><span class="small">Durum: 201 + <code>"id": 101</code></span><code>PUT / PATCH</code><span class="small">Durum: 200 + kaydın son hâli</span><code>uçak modu</code><span class="small">Bağlantı yok: internet erişimini kontrol edin.</span></div>
+      <div class="warn small"><b>Kodda fark:</b> PDF'te zaman aşımı süresi 1 ms, dosyada <strong>800 ms</strong> (yorum hâlâ "1 milisaniye"). Hızlı ağda 800 ms yetebilir → zaman aşımı yerine <code>Durum: 200</code> görülebilir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F09 · SORU 1–2 -->
+<section class="slide qs" id="f9q1" data-title="09 · S1 · Hangi dal çalışır?">
+  <div class="hd"><p class="eyebrow">09 · Soru 1 / 3 · Hangi dal çalışır?</p></div>
+  <div class="qgrid" style="grid-template-columns:540px 1fr;gap:24px">
+    <div class="col" style="gap:8px">
+      <p class="qtext" style="font-size:16px"><b>S1.</b> Aşağıdaki kod <code>a</code> adresine GET atıyor. Her durumda hangi dal çalışır, ekranda ne yazar? (a) 200 + JSON (b) 404 (c) sunucu 15 s yanıt vermiyor (d) uçak modu (e) aynı kalıp POST'ta, sunucu 201 döndü</p>
+<pre class="code xs"><script type="text/x-dart">try {
+  final y = await http.get(a)
+      .timeout(const Duration(seconds: 10));
+  if (y.statusCode != 200) {
+    throw Exception('Sunucu hatası: ${y.statusCode}');
+  }
+  kullan(y.body);
+} on TimeoutException {
+  goster('Sunucu zamanında yanıt vermedi.');
+} on SocketException {
+  goster('İnternet bağlantısı yok.');
+} catch (e) { goster('Beklenmeyen hata: $e'); }</script></pre>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="sol frag small"><span class="lbl">(a)</span><code>kullan(y.body)</code> çalışır, hata mesajı yok.</div>
+      <div class="sol frag small"><span class="lbl">(b)</span>404 istisna değil; <b>sen</b> fırlatırsın → genel catch: <code>Beklenmeyen hata: Exception: Sunucu hatası: 404</code></div>
+      <div class="sol frag small"><span class="lbl">(c)</span>10. saniyede <code>on TimeoutException</code> → "Sunucu zamanında yanıt vermedi." (istek iptal edilmez)</div>
+      <div class="sol frag small"><span class="lbl">(d)</span>Bağlantı kurulamaz → <code>on SocketException</code> → "İnternet bağlantısı yok."</div>
+      <div class="sol frag small"><span class="lbl">(e)</span>201 ≠ 200 → başarılı kayıt hata sayılır: <code>…Sunucu hatası: 201</code>. Çözüm: 200–299 aralığı.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F09 · SORU 2 -->
+<section class="slide qs" id="f9q2" data-title="09 · S2 · PATCH ve PUT izi">
+  <div class="hd"><p class="eyebrow">09 · Soru 2 / 3 · PATCH ve PUT izi</p></div>
+  <div class="qgrid" style="grid-template-columns:560px 1fr;gap:24px">
+    <div class="col" style="gap:10px">
+      <p class="qtext" style="font-size:18px"><b>S2.</b> Kurallara uyan bir REST sunucusunda <code>/posts/1</code> kaydı aşağıdaki gibi. Önce <code>PATCH</code> gövde <code>{"title": "C"}</code>, sonra <code>PUT</code> gövde <code>{"id": 1, "title": "D"}</code> gönderiliyor. Her adımdan sonra kayıt nedir? Adres neden <code>/posts</code> değil?</p>
+<pre class="code sm"><script type="text/x-dart">// sunucuda /posts/1
+{"id": 1, "title": "A", "body": "B", "userId": 1}</script></pre>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="sol frag small"><span class="lbl">PATCH sonrası</span><code>{"id": 1, "title": "C", "body": "B", "userId": 1}</code> · yalnız gönderilen alan değişir.</div>
+      <div class="sol frag small"><span class="lbl">PUT sonrası</span><code>{"id": 1, "title": "D"}</code> · PUT kaydın yerine gönderileni koyar; <b>body</b> ve <b>userId</b> boşalır.</div>
+      <div class="sol frag small"><span class="lbl">Adres</span>Güncellenecek kaydı adres söyler: <code>/posts/{id}</code>. <code>/posts</code> koleksiyondur; POST oraya yeni kayıt açar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F09 · SORU 3 + DOĞRU / YANLIŞ -->
+<section class="slide" id="f9dy" data-title="09 · S3 ve Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">09 · Soru 3 / 3 · Doğru / Yanlış</p><h2>JSON gövde gönderme ve doğru mu, yanlış mı?</h2></div>
+  <div class="g2" style="grid-template-columns:500px 1fr;gap:20px">
+    <div class="mc" data-a="1"><p class="mcq"><b>S3</b><code>Map&lt;String, dynamic&gt; veri = {'title': 'Merhaba', 'userId': 1};</code> değerini <code>http.post</code> ile sunucuya <b>JSON</b> olarak göndermenin doğru yolu hangisi?</p>
+      <div class="mco ls"><button><i>A</i>body: veri</button><button><i>B</i>headers: {'Content-Type': 'application/json; charset=UTF-8'}, body: jsonEncode(veri)</button><button><i>C</i>body: veri.toString()</button><button><i>D</i>body: jsonDecode(veri)</button></div>
+      <div class="mce">B. A: Map form olarak gider (int değer → tür hatası; JSON başlığıyla StateError). C: <code>{title: Merhaba, userId: 1}</code> çıkar, tırnak yok, JSON değil. D: derlenmez, jsonDecode String ister.</div></div>
+    <div class="col" style="gap:8px">
+      <div class="dyr" data-a="Y"><p>Sunucu 404 döndürdüğünde <code>http.get</code> bir istisna fırlatır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">404 de bir yanıttır; statusCode'a bakıp <code>throw</code>'u sen yazarsın.</div></div>
+      <div class="dyr" data-a="Y"><p><code>.timeout(...)</code> süresi dolunca HTTP isteği iptal edilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yalnız bekleme biter (TimeoutException); istek arka planda sürebilir.</div></div>
+      <div class="dyr" data-a="D"><p>Aynı POST isteğini iki kez göndermek iki kayıt oluşturabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">POST idempotent değildir; bu yüzden düğme istek sürerken kilitlenir.</div></div>
+      <div class="dyr" data-a="Y"><p>PATCH, gövdede gönderilmeyen alanları boşaltır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">O PUT'tur. PATCH yalnız gönderilen alanları değiştirir.</div></div>
+      <div class="dyr" data-a="Y"><p><code>yanit.body</code>, jsonDecode edilmeden <code>yanit.body['title']</code> diye okunabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">body bir String'tir; önce <code>jsonDecode</code> ile Map'e çevrilir.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- parça: 10-json-model.html -->
+<!-- F10 · JSON -->
+<section class="slide" id="f10json" data-sec="10 · JSON ve modeller" data-title="JSON: { } Map, [ ] List">
+  <div class="hd"><p class="eyebrow">10 · JSON ve modeller <span class="src">Hafta 9 · s.16–17</span> <span class="pill i">Tıkla</span></p>
+    <h2>JSON: süslü parantez Map, köşeli parantez List olur</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:22px">
+    <div class="col" style="gap:9px">
+<pre class="code xs"><script type="text/x-dart">// A) tek ürün: GET /urunler/1
+{"id": 1, "ad": "Kulaklık", "fiyat": 1249.5, "stokta": true,
+ "marka": {"ad": "Acme", "ulke": "TR"},
+ "etiketler": ["ses", "yeni"]}
+
+// B) liste: GET /urunler
+[
+  {"id": 1, "ad": "Kulaklık", "fiyat": 1249.5, … },
+  {"id": 2, "ad": "Klavye", "fiyat": 2190,
+   "stokta": false, "marka": null}            // etiketler yok
+]</script></pre>
+      <div class="tip small"><span class="lbl">Kural</span>En dıştaki karaktere bak: <code>{</code> → <code>Map&lt;String, dynamic&gt;</code> · <code>[</code> → <code>List&lt;dynamic&gt;</code>. Metin her zaman <b>çift tırnak</b>; iç içe nesne ayrı model sınıfına gider.</div>
+      <p class="cap">Klavye kaydı bilerek kusurlu: deneme sunucularında (jsonplaceholder) eksik alan görülmediği için veri elle yazıldı.</p>
+      <div class="note small"><span class="lbl">Bağlantı</span>Map ve List vizede. <button class="btn ghost sm" data-goto="coll">Vize: koleksiyonlar →</button></div>
+    </div>
+    <div class="col f10mq" style="gap:9px">
+      <span class="lab">Dart'ta ne olur?</span>
+      <div class="g2" style="gap:9px">
+        <div class="mq ok"><code>A metni (en dışta {)</code><span class="tap">tıkla</span><div class="ans"><code>Map&lt;String, dynamic&gt;</code>: anahtar String, değer her şey olabilir.</div></div>
+        <div class="mq ok"><code>B metni (en dışta [)</code><span class="tap">tıkla</span><div class="ans"><code>List&lt;dynamic&gt;</code>; her öğesi bir Map.</div></div>
+        <div class="mq"><code>"fiyat": 1249.5</code><span class="tap">tıkla</span><div class="ans"><b>double</b>.</div></div>
+        <div class="mq wr"><code>"fiyat": 2190</code><span class="tap">tıkla</span><div class="ans">Nokta yok → <b>int</b>! Aynı alan bir kayıtta double, diğerinde int.</div></div>
+      </div>
+      <div class="mq wr"><code>"marka": null   ve   hiç gelmeyen "etiketler"</code><span class="tap">tıkla: j['marka'], j['etiketler']?</span><div class="ans">İkisi de <code>null</code> döner, hata değil. Fark yalnız <code>j.containsKey('etiketler')</code> ile görülür. <span class="pill i">Ek bilgi</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- F10 · jsonDecode -->
+<section class="slide" id="f10dec" data-title="jsonDecode: metinden Map ve List'e">
+  <div class="hd"><p class="eyebrow">10 · JSON ve modeller <span class="src">Hafta 9 · s.18</span></p>
+    <h2>jsonDecode dynamic döndürür, türü <code>as</code> ile sen söylersin</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:22px">
+    <div class="col" style="gap:9px">
+<pre class="code sm"><script type="text/x-dart">import 'dart:convert';      // ayrı paket yok
+final m = jsonDecode(tekMetin) as Map<String, dynamic>; ⟪hl⟫
+print(m['ad']);  print(m['marka']['ad']);  print(m['etiketler'][0]);
+final liste = jsonDecode(listeMetni) as List<dynamic>;
+print(liste.length);  print(liste[1]['ad']);
+print(liste[1]['marka']['ad']);</script></pre>
+<pre class="code xs"><script type="text/x-dart">// tekMetin: {"id": 1, "ad": "Kulaklık", "fiyat": 1249.5,
+//   "stokta": true, "marka": {"ad": "Acme", "ulke": "TR"},
+//   "etiketler": ["ses", "yeni"]}
+// listeMetni: [ <tekMetin>, {"id": 2, "ad": "Klavye",
+//   "fiyat": 2190, "stokta": false, "marka": null} ]</script></pre>
+      <p class="small"><b>Derlenir:</b> <code>m['marka']</code> dynamic olduğu için editör uyarmaz; hata <b>çalışma anında</b> çıkar.</p>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp f10t">
+        <tr><th>İfade</th><th>Çıktı</th></tr>
+        <tr class="frag"><td class="m">m['ad']</td><td class="ok">Kulaklık</td></tr>
+        <tr class="frag"><td class="m">m['marka']['ad']</td><td class="ok">Acme</td></tr>
+        <tr class="frag"><td class="m">m['etiketler'][0]</td><td class="ok">ses</td></tr>
+        <tr class="frag"><td class="m">liste.length</td><td class="ok">2</td></tr>
+        <tr class="frag"><td class="m">liste[1]['ad']</td><td class="ok">Klavye</td></tr>
+        <tr class="frag"><td class="m">liste[1]['marka']['ad']</td><td class="no">NoSuchMethodError: '[]' was called on null</td></tr>
+      </table>
+      <div class="warn small"><b>İki ayrı hata:</b> geçerli metne yanlış <code>as</code> (<code>[…]</code> metnine <code>as Map</code>) → <strong>TypeError</strong>. Metnin kendisi bozuksa (HTML hata sayfası, boş gövde) → <strong>FormatException</strong>. <span class="pill i">Ek bilgi</span></div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>body (String) → jsonDecode (dynamic) → as Map / as List → ['anahtar'] zinciri</div>
+    </div>
+  </div>
+</section>
+
+<!-- F10 · MAP'TE KALMA -->
+<section class="slide" id="f10mod" data-title="Map'te kalma: sınırda modele çevir">
+  <div class="hd"><p class="eyebrow">10 · JSON ve modeller <span class="src">Hafta 9 · s.19–20</span> <span class="pill i">Tıkla</span></p>
+    <h2>Map'le dolaşan veri çalışma anında, model derleme anında hata verir</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 380px;gap:22px">
+    <div class="col" style="gap:9px">
+      <span class="lab">urun = jsonDecode(…) as Map&lt;String, dynamic&gt;</span>
+      <table class="t cmp f10t">
+        <tr><th>Map ile kod</th><th>Kulaklık (1249.5)</th><th>Klavye (2190, marka null)</th></tr>
+        <tr class="frag"><td class="m">Text(urun['ad'])</td><td class="ok">✓ Kulaklık</td><td class="ok">✓ Klavye</td></tr>
+        <tr class="frag"><td class="m">Text(urun['fiyt'])</td><td class="no">✗ Null → String hatası</td><td class="no">✗ aynı hata</td></tr>
+        <tr class="frag"><td class="m">double f = urun['fiyat']</td><td class="ok">✓ 1249.5</td><td class="no">✗ int, double değil</td></tr>
+        <tr class="frag"><td class="m">urun['marka']['ad']</td><td class="ok">✓ Acme</td><td class="no">✗ NoSuchMethodError</td></tr>
+      </table>
+      <p class="small">Dördü de <b>derlenir</b>; yalnız Kulaklık ile denersen hatalar görünmez. Model sınıfında <code>urun.fiyt</code> derlenmez, <code>urun.fiyat</code> zaten double, <code>urun.marka?.ad ?? '-'</code> null olabilirliği türden okunur.</p>
+      <div class="warn small"><b>Slaytta "<code>Text(urun['fiyt'])</code> ekrana boşluk basar" yazıyor, doğrusu:</b> yanlış anahtar <code>null</code> döner, <code>Text</code> String ister → çalışma anında <code>type 'Null' is not a subtype of type 'String'</code> (debug'da kırmızı ekran).</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>Map = hata çalışma anında · Model = hata derleme anında · veriyi <b>sınırda</b> (servis içinde, yanıt gelir gelmez) modele çevir</div>
+    </div>
+    <div class="col f10mq" style="gap:9px">
+      <div class="f10ch"><div>String (yanit.body)</div><i>↓ jsonDecode</i><div>Map&lt;String, dynamic&gt;</div><i>↓ Urun.fromJson</i><div class="ok">Urun · tür güvenli</div></div>
+      <div class="g2" style="gap:9px">
+        <div class="mq ok"><code>Model içerir</code><span class="tap">tıkla</span><div class="ans"><b>final</b> alanlar, <code>fromJson</code>, <code>toJson</code>, küçük getter'lar.</div></div>
+        <div class="mq no"><code>Model içermez</code><span class="tap">tıkla</span><div class="ans">http, setState, widget → tek başına <b>test edilebilir</b>.</div></div>
+      </div>
+      <p class="cap">Dosya düzeni önerisi: <code>lib/models</code> · <code>lib/services</code> · <code>lib/pages</code>. Diğer adlar: DTO, entity, POJO.</p>
+      <div class="note small"><span class="lbl">Bağlantı</span>Vizedeki <code>factory Urun.fromJson</code> bu kalıbın ilk hâliydi. <button class="btn ghost sm" data-goto="cls">Vize: sınıflar →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- F10 · fromJson -->
+<section class="slide" id="f10fj" data-title="fromJson: num, ?? ve iç içe model">
+  <div class="hd"><p class="eyebrow">10 · JSON ve modeller <span class="src">Hafta 9 · s.21</span> <span class="pill i">Tıkla</span></p>
+    <h2>fromJson: sayıyı num'dan çevir, gelmeyebilecek alana varsayılan ver</h2></div>
+  <div class="g2" style="grid-template-columns:620px 1fr;gap:22px">
+    <div class="col" style="gap:9px">
+<pre class="code sm"><script type="text/x-dart">factory Urun.fromJson(Map<String, dynamic> j) => Urun(
+  id: j['id'] as int,
+  ad: j['ad'] as String,
+  fiyat: (j['fiyat'] as num).toDouble(), ⟪hl⟫
+  stokta: j['stokta'] as bool? ?? false,
+  marka: j['marka'] == null
+      ? null
+      : Marka.fromJson(j['marka'] as Map<String, dynamic>),
+);</script></pre>
+      <p class="small">Kurucu <code>const Urun({required this.id, …, this.marka})</code>: <code>final Marka? marka</code> isteğe bağlı, çünkü Klavye'de null. Alanlar <b>final</b> → nesne kurulduktan sonra değişmez.</p>
+      <div class="warn small"><b>Vize örneğindeki <code>j['fiyat'] as double</code></b> yalnız noktalı sayıda (12.5) çalışır; <code>2190</code> gelince <code>type 'int' is not a subtype of type 'double'</code>. <button class="btn ghost sm" data-goto="cls">Vize: sınıflar →</button></div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>sayı → (as num).toDouble() · gelmeyebilir → as T? ?? varsayılan · iç içe → null mı? değilse Alt.fromJson</div>
+    </div>
+    <div class="col f10mq" style="gap:9px">
+      <div class="mq"><code>Neden factory?</code><span class="tap">tıkla</span><div class="ans"><span class="pill i">Ek bilgi</span> factory <code>this</code>'e erişemez, nesneyi kendisi üretip döndürür. fromJson için <b>zorunlu değil</b> (adlandırılmış kurucu + initializer list de olur); alışılmış kalıp.</div></div>
+      <div class="mq ok"><code>Neden as num?</code><span class="tap">tıkla</span><div class="ans">1249.5 double, 2190 int gelir; <code>num</code> ikisini de kapsar, <code>toDouble()</code> → <b>2190.0</b>.</div></div>
+      <div class="mq ok"><code>j['stokta'] as bool? ?? false</code><span class="tap">tıkla: nasıl okunur?</span><div class="ans"><code>as</code> önce bağlanır: <code>(j['stokta'] as bool?) ?? false</code>. Alan yoksa <b>false</b>.</div></div>
+      <div class="mq wr"><code>marka: iç içe nesne</code><span class="tap">tıkla</span><div class="ans">Önce <b>null mı</b>? Değilse <code>Marka.fromJson</code>. Marka'da <code>ulke: j['ulke'] as String? ?? 'bilinmiyor'</code>.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- F10 · TEZGÂH: JSON → fromJson -->
+<section class="slide" id="f10tz" data-title="JSON → fromJson tuzak tezgâhı">
+  <div class="hd"><p class="eyebrow">10 · JSON ve modeller <span class="src">Hafta 9 · s.23</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Tuzak tezgâhı: kaydı değiştir, fromJson'un nerede durduğunu gör</h2></div>
+  <div class="g2" style="grid-template-columns:420px 1fr;gap:20px">
+    <div class="col" style="gap:8px">
+      <span class="lab">Hazır kayıt</span>
+      <div class="seg" id="f10tPre"><button class="btn ghost" data-v="kul">Kulaklık</button><button class="btn ghost sel-on" data-v="kla">Klavye</button><button class="btn ghost" data-v="fm">fiyat "2190"</button><button class="btn ghost" data-v="ma">marka adı yok</button><button class="btn ghost" data-v="st">stokta yok</button></div>
+      <textarea class="f10ta" id="f10tTa" spellcheck="false"></textarea>
+      <div class="row"><span class="lab">fromJson sürümü</span><div class="seg" id="f10tVer"><button class="btn ghost sel-on" data-v="r">Riskli</button><button class="btn ghost" data-v="s">Güvenli</button></div></div>
+      <p class="cap">Metni elle de düzenleyebilirsin; geçersiz JSON <code>FormatException</code> verir.</p>
+      <div class="note small"><span class="lbl">Bağlantı</span><code>?.</code> ve <code>??</code> vizede. <button class="btn ghost sm" data-goto="nul">Vize: null safety →</button></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <table class="t cmp f10tt" id="f10tTbl"></table>
+      <div class="msg" id="f10tMsg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- F10 · LİSTE AYRIŞTIRMA -->
+<section class="slide" id="f10lst" data-title="Liste ayrıştırma ve model_ornekleri">
+  <div class="hd"><p class="eyebrow">10 · JSON ve modeller <span class="src">Hafta 9 · s.22, s.24–25</span></p>
+    <h2>Liste: önce List olarak çöz, sonra her öğeyi fromJson'a ver</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 270px;gap:24px">
+    <div class="col" style="gap:9px">
+<pre class="code sm"><script type="text/x-dart">List<Urun> urunleriCoz(String metin) {
+  final List<dynamic> ham = jsonDecode(metin) as List<dynamic>;
+  return ham
+      .map((dynamic e) => Urun.fromJson(e as Map<String, dynamic>)) ⟪hl⟫
+      .toList();
+}</script></pre>
+      <p class="small"><code>e</code> dynamic gelir, önce Map olduğu söylenir. Servis içinde, yanıtın hemen ardından: <code>final urunler = urunleriCoz(y.body);</code> → arayüz bundan sonra hiç Map görmez. <code>urunler[1].fiyat</code> → <b>2190.0</b>, <code>urunler[1].marka</code> → null.</p>
+      <div class="note small"><span class="lbl">Bağlantı</span><code>map</code> tembeldir, sonuç Iterable: <code>toList()</code> olmadan <code>List&lt;Urun&gt;</code> dönüşü derlenmez. <button class="btn ghost sm" data-goto="coll">Vize: koleksiyonlar →</button></div>
+      <p class="small"><b>Sarmal yanıt</b> <code>{"veri": [ … ]}</code>: en dışta <code>{</code> → önce <code>as Map&lt;String, dynamic&gt;</code>, sonra <code>m['veri'] as List&lt;dynamic&gt;</code>.</p>
+      <div class="warn small"><span class="pill i">Ek bilgi</span> <b>toJson marka'yı yazmıyor:</b> <code>Urun.fromJson(u.toJson())</code> gidiş-dönüşünde marka kaybolur (null olur).</div>
+    </div>
+    <div class="col" style="gap:6px;align-items:center">
+      <div class="ph f10ph">
+        <div class="ab">JSON -&gt; model</div>
+        <div class="bd">
+          <div class="lt frag"><span class="av">1</span><div><b>Kulaklık</b><small>1249.50 TL · stokta · marka: Acme</small><small>etiketler: ses, yeni</small></div></div>
+          <div class="lt frag"><span class="av">2</span><div><b>Klavye</b><small>2190.00 TL · stokta yok · marka: -</small><small>etiketler: -</small></div></div>
+          <div class="f10hr frag"></div>
+          <div class="f10js frag with">toJson -&gt; jsonEncode çıktısı:<br>{"id":1,"ad":"Kulaklık","fiyat":1249.5,"stokta":true,"etiketler":["ses","yeni"]}</div>
+        </div>
+      </div>
+      <p class="cap">model_ornekleri.dart · <code>for (final Urun u in urunler) ListTile(…)</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- F10 · SORU 1 -->
+<section class="slide qs" id="f10q1" data-title="10 · S1 · Klavye kaydında fromJson">
+  <div class="hd"><p class="eyebrow">10 · Soru 1 / 3 · Klavye kaydında fromJson</p></div>
+  <div class="qgrid" style="grid-template-columns:690px 1fr;gap:22px">
+    <div class="col" style="gap:8px">
+      <p class="qtext" style="font-size:16px"><b>S1.</b> Sunucudan şu kayıt geliyor ve <code>j = jsonDecode(metin) as Map&lt;String, dynamic&gt;</code>. (a) Riskli sürüm hangi satırda, hangi hatayla durur? (b) Güvenli sürümde üç alanın değeri nedir? (c) <code>fiyat: (j['fiyat'] as num).toDouble()</code> neyi verir?</p>
+<pre class="code xs"><script type="text/x-dart">{"id": 2, "ad": "Klavye", "fiyat": 2190, "stokta": false, "marka": null}</script></pre>
+<pre class="code xs"><script type="text/x-dart">// (a) Riskli
+markaAdi: j['marka']['ad'] as String,
+etiketler: j['etiketler'] as List<dynamic>,
+stokta: j['stokta'] as bool,</script></pre>
+<pre class="code xs"><script type="text/x-dart">// (b) Güvenli
+markaAdi: (j['marka'] as Map<String, dynamic>?)?['ad'] as String? ?? 'bilinmiyor',
+etiketler: (j['etiketler'] as List<dynamic>? ?? [])
+    .map((dynamic e) => e as String).toList(),
+stokta: j['stokta'] as bool? ?? false,</script></pre>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="sol frag small"><span class="lbl">(a) markaAdi satırı</span>marka null → null üzerinde <code>['ad']</code>: <code>NoSuchMethodError</code>. Dart ilk istisnada durur.</div>
+      <div class="sol frag small"><span class="lbl">(a) devamı</span>Çalışsaydı etiketler satırı da çökecekti: alan yok → null → <code>type 'Null' is not a subtype of type 'List&lt;dynamic&gt;'</code>. stokta false geldiği için sorunsuz.</div>
+      <div class="sol frag small"><span class="lbl">(b)</span>markaAdi <b>'bilinmiyor'</b> (<code>?.</code> null döndürür, <code>??</code> varsayılanı verir) · etiketler <b>[]</b> · stokta <b>false</b> (gelen değer).</div>
+      <div class="sol frag small"><span class="lbl">(c)</span>2190 int gelir, <code>num</code> kabul eder → <b>2190.0</b> (double).</div>
+    </div>
+  </div>
+</section>
+
+<!-- F10 · SORU 2 -->
+<section class="slide qs" id="f10q2" data-title="10 · S2 · Ekran ve toJson izi">
+  <div class="hd"><p class="eyebrow">10 · Soru 2 / 3 · Ekran ve toJson izi</p></div>
+  <div class="qgrid" style="grid-template-columns:700px 1fr;gap:22px">
+    <div class="col" style="gap:8px">
+      <p class="qtext" style="font-size:16px"><b>S2.</b> Aşağıdaki metin <code>urunler = urunleriCoz(metin)</code> ile iki <code>Urun</code>'a çevriliyor ve her biri bir ListTile'da gösteriliyor. İki satırın alt metni nedir? <code>jsonEncode(urunler.first.toJson())</code> ne yazar?</p>
+<pre class="code xs"><script type="text/x-dart">[{"id": 1, "ad": "Kulaklık", "fiyat": 1249.5, "stokta": true,
+  "marka": {"ad": "Acme", "ulke": "TR"}, "etiketler": ["ses", "yeni"]},
+ {"id": 2, "ad": "Klavye", "fiyat": 2190, "stokta": false, "marka": null}]</script></pre>
+<pre class="code xs"><script type="text/x-dart">// Urun: id, ad, fiyat (double), stokta, etiketler (List<String>), marka (Marka?)
+// fromJson: fiyat → (as num).toDouble() · etiketler yoksa [] · marka null ise null
+String get etiketMetni => etiketler.isEmpty ? '-' : etiketler.join(', ');
+Map<String, dynamic> toJson() => {'id': id, 'ad': ad, 'fiyat': fiyat,
+    'stokta': stokta, 'etiketler': etiketler};
+// ListTile alt metni:
+'${u.fiyat.toStringAsFixed(2)} TL · ${u.stokta ? "stokta" : "stokta yok"} · '
+'marka: ${u.marka?.ad ?? "-"}\netiketler: ${u.etiketMetni}'</script></pre>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="sol frag small"><span class="lbl">Kulaklık</span><code>1249.50 TL · stokta · marka: Acme</code><br><code>etiketler: ses, yeni</code></div>
+      <div class="sol frag small"><span class="lbl">Klavye</span><code>2190.00 TL · stokta yok · marka: -</code><br><code>etiketler: -</code> (boş liste → '-')</div>
+      <div class="sol frag small"><span class="lbl">toJson</span><code style="word-break:break-all">{"id":1,"ad":"Kulaklık","fiyat":1249.5,"stokta":true,"etiketler":["ses","yeni"]}</code></div>
+      <div class="warn frag small"><b>marka yok:</b> toJson onu yazmıyor; bu metinden geri okunan ürünün markası null olur.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F10 · SORU 3 + DOĞRU / YANLIŞ -->
+<section class="slide" id="f10dy" data-title="10 · S3 ve Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">10 · Soru 3 / 3 · Doğru / Yanlış</p><h2>Yanlış <code>as</code> ve doğru mu, yanlış mı?</h2></div>
+  <div class="g2" style="grid-template-columns:480px 1fr;gap:20px">
+    <div class="mc" data-a="2"><p class="mcq"><b>S3</b><code>final m = jsonDecode('[{"id": 1}]') as Map&lt;String, dynamic&gt;;</code> satırı çalıştırılınca ne olur?</p>
+      <div class="mco ls"><button><i>A</i>m['id'] değeri 1 olur</button><button><i>B</i>Derleme hatası</button><button><i>C</i>Çalışma anında TypeError: gelen List, Map değil</button><button><i>D</i>FormatException</button></div>
+      <div class="mce">C. En dıştaki <code>[</code> → List. Derleyici <code>as</code>'ı denetlemez (jsonDecode dynamic döndürür). Metin geçerli JSON olduğu için FormatException değil.</div></div>
+    <div class="col" style="gap:8px">
+      <div class="dyr" data-a="Y"><p>JSON'da noktasız gelen bir fiyat (ör. 2190) Dart'ta double olur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">int olur; <code>(j['fiyat'] as num).toDouble()</code> ile çevrilir.</div></div>
+      <div class="dyr" data-a="Y"><p><code>ham.map(...)</code> sonucu, toList çağrılmadan da bir List'tir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Tembel bir Iterable'dır; List için <code>.toList()</code> gerekir.</div></div>
+      <div class="dyr" data-a="D"><p><code>a?['ad']</code> ifadesinde <code>a</code> null ise ifade hata vermeden null döner.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Null-aware indeks: zincir kırılmaz, sonra <code>??</code> varsayılanı verir.</div></div>
+      <div class="dyr" data-a="Y"><p>Map'te yanlış yazılmış bir anahtar (<code>urun['fiyt']</code>) derleme hatası verir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Derlenir ve null döner; hata çalışma anında çıkar. Model sınıfında <code>urun.fiyt</code> derlenmezdi.</div></div>
+      <div class="dyr" data-a="D"><p>Model sınıfının http çağrısı ve setState içermemesi onu tek başına test edilebilir yapar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">İyi pratik: model ağı ve arayüzü tanımaz.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- parça: 11-futurebuilder-servis.html -->
+<!-- F11 · SERVİS · MODEL · WIDGET -->
+<section class="slide" id="f11srv" data-sec="11 · FutureBuilder ve servis" data-title="Servis · model · widget">
+  <div class="hd"><p class="eyebrow">11 · Servis katmanı <span class="src">Hafta 9 · s.26–27</span></p>
+    <h2>Servis ağ işini yapar, model veriyi taşır, widget yalnız gösterir</h2></div>
+  <div class="f11ly">
+    <div class="card frag"><h3>Servis · <code>GonderiServisi</code></h3><p>Adresi bilir, isteği atar (<code>timeout</code> ile), <b>statusCode</b>'u denetler, <code>jsonDecode</code> + <code>fromJson</code> yapar, sorun çıkarsa <b>anlaşılır hata</b> fırlatır (<code>AgHatasi</code>).</p></div>
+    <div class="card frag"><h3>Model · <code>Gonderi</code></h3><p>Veriyi taşır: alanlar + <code>fromJson</code> / <code>toJson</code>. Ne ağı ne arayüzü tanır, bu yüzden tek başına kolay test edilir.</p></div>
+    <div class="card frag"><h3>Widget · <code>GonderilerSayfasi</code></h3><p>Servisi çağırır; bekleme, hata ve listeyi gösterir. <b>JSON'u hiç görmez</b>, elinde yalnız <code>List&lt;Gonderi&gt;</code> vardır.</p></div>
+  </div>
+  <span class="lab" style="margin-top:14px">Kim yapar?</span>
+  <div class="g4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px">
+    <div class="mq ok"><code>if (yanit.statusCode != 200) …</code><span class="tap">tıkla</span><div class="ans"><b>Servis.</b> 404 de bir yanıttır; widget'a varmadan <code>AgHatasi</code>'na çevrilir.</div></div>
+    <div class="mq ok"><code>jsonDecode(yanit.body)</code><span class="tap">tıkla</span><div class="ans"><b>Servis.</b> Metni Map/List'e çevirmek ağ işinin parçası; widget JSON görmez.</div></div>
+    <div class="mq ok"><code>sunucudaki 'title' → baslik</code><span class="tap">tıkla</span><div class="ans"><b>Model</b> (<code>Gonderi.fromJson</code>). Anahtar adı değişirse yalnız burası düzelir.</div></div>
+    <div class="mq ok"><code>CircularProgressIndicator</code><span class="tap">tıkla</span><div class="ans"><b>Widget.</b> Beklemeyi göstermek arayüzün işi.</div></div>
+  </div>
+  <div class="g2" style="margin-top:12px;gap:14px">
+    <div class="tip small"><span class="lbl">Kazanç</span>Sunucu adresi ya da biçimi değişirse yalnız servis düzeltilir; servis sahte bir sınıfla değiştirilip uygulama <b>internetsiz</b> test edilir.</div>
+    <p class="small" style="align-self:center">Bu ayrım bir <b>mimari öneridir (iyi pratik)</b>, Dart/Flutter kuralı değil: ağ kodu widget'ın içine yazılsa da derlenir ve çalışır.</p>
+  </div>
+</section>
+
+<!-- F11 · FUTUREBUILDER + ASYNCSNAPSHOT -->
+<section class="slide" id="f11fb" data-title="FutureBuilder: bekleme → hata → veri">
+  <div class="hd"><p class="eyebrow">11 · FutureBuilder <span class="src">Hafta 9 · s.28–29</span></p>
+    <h2>FutureBuilder hazır bir Future'ı izler, builder'ı kendisi yeniden çağırır</h2></div>
+  <div class="g2" style="grid-template-columns:640px 1fr;gap:20px">
+    <div class="col" style="gap:9px">
+<pre class="code sm"><script type="text/x-dart">FutureBuilder<List<Gonderi>>(future: _istek, // hazır Future
+  builder: (BuildContext c, AsyncSnapshot<List<Gonderi>> durum) {
+    if (durum.connectionState == ConnectionState.waiting) return Cark(); ⟪hl⟫
+    if (durum.hasError) return Hata('${durum.error}');
+    final liste = durum.data ?? <Gonderi>[];
+    return liste.isEmpty ? Text('Henüz kayıt yok.') : Liste(liste); })</script></pre>
+      <div class="tip small"><span class="lbl">Daha da kısası</span><code>future:</code> hazır Future (çağrı burada yapılmaz) · builder sırası <b>bekleme → hata → veri</b> · <b>setState yok</b>: Future'ın durumu değişince builder kendiliğinden çağrılır.</div>
+      <div class="warn small"><b>Kaynakta "bekleme bittiği hâlde hasData false ise sunucu boş yanıt döndürmüştür" yazıyor → doğrusu:</b> boş liste <code>[]</code> de veridir, <code>hasData</code> <strong>true</strong> olur; boşluk <code>liste.isEmpty</code> ile anlaşılır. done + hasData false yalnız hata ya da <code>null</code> sonuçta olur.</div>
+      <div class="warn small"><b>Kaynakta "türü yazmazsan data dynamic gelir" → doğrusu:</b> <code>future</code> tipliyse (<code>Future&lt;List&lt;Gonderi&gt;&gt;</code>) <code>T</code> çıkarılır; dynamic yalnız Future tipsizse. Türü yazmak <strong>iyi pratik</strong>, zorunlu değil.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="mq"><code>connectionState</code><span class="tap">tıkla</span><div class="ans"><b>none</b> future verilmemiş · <b>waiting</b> istek sürüyor · <b>done</b> bitti: veri <b>YA DA</b> hata. <code>active</code> yalnız StreamBuilder'da <span class="pill i">Ek bilgi</span></div></div>
+        <div class="mq"><code>hasError / error</code><span class="tap">tıkla</span><div class="ans">Future hata ile bittiyse true. <code>error</code> fırlatılan nesnenin kendisi; <code>'${durum.error}'</code> onun <code>toString()</code>'i.</div></div>
+        <div class="mq"><code>hasData</code><span class="tap">tıkla</span><div class="ans">Yalnız <code>data != null</code> demek. Boş liste de <b>true</b>.</div></div>
+        <div class="mq"><code>data</code><span class="tap">tıkla</span><div class="ans">Future'ın değeri; henüz gelmemiş olabilir, türü null kabul eder → <code>?? &lt;Gonderi&gt;[]</code>.</div></div>
+      </div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Vizedeki kısa örnek aynı hâlleri <code>!= ConnectionState.done</code> ve <code>snap.data!</code> ile yazıyor; burada <code>?? []</code> ile <code>!</code> kalktı. Future'ın üç durumu da vizede.
+        <div class="row" style="margin-top:6px"><button class="btn ghost sm" data-goto="iso">Vize: FutureBuilder örneği →</button><button class="btn ghost sm" data-goto="fut">Vize: Future →</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- F11 · TEZGÂH: FUTUREBUILDER HÂL İZİ -->
+<section class="slide" id="f11hal" data-title="FutureBuilder hâl izi">
+  <div class="hd"><p class="eyebrow">11 · FutureBuilder hâl izi <span class="src">Hafta 9 · s.29–36</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Yol ve builder sırası değişince ekranda ne kalır?</h2></div>
+  <div class="f11g">
+    <div class="col" style="gap:6px">
+      <div class="ph f11ph"><div class="ab">Gönderiler</div><div class="bd" id="f11hBd"></div></div>
+      <p class="cap">Yanıt ≈ 0,9 s. "12 s sessiz"de zaman 1/10 ölçekli: 10 s timeout 1 s'de düşer.</p>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="pan" style="gap:7px">
+        <span class="lab">_yol (sonraki istek)</span>
+        <span class="seg" id="f11hYol"><button class="btn ghost tog sel-on" data-v="posts">/posts</button><button class="btn ghost tog" data-v="u999">/posts?userId=999</button><button class="btn ghost tog" data-v="404">/boyle-bir-adres-yok</button><button class="btn ghost tog" data-v="ucak">uçak modu</button><button class="btn ghost tog" data-v="yavas">12 s sessiz</button></span>
+        <span class="lab">builder sırası</span>
+        <span class="seg" id="f11hSira"><button class="btn ghost tog sel-on" data-v="dogru">bekle → hata → veri</button><button class="btn ghost tog" data-v="veri">isEmpty → hata → bekle</button><button class="btn ghost tog" data-v="hata">hata → veri → bekle</button></span>
+        <div class="row" style="gap:6px"><button class="btn sm" id="f11hBas">initState (başlat)</button><button class="btn ghost sm" id="f11hYen">Yeniden dene / aşağı çek</button></div>
+        <div class="row" style="gap:6px"><button class="btn ghost sm" id="f11hUst">üst setState</button><label class="sw"><input type="checkbox" id="f11hBld"><i></i>future build içinde</label></div>
+      </div>
+    </div>
+    <div class="col" style="gap:9px">
+      <pre class="code xs" id="f11hCode"></pre>
+      <div class="con" id="f11hCon"></div>
+      <div class="pan" style="gap:6px">
+        <div class="kv f11kv">
+          <code>connectionState</code><b id="f11vCs">none</b>
+          <code>hasError</code><b id="f11vHe">false</b>
+          <code>error</code><b id="f11vEr">null</b>
+          <code>hasData</code><b id="f11vHd">false</b>
+          <code>data.length</code><b id="f11vDl">null</b>
+          <code>giden istek</code><b id="f11vRq">0</b>
+        </div>
+      </div>
+      <div class="note small"><span class="lbl">Dikkat</span>Yeni Future verilince durum <b>waiting</b>'e döner ama <b>önceki data/error korunur</b>; bu yüzden bekleme ilk denetlenir. Doğru sırada yenileme listeyi tam ekran çarka çevirir <span class="pill i">Ek bilgi</span> <button class="btn ghost sm" data-goto="f8urun">Final: ürün listesi →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- F11 · BUILD İÇİNDE İSTEK -->
+<section class="slide" id="f11bld" data-title="build içinde istek: Future'ı initState'te başlat">
+  <div class="hd"><p class="eyebrow">11 · En sık hata <span class="src">Hafta 9 · s.30</span></p>
+    <h2>Future'ı initState'te bir kez başlat; build'de yalnız future: _istek</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:22px">
+    <div class="col" style="gap:9px">
+      <span class="lab">HATALI · istek build içinde</span>
+<pre class="code xs"><script type="text/x-dart">@override
+Widget build(BuildContext context) => FutureBuilder<List<Gonderi>>(
+  future: servis.gonderileriGetir(), // her build = yeni istek ⟪hl⟫
+  builder: …);</script></pre>
+      <span class="lab">DOĞRU · bir kez, initState'te</span>
+<pre class="code xs"><script type="text/x-dart">late Future<List<Gonderi>> _istek;
+@override
+void initState() { super.initState();
+  _istek = servis.gonderileriGetir(); } ⟪hl⟫
+Widget build(BuildContext context) => FutureBuilder<List<Gonderi>>(
+  future: _istek, builder: …);</script></pre>
+      <div class="tip small"><span class="lbl">Yenileme</span>Kullanıcı yenilemek isterse alana <b>yeni</b> Future atanır: <code>setState(() =&gt; _istek = servis.gonderileriGetir());</code></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th>Olay (sayfanın build'i çalışır)</th><th>HATALI</th><th>DOĞRU</th></tr>
+        <tr class="frag"><td>Açılış</td><td class="m">1</td><td class="m">1</td></tr>
+        <tr class="frag"><td>Üst widget setState</td><td class="m">2 · çark ↻</td><td class="m">1</td></tr>
+        <tr class="frag"><td>Ekran döndü</td><td class="m">3 · çark ↻</td><td class="m">1</td></tr>
+        <tr class="frag"><td>Üst widget setState</td><td class="m">4 · çark ↻</td><td class="m">1</td></tr>
+        <tr class="frag"><td>Üst widget setState</td><td class="m">5 · çark ↻</td><td class="m">1</td></tr>
+      </table>
+      <div class="warn small"><b>Kaynakta "sonsuz döngüye yol açar" yazıyor → doğrusu:</b> Future bitince FutureBuilder yalnız <strong>kendi</strong> builder'ını çizer, sayfanın build'ini değil; istek <strong>her üst yeniden çizimde</strong> tekrarlanır. Döngü ancak sonuç üstte setState tetiklerse olur. <span class="pill i">Ek bilgi</span></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>"build saf ve hızlı" kuralı vizede; vizedeki FutureBuilder örneği kısaltma için isteği build içinde yapıyordu; <code>late</code> verilmezse <code>LateInitializationError</code>.
+        <div class="row" style="margin-top:6px"><button class="btn ghost sm" data-goto="sl">Vize: build →</button><button class="btn ghost sm" data-goto="iso">Vize: örnek →</button><button class="btn ghost sm" data-goto="nul">Vize: late →</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- F11 · BÜTÜNLEŞİK ÖRNEK -->
+<section class="slide" id="f11ana" data-title="Bütünleşik örnek: main9.dart">
+  <div class="hd"><p class="eyebrow">11 · Bütünleşik örnek <span class="src">Hafta 9 · s.33–36 · main.dart</span> <span class="pill i">Ek bilgi: kod tuzakları</span></p>
+    <h2>main9.dart: initState'ten listeye tek yol, dört ekran</h2></div>
+  <div class="g2" style="grid-template-columns:500px 1fr;gap:20px">
+    <div class="col" style="gap:8px">
+      <div class="pan f8fl" style="font-size:13px"><div><b>initState</b> → _istek = _servis.gonderileriGetir()<br>→ <b>http.get</b>(adres).timeout(10 s)<br>&nbsp;&nbsp;Timeout / SocketException → AgHatasi<br>→ <b>statusCode</b> != 200 → AgHatasi('Sunucu hatası (…).')<br>→ <b>jsonDecode</b> → map(Gonderi.fromJson) → toList<br>→ <b>FutureBuilder</b>: çark · _Hata · boş · RefreshIndicator<br>&nbsp;&nbsp;› ListView.separated › ListTile</div></div>
+      <p class="small"><code>AgHatasi implements Exception</code>, <code>toString() =&gt; mesaj</code> → <code>'${durum.error}'</code> ekranda düz cümle olur.</p>
+      <div class="warn small"><b>Kodda fark:</b> yorumlu <code>'posts?userId=999'</code> satırında baştaki <code>/</code> yok → adres <code>…typicode.composts?…</code>, alan adı bozulur → "İnternet bağlantısı kurulamadı." görünür, boş liste değil.</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <table class="t cmp">
+        <tr><th>_yol</th><th>sunucu</th><th>ekran</th></tr>
+        <tr class="frag"><td class="m">/posts</td><td>200 + 100 kayıt</td><td>100 satırlık liste</td></tr>
+        <tr class="frag"><td class="m">/posts?userId=999</td><td>200 + <code>[]</code></td><td>'Henüz kayıt yok.' (hata değil)</td></tr>
+        <tr class="frag"><td class="m">/boyle-bir-adres-yok</td><td>404</td><td>cloud_off + 'Sunucu hatası (404).' + Yeniden dene</td></tr>
+        <tr class="frag"><td>uçak modu</td><td>SocketException</td><td>'İnternet bağlantısı kurulamadı.'</td></tr>
+        <tr class="frag"><td>10 s yanıt yok</td><td>TimeoutException</td><td>'Sunucu zamanında yanıt vermedi.'</td></tr>
+      </table>
+      <p class="small"><span class="pill i">Ek bilgi</span> Boş ekranda yenileme yolu yok (ne düğme ne RefreshIndicator) · jsonDecode / <code>as</code> hataları AgHatasi'na çevrilmez → teknik mesaj.</p>
+    </div>
+  </div>
+  <div class="g3" style="gap:10px;margin-top:8px">
+    <div class="mq"><code>await yeni.catchError((Object _) =&gt; &lt;Gonderi&gt;[])</code><span class="tap">tıkla: neden?</span><div class="ans">Hatayı FutureBuilder zaten gösterir; burada yalnız beklenir (çark dursun) ve hata yakalanmamış kalmaz. İşleyici Future'ın türünde değer döndürür.</div></div>
+    <div class="mq"><code>final Future&lt;void&gt; Function() yenidenDene;</code><span class="tap">tıkla: onPressed'e uyar mı?</span><div class="ans">Evet: dönüş değeri void'e uyar, <code>VoidCallback</code> yerine verilir. Tersi (onRefresh'e VoidCallback) olmaz.</div></div>
+    <div class="mq"><code>FutureBuilder mi, setState mi?</code><span class="tap">tıkla</span><div class="ans">Yalnız göster → FutureBuilder. Ekle/sil/sırala varsa alanlara al + setState (elle dört durum). <button class="btn ghost sm" data-goto="f8dur">Final: dört durum →</button></div></div>
+  </div>
+</section>
+
+<!-- F11 · ALTI HATA -->
+<section class="slide" id="f11hat" data-title="Ağ kodunda altı hata">
+  <div class="hd"><p class="eyebrow">11 · Hata ayıklama <span class="src">Hafta 9 · s.37</span> <span class="pill i">Tıkla</span></p>
+    <h2>Belirtiden hataya: ağ kodunda altı klasik</h2></div>
+  <div class="g3" style="gap:12px">
+    <div class="mq wr"><code>1 · Debug'da çalışıyor, release'de "Failed host lookup"</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>INTERNET izni yok:</b> debug manifestinde hazır gelir, ana <code>AndroidManifest.xml</code>'de eksik. → İzni ana manifeste ekle.</div></div>
+    <div class="mq wr"><code>2 · Çark tekrar tekrar dönüyor, liste yanıp sönüyor</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>build içinde istek:</b> her yeniden çizimde yeni Future. → initState'te bir kez, <code>future: _istek</code>.</div></div>
+    <div class="mq wr"><code>3 · Yanlış adreste FormatException / TypeError</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>statusCode denetlenmemiş:</b> 404 de yanıttır, gövdesi JSON sanılıp çözülür. → Önce statusCode, sonra body.</div></div>
+    <div class="mq wr"><code>4 · "int is not a subtype of double": fiyatı 2190 gelen kayıtta</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>int / double karışması:</b> noktasız sayı int gelir. → <code>(j['fiyat'] as num).toDouble()</code>.</div></div>
+    <div class="mq wr"><code>5 · "setState() called after dispose()"</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>mounted denetlenmemiş:</b> istek dönmeden sayfadan çıkıldı. → await sonrası <code>if (!mounted) return;</code></div></div>
+    <div class="mq wr"><code>6 · Çark dakikalarca dönüyor</code><span class="tap">tıkla: neden, çözüm</span><div class="ans"><b>Zaman aşımı yok:</b> sunucu yanıt vermezse bekleme bitmez. → Her isteğe <code>.timeout(Duration(seconds: 10))</code>.</div></div>
+  </div>
+  <span class="lab" style="margin-top:14px">Teşhis sırası</span>
+  <ol class="steps f11st" style="margin-top:8px">
+    <li class="frag">İzin var mı?</li>
+    <li class="frag">İstek kaç kez gidiyor?</li>
+    <li class="frag">Durum kodu ne?</li>
+    <li class="frag">Gövde gerçekten JSON mu?</li>
+  </ol>
+  <div class="warn small" style="margin-top:12px"><b>Kaynakta "404 gövdesini çözerseniz FormatException" yazıyor → doğrusu (kısmen):</b> gövde HTML ise FormatException; jsonplaceholder 404'te <code>{}</code> döner → jsonDecode başarılı, hata sonraki <code>as List&lt;dynamic&gt;</code>'te <b>TypeError</b>. Çözüm aynı: önce statusCode. <span class="pill i">Ek bilgi</span></div>
+</section>
+
+<!-- F11 · SORU 1 -->
+<section class="slide qs" id="f11q1" data-title="11 · S1 · FutureBuilder hâl izi">
+  <div class="hd"><p class="eyebrow">11 · Soru 1 / 3 · FutureBuilder hâl izi</p></div>
+  <p class="qtext" style="font-size:19px">Aşağıdaki servis ve builder ile üç durumda istek <b>bitince</b> <code>connectionState</code>, <code>hasError</code>, <code>hasData</code> ne olur, ekranda ne görünür? (a) <code>/posts?userId=999</code> (sunucu 200 ve <code>[]</code> döndürür) (b) <code>/boyle-bir-adres-yok</code> (404) (c) telefon uçak modunda.</p>
+  <div class="qgrid" style="grid-template-columns:650px 1fr;gap:18px">
+<pre class="code xs"><script type="text/x-dart">// servis · Future<List<Gonderi>> gonderileriGetir() async
+try { yanit = await http.get(adres).timeout(Duration(seconds: 10)); }
+on TimeoutException { throw AgHatasi('Sunucu zamanında yanıt vermedi.'); }
+on SocketException { throw AgHatasi('İnternet bağlantısı kurulamadı.'); }
+if (yanit.statusCode != 200)
+  throw AgHatasi('Sunucu hatası (${yanit.statusCode}).');
+return (jsonDecode(yanit.body) as List<dynamic>)
+    .map((e) => Gonderi.fromJson(e as Map<String, dynamic>)).toList();
+// AgHatasi implements Exception; toString() => mesaj
+// builder: (c, d) {
+if (d.connectionState == ConnectionState.waiting) return Cark();
+if (d.hasError) return Hata('${d.error}'); // cloud_off + mesaj + Yeniden dene
+final liste = d.data ?? <Gonderi>[];
+if (liste.isEmpty) return Text('Henüz kayıt yok.');
+return Liste(liste);</script></pre>
+    <div class="col" style="gap:8px">
+      <div class="sol frag small"><span class="lbl">Üçünde de önce</span><code>waiting</code> → çark.</div>
+      <div class="sol frag small"><span class="lbl">(a) 200 + []</span><code>done</code> · hasError <b>false</b> · hasData <b>true</b> (data = <code>[]</code>) → <b>'Henüz kayıt yok.'</b> Boş liste hata değil.</div>
+      <div class="sol frag small"><span class="lbl">(b) 404</span><code>done</code> · hasError <b>true</b> · hasData false → cloud_off + <b>'Sunucu hatası (404).'</b> + Yeniden dene.</div>
+      <div class="sol frag small"><span class="lbl">(c) uçak modu</span>SocketException → AgHatasi · <code>done</code> · true · false → <b>'İnternet bağlantısı kurulamadı.'</b> + Yeniden dene.</div>
+    </div>
+  </div>
+</section>
+
+<!-- F11 · SORU 2-3 -->
+<section class="slide qs" id="f11q2" data-title="11 · S2–S3 · İstek sayımı, builder sırası">
+  <div class="hd"><p class="eyebrow">11 · Soru 2–3 / 3 · İstek sayımı ve builder sırası</p></div>
+  <div class="qgrid" style="grid-template-columns:1fr 1fr;gap:22px">
+    <div class="col" style="gap:8px">
+      <p class="qtext" style="font-size:17px"><b>S2.</b> Sayfa açılıyor; ardından üst widget 4 kez setState çağırıyor ve her seferinde <code>Sayfa</code>'nın build'i de çalışıyor. (a) Kaç HTTP isteği gider, kullanıcı ne görür? (b) Future <code>initState</code>'te <code>_istek</code> alanına atanıp <code>future: _istek</code> verilseydi?</p>
+<pre class="code xs"><script type="text/x-dart">class _SayfaState extends State<Sayfa> {
+  @override
+  Widget build(BuildContext context) =>
+    FutureBuilder<List<Gonderi>>(
+      future: servis.getir(), // her çağrı yeni HTTP isteği ⟪hl⟫
+      builder: (c, d) => d.connectionState ==
+          ConnectionState.waiting ? Cark() : Liste(d.data ?? []));
+}</script></pre>
+      <div class="sol frag small"><span class="lbl">(a) 1 + 4 = 5 istek</span>Her build yeni Future verir → durum waiting → çark; liste her seferinde <b>yanıp söner</b>.</div>
+      <div class="sol frag small"><span class="lbl">(b) 1 istek</span>Build yine 5 kez çalışır ama Future aynı; builder liste çizer, çark çıkmaz.</div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code xs"><script type="text/x-dart">FutureBuilder<List<Gonderi>>(future: _istek,
+  builder: (c, d) {
+  final liste = d.data ?? <Gonderi>[];
+  if (liste.isEmpty) return Text('Henüz kayıt yok.');
+  if (d.hasError) return Hata('${d.error}');
+  if (d.connectionState == ConnectionState.waiting) return Cark();
+  return Liste(liste); })</script></pre>
+      <div class="mc" data-a="1"><p class="mcq"><b>S3</b>Builder yukarıdaki sırayla yazılmış; <code>_istek</code> ilk kez çalışıyor. İstek <b>sürerken</b> ve <b>SocketException ile bittiğinde</b> ekranda sırasıyla ne görünür?</p><div class="mco ls"><button>çark · hata ekranı</button><button>'Henüz kayıt yok.' · 'Henüz kayıt yok.'</button><button>çark · 'Henüz kayıt yok.'</button><button>boş ekran · hata ekranı</button></div><div class="mce">B. İki durumda da <code>data</code> null → <code>?? []</code> → isEmpty dalı önce döner; hata ve bekleme hiç denetlenmez. Doğru sıra: bekleme → hata → veri.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- F11 · DOĞRU / YANLIŞ -->
+<section class="slide" id="f11dy" data-title="11 · Doğru / yanlış">
+  <div class="hd"><p class="eyebrow">11 · FutureBuilder ve servis · Doğru / Yanlış</p><h2>Doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:9px">
+    <div class="dyr" data-a="D"><p>FutureBuilder, Future tamamlanınca builder'ı kendisi yeniden çağırır; setState yazmak gerekmez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Future'ın durumu her değiştiğinde builder çağrılır.</div></div>
+    <div class="dyr" data-a="Y"><p>Future sunucudan boş liste <code>[]</code> ile tamamlanırsa FutureBuilder'da <code>hasData</code> false olur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">hasData = data != null; boş liste de veridir → true. Boşluk <code>isEmpty</code> ile anlaşılır.</div></div>
+    <div class="dyr" data-a="Y"><p><code>connectionState == ConnectionState.done</code> ise Future'ın verisi kesin gelmiştir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">done = bitti; hata ile de bitmiş olabilir (hasError true).</div></div>
+    <div class="dyr" data-a="D"><p>Servis katmanlı yapıda durum kodu serviste denetlenir; widget JSON görmez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Widget yalnız model listesini ve hatayı görür (iyi pratik).</div></div>
+    <div class="dyr" data-a="D"><p>FutureBuilder'ın <code>future:</code> parametresine build içinde <code>servis.getir()</code> yazmak, sayfa her yeniden çizildiğinde yeni istek gönderir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Future initState'te bir kez oluşturulup alanda tutulur.</div></div>
+  </div>
+</section>
+
 <!-- parça: 91-dikkat-h8.html -->
-<section class="slide" id="fdik" data-sec="Final · Tekrar" data-title="Final dikkat: en sık hatalar (1/3)">
-  <div class="hd"><p class="eyebrow">Final · Tekrar (1/3) <span class="src">Hafta 7</span></p><h2>Düğme, jest ve geri bildirim tuzakları</h2></div>
+<section class="slide" id="fdik" data-sec="Final · Tekrar" data-title="Final dikkat: en sık hatalar (1/4)">
+  <div class="hd"><p class="eyebrow">Final · Tekrar (1/4) <span class="src">Hafta 7</span></p><h2>Düğme, jest ve geri bildirim tuzakları</h2></div>
   <div class="wg2">
     <div class="warn"><b>onPressed null = devre dışı</b><code>() {}</code> düğmeyi etkin bırakır. Parametre <code>VoidCallback</code> ise null verilemez → <code>VoidCallback?</code>.</div>
     <div class="warn"><b>Tek birincil</b>Ekranda bir FilledButton, bir FAB; vazgeç Text/Outlined, satır silme IconButton + tooltip.</div>
@@ -4045,8 +4832,8 @@ return ListView.builder(…);  // sıra önemli ⟪hl⟫</script></pre>
 </section>
 
 <!-- FİNAL · GENEL TEKRAR (2/2) -->
-<section class="slide" id="fdik2" data-title="Final dikkat: en sık hatalar (2/3)">
-  <div class="hd"><p class="eyebrow">Final · Tekrar (2/3) <span class="src">Hafta 7</span></p><h2>Navigasyon ve yığın tuzakları</h2></div>
+<section class="slide" id="fdik2" data-title="Final dikkat: en sık hatalar (2/4)">
+  <div class="hd"><p class="eyebrow">Final · Tekrar (2/4) <span class="src">Hafta 7</span></p><h2>Navigasyon ve yığın tuzakları</h2></div>
   <div class="wg2">
     <div class="warn"><b>Geri tuşu → null, boş string değil</b><code>final String? s = await push&lt;String&gt;(…)</code>; <code>push&lt;String&gt;</code> ile <code>MaterialPageRoute&lt;String&gt;</code> eş yazılır.</div>
     <div class="warn"><b>push ≠ pushReplacement</b>Girişten ana ekrana pushReplacement; köke dönmek <code>popUntil((r) =&gt; r.isFirst)</code>; kökte pop'tan önce canPop.</div>
@@ -4056,8 +4843,8 @@ return ListView.builder(…);  // sıra önemli ⟪hl⟫</script></pre>
 </section>
 
 <!-- FİNAL · GENEL TEKRAR (3/3) -->
-<section class="slide" id="fdik3" data-title="Final dikkat: listeler ve kaydırma (3/3)">
-  <div class="hd"><p class="eyebrow">Final · Tekrar (3/3) <span class="src">Hafta 8</span></p><h2>Liste, ızgara ve kaydırma tuzakları</h2></div>
+<section class="slide" id="fdik3" data-title="Final dikkat: listeler ve kaydırma (3/4)">
+  <div class="hd"><p class="eyebrow">Final · Tekrar (3/4) <span class="src">Hafta 8</span></p><h2>Liste, ızgara ve kaydırma tuzakları</h2></div>
   <div class="wg2">
     <div class="warn"><b>Builder + itemCount</b>Column / <code>ListView(children)</code> n satırı baştan kurar; builder görünen bandı. itemCount yoksa liste sonsuz → <code>RangeError</code>.</div>
     <div class="warn"><b>Satır durumu satırda yaşamaz</b>Ekrandan çıkan satırın State'i silinir; seçili/favori bilgisi listenin dışında.</div>
@@ -4072,12 +4859,30 @@ return ListView.builder(…);  // sıra önemli ⟪hl⟫</script></pre>
   </div>
 </section>
 
+<!-- parça: 92-dikkat-h9.html -->
+<!-- FİNAL · GENEL TEKRAR (4/4) · Hafta 9 -->
+<section class="slide" id="fdik4" data-title="Final dikkat: ağ ve JSON (4/4)">
+  <div class="hd"><p class="eyebrow">Final · Tekrar (4/4) <span class="src">Hafta 9</span></p><h2>İstek, JSON ve FutureBuilder tuzakları</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>Önce statusCode, sonra body</b>404/500 istisna fırlatmaz, sen <code>throw</code> edersin; ters sırada HTML gövde → FormatException. POST'ta <strong>201</strong> de başarı → 2xx aralığı.</div>
+    <div class="warn"><b>timeout her isteğe, ama iptal etmez</b>Yalnız beklemeyi bitirir: TimeoutException (dart:async); SocketException (dart:io); genel <code>catch</code> en sonda.</div>
+    <div class="warn"><b>body String'tir</b>Okurken <code>jsonDecode</code>; gönderirken <code>jsonEncode</code> + <code>Content-Type: application/json</code>. Map gövde = form-urlencoded.</div>
+    <div class="warn"><b>PUT tam · PATCH değişen · POST iki kez = iki kayıt</b>PUT'ta eksik alan boşalır; GET değiştirmez; adres <code>/posts/{id}</code>.</div>
+    <div class="warn"><b>En dış karakter ve sayı</b><code>{</code> → Map, <code>[</code> → List; yanlış <code>as</code> → TypeError. 2190 int gelir → <code>(j['fiyat'] as num).toDouble()</code>.</div>
+    <div class="warn"><b>Eksik / null alan</b><code>as T? ?? varsayılan</code> · iç içe <code>?.</code> · liste <code>?? []</code> → map → <strong>toList</strong> (map tembel).</div>
+    <div class="warn"><b>Sınırda modele çevir</b>Map içeri sokulmaz: yanlış anahtar null → <code>Text(null)</code> çalışma anında hata.</div>
+    <div class="warn"><b>FutureBuilder: waiting → hasError → data ?? [] → isEmpty</b>done = veri YA DA hata; boş liste hasData <strong>true</strong>; yenilemede eski data/error korunur.</div>
+    <div class="warn"><b>Future initState'te bir kez</b><code>late</code> alan, build'de <code>future: _istek</code>; build içinde çağrı = her üst çizimde yeni istek. Yenile: <code>setState(() =&gt; _istek = yeni)</code>.</div>
+    <div class="warn"><b>İzin · mounted · çıkış yolu</b>INTERNET ana manifestte (yoksa release'de "Failed host lookup"). Elle yolda await sonrası <code>if (!mounted) return;</code>. Hata ekranında "Yeniden dene".</div>
+  </div>
+</section>
+
 <!-- SON -->
 <section class="slide cover" data-title="Son">
   <div class="cover-text">
     <p class="eyebrow">Son</p>
-    <h1>Bitti. Vize (Hafta 1–5) ve final (Hafta 7–8) konuları burada.</h1>
-    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd>. Etkileşimli slaytlar: yaklaşım yolları, katmanlar, hot reload, pubspec kuralları, main.dart, derlenir mi kartları, operatörler, kapsam, null safety, koleksiyonlar, sınıflar, switch, döngü tezgâhı, sayı tahmin oyunu, bloklama, olay döngüsü, await ve Future.wait zaman çizelgeleri, Stream, bildirimsel arayüz, üç ağaç, context, Container, tema, kısıtlar, Row / Column, Expanded, taşma, Stack, duyarlı tasarım. Final: düğme türleri, jestler ve geri bildirim, Navigator yığını, veri taşıma, yığın yönetimi, listeler ve tembellik, ızgara sütun hesabı, sonsuz kaydırma, Dismissible.</p>
+    <h1>Bitti. Vize (Hafta 1–5) ve final (Hafta 7–9) konuları burada.</h1>
+    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd>. Etkileşimli slaytlar: yaklaşım yolları, katmanlar, hot reload, pubspec kuralları, main.dart, derlenir mi kartları, operatörler, kapsam, null safety, koleksiyonlar, sınıflar, switch, döngü tezgâhı, sayı tahmin oyunu, bloklama, olay döngüsü, await ve Future.wait zaman çizelgeleri, Stream, bildirimsel arayüz, üç ağaç, context, Container, tema, kısıtlar, Row / Column, Expanded, taşma, Stack, duyarlı tasarım. Final: düğme türleri, jestler ve geri bildirim, Navigator yığını, veri taşıma, yığın yönetimi, listeler ve tembellik, ızgara sütun hesabı, sonsuz kaydırma, Dismissible, istek simülatörü (hangi dal çalışır), JSON → fromJson tuzak tezgâhı, FutureBuilder hâl izi.</p>
   </div>
 </section>
 
@@ -6180,6 +6985,344 @@ return ListView.builder(…);  // sıra önemli ⟪hl⟫</script></pre>
   ara();
 })();
 
+
+/* ================= final tezgâhları ================= */
+/* ===== F09 · istek simülatörü (hangi dal çalışır?) ===== */
+(function(){
+  if (!$('f9dal')) return;
+  var pre = $('f9dCode'), con = $('f9dCon'), bd = $('f9dBd'), msg = $('f9dMsg'), ts = [], iv = null;
+  var URL = "'jsonplaceholder.typicode.com'";
+  function build(T, D, G){
+    var L = [{k: 'try', t: 'try {'}];
+    if (T) L.push({k: 'get', t: '  final y = await http.get(a)'}, {k: 'to', t: '      .timeout(const Duration(seconds: 10));'});
+    else L.push({k: 'get', t: '  final y = await http.get(a);      // süre sınırı yok'});
+    if (D) L.push({k: 'if', t: '  if (y.statusCode != 200) {'}, {k: 'th', t: "    throw Exception('Sunucu hatası: ${y.statusCode}');"}, {k: 'if2', t: '  }'});
+    else L.push({k: 'nod', t: '  // statusCode denetimi yok'});
+    L.push({k: 'use', t: '  kullan(y.body);   // çözer: GET liste, POST kayıt bekler'});
+    var cG = [{k: 'cg', t: '} catch (e) {'}, {k: 'cgb', t: "  goster('Beklenmeyen hata: $e');"}];
+    var cT = [{k: 'ct', t: '} on TimeoutException {'}, {k: 'ctb', t: "  goster('Sunucu zamanında yanıt vermedi.');"}];
+    var cS = [{k: 'cs', t: '} on SocketException {'}, {k: 'csb', t: "  goster('İnternet bağlantısı yok.');"}];
+    L = L.concat(G ? cG.concat(cT, cS) : cT.concat(cS, cG));
+    L.push({k: 'end', t: '}'});
+    return L;
+  }
+  function sim(sc, T, D, G){
+    var r = {run: ['try', 'get'], at: null, exc: null, tp: null, kod: '–', sure: '0,3 s', ekran: null, wait: 0, msg: null};
+    if (sc === 'air') { r.sure = '0,1 s'; r.at = 'get'; r.tp = 'S'; r.exc = 'SocketException: Failed host lookup: ' + URL; }
+    else if (sc === 'slow') {
+      if (T) { r.run.push('to'); r.at = 'to'; r.tp = 'T'; r.sure = '10,0 s'; r.wait = 10; r.exc = 'TimeoutException after 0:00:10.000000: Future not completed'; }
+      else { r.wait = 15; r.sure = '15 s+ …'; r.hang = true; r.ekran = 'spin';
+        r.msg = ['err', 'timeout yok: <code>await</code> bitmiyor, çark dönüyor. Yanıt hiç gelmezse işletim sisteminin TCP zaman aşımına kadar (dakikalar) beklenir. <span class="pill i">Ek bilgi</span>']; }
+    } else {
+      var kod = {ok: 200, c201: 201, n404: 404, e500: 500}[sc];
+      r.kod = String(kod); r.sure = sc === 'e500' ? '0,5 s' : sc === 'c201' ? '0,4 s' : '0,3 s';
+      if (T) r.run.push('to');
+      if (D) { r.run.push('if'); if (kod !== 200) { r.run.push('th'); r.at = 'th'; r.tp = 'X'; r.exc = 'Exception: Sunucu hatası: ' + kod; } }
+      else r.run.push('nod');
+      if (!r.exc) {
+        r.run.push('use');
+        if (kod === 404) { r.at = 'use'; r.tp = 'X'; r.exc = "type '_Map&lt;String, dynamic&gt;' is not a subtype of type 'List&lt;dynamic&gt;' in type cast"; }
+        else if (kod === 500) { r.at = 'use'; r.tp = 'X'; r.exc = 'FormatException: Unexpected character (at character 1)'; }
+        else r.ekran = kod === 200 ? 'list' : 'kayit';
+      }
+    }
+    if (r.exc) {
+      r.dal = G ? 'cg' : r.tp === 'T' ? 'ct' : r.tp === 'S' ? 'cs' : 'cg';
+      r.run.push(r.dal, r.dal + 'b');
+      r.ekran = r.dal === 'ct' ? 'Sunucu zamanında yanıt vermedi.' : r.dal === 'cs' ? 'İnternet bağlantısı yok.' : 'Beklenmeyen hata: ' + r.exc;
+    }
+    if (!r.msg) {
+      if (G && r.exc) r.msg = ['wr', 'Genel <code>catch</code> en üstte: her istisna onda yakalanır, alttaki <code>on</code> dalları hiç çalışmaz (derleyici değil, analyzer "dead code" uyarır).'];
+      else if (sc === 'c201' && D) r.msg = ['wr', '201 Created başarıdır ama <code>!= 200</code> onu hata saydı → 200–299 aralığına bak.'];
+      else if ((sc === 'n404' || sc === 'e500') && !D) r.msg = ['wr', 'Denetim yok: hata gövdesi çözülmeye çalışıldı → ' + (sc === 'n404' ? 'TypeError' : 'FormatException') + '. Kullanıcı anlamsız bir mesaj görür.'];
+      else if (sc === 'n404' || sc === 'e500') r.msg = ['ok', 'Önce statusCode: gövdeye dokunmadan anlaşılır hata fırlatıldı.'];
+      else if (sc === 'slow') r.msg = ['inf', '10. saniyede <code>await</code> biter; istek iptal edilmez, geç gelen yanıt yok sayılır.'];
+      else if (sc === 'air') r.msg = ['inf', 'Bağlantı hiç kurulamadı: <code>SocketException</code> (dart:io).'];
+      else r.msg = ['ok', sc === 'ok' ? '200 → gövde çözüldü, liste çizildi.' : 'Denetim kapalı: 201 sorunsuz işlendi (denetim 2xx aralığı olsaydı ikisi de doğru olurdu).'];
+    }
+    return r;
+  }
+  function ekran(e){
+    if (e === 'spin') bd.innerHTML = '<div class="ctr"><span class="spin"></span></div>';
+    else if (e === 'list') bd.innerHTML = [1, 2, 3, 4].map(function(i){ return '<div class="lt"><span class="av">' + i + '</span><div><b>Gönderi ' + i + '</b><small>userId: 1</small></div></div>'; }).join('');
+    else if (e === 'kayit') bd.innerHTML = '<div class="ctr"><div class="ttl">Kayıt oluşturuldu</div><div class="sub">id: 101</div></div>';
+    else bd.innerHTML = '<div class="ctr"><div class="sub" style="color:#b3261e;font-weight:600;word-break:break-word">' + e + '</div></div>';
+  }
+  function stop(){ ts.forEach(clearTimeout); ts = []; if (iv) { clearInterval(iv); iv = null; } }
+  function run(){
+    stop();
+    var T = $('f9dT').checked, D = $('f9dD').checked, G = $('f9dG').checked, sc = segVal('f9dSc') || 'ok';
+    var L = build(T, D, G), r = sim(sc, T, D, G), idx = {};
+    renderLines(pre, L.map(function(x){ return {t: x.t, c: 'dim'}; }));
+    var ln = lines('f9dCode');
+    L.forEach(function(x, i){ idx[x.k] = i; });
+    conClear(con); setMsg(msg, '', ''); ekran('spin');
+    $('f9dSure').textContent = '0 s'; $('f9dKod').textContent = '–'; $('f9dDal').textContent = '–';
+    conAdd(con, 'GET ' + (sc === 'c201' ? '(POST) ' : '') + 'a …', 'm');
+    var t = 0;
+    r.run.forEach(function(k){
+      ts.push(setTimeout(function(){
+        var l = ln[idx[k]]; if (!l) return;
+        l.classList.remove('dim'); l.classList.add(k === r.at ? 'err' : 'ok');
+        if (k === 'get' && r.wait) {
+          var s = 0; l.classList.replace('ok', 'hl');
+          iv = setInterval(function(){
+            s++; $('f9dSure').textContent = s + ' s';
+            if (s >= r.wait) { clearInterval(iv); iv = null; if (r.hang) { $('f9dSure').textContent = r.sure; conAdd(con, '… hâlâ bekleniyor', 'y'); setMsg(msg, r.msg[0], r.msg[1]); } }
+          }, 110);
+        }
+      }, t));
+      t += (k === 'get' && r.wait) ? r.wait * 110 + 150 : 280;
+    });
+    if (r.hang) return;
+    ts.push(setTimeout(function(){
+      $('f9dSure').textContent = r.sure; $('f9dKod').textContent = r.kod;
+      var dal = {cg: 'catch (e)', ct: 'on Timeout', cs: 'on Socket'}[r.dal] || 'try (başarılı)';
+      var b = $('f9dDal'); b.textContent = dal; b.className = r.exc ? 'er' : 'ok'; flash(b);
+      if (r.kod !== '–') conAdd(con, 'yanıt: ' + r.kod, r.kod === '200' || r.kod === '201' ? 'g' : 'y');
+      if (r.exc) conAdd(con, r.exc, 'e'); else conAdd(con, 'kullan(y.body) ✓', 'g');
+      ekran(r.ekran); setMsg(msg, r.msg[0], r.msg[1]);
+    }, t));
+  }
+  seg('f9dSc', run);
+  ['f9dT', 'f9dD', 'f9dG'].forEach(function(id){ $(id).addEventListener('change', run); });
+  ENTER.f9dal = run;
+  LEAVE.f9dal = stop;
+  renderLines(pre, build(true, true, false).map(function(x){ return x.t; }));
+})();
+
+/* ===== F09 · istek_ornekleri maketi ===== */
+(function(){
+  if (!$('f9app')) return;
+  var out = $('f9aOut'), lp = $('f9aLp'), ts = [];
+  var btns = $('f9aBtns').querySelectorAll('.fbtn');
+  var R = {
+    get: 'Durum: 200\n\n{\n  "userId": 1,\n  "id": 1,\n  "title": "sunt aut facere …",\n  "body": "quia et suscipit …"\n}',
+    post: 'Durum: 201\n\n{\n  "title": "Merhaba",\n  "body": "Deneme",\n  "userId": 1,\n  "id": 101\n}',
+    put: 'Durum: 200\n\n{\n  "id": 1,\n  "title": "Yeni başlık",\n  "body": "Yeni gövde",\n  "userId": 1\n}',
+    patch: 'Durum: 200\n\n{\n  "userId": 1,\n  "id": 1,\n  "title": "Sadece başlık değişti",\n  "body": "quia et suscipit …"\n}',
+    to: 'Zaman aşımı: sunucu süresinde yanıt vermedi.'
+  };
+  function kilit(on){ each('.fbtn', function(b){ b.classList.toggle('off', on); }, $('f9aBtns')); lp.style.visibility = on ? 'visible' : 'hidden'; }
+  Array.prototype.forEach.call(btns, function(b){
+    b.addEventListener('click', function(){
+      if (b.classList.contains('off')) return;
+      kilit(true); out.textContent = 'İstek gönderiliyor...';
+      ts.push(setTimeout(function(){
+        kilit(false);
+        out.textContent = $('f9aAir').checked ? 'Bağlantı yok: internet erişimini kontrol edin.' : R[b.dataset.v];
+      }, b.dataset.v === 'to' ? 800 : 600));
+    });
+  });
+  LEAVE.f9app = function(){ ts.forEach(clearTimeout); ts = []; kilit(false); out.textContent = 'Bir düğmeye basın.'; };
+})();
+/* ===== F10 · JSON → fromJson tuzak tezgâhı ===== */
+(function(){
+  if (!$('f10tz')) return;
+  var ta = $('f10tTa'), tbl = $('f10tTbl'), msg = $('f10tMsg'), tm = null;
+  var PRE = {
+    kul: '{"id": 1, "ad": "Kulaklık", "fiyat": 1249.5,\n "stokta": true,\n "marka": {"ad": "Acme", "ulke": "TR"},\n "etiketler": ["ses", "yeni"]}',
+    kla: '{"id": 2, "ad": "Klavye", "fiyat": 2190,\n "stokta": false, "marka": null}',
+    fm: '{"id": 2, "ad": "Klavye", "fiyat": "2190",\n "stokta": false, "marka": null}',
+    ma: '{"id": 3, "ad": "Mouse", "fiyat": 499.9,\n "stokta": true, "marka": {"ulke": "TR"},\n "etiketler": []}',
+    st: '{"id": 1, "ad": "Kulaklık", "fiyat": 1249.5,\n "marka": {"ad": "Acme", "ulke": "TR"},\n "etiketler": ["ses", "yeni"]}'
+  };
+  /* küçük JSON çözücü: int / double ayrımını korur (Dart gibi) */
+  function parse(s){
+    var i = 0;
+    function fe(){ throw {fe: 'FormatException: ' + (i >= s.length ? 'Unexpected end of input' : 'Unexpected character') + ' (at character ' + (i + 1) + ')'}; }
+    function ws(){ while (i < s.length && ' \t\n\r'.indexOf(s[i]) >= 0) i++; }
+    function str(){ i++; var r = ''; while (i < s.length && s[i] !== '"') { if (s[i] === '\\') i++; r += s[i++]; } if (i >= s.length) fe(); i++; return r; }
+    function val(){
+      ws(); var c = s[i], m;
+      if (c === '{') { i++; var o = {}; ws(); if (s[i] === '}') { i++; return {t: 'Map', v: o}; }
+        for (;;) { ws(); if (s[i] !== '"') fe(); var k = str(); ws(); if (s[i] !== ':') fe(); i++; o[k] = val(); ws();
+          if (s[i] === ',') { i++; continue; } if (s[i] === '}') { i++; return {t: 'Map', v: o}; } fe(); } }
+      if (c === '[') { i++; var a = []; ws(); if (s[i] === ']') { i++; return {t: 'List', v: a}; }
+        for (;;) { a.push(val()); ws(); if (s[i] === ',') { i++; continue; } if (s[i] === ']') { i++; return {t: 'List', v: a}; } fe(); } }
+      if (c === '"') return {t: 'String', v: str()};
+      if ((m = /^-?\d+(\.\d+)?([eE][+-]?\d+)?/.exec(s.slice(i)))) { i += m[0].length; return {t: m[1] || m[2] ? 'double' : 'int', v: Number(m[0])}; }
+      var w = ['true', 'false', 'null'];
+      for (var q = 0; q < 3; q++) if (s.substr(i, w[q].length) === w[q]) { i += w[q].length; return q < 2 ? {t: 'bool', v: q === 0} : {t: 'Null', v: null}; }
+      fe();
+    }
+    var v = val(); ws(); if (i < s.length) fe(); return v;
+  }
+  var NUL = {t: 'Null', v: null};
+  function tn(x){ return x.t === 'Map' ? '_Map<String, dynamic>' : x.t === 'List' ? 'List<dynamic>' : x.t; }
+  function cast(x, ty){ return new Err("type '" + tn(x) + "' is not a subtype of type '" + ty + "' in type cast"); }
+  function Err(m){ this.m = m; }
+  function get(x, k){ return (x.v && x.v[k]) || NUL; }
+  function dd(n){ return Number.isInteger(n) ? n + '.0' : String(n); }
+  function idx(x){ /* dynamic x['ad'] */
+    if (x.t === 'Null') throw new Err("NoSuchMethodError: The method '[]' was called on null.");
+    if (x.t === 'List' || x.t === 'String') throw new Err("type 'String' is not a subtype of type 'int' of 'index'");
+    if (x.t !== 'Map') throw new Err("NoSuchMethodError: Class '" + x.t + "' has no instance method '[]'.");
+    return get(x, 'ad');
+  }
+  function strList(l){ return l.v.map(function(e){ if (e.t !== 'String') throw cast(e, 'String'); return e.v; }); }
+  var F = [
+    {a: 'id', e: ["j['id'] as int"], f: function(j){ var x = get(j, 'id'); if (x.t !== 'int') throw cast(x, 'int'); return x.v; }},
+    {a: 'ad', e: ["j['ad'] as String"], f: function(j){ var x = get(j, 'ad'); if (x.t !== 'String') throw cast(x, 'String'); return x.v; }},
+    {a: 'fiyat', e: ["(j['fiyat'] as num).toDouble()"], f: function(j){ var x = get(j, 'fiyat'); if (x.t !== 'int' && x.t !== 'double') throw cast(x, 'num'); return dd(x.v); }},
+    {a: 'markaAdi', e: ["j['marka']['ad'] as String", "(j['marka'] as Map<String, dynamic>?)?['ad'] as String? ?? 'bilinmiyor'"],
+      f: function(j, s){ var m = get(j, 'marka'), x;
+        if (!s) { x = idx(m); if (x.t !== 'String') throw cast(x, 'String'); return x.v; }
+        if (m.t !== 'Null' && m.t !== 'Map') throw cast(m, 'Map<String, dynamic>?');
+        x = m.t === 'Null' ? NUL : get(m, 'ad'); if (x.t !== 'Null' && x.t !== 'String') throw cast(x, 'String?');
+        return x.t === 'Null' ? 'bilinmiyor' : x.v; }},
+    {a: 'etiketler', e: ["(j['etiketler'] as List<dynamic>).map((e) => e as String).toList()", "(j['etiketler'] as List<dynamic>? ?? []).map((e) => e as String).toList()"],
+      f: function(j, s){ var x = get(j, 'etiketler');
+        if (s && x.t === 'Null') return '[]';
+        if (x.t !== 'List') throw cast(x, s ? 'List<dynamic>?' : 'List<dynamic>');
+        return '[' + strList(x).join(', ') + ']'; }},
+    {a: 'stokta', e: ["j['stokta'] as bool", "j['stokta'] as bool? ?? false"],
+      f: function(j, s){ var x = get(j, 'stokta');
+        if (s && x.t === 'Null') return 'false';
+        if (x.t !== 'bool') throw cast(x, s ? 'bool?' : 'bool');
+        return String(x.v); }}
+  ];
+  function calc(txt, s){
+    var out = [], j, hata = null, hm = null;
+    try { j = parse(txt); if (j.t !== 'Map') throw cast(j, 'Map<String, dynamic>'); out.push({ok: true, v: 'Map (' + Object.keys(j.v).length + ' anahtar)'}); }
+    catch (e) { return {rows: [{ok: false, v: e.fe || e.m}], hata: 'j', m: e.fe || e.m}; }
+    F.forEach(function(x){
+      if (hata) { out.push(null); return; }
+      try { out.push({ok: true, v: x.f(j, s)}); } catch (e) { if (!(e instanceof Err)) throw e; hata = x.a; hm = e.m; out.push({ok: false, v: e.m}); }
+    });
+    return {rows: out, hata: hata, m: hm};
+  }
+  function esc2(t){ return esc(String(t)); }
+  function draw(){
+    var s = segVal('f10tVer') === 's', txt = ta.value, r = calc(txt, s);
+    var h = '<tr><th>Alan</th><th>İfade → sonuç</th></tr>';
+    var rows = [{a: 'j', e: ['jsonDecode(metin) as Map<String, dynamic>']}].concat(F);
+    rows.forEach(function(x, k){
+      var o = r.rows[k], cls = o === undefined || o === null ? 'nr' : o.ok ? '' : 'er';
+      var e = x.e[s && x.e[1] ? 1 : 0];
+      h += '<tr class="' + cls + '"><td class="m">' + x.a + '</td><td><code>' + esc2(e) + '</code><div class="r ' + (cls || 'ok') + '">' +
+        (cls === 'nr' ? 'çalışmadı' : (o.ok ? '✓ ' : '✗ ') + esc2(o.v)) + '</div></td></tr>';
+    });
+    tbl.innerHTML = h;
+    if (!r.hata) {
+      var v = r.rows;
+      setMsg(msg, 'ok', 'Urun(id: ' + v[1].v + ', ad: ' + esc2(v[2].v) + ', fiyat: ' + v[3].v + ', markaAdi: ' + esc2(v[4].v) + ', etiketler: ' + esc2(v[5].v) + ', stokta: ' + v[6].v + ')');
+      return;
+    }
+    var alt = s ? null : calc(txt, true);
+    var ek = r.hata === 'j' ? ' Metin Map değil ya da geçerli JSON değil; alanlara hiç gelinmedi.' :
+      r.hata === 'fiyat' ? ' fiyat <b>söz verilen</b> bir alan: güvenli sürümde de zorlanır, hata erken ve görünür olur (Ölçü: söz verileni zorla, isteğe bağlıyı koru).' :
+      (alt && !alt.hata) ? ' Sonraki satırlar hiç değerlendirilmedi. <b>Güvenli</b> sürümü dene.' : ' Sonraki satırlar hiç değerlendirilmedi.';
+    setMsg(msg, r.hata === 'fiyat' ? 'wr' : 'err', '<b>' + r.hata + '</b> satırında durdu (Dart ilk istisnada durur).' + ek);
+  }
+  seg('f10tPre', function(v){ ta.value = PRE[v]; draw(); });
+  seg('f10tVer', draw);
+  ta.addEventListener('input', function(){ clearTimeout(tm); each('button', function(b){ b.classList.remove('sel-on'); }, $('f10tPre')); tm = setTimeout(draw, 250); });
+  ta.value = PRE.kla; draw();
+  ENTER.f10tz = draw;
+  LEAVE.f10tz = function(){ clearTimeout(tm); };
+})();
+/* ===== F11 · FutureBuilder hâl izi ===== */
+(function(){
+  if (!$('f11hal')) return;
+  var bd = $('f11hBd'), con = $('f11hCon'), code = $('f11hCode'), ts = [], st;
+  var YOL = {
+    posts: {ms: 900, n: 100, log: '200 · 100 kayıt'},
+    u999: {ms: 900, n: 0, log: '200 · []'},
+    '404': {ms: 900, err: 'Sunucu hatası (404).', log: '404 → AgHatasi'},
+    ucak: {ms: 300, err: 'İnternet bağlantısı kurulamadı.', log: 'SocketException → AgHatasi'},
+    yavas: {ms: 1000, err: 'Sunucu zamanında yanıt vermedi.', log: '10 s doldu → TimeoutException → AgHatasi'}
+  };
+  var KOD = {
+    dogru: [['builder: (c, d) {  // d = durum', ''],
+      ['  if (d.connectionState == ConnectionState.waiting) return Cark();', 'cark'],
+      ['  if (d.hasError) return Hata(\'${d.error}\', _yenile);', 'hata'],
+      ['  final liste = d.data ?? <Gonderi>[];', ''],
+      ['  if (liste.isEmpty) return Text(\'Henüz kayıt yok.\');', 'bos'],
+      ['  return Liste(liste);', 'liste'], ['}', '']],
+    veri: [['builder: (c, d) {  // d = durum', ''],
+      ['  final liste = d.data ?? <Gonderi>[];', ''],
+      ['  if (liste.isEmpty) return Text(\'Henüz kayıt yok.\');', 'bos'],
+      ['  if (d.hasError) return Hata(\'${d.error}\', _yenile);', 'hata'],
+      ['  if (d.connectionState == ConnectionState.waiting) return Cark();', 'cark'],
+      ['  return Liste(liste);', 'liste'], ['}', '']],
+    hata: [['builder: (c, d) {  // d = durum', ''],
+      ['  if (d.hasError) return Hata(\'${d.error}\', _yenile);', 'hata'],
+      ['  if (d.hasData) return d.data!.isEmpty', 'bos'],
+      ['      ? Text(\'Henüz kayıt yok.\') : Liste(d.data!);', 'liste'],
+      ['  if (d.connectionState == ConnectionState.waiting) return Cark();', 'cark'],
+      ['  return SizedBox();', 'yok'], ['}', '']]
+  };
+  function karar(){
+    var s = st.s, sira = segVal('f11hSira'), bos = s.data === null || s.data === 0;
+    if (sira === 'dogru') {
+      if (s.cs === 'waiting') return 'cark';
+      if (s.err) return 'hata';
+      return bos ? 'bos' : 'liste';
+    }
+    if (sira === 'veri') {
+      if (bos) return 'bos';
+      if (s.err) return 'hata';
+      if (s.cs === 'waiting') return 'cark';
+      return 'liste';
+    }
+    if (s.err) return 'hata';
+    if (s.data !== null) return s.data === 0 ? 'bos' : 'liste';
+    if (s.cs === 'waiting') return 'cark';
+    return 'yok';
+  }
+  function put(id, v, cls){ var b = $(id), t = String(v); if (b.textContent !== t) { b.textContent = t; flash(b); } b.className = cls || ''; }
+  function ciz(){
+    var s = st.s, k = karar(), h = '';
+    put('f11vCs', s.cs, s.cs === 'waiting' ? 'nl' : s.cs === 'done' ? 'ok' : '');
+    put('f11vHe', !!s.err, s.err ? 'er' : '');
+    put('f11vEr', s.err ? 'AgHatasi' : 'null', s.err ? 'er' : '');
+    put('f11vHd', s.data !== null, s.data !== null ? 'ok' : '');
+    put('f11vDl', s.data === null ? 'null' : s.data);
+    put('f11vRq', st.req);
+    if (k === 'cark') h = '<div class="ctr"><div class="spin"></div></div>';
+    else if (k === 'hata') h = '<div class="ctr"><div class="f8circ">!</div><div class="sub">' + esc(s.err) + '</div><div class="fbtn" data-f11="yen">Yeniden dene</div></div>';
+    else if (k === 'bos') h = '<div class="ctr"><div class="sub">Henüz kayıt yok.</div></div>';
+    else if (k === 'liste') for (var i = 1; i <= 6; i++) h += '<div class="lt"><span class="av">' + i + '</span><div><b>Gönderi ' + i + ' başlığı uzun metin</b><small>gövdeden iki satır…</small></div></div>';
+    bd.innerHTML = h;
+    renderLines(code, KOD[segVal('f11hSira')].map(function(x){ return {t: x[0], c: x[1] && x[1] === k ? 'hl' : ''}; }));
+  }
+  function iste(neden){
+    var yol = segVal('f11hYol'), y = YOL[yol], g = ++st.gen, eski = st.s.cs;
+    st.req++; st.s.cs = 'waiting';
+    var kalan = (st.s.data !== null ? ' (eski data: ' + st.s.data + ')' : '') + (st.s.err ? ' (eski error korunur)' : '');
+    conAdd(con, neden + ' · istek #' + st.req + ': ' + eski + ' → waiting' + kalan, st.s.err || st.s.data !== null ? 'y' : 'm', 4);
+    ts.push(setTimeout(function(){
+      if (g !== st.gen) { conAdd(con, 'eski Future bitti → FutureBuilder yok sayar', 'm', 4); return; }
+      st.s.cs = 'done';
+      if (y.err) { st.s.err = y.err; conAdd(con, y.log + ' → done(error)', 'e', 4); }
+      else { st.s.err = null; st.s.data = y.n; conAdd(con, y.log + ' → done(data: ' + y.n + ')', 'g', 4); }
+      ciz();
+    }, y.ms));
+    ciz();
+  }
+  function bas(){
+    ts.forEach(clearTimeout); ts = [];
+    st = {req: 0, gen: 0, s: {cs: 'none', data: null, err: null}};
+    conClear(con);
+    conAdd(con, 'initState: _istek = gonderileriGetir() · none', 'm', 4);
+    iste('başlat');
+  }
+  function yenile(){ if (st) iste('yenile'); }
+  $('f11hBas').onclick = bas;
+  $('f11hYen').onclick = yenile;
+  bd.addEventListener('click', function(e){ if (e.target.closest('[data-f11="yen"]')) yenile(); });
+  $('f11hUst').onclick = function(){
+    if ($('f11hBld').checked) iste('üst setState → build → future: getir()');
+    else { conAdd(con, 'üst setState → build · aynı _istek, istek yok', 'g', 4); ciz(); }
+  };
+  seg('f11hYol', function(v){ conAdd(con, '_yol = ' + v + ' (sonraki istekte)', 'm', 4); });
+  seg('f11hSira', function(){ ciz(); });
+  ENTER.f11hal = bas;
+  LEAVE.f11hal = function(){ ts.forEach(clearTimeout); ts = []; };
+  bas(); LEAVE.f11hal();
+})();
+
 /* ---------- gezinme ---------- */
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var n = slides.length, cur = 0;
@@ -6188,7 +7331,7 @@ return ListView.builder(…);  // sıra önemli ⟪hl⟫</script></pre>
   slides.forEach(function(s, k){
     if (s.dataset.exam === 'final') finalDone = true;
     var pg = document.createElement('div'); pg.className = 'pg'; pg.textContent = (k + 1) + ' / ' + n; s.appendChild(pg);
-    if (k > 0) { var f = document.createElement('div'); f.className = 'foot'; f.textContent = 'Mobil Programlama · ' + (finalDone ? 'Final · Hafta 7–8' : 'Hafta 1–5'); s.appendChild(f); }
+    if (k > 0) { var f = document.createElement('div'); f.className = 'foot'; f.textContent = 'Mobil Programlama · ' + (finalDone ? 'Final · Hafta 7–9' : 'Hafta 1–5'); s.appendChild(f); }
     if (s.classList.contains('qs') && s.querySelector('.frag')) { var h = document.createElement('span'); h.className = 'qhint'; h.textContent = '→ ile çözümü aç'; s.appendChild(h); }
   });
   function frags(s){ return Array.prototype.slice.call(s.querySelectorAll('.frag')); }
