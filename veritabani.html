@@ -3769,7 +3769,7 @@ where d.DoktorID = 1;</pre>
 
 <!-- FİNAL YOL HARİTASI -->
 <section class="slide" id="fYol" data-title="Final yol haritası">
-  <div class="hd"><p class="eyebrow">Final yol haritası <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span> <span class="src">SQLQuery8</span> <span class="src">LAB6</span> <span class="src">SQLQuery9</span></p><h2>Final: 6 bölüm + tekrar + sorular</h2></div>
+  <div class="hd"><p class="eyebrow">Final yol haritası <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span> <span class="src">SQLQuery8</span> <span class="src">LAB6</span> <span class="src">SQLQuery9</span> <span class="src">Ders ekranı 8 Ara</span></p><h2>Final: 7 bölüm + tekrar + sorular</h2></div>
   <div class="g4" style="gap:10px">
     <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">01</span><h3 style="font-size:16px">Kısıtlar: CHECK, UNIQUE</h3><p style="font-size:13px">6 tür · CHECK: önce veriyi düzelt · constraint adı · lookup + FK · DEFAULT · UNIQUE, tek NULL</p></div>
     <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">02</span><h3 style="font-size:16px">FK referans eylemleri</h3><p style="font-size:13px">NO ACTION · CASCADE · SET NULL · SET DEFAULT · drop + add · tezgâh</p></div>
@@ -3777,8 +3777,8 @@ where d.DoktorID = 1;</pre>
     <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">04</span><h3 style="font-size:16px">CTE (WITH)</h3><p style="font-size:13px">tek sorguluk ad · ; kuralı · kapsam · view farkı</p></div>
     <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">05</span><h3 style="font-size:16px">LAB6: OkulDB'de view ve CTE</h3><p style="font-size:13px">view'den insert → NULL · CHECK OPTION (Msg 550) · indeks: Msg 1939 · isnull · CTE + JOIN</p></div>
     <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fSpNe"><span class="num">06</span><h3 style="font-size:16px">Stored Procedure</h3><p style="font-size:13px">exec · GO'suz create → Msg 217 · parametre sırası · alter (= → &lt;=) · encryption · OUTPUT · or 1=1</p></div>
-    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Final · Tekrar</h3><p style="font-size:13px">37 tuzak (Dikkat) + doğru / yanlış</p></div>
-    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">✎</span><h3 style="font-size:16px">Final · Sorular</h3><p style="font-size:13px">12 soru: iz sürme, hata mesajı, test</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fTrgNe"><span class="num">07</span><h3 style="font-size:16px">Trigger</h3><p style="font-size:13px">inserted / deleted · audit · INSTEAD OF + THROW · Msg 544 / 121 · DDL → 3609 · LOGON · Agent Job</p></div>
+    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Final · Tekrar + Sorular</h3><p style="font-size:13px">48 tuzak (Dikkat) + doğru / yanlış · 12 soru: iz sürme, hata mesajı, test</p></div>
   </div>
   <div class="note"><span class="lbl">Bağlantı</span>Final konuları vizedeki şu slaytların üstüne kurulu. Tıkla, vize slaytına git:
     <div class="row" style="gap:6px;margin-top:6px">
@@ -3797,7 +3797,7 @@ where d.DoktorID = 1;</pre>
     <span class="lg w">Dikkat: tuzak</span>
     <span class="lg e">Vizeden bağlantı</span>
   </div>
-  <div class="tip"><span class="lbl">Daha da kısası</span>kısıt = ihlal eden komut iptal · FK eylemi = parent değişince child'a ne olur · view = saklanan SELECT · CTE = tek sorguluk with · check option = view'den kaçış yok · SP: exec + GO</div>
+  <div class="tip"><span class="lbl">Daha da kısası</span>kısıt = ihlal eden komut iptal · FK eylemi = parent değişince child'a ne olur · view = saklanan SELECT · CTE = tek sorguluk with · check option = view'den kaçış yok · SP: exec + GO · trigger = olay → SP</div>
 </section>
 
 <!-- parça: 01-kisitlar.html -->
@@ -4974,7 +4974,7 @@ BEGIN
     select * from TblMusteriler
 END</pre>
       <div class="warn" style="font-size:14.5px"><b>Önek:</b> hoca <code>up_</code> (user procedure) kullanıyor. <code>sp_</code> sistem SP'lerinindir (<code>sp_helpconstraint</code>, <code>sp_helpindex</code>); kendi SP'ne vermemek <b>iyi pratik</b>, önce master'da aranır. <span class="pill i">Ek bilgi</span></div>
-      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>View de saklanan bir sorgudur ama tek SELECT. <button class="btn ghost back" data-goto="fViewNe">↩ 03 · View: saklanan SELECT</button></div>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>View de saklanan bir sorgudur ama tek SELECT. <button class="btn ghost back" data-goto="fViewNe">↩ 03 · View: saklanan SELECT</button> <button class="btn ghost back" data-goto="fTrgNe">↪ 07 · Trigger: otomatik SP</button></div>
     </div>
     <div class="col" style="gap:10px">
       <div class="card" style="padding:10px 16px"><h3 style="font-size:17px;margin-bottom:4px">Neden SP? <span class="pill i">Ek bilgi</span></h3>
@@ -5374,9 +5374,655 @@ exec up_MusteriGetir</pre>
 </section>
 
 <!-- parça: 90-tekrar.html -->
+<!-- parça: 07-trigger.html -->
+<!-- 07 · Trigger (E-K01–E-K12) -->
+<section class="slide" id="fTrgNe" data-sec="07 · Trigger" data-title="Trigger: olayla çalışan özel SP">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span></p>
+    <h2>Trigger: olay olunca kendiliğinden çalışan özel stored procedure</h2></div>
+  <div class="g2" style="grid-template-columns:470px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:9px">
+      <div class="warn" style="font-size:15px"><b>Finalde 20 puan:</b> sınavda <b>sıfırdan trigger yazma</b> sorusu gelebilir (hoca vurgusu). <button class="btn ghost back" data-goto="fTrgKalip">↪ yazma kalıbı</button></div>
+      <p style="font-size:16px">Tabloda, veritabanında ya da sunucuda bir <b>olay</b> (INSERT, DROP TABLE, oturum açma) olunca SQL Server trigger'ı <b>kendisi</b> çalıştırır. Elle çağrılmaz, parametre almaz. <span class="pill i">Ek bilgi</span></p>
+<pre class="code sql sm" style="font-size:13px">CREATE TRIGGER trg_ad
+ON TblUrunler  -- ON DATABASE / ON ALL SERVER
+FOR INSERT     -- AFTER / INSTEAD OF
+AS BEGIN … END</pre>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>SP <code>exec ad @p</code> ile çağrılır; trigger'ı olay çağırır. <button class="btn ghost back" data-goto="fSpNe">↩ 06 · Stored procedure</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t cmp" style="font-size:14px"><tr><th>tür</th><th>olay</th><th>ON</th><th>derste örnek</th></tr>
+        <tr class="frag"><td><b>DML</b></td><td>INSERT / UPDATE / DELETE</td><td class="m">ON tablo</td><td class="m" style="font-size:12.5px">trg_tblUrunler_forInsert</td></tr>
+        <tr class="frag"><td><b>DDL</b></td><td>CREATE / ALTER / DROP<br><span class="cap">CREATE_TABLE, DROP_TABLE</span></td><td class="m">ON DATABASE<br>ON ALL SERVER</td><td class="m" style="font-size:12.5px">trg_DropTable</td></tr>
+        <tr class="frag"><td><b>LOGON</b></td><td>oturum açma</td><td class="m">ON ALL SERVER</td><td class="m" style="font-size:12.5px">trg_KullaniciKontrol</td></tr></table>
+      <table class="t cmp" style="font-size:14px"><tr><th></th><th>SP</th><th>trigger</th></tr>
+        <tr class="frag"><td>çağrı</td><td class="m">exec ad</td><td>olay (otomatik)</td></tr>
+        <tr class="frag"><td>parametre</td><td>var</td><td><b>yok</b></td></tr>
+        <tr class="frag"><td>girdi</td><td>parametre</td><td>inserted / deleted ya da olay</td></tr></table>
+      <p class="cap">Tanım ve tür tablosu kaynakta yazılı değil. <span class="pill i">Ek bilgi</span></p>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>trigger = olay → otomatik SP · exec yok, parametre yok · DML (tablo) · DDL (DB/sunucu) · LOGON (sunucu)</div>
+</section>
+
+<section class="slide" id="fTrgTur" data-title="FOR mu INSTEAD OF mu? inserted/deleted">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span></p>
+    <h2>FOR işlemden sonra, INSTEAD OF işlemin yerine çalışır; veriyi inserted / deleted taşır</h2></div>
+  <div class="g2" style="grid-template-columns:500px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:10px">
+      <div class="card" style="padding:11px 16px"><h3 style="font-size:17px">FOR = AFTER</h3><p style="font-size:15px">INSERT <b>gerçekleşir</b> → trigger çalışır. Tetikleyen komutla aynı transaction'da: trigger'daki ROLLBACK işlemi geri alır. Bir olaya birden çok AFTER trigger yazılabilir. <span class="pill i">Ek bilgi</span></p></div>
+      <div class="card" style="padding:11px 16px"><h3 style="font-size:17px">INSTEAD OF</h3><p style="font-size:15px">INSERT <b>yapılmaz</b> → yerine trigger çalışır. Gövde satırı kendisi eklemezse satır tabloya hiç girmez. Olay başına bir tane. <span class="pill i">Ek bilgi</span></p></div>
+      <div class="mq no" style="min-height:0"><code>-- trigger dışında, normal sorgu penceresinde
+select * from inserted</code><span class="tap">çalışır mı? tıkla</span><div class="ans"><b>Hayır: Msg 208</b> Invalid object name 'inserted'. Sanal tablo yalnız trigger çalışırken var. <span class="pill i">Ek bilgi</span></div></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t cmp" style="font-size:15px"><tr><th>olay</th><th>inserted</th><th>deleted</th></tr>
+        <tr class="frag"><td class="m">INSERT</td><td>yeni satırlar</td><td class="cap">boş</td></tr>
+        <tr class="frag"><td class="m">DELETE</td><td class="cap">boş</td><td>silinen satırlar</td></tr>
+        <tr class="frag"><td class="m">UPDATE</td><td>yeni değerler</td><td>eski değerler</td></tr></table>
+      <div class="warn" style="font-size:15px"><b>Adları sabit:</b> <code>inserted</code> / <code>deleted</code> (hoca: "başka isim VERİLEMEZ"). Yalnız trigger gövdesinde var; dışarıda Msg 208. <span class="pill i">Ek bilgi</span></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>FOR = AFTER: sonra · INSTEAD OF: yerine · INSERT → inserted · DELETE → deleted · UPDATE → ikisi</div>
+</section>
+
+<section class="slide" id="fTrgIns" data-title="FOR INSERT: inserted'ı gör">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span></p>
+    <h2>FOR INSERT: eklenen satır inserted'da, trigger insert'ten sonra çalışır</h2></div>
+  <div class="g2" style="grid-template-columns:520px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:13.5px">CREATE TRIGGER trg_tblUrunler_forInsert
+ON tblUrunler
+FOR INSERT
+AS BEGIN
+<span class="hl">    Select * From inserted</span>
+END</pre>
+      <p class="cap">Hocanın yorumları: <b>ON</b> → "hangi tablo üzerinde çalışacağı yazılır" · <b>FOR INSERT</b> → "insert işlemi gerçekleştiğinde devreye girecek" · <b>inserted</b> → "gerçekte var olmayan, trigger'ın gövdesinde yer alan özelleşmiş bir tablodur; ismi inserted olarak kullanılmalıdır".</p>
+<pre class="code sql sm" style="font-size:13.5px">Insert into TblUrunler values ('Fasulye', 79.75, 110, 1)</pre>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="col frag" style="gap:6px">
+        <div class="msg">① Messages: (1 row affected)</div>
+        <table class="dt xs"><thead><tr><th class="num">id</th><th>ad</th><th class="num">fiyat</th><th>barkod</th><th class="num">urun_kategori_id</th></tr></thead><tbody>
+          <tr class="new"><td class="num">11</td><td>Fasulye</td><td class="num">79.75</td><td>110</td><td class="num">1</td></tr></tbody></table>
+        <p class="cap">Results'ta görünen tablo <b>inserted</b>'dır, TblUrunler değil.</p>
+      </div>
+      <div class="note frag" style="font-size:15px"><span class="lbl">② İyi pratik</span>Bu demo trigger'ı her INSERT'te bir sonuç kümesi döndürür; gerçek trigger'da SELECT yazılmaz. <span class="pill i">Ek bilgi</span></div>
+      <div class="mq ok frag" style="min-height:0"><code>Fasulye'den önce trigger yoksa?</code><span class="tap">tıkla</span><div class="ans">Satır yine eklenir, yalnız Results'ta hiçbir şey görünmez: SELECT'i trigger çalıştırıyordu.</div></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>FOR INSERT → insert bitince · inserted = yeni satırlar · adı sabit, yalnız gövdede</div>
+</section>
+
+<section class="slide" id="fTrgAudit" data-title="Audit: her eklemeyi kaydet">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span></p>
+    <h2>Audit: trigger inserted'dan id'yi alır, kaydı ayrı tabloya yazar</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:20px;align-items:start">
+    <div class="col" style="gap:7px">
+<pre class="code sql sm" style="font-size:12.5px">Create table TblUrunlerAudit (
+  id INT PRIMARY KEY IDENTITY(1,1), AuditData nvarchar(100))</pre>
+      <p class="cap">"Audit: denetim, denetlemek anlamına gelir."</p>
+<pre class="code sql sm" style="font-size:12.5px">CREATE TRIGGER trg_tblUrunler_forInsert2 ON TblUrunler FOR INSERT AS
+BEGIN Declare @id int
+<span class="hl">  Select @id = id from inserted</span>
+  Insert into TblUrunlerAudit
+  values (CAST(@id as nvarchar(5)) + ' id degerine sahip yeni ürün '
+    + CAST(GETDATE() as nvarchar(20)) + ' tarihinde eklendi') END</pre>
+      <p class="cap">Kesik satır ekrandaki çıktıdan tamamlandı.</p>
+      <div class="warn" style="font-size:14.5px"><b>CAST şart:</b> @id int; <code>int + ' metin'</code> → metin int'e çevrilmeye çalışılır → Msg 245. <span class="pill i">Ek bilgi</span> <button class="btn ghost back" data-goto="fSpOut">↩ 06 · OUTPUT: cast</button></div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:12.5px">Insert into TblUrunler values ('Bulgur', 56.25, 111, 1)
+Insert into TblUrunler values ('Margarin', 43.25, 112, 2)</pre>
+      <div class="col frag" style="gap:4px">
+        <span class="cap"><b>TblUrunlerAudit</b> (Bulgur id 12, Margarin id 13)</span>
+        <table class="dt xs"><thead><tr><th class="num">id</th><th>AuditData</th></tr></thead><tbody>
+          <tr class="new"><td class="num">1</td><td>12 id degerine sahip yeni ürün Dec 8 2026 9:42AM tarihinde eklendi</td></tr>
+          <tr class="new"><td class="num">2</td><td>13 id degerine sahip yeni ürün Dec 8 2026 9:43AM tarihinde eklendi</td></tr></tbody></table>
+      </div>
+      <div class="mq ok frag" style="min-height:0"><code>Fasulye (id 11) audit'te neden yok?</code><span class="tap">tıkla</span><div class="ans">Audit trigger'ı Fasulye eklendikten <b>sonra</b> kuruldu; trigger geçmişe dönük çalışmaz.</div></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>audit = işlem günlüğü · inserted'dan id → metin → audit'e insert · CAST şart</div>
+</section>
+
+<section class="slide" id="fTrgDel" data-title="FOR DELETE: deleted">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span></p>
+    <h2>FOR DELETE: silinen satır deleted'da; audit'e "silindi" yazılır</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:20px;align-items:start">
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:12.5px">CREATE TRIGGER trg_TblUrunler_forDelete ON TblUrunler FOR DELETE AS
+BEGIN Declare @id int
+<span class="hl">  Select @id = id from deleted</span>
+  Insert into TblUrunlerAudit
+  values (CAST(@id as nvarchar(5)) + ' id degerine sahip bir ürün '
+    + CAST(GETDATE() as nvarchar(20)) + ' tarihinde silindi') END</pre>
+      <p class="cap">Hoca: "deleted adında gerçekte olmayan, trigger'ın gövdesinde özelleşmiş bir tablo; ismi deleted olarak kullanılmak zorundadır."</p>
+<pre class="code sql sm" style="font-size:13px">Delete from TblUrunler where id = 12</pre>
+      <div class="mq ok" style="min-height:0"><code>Bu DELETE'te inserted'da ne var?</code><span class="tap">tıkla</span><div class="ans">Hiçbir şey: DELETE'te inserted <b>boş</b>, silinen satır yalnız deleted'da.</div></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="col frag" style="gap:4px">
+        <span class="cap">① <b>deleted</b> (trigger'ın gördüğü)</span>
+        <table class="dt xs"><thead><tr><th class="num">id</th><th>ad</th><th class="num">fiyat</th><th>barkod</th><th class="num">kat</th></tr></thead><tbody>
+          <tr class="del"><td class="num">12</td><td>Bulgur</td><td class="num">56.25</td><td>111</td><td class="num">1</td></tr></tbody></table>
+      </div>
+      <div class="col frag" style="gap:4px">
+        <span class="cap">② <b>TblUrunlerAudit</b></span>
+        <table class="dt xs"><thead><tr><th class="num">id</th><th>AuditData</th></tr></thead><tbody>
+          <tr><td class="num">1</td><td>12 id degerine sahip yeni ürün Dec 8 2026 9:42AM tarihinde eklendi</td></tr>
+          <tr><td class="num">2</td><td>13 id degerine sahip yeni ürün Dec 8 2026 9:43AM tarihinde eklendi</td></tr>
+          <tr class="new"><td class="num">3</td><td>12 id degerine sahip bir ürün Dec 8 2026 9:52AM tarihinde silindi</td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>FOR DELETE → deleted = silinen · INSERT'te deleted boş, DELETE'te inserted boş</div>
+</section>
+
+<section class="slide" id="fTrgTek" data-title="İfade başına bir kez: @id tuzağı">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span> <span class="pill i">Ek bilgi</span></p>
+    <h2>Trigger satır başına değil ifade başına bir kez çalışır: select @id = tek satır yakalar</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13px">INSERT INTO TblUrunler VALUES ('Nohut',78.90,113,1),
+                              ('Mercimek',64.50,114,1)</pre>
+      <table class="t cmp" style="font-size:14px"><tr><th>audit yazımı</th><th>TblUrunler</th><th>inserted</th><th>audit</th></tr>
+        <tr class="frag" style="background:var(--red-bg)"><td class="m" style="font-size:12.5px">select @id = id from inserted</td><td>+2 (14, 15)</td><td>2 satır</td><td><b>+1</b> (biri, genelde 15; sıra garanti değil)</td></tr>
+        <tr class="frag okr"><td class="m" style="font-size:12.5px">INSERT … SELECT … FROM inserted</td><td>+2 (14, 15)</td><td>2 satır</td><td><b>+2</b></td></tr></table>
+      <div class="warn frag" style="font-size:14.5px"><b>Zorunlu değil, gerekli:</b> tek satırlık demoda hocanın kalıbı doğru sonuç verir; çok satırlı INSERT / DELETE'te kayıt kaybolur.</div>
+    </div>
+    <div class="col" style="gap:9px">
+      <span class="cap">Doğrusu: set tabanlı, her satıra bir audit</span>
+<pre class="code sql sm" style="font-size:12.5px">INSERT INTO TblUrunlerAudit (AuditData)
+SELECT CAST(id as nvarchar(5))
+  + ' id degerine sahip yeni ürün ' + …
+<span class="hl">FROM inserted</span></pre>
+      <div class="mq no" style="min-height:0"><code>DELETE FROM TblUrunler WHERE id = 99  -- yok
+forDelete trigger'ı çalışır mı?</code><span class="tap">tıkla</span><div class="ans"><b>Evet, bir kez çalışır.</b> deleted boş → @id NULL → <code>NULL + '…'</code> = NULL → audit'e AuditData <b>NULL</b> bir satır. Set tabanlıda satır yazılmaz.</div></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>trigger = ifade başına 1 kez · inserted çok satır olabilir · select @id = → tek değer · doğrusu INSERT … SELECT FROM inserted</div>
+</section>
+
+<section class="slide" id="fTrgUpd" data-title="UPDATE: deleted eski, inserted yeni">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span> <span class="pill i">Ek bilgi · derste yok</span></p>
+    <h2>UPDATE trigger'ında deleted eski, inserted yeni satırı tutar; JOIN ON id ile karşılaştır</h2></div>
+  <div class="g2" style="grid-template-columns:620px 1fr;gap:20px;align-items:start">
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:12.5px">CREATE TRIGGER trg_TblUrunler_forUpdate ON TblUrunler FOR UPDATE AS
+INSERT INTO TblUrunlerAudit (AuditData)
+SELECT CAST(i.id AS nvarchar(5)) + N' id ürünün fiyatı '
+  + CAST(d.fiyat AS nvarchar(20)) + N' -&gt; ' + CAST(i.fiyat AS nvarchar(20))
+<span class="hl">FROM deleted d JOIN inserted i ON d.id = i.id</span>
+WHERE d.fiyat &lt;&gt; i.fiyat</pre>
+<pre class="code sql sm" style="font-size:13px">UPDATE TblUrunler SET fiyat = 45 WHERE id = 13</pre>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>iki tabloyu ortak kolonla eşleştirme <button class="btn ghost back" data-goto="join1">↩ 16 · JOIN</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="g2 frag" style="grid-template-columns:1fr 1fr;gap:10px">
+        <div class="tw"><span class="tn">deleted <em>· eski</em></span><table class="dt xs"><thead><tr><th class="num">id</th><th>ad</th><th class="num">fiyat</th></tr></thead><tbody><tr><td class="num">13</td><td>Margarin</td><td class="num">43.25</td></tr></tbody></table></div>
+        <div class="tw"><span class="tn">inserted <em>· yeni</em></span><table class="dt xs"><thead><tr><th class="num">id</th><th>ad</th><th class="num">fiyat</th></tr></thead><tbody><tr><td class="num">13</td><td>Margarin</td><td class="num chg"><s>43.25</s>45</td></tr></tbody></table></div>
+      </div>
+      <div class="msg ok frag">② audit: 4 · 13 id ürünün fiyatı 43.25 -&gt; 45</div>
+      <div class="warn frag" style="font-size:14px"><b>float:</b> CAST sonucu <code>45</code>, <code>45.00</code> değil. <b>N'' öneki:</b> derste 'işlemi' çıktıda 'islemi' oldu (varchar literal ş'yi taşımadı) → Türkçe metne <code>N'…'</code>. <span class="pill i">Ek bilgi</span></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>UPDATE → deleted eski · inserted yeni · JOIN ON id · WHERE d.fiyat &lt;&gt; i.fiyat</div>
+</section>
+
+<section class="slide" id="fTrgInst" data-title="INSTEAD OF INSERT + THROW">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span></p>
+    <h2>INSTEAD OF: INSERT'in yerine çalışır; fiyat ≤ 0 ise THROW, değilse satırı kendisi ekler</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:20px;align-items:start">
+    <div class="col" style="gap:7px">
+<pre class="code sql sm" style="font-size:12.5px">CREATE TRIGGER trg_TblUrunler_Kontrol ON TblUrunler INSTEAD OF INSERT AS
+BEGIN IF EXISTS (SELECT 1 FROM INSERTED WHERE fiyat &lt;= 0)
+<span class="hl">  BEGIN THROW 50001, 'Ürün fiyatı pozitif olmalıdır!', 1; END;</span>
+<span class="hl">  INSERT INTO TblUrunler (ad, fiyat, barkod, urun_kategori_id)</span>
+  SELECT ad, fiyat, barkod, urun_kategori_id FROM inserted
+END</pre>
+      <p class="cap">Gövdedeki INSERT: çalışan son hâl; derstekinin hataları → sonraki slayt.</p>
+      <div class="mq ok" style="min-height:0"><code>INSERT INTO TblUrunler VALUES ('Nohut', 78.90, 113, 1)</code><span class="tap">ne olur? tıkla</span><div class="ans"><b>Eklenir: id 14.</b> İçteki INSERT AFTER audit trigger'ını da tetikler → audit'e "14 id … eklendi". <span class="pill i">Ek bilgi</span></div></div>
+      <div class="mq no" style="min-height:0"><code>INSERT INTO TblUrunler VALUES ('Leblebi', -5, 114, 1)</code><span class="tap">ne olur? tıkla</span><div class="ans"><span class="msg err" style="display:block;padding:4px 10px">Msg 50001, Level 16, State 1 · Ürün fiyatı pozitif olmalıdır!</span>Batch iptal, satır eklenmez.</div></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="card" style="padding:9px 14px"><h3 style="font-size:16px">THROW <span class="pill i">Ek bilgi</span></h3><p style="font-size:14px">hata no <b>≥ 50000</b> · state <b>0–255</b> · önceki ifade <code>;</code> ile bitmeli · önem hep 16</p></div>
+      <div class="warn frag" style="font-size:14px"><b>Gövde INSERT yazmazsa</b> satır hiç eklenmez, hata da çıkmaz: asıl INSERT yapılmadı.</div>
+      <div class="warn frag" style="font-size:14px"><b>Hepsi ya da hiçbiri:</b> çok satırlı INSERT'te IF EXISTS tek bir ≤ 0 satır görse tümü reddedilir.</div>
+      <div class="note frag" style="font-size:13.5px"><span class="lbl">Bağlantı</span>Aynı kural <code>check (fiyat&gt;0)</code> ile → Msg 547; trigger özel mesaj + ek mantık. INSTEAD OF kısıtlardan önce, AFTER sonra çalışır. <span class="pill i">Ek bilgi</span><br><button class="btn ghost back" data-goto="fCheck">↩ 01 · CHECK</button> <button class="btn ghost back" data-goto="fViewYaz">↩ 03 · Msg 4406 view'e INSTEAD OF</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>INSTEAD OF = yerine · gövde INSERT yazmazsa satır yok · fiyat ≤ 0 → THROW → hiçbiri girmez · değilse INSERT … SELECT FROM inserted</div>
+</section>
+
+<section class="slide" id="fTrgHata" data-title="Derste görülen iki hata: 544 ve 121">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span></p>
+    <h2>IDENTITY id yazılmaz (544); insert listesi ile SELECT sayısı eşit olmalı (121)</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:20px;align-items:start">
+    <ol class="steps" style="gap:7px">
+      <li class="frag" style="font-size:14.5px"><b>CREATE</b> "Commands completed successfully", ama Nohut INSERT'inde hata:
+<pre class="code sql sm" style="font-size:12px;margin:3px 0">INSERT INTO TblUrunler (id, fiyat, barkod, urun_kategori_id)
+SELECT id, fiyat, barkod, urun_kategori_id from inserted</pre>
+        <div class="msg err" style="font-size:12.5px;padding:4px 10px">Msg 544 · Cannot insert explicit value for identity column in table 'TblUrunler' when IDENTITY_INSERT is set to OFF.</div></li>
+      <li class="frag" style="font-size:14.5px"><b>ALTER</b> ile listeden id silindi, SELECT'te kaldı:
+<pre class="code sql sm" style="font-size:12px;margin:3px 0">INSERT INTO TblUrunler (fiyat, barkod, urun_kategori_id)
+SELECT id, fiyat, barkod, urun_kategori_id from inserted</pre>
+        <div class="msg err" style="font-size:12.5px;padding:4px 10px">Msg 121, Level 15, State 1, Procedure trg_TblUrunler_Kontrol, Line 13 · The select list for the INSERT statement contains more items than the insert list. …</div></li>
+      <li class="frag" style="font-size:14.5px"><code>ad</code> hiç yok: <code>ad varchar(50) NOT NULL</code> → Msg 515 (Cannot insert the value NULL into column 'ad'). <span class="pill i">Ek bilgi</span> Doğrusu: <code>(ad, fiyat, barkod, urun_kategori_id)</code> ↔ <code>SELECT ad, fiyat, …</code></li>
+    </ol>
+    <div class="col" style="gap:10px">
+      <table class="t cmp" style="font-size:14px"><tr><th>hata</th><th>ne zaman</th><th>trigger'a ne olur</th></tr>
+        <tr><td class="m">544</td><td>INSERT çalışırken</td><td>trigger oluşmuştu; her INSERT düşer</td></tr>
+        <tr class="frag"><td class="m">121</td><td>ALTER derlenirken</td><td><b>ALTER başarısız, eski (544'lü) hâl kalır</b> <span class="pill i">Ek bilgi</span></td></tr>
+        <tr class="frag"><td class="m">515</td><td>INSERT çalışırken</td><td>—</td></tr></table>
+      <p class="cap">544 metni ekranda kısmen görünüyordu; tam metin SQL Server'dan. <span class="pill i">Ek bilgi</span></p>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>identity sütuna değer verilmez <button class="btn ghost back" data-goto="dml-insert">↩ 04 · INSERT</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>IDENTITY id yazılmaz → 544 · liste ↔ SELECT eşit, yoksa 121 · ad NOT NULL unutulursa 515</div>
+</section>
+
+<section class="slide" id="fTrgBench" data-title="Tezgâh: trigger'ı tetikle">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Tezgâh: komutu seç, trigger kendiliğinden çalışsın</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:6px">
+      <div class="tw"><span class="tn">TblUrunler <em>· id 1–8 değişmez, gizli · yeşil = eklendi · kırmızı = silindi</em></span><div id="fTrgTbl" style="min-height:120px"></div></div>
+      <div class="g2" style="grid-template-columns:1fr 1fr;gap:10px;align-items:start">
+        <div class="tw"><span class="tn">inserted <em id="fTrgInsN"></em></span><div id="fTrgInsT"></div></div>
+        <div class="tw"><span class="tn">deleted</span><div id="fTrgDel2"></div></div>
+      </div>
+      <div class="tw"><span class="tn">TblUrunlerAudit <em>· son 4 satır</em></span><div id="fTrgAud2"></div></div>
+    </div>
+    <div class="col" style="gap:7px">
+      <div class="ctl" style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center">
+        <label>kip</label>
+        <div class="row" id="fTrgMode" style="gap:6px"><button class="btn ghost tog" data-k="after">FOR (AFTER) · audit</button><button class="btn ghost tog" data-k="instead">INSTEAD OF INSERT · Kontrol</button></div>
+        <label>audit</label>
+        <div class="row" id="fTrgAud" style="gap:6px"><button class="btn ghost tog" data-k="var">select @id = (hocanın)</button><button class="btn ghost tog" data-k="set">set tabanlı</button></div>
+        <label>gövde</label>
+        <div class="row" id="fTrgBody" style="gap:6px"><button class="btn ghost tog" data-k="ins">INSTEAD OF: INSERT … SELECT var</button><button class="btn ghost tog" data-k="none">INSERT yok</button></div>
+        <div class="row" id="fTrgCmd" style="gap:5px;flex-wrap:wrap;grid-column:1/-1">
+          <button class="btn ghost mono" style="font-size:12.5px" data-a="ins1">INSERT ('Nohut', 78.90, 113, 1)</button>
+          <button class="btn ghost mono" style="font-size:12.5px" data-a="neg">INSERT ('Leblebi', -5, 116, 1)</button>
+          <button class="btn ghost mono" style="font-size:12.5px" data-a="ins2">INSERT ('Mercimek', 64.50, 114, 1), ('Bezelye', 33.40, 115, 1)</button>
+          <button class="btn ghost mono" style="font-size:12.5px" data-a="upd">UPDATE … SET fiyat = 45 WHERE id = 13</button>
+          <button class="btn ghost mono" style="font-size:12.5px" data-a="del">DELETE … WHERE id = 13</button>
+          <button class="btn ghost mono" style="font-size:12.5px" data-a="big">DELETE … WHERE fiyat &gt; 50</button>
+          <button class="btn ghost" data-a="reset">↺ Sıfırla</button>
+        </div>
+      </div>
+      <div class="livesql" id="fTrgDef" style="font-size:11.5px;padding:6px 12px;min-height:0"></div>
+      <div class="msg" id="fTrgMsg" style="font-size:13px"></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:14.5px"><span class="lbl">Daha da kısası</span>FOR → işlem olur, audit yazar · INSTEAD OF → gövde ne yaparsa o · @id → çok satırda tek audit · 0 satırda da çalışır</div>
+</section>
+
+<section class="slide" id="fTrgDdl" data-title="DDL trigger: CREATE_TABLE logla">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span></p>
+    <h2>DDL trigger veritabanı olayına bağlanır: her CREATE TABLE TabloLog'a bir satır yazar</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:20px;align-items:start">
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:12.5px">CREATE DATABASE DENEME2
+USE DENEME2
+CREATE TABLE TabloLog (LogID INT IDENTITY PRIMARY KEY,
+  Olay VARCHAR(100), IslemTarihi DATETIME);</pre>
+<pre class="code sql sm" style="font-size:12.5px">CREATE TRIGGER trg_CreateTable
+<span class="hl">ON DATABASE</span>
+<span class="hl">FOR CREATE_TABLE</span>
+AS BEGIN INSERT INTO dbo.TabloLog (Olay, IslemTarihi)
+VALUES ('Yeni tablo olusturuldu', GETDATE()); END;</pre>
+      <div class="warn" style="font-size:14px"><b>ON DATABASE:</b> yalnız DENEME2'deki olaylar; sunucu geneli <code>ON ALL SERVER</code>. DDL trigger'da inserted/deleted yok; olay ayrıntısı <code>EVENTDATA()</code> (XML). <span class="pill i">Ek bilgi</span></div>
+    </div>
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:12.5px">CREATE TABLE TblDeneme (ID INT, Aciklama VARCHAR(100));</pre>
+      <div class="col frag" style="gap:4px">
+        <div class="msg">① Messages: (1 row affected)</div>
+        <p class="cap">Bu satır CREATE TABLE'ın değil, trigger'ın INSERT'inin.</p>
+      </div>
+      <div class="col frag" style="gap:4px">
+<pre class="code sql sm" style="font-size:12.5px">Select * from TabloLog</pre>
+        <table class="dt xs"><thead><tr><th class="num">LogID</th><th>Olay</th><th>IslemTarihi</th></tr></thead><tbody>
+          <tr class="new"><td class="num">1</td><td>Yeni tablo olusturuldu</td><td>2026-12-08 10:33:04.307</td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>DDL = ON DATABASE · FOR CREATE_TABLE / DROP_TABLE · şema olayını logla ya da engelle</div>
+</section>
+
+<section class="slide" id="fTrgDrop" data-title="DROP_TABLE + ROLLBACK: Msg 3609">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span></p>
+    <h2>DROP_TABLE trigger'ında ROLLBACK silmeyi geri alır: tablo kalır, Msg 3609</h2></div>
+  <div class="g2" style="grid-template-columns:540px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:8px">
+      <p class="cap">-- EKLENEN BİR TABLO SİLİNMEK İSTERSE DDL TRIGGER ile engellenebilir</p>
+<pre class="code sql sm" style="font-size:13px">CREATE TRIGGER trg_DropTable
+ON DATABASE FOR DROP_TABLE AS
+BEGIN
+    PRINT 'Tablo silme işlemi engellendi.';
+<span class="hl">    ROLLBACK;  -- yapılan tüm işlemleri iptal et</span>
+END</pre>
+<pre class="code sql sm" style="font-size:13px">DROP TABLE TblDeneme</pre>
+      <div class="card" style="padding:9px 14px"><h3 style="font-size:16px">Transaction <span class="cap">(hocanın son notu "-- TRANSACTION")</span></h3><p style="font-size:14px">Birlikte, ya hep ya hiç yapılan işlemler. <b>COMMIT</b> onaylar, <b>ROLLBACK</b> iptal eder. AFTER / DDL trigger, tetikleyen komutla aynı transaction'dadır.</p></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="msg frag" style="font-size:14px">① Messages: Tablo silme islemi engellendi.</div>
+      <div class="msg err frag" style="font-size:14px">② Msg 3609, Level 16, State 2 · The transaction ended in the trigger. The batch has been aborted.</div>
+      <div class="sol frag" style="font-size:14.5px"><span class="lbl">Sonuç</span>TblDeneme yerinde; batch'te DROP'tan sonraki komutlar çalışmaz.</div>
+      <div class="mq ok" style="min-height:0"><code>Tabloyu gerçekten silmek için?</code><span class="tap">tıkla</span><div class="ans"><code>DISABLE TRIGGER trg_DropTable ON DATABASE</code> (ya da <code>DROP TRIGGER … ON DATABASE</code>), sonra DROP TABLE. <span class="pill i">Ek bilgi</span></div></div>
+      <p class="cap">'işlemi' → 'islemi': varchar literal, ş kayboldu (N'' öneki, UPDATE slaytı).</p>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>FOR DROP_TABLE + ROLLBACK → drop geri alınır · PRINT + Msg 3609 · tablo yerinde</div>
+</section>
+
+<section class="slide" id="fTrgLogon" data-title="LOGON trigger: girişi ROLLBACK ile engelle">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span></p>
+    <h2>LOGON trigger sunucuya girişte çalışır: ROLLBACK test_user'ın oturumunu reddeder</h2></div>
+  <div class="g2" style="grid-template-columns:540px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:8px">
+      <p class="cap">Hoca: "LOGON trigger, SQL Server'a oturum açma girişimi sırasında çalışır. Sunucu düzeyinde ON ALL SERVER ile tanımlanır. Bağlantı politikalarını uygulamak ve bağlantı girişimlerini denetlemek için kullanılabilir."</p>
+<pre class="code sql sm" style="font-size:13px">CREATE TRIGGER trg_KullaniciKontrol
+<span class="hl">ON ALL SERVER</span>
+<span class="hl">FOR LOGON</span>
+AS BEGIN
+  IF ORIGINAL_LOGIN() = 'test_user'
+<span class="hl">  BEGIN ROLLBACK END END</span></pre>
+      <div class="msg err frag" style="font-size:13.5px">test_user: Login failed for login 'test_user' due to trigger execution. <span class="pill i">Ek bilgi</span></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <table class="t cmp" style="font-size:14px"><tr><th>komut</th><th>anlamı</th><th>LOGON'da</th></tr>
+        <tr class="frag okr"><td class="m">ROLLBACK</td><td>yapılan her şeyi iptal et</td><td>giriş reddedilir</td></tr>
+        <tr class="frag"><td class="m">COMMIT</td><td>işlemleri onayla</td><td>engelleme amacı yok</td></tr></table>
+      <p class="cap">Hoca kodu COMMIT'e çevirip iki komutu karşılaştırdı. Engelleme ROLLBACK ile yapılır; trigger içinde COMMIT iyi pratik değil (transaction trigger'da biterse Msg 3609). <span class="pill i">Ek bilgi</span></p>
+      <div class="warn frag" style="font-size:14px"><b>Herkesi kilitleme riski:</b> koşulu hatalı LOGON trigger admin dahil herkesi dışarıda bırakır → DAC (<code>admin:SUNUCU</code>) ile bağlan, <code>DROP TRIGGER trg_KullaniciKontrol ON ALL SERVER</code>. <span class="pill i">Ek bilgi</span></div>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span>login ve yetki <button class="btn ghost back" data-goto="dcl">↩ 05 · GRANT, DENY</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>LOGON = ON ALL SERVER FOR LOGON · ORIGINAL_LOGIN() = giriş adı · ROLLBACK → giriş reddedilir</div>
+</section>
+
+<section class="slide" id="fTrgOzet" data-title="Üç tür bir arada; zaman bazlı trigger yok">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span></p>
+    <h2>Trigger olayla çalışır, saatle değil: ay sonu raporu için SQL Server Agent Job</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:9px">
+      <table class="t cmp" style="font-size:14px"><tr><th>tür</th><th>ON</th><th>olay örneği</th><th>derste engelleme</th></tr>
+        <tr class="frag"><td><b>DML</b></td><td class="m">tablo</td><td>INSERT / UPDATE / DELETE</td><td>THROW (INSTEAD OF)</td></tr>
+        <tr class="frag"><td><b>DDL</b></td><td class="m">DATABASE</td><td>CREATE_TABLE / DROP_TABLE</td><td>ROLLBACK → 3609</td></tr>
+        <tr class="frag"><td><b>LOGON</b></td><td class="m">ALL SERVER</td><td>LOGON</td><td>ROLLBACK</td></tr></table>
+      <p class="cap">Silme sözdizimi <span class="pill i">Ek bilgi</span>: <code>DROP TRIGGER ad</code> (DML) · <code>DROP TRIGGER ad ON DATABASE</code> (DDL) · <code>DROP TRIGGER ad ON ALL SERVER</code> (LOGON)</p>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="mq no" style="min-height:0"><code>Ay sonu raporu, haftalık toplam, yıl sonu satış, gün sonu raporu için zaman bazlı trigger tanımlanabilir mi?</code><span class="tap">tıkla</span><div class="ans"><b>Hayır:</b> MSSQL'de trigger zaman bazlı TANIMLANAMAZ. Zaman bazlı işler için <b>SQL Server Agent Job</b> (zamanlanmış iş); job genelde bir SP çalıştırır.</div></div>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span>job'ın çağırdığı SP <button class="btn ghost back" data-goto="fSpNe">↩ 06 · SP</button></div>
+      <p class="cap">Sıradaki konu: T-SQL (IF, döngü), sonraki ders.</p>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>trigger = olay, saat değil · zamanlanmış rapor → SQL Server Agent Job</div>
+</section>
+
+<section class="slide" id="fTrgKalip" data-title="Sınavda trigger yazma kalıbı">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span> <span class="pill w">Finalde 20 puan</span></p>
+    <h2>Sınavda trigger yazma: iskeleti yaz, 7 soruyu sırayla cevapla</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:12.5px">CREATE TRIGGER trg_Tablo_ForOlay
+ON TblX          -- tablo | DATABASE | ALL SERVER
+FOR INSERT       -- FOR (AFTER) | INSTEAD OF + olay
+AS BEGIN
+    …            -- veri: inserted / deleted
+END</pre>
+      <ol class="steps" style="gap:4px">
+        <li class="frag" style="font-size:14.5px">Hangi <b>olay</b>? → tür: DML / DDL / LOGON</li>
+        <li class="frag" style="font-size:14.5px"><b>ON</b> doğru mu? tablo · DATABASE · ALL SERVER</li>
+        <li class="frag" style="font-size:14.5px"><b>FOR</b> (sonra) mu, <b>INSTEAD OF</b> (yerine) mu?</li>
+        <li class="frag" style="font-size:14.5px">Veri <b>inserted</b> mı <b>deleted</b> mı? UPDATE → ikisi, JOIN ON id</li>
+        <li class="frag" style="font-size:14.5px">Kayıt: <code>INSERT INTO … SELECT … FROM inserted</code> (set tabanlı); metin + sayı → <code>CAST</code></li>
+        <li class="frag" style="font-size:14.5px">Engelleme: INSTEAD OF + THROW ya da AFTER / DDL + ROLLBACK</li>
+        <li class="frag" style="font-size:14.5px">INSTEAD OF'ta gövde INSERT'ini yaz; IDENTITY id'yi listeye yazma</li>
+      </ol>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp frag" style="font-size:13.5px"><tr><th>soru şunu diyorsa</th><th>bunu yaz</th></tr>
+        <tr><td>her eklemeyi / silmeyi <b>logla</b></td><td class="m" style="font-size:12px">FOR INSERT|DELETE + INSERT INTO log SELECT … FROM inserted|deleted</td></tr>
+        <tr><td>fiyat ≤ 0 <b>girmesin</b></td><td class="m" style="font-size:12px">INSTEAD OF INSERT + IF EXISTS … THROW + gövde INSERT</td></tr>
+        <tr><td>tablo <b>silinmesin / değişmesin</b></td><td class="m" style="font-size:12px">ON DATABASE FOR DROP_TABLE | ALTER_TABLE + PRINT + ROLLBACK</td></tr>
+        <tr><td>kullanıcı <b>girmesin</b> (saat koşullu da)</td><td class="m" style="font-size:12px">ON ALL SERVER FOR LOGON + IF ORIGINAL_LOGIN() = '…' [AND saat] ROLLBACK</td></tr>
+        <tr><td>eski/yeni değeri <b>karşılaştır</b></td><td class="m" style="font-size:12px">FOR UPDATE + deleted d JOIN inserted i ON d.id = i.id</td></tr></table>
+      <div class="warn frag" style="font-size:14px"><b>Puan kıran:</b> inserted/deleted karışması · ON eksik · INSTEAD OF'ta gövde INSERT unutmak · <code>select @id =</code> ile tek satır.</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>olay → tür → ON → FOR / INSTEAD OF → inserted / deleted → set tabanlı yaz → engelle: THROW / ROLLBACK</div>
+</section>
+
+<section class="slide qs" id="fTrgQ1" data-title="T1 · Çok satırlı INSERT/DELETE: audit kaç?">
+  <div class="hd"><p class="eyebrow">07 · Soru 1 / 6 · @id tuzağı <span class="src">Ders ekranı 8 Ara</span></p></div>
+  <p class="qtext" style="font-size:19px">TblUrunler'de iki AFTER trigger var (kodları altta). Sırayla ① ve ② çalıştırılıyor. Sonunda TblUrunler ve TblUrunlerAudit kaçar satır?</p>
+  <div class="qgrid" style="grid-template-columns:560px 1fr;gap:18px">
+    <div class="col" style="gap:6px">
+      <div class="g2" style="grid-template-columns:1fr 1fr;gap:10px;align-items:start">
+        <table class="dt xs"><thead><tr><th class="num">id</th><th>ad</th><th class="num">fiyat</th></tr></thead><tbody>
+          <tr><td class="num">1</td><td>Çay</td><td class="num">29.75</td></tr><tr><td class="num">2</td><td>Makarna</td><td class="num">5.75</td></tr>
+          <tr><td class="num">3</td><td>Tereyagi</td><td class="num">49.75</td></tr><tr><td class="num">4</td><td>Tadelle</td><td class="num">24.5</td></tr>
+          <tr><td class="num">5</td><td>Halley</td><td class="num">1.5</td></tr><tr><td class="num">6</td><td>Nero</td><td class="num">2.5</td></tr></tbody></table>
+        <table class="dt xs"><thead><tr><th class="num">id</th><th>ad</th><th class="num">fiyat</th></tr></thead><tbody>
+          <tr><td class="num">7</td><td>Ekmek</td><td class="num">1.4</td></tr><tr><td class="num">8</td><td>Deterjan</td><td class="num">35.55</td></tr>
+          <tr><td class="num">9</td><td>Yogurt</td><td class="num">57</td></tr><tr><td class="num">10</td><td>Pirinç</td><td class="num">59.95</td></tr>
+          <tr><td class="num">11</td><td>Fasulye</td><td class="num">79.75</td></tr><tr><td class="num">13</td><td>Margarin</td><td class="num">43.25</td></tr></tbody></table>
+      </div>
+      <p class="cap" style="font-size:13px"><b>TblUrunler</b>(id int IDENTITY PK, ad, fiyat float, barkod, urun_kategori_id): 12 satır, sonraki id 14 · <b>TblUrunlerAudit</b>(id int IDENTITY PK, AuditData nvarchar(100)): <b>3 satır</b>.</p>
+<pre class="code sql sm" style="font-size:11.5px;line-height:1.5">CREATE TRIGGER trg_tblUrunler_forInsert2 ON TblUrunler FOR INSERT AS
+BEGIN Declare @id int
+<span class="hl">  Select @id = id from inserted</span>
+  Insert into TblUrunlerAudit values (CAST(@id as nvarchar(5))
+  + ' id … yeni ürün ' + CAST(GETDATE() as nvarchar(20)) + ' … eklendi') END
+CREATE TRIGGER trg_TblUrunler_forDelete ON TblUrunler FOR DELETE AS
+BEGIN Declare @id int
+<span class="hl">  Select @id = id from deleted</span>
+  Insert into TblUrunlerAudit values (CAST(@id as nvarchar(5))
+  + ' id … bir ürün ' + CAST(GETDATE() as nvarchar(20)) + ' … silindi') END</pre>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:12px">-- ①
+INSERT INTO TblUrunler VALUES ('Nohut', 78.90, 113, 1),
+                              ('Mercimek', 64.50, 114, 1)
+-- ②
+DELETE FROM TblUrunler WHERE fiyat &gt; 50</pre>
+      <div class="mcq one">
+        <div class="opt"><b>a</b><span>9 · 10</span></div>
+        <div class="opt ok"><b>b</b><span>9 · 5</span></div>
+        <div class="opt"><b>c</b><span>14 · 5</span></div>
+        <div class="opt"><b>d</b><span>9 · 4</span></div>
+      </div>
+      <div class="col frag" style="gap:6px">
+        <table class="t cmp" style="font-size:13px"><tr><th>komut</th><th>etkilenen</th><th>trigger</th><th>audit</th></tr>
+          <tr><td class="m">①</td><td>+2 (14, 15) → 14</td><td>1 kez</td><td>+1 → 4</td></tr>
+          <tr class="okr"><td class="m">②</td><td>57, 59.95, 79.75, 78.90, 64.50 → −5 → 9</td><td>1 kez</td><td>+1 → 5</td></tr></table>
+        <div class="sol" style="font-size:13.5px"><span class="lbl">Cevap b</span>Trigger ifade başına bir kez; @id tek değer. Set tabanlı yazılsaydı 3 + 2 + 5 = 10 (a). d: trigger'ın çalışmadığını sanmak; c: DELETE'i unutmak.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fTrgQ2" data-title="T2 · INSTEAD OF: üç INSERT sonrası tablo">
+  <div class="hd"><p class="eyebrow">07 · Soru 2 / 6 · INSTEAD OF <span class="src">Ders ekranı 8 Ara</span></p></div>
+  <p class="qtext" style="font-size:19px">TblUrunler'de 12 satır var, en son verilen id 13 (id 12 silinmişti). Tabloda yalnız aşağıdaki trigger var. Üç komut <b>ayrı ayrı</b> çalıştırılıyor. Sonunda tablo kaç satır, Nohut'un id'si kaç?</p>
+  <div class="qgrid" style="grid-template-columns:600px 1fr;gap:18px">
+    <div class="col" style="gap:7px">
+      <p class="cap" style="font-size:13px"><b>TblUrunler</b>(id int IDENTITY(1,1) PK, ad varchar(50) NOT NULL, fiyat float NOT NULL, barkod varchar(30) NOT NULL, urun_kategori_id int)</p>
+<pre class="code sql sm" style="font-size:12px">CREATE TRIGGER trg_TblUrunler_Kontrol ON TblUrunler INSTEAD OF INSERT AS
+BEGIN IF EXISTS (SELECT 1 FROM INSERTED WHERE fiyat &lt;= 0)
+  BEGIN THROW 50001, 'Ürün fiyatı pozitif olmalıdır!', 1; END;
+  INSERT INTO TblUrunler (ad, fiyat, barkod, urun_kategori_id)
+  SELECT ad, fiyat, barkod, urun_kategori_id FROM inserted
+END</pre>
+<pre class="code sql sm" style="font-size:12px">INSERT INTO TblUrunler VALUES ('Nohut', 78.90, 113, 1)     -- ①
+INSERT INTO TblUrunler VALUES ('Leblebi', -5, 114, 1)      -- ②
+INSERT INTO TblUrunler VALUES ('Kinoa', 12.50, 115, 1),
+                              ('Bezelye', -1, 116, 1)      -- ③</pre>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="mcq one">
+        <div class="opt"><b>a</b><span>15 · 14</span></div>
+        <div class="opt"><b>b</b><span>14 · 14</span></div>
+        <div class="opt ok"><b>c</b><span>13 · 14</span></div>
+        <div class="opt"><b>d</b><span>13 · 13</span></div>
+      </div>
+      <div class="col frag" style="gap:6px">
+        <ol class="steps" style="gap:3px">
+          <li style="font-size:14px">① fiyat &gt; 0 → gövde ekler → 13 satır; id <b>14</b> (silinen 12'nin boşluğu doldurulmaz).</li>
+          <li style="font-size:14px">② −5 → THROW, Msg 50001 → eklenmez.</li>
+          <li style="font-size:14px">③ Bezelye −1 → IF EXISTS doğru → THROW → <b>Kinoa da eklenmez</b>.</li>
+        </ol>
+        <div class="sol" style="font-size:13.5px"><span class="lbl">Cevap c</span>b: Kinoa'nın girdiğini sanmak · d: id'nin boşluğu doldurduğunu sanmak.</div>
+        <div class="warn" style="font-size:13.5px"><b>Gövdede INSERT olmasaydı:</b> ① de eklenmez, tablo 12 kalır, hiç hata görülmezdi.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fTrgQ3" data-title="T3 · DDL trigger'lar: hangi tablolar kalır?">
+  <div class="hd"><p class="eyebrow">07 · Soru 3 / 6 · DDL trigger <span class="src">Ders ekranı 8 Ara</span></p></div>
+  <p class="qtext" style="font-size:19px">DENEME2'de yalnız boş <code>TabloLog</code> ve iki trigger var. GO'larla ayrılmış dört batch çalışıyor. Sonunda TabloLog dışında hangi tablolar var, COUNT kaç, DROP'ta Messages'ta ne görünür?</p>
+  <div class="qgrid" style="grid-template-columns:560px 1fr;gap:18px">
+    <div class="col" style="gap:7px">
+<pre class="code sql sm" style="font-size:12px">CREATE TABLE TabloLog (LogID INT IDENTITY PRIMARY KEY,
+  Olay VARCHAR(100), IslemTarihi DATETIME);
+CREATE TRIGGER trg_CreateTable ON DATABASE FOR CREATE_TABLE AS
+BEGIN INSERT INTO dbo.TabloLog (Olay, IslemTarihi)
+  VALUES ('Yeni tablo olusturuldu', GETDATE()); END;
+CREATE TRIGGER trg_DropTable ON DATABASE FOR DROP_TABLE AS
+BEGIN PRINT 'Tablo silme işlemi engellendi.';
+  ROLLBACK; END</pre>
+<pre class="code sql sm" style="font-size:12px">CREATE TABLE TblA (ID INT)
+GO
+CREATE TABLE TblB (ID INT)
+GO
+DROP TABLE TblA
+GO
+SELECT COUNT(*) FROM TabloLog</pre>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="mcq one">
+        <div class="opt"><b>a</b><span>TblB · 3 · mesaj yok</span></div>
+        <div class="opt ok"><b>b</b><span>TblA, TblB · 2 · "Tablo silme islemi engellendi." + Msg 3609</span></div>
+        <div class="opt"><b>c</b><span>TblA, TblB · 3 · Msg 3609</span></div>
+        <div class="opt"><b>d</b><span>TblB · 2 · Msg 3609</span></div>
+      </div>
+      <div class="col frag" style="gap:6px">
+        <ol class="steps" style="gap:3px">
+          <li style="font-size:14px">İki CREATE → trg_CreateTable iki kez → TabloLog <b>2</b> satır.</li>
+          <li style="font-size:14px">DROP → PRINT + ROLLBACK → drop geri alınır, <b>TblA kalır</b>; DROP loglanmaz (log yalnız CREATE_TABLE).</li>
+          <li style="font-size:14px">Ayrı batch olduğu için SELECT çalışır → <b>2</b>.</li>
+        </ol>
+        <div class="msg" style="font-size:12.5px">Tablo silme islemi engellendi.<br><span style="color:var(--red)">Msg 3609, Level 16, State 2 · The transaction ended in the trigger. The batch has been aborted.</span></div>
+        <div class="sol" style="font-size:13.5px"><span class="lbl">Cevap b</span>c: DROP'un da loglandığını sanmak · d: ROLLBACK'in silmeyi geri almadığını sanmak.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fTrgQ4" data-title="T4 · Yaz (DML): silinen ürünleri kaydet">
+  <div class="hd"><p class="eyebrow">07 · Soru 4 / 6 · DML trigger yaz <span class="src">Ders ekranı 8 Ara</span> <span class="pill w">Finalde 20 puan</span></p></div>
+  <p class="qtext" style="font-size:19px">TblUrunler'den silinen <b>her</b> ürün için TblSilinenler tablosuna id, ad, fiyat ve silinme tarihini yazan trigger'ı yaz. Tek komutla birden çok satır silinebilir.</p>
+  <div class="qgrid" style="grid-template-columns:520px 1fr;gap:20px">
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:12.5px">CREATE TABLE TblUrunler (
+  id int IDENTITY(1,1) PRIMARY KEY, ad varchar(50) NOT NULL,
+  fiyat float NOT NULL, barkod varchar(30) NOT NULL,
+  urun_kategori_id int)
+CREATE TABLE TblSilinenler (id int, ad varchar(50),
+  fiyat float, silinmeTarihi datetime)</pre>
+      <p class="cap">TblSilinenler.id IDENTITY <b>değil</b>: ürünün kendi id'si yazılır. Önce kâğıda kendin yaz; → ile çözüm satır satır açılır.</p>
+      <div class="mq ok frag" style="min-height:0"><code>Test: DELETE FROM TblUrunler WHERE fiyat &gt; 50
+(fiyatı 50'den büyük 3 ürün var)</code><span class="tap">TblSilinenler'e kaç satır? tıkla</span><div class="ans"><b>3 satır</b>, her silinen ürün için bir tane. <code>select @id =</code> ile yazılsaydı yalnız 1.</div></div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:13px"><span class="frag">CREATE TRIGGER trg_TblUrunler_forDelete_Log
+</span><span class="frag">ON TblUrunler
+</span><span class="frag">FOR DELETE          -- = AFTER DELETE
+</span><span class="frag">AS BEGIN
+</span><span class="frag">  INSERT INTO TblSilinenler (id, ad, fiyat, silinmeTarihi)
+</span><span class="frag">  SELECT d.id, d.ad, d.fiyat, GETDATE() FROM deleted d
+</span><span class="frag">END</span></pre>
+      <div class="warn frag" style="font-size:14px"><b>Puan kıran hatalar:</b> <code>FROM inserted</code> (DELETE'te boş) · ON satırı eksik · <code>select @id = …</code> + VALUES → çok satırlı silmede tek kayıt · INSTEAD OF DELETE yazıp gövdede DELETE unutmak → ürün silinmez.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fTrgQ5" data-title="T5 · Yaz (DDL): ALTER TABLE engellensin">
+  <div class="hd"><p class="eyebrow">07 · Soru 5 / 6 · DDL trigger yaz <span class="src">Ders ekranı 8 Ara</span> <span class="pill w">Finalde 20 puan</span></p></div>
+  <p class="qtext" style="font-size:19px">DENEME2 veritabanında tabloların yapısı değiştirilemesin (<code>ALTER TABLE</code>). Biri denerse Messages'ta <b>'Tablo yapısı değiştirilemez.'</b> yazsın ve değişiklik geri alınsın. Trigger'ı yaz.</p>
+  <div class="qgrid" style="grid-template-columns:500px 1fr;gap:20px">
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:12.5px">USE DENEME2
+CREATE TABLE TblDeneme (ID INT, Aciklama VARCHAR(100));
+-- test:
+ALTER TABLE TblDeneme ADD Fiyat FLOAT</pre>
+      <p class="cap">Önce kâğıda kendin yaz; → ile çözüm satır satır açılır.</p>
+      <div class="col frag" style="gap:6px">
+        <div class="msg" style="font-size:12.5px">Tablo yapısı değiştirilemez.<br><span style="color:var(--red)">Msg 3609, Level 16, State 2 · The transaction ended in the trigger. The batch has been aborted.</span></div>
+        <div class="sol" style="font-size:13.5px"><span class="lbl">Sonuç</span>ALTER geri alınır: TblDeneme'de <code>Fiyat</code> kolonu yok.</div>
+      </div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:13px"><span class="frag">CREATE TRIGGER trg_AlterTable
+</span><span class="frag">ON DATABASE
+</span><span class="frag">FOR ALTER_TABLE        -- ya da: FOR ALTER_TABLE, DROP_TABLE
+</span><span class="frag">AS BEGIN
+</span><span class="frag">    PRINT 'Tablo yapısı değiştirilemez.';
+</span><span class="frag">    ROLLBACK;
+</span><span class="frag">END</span></pre>
+      <p class="cap frag">Birden çok olay virgülle yazılabilir: <code>FOR ALTER_TABLE, DROP_TABLE</code> → silme de engellenir. <span class="pill i">Ek bilgi</span></p>
+      <div class="warn frag" style="font-size:14px"><b>Puan kıran hatalar:</b> <code>ON TblDeneme</code> yazmak (DDL → <code>ON DATABASE</code>) · ROLLBACK'i unutmak → yalnız mesaj, ALTER kalır · olay adını <code>ALTER TABLE</code> diye boşlukla yazmak (doğrusu <code>ALTER_TABLE</code>).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fTrgQ6" data-title="T6 · Yaz (LOGON): mesai dışı giriş yok">
+  <div class="hd"><p class="eyebrow">07 · Soru 6 / 6 · LOGON trigger yaz <span class="src">Ders ekranı 8 Ara</span> <span class="pill w">Finalde 20 puan</span></p></div>
+  <p class="qtext" style="font-size:19px"><code>stajyer</code> login'i mesai dışında (08:00–18:00 dışı) sunucuya bağlanamasın; diğer kullanıcılar etkilenmesin. Trigger'ı yaz. İpucu: şu anki saat <code>DATEPART(HOUR, GETDATE())</code> (0–23). <span class="pill i">Ek bilgi · derste görülmedi</span></p>
+  <div class="qgrid" style="grid-template-columns:460px 1fr;gap:20px">
+    <div class="col" style="gap:8px">
+      <table class="t cmp" style="font-size:14px"><tr><th>giriş</th><th>saat</th><th>sonuç</th></tr>
+        <tr><td class="m">stajyer</td><td>10:15</td><td class="frag">girer</td></tr>
+        <tr><td class="m">stajyer</td><td>19:30</td><td class="frag"><b>reddedilir</b></td></tr>
+        <tr><td class="m">stajyer</td><td>18:00</td><td class="frag"><b>reddedilir</b> (18 ≥ 18)</td></tr>
+        <tr><td class="m">sa</td><td>23:00</td><td class="frag">girer</td></tr></table>
+      <p class="cap">Önce kâğıda kendin yaz; → ile çözüm satır satır açılır. Reddedilen kullanıcı: "Login failed for login 'stajyer' due to trigger execution." <span class="pill i">Ek bilgi</span></p>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:12.5px"><span class="frag">CREATE TRIGGER trg_StajyerMesai
+</span><span class="frag">ON ALL SERVER
+</span><span class="frag">FOR LOGON
+</span><span class="frag">AS BEGIN
+</span><span class="frag">  IF ORIGINAL_LOGIN() = 'stajyer'
+     AND (DATEPART(HOUR, GETDATE()) &lt; 8 OR DATEPART(HOUR, GETDATE()) &gt;= 18)
+</span><span class="frag">    ROLLBACK;
+</span><span class="frag">END</span></pre>
+      <div class="warn frag" style="font-size:14px"><b>Puan kıran hatalar:</b> <code>ON DATABASE</code> yazmak (LOGON → <code>ON ALL SERVER</code>) · parantezsiz <code>AND … OR …</code> → AND önce bağlanır, 18 sonrası <b>herkes</b> reddedilir · <code>&gt; 18</code> yazmak → 18:00–18:59 içeri girer.</div>
+      <div class="note frag" style="font-size:13.5px"><span class="lbl">Kilitlenme</span>Koşul hatalıysa herkes dışarıda kalır → DAC (<code>admin:SUNUCU</code>) ile bağlanıp <code>DROP TRIGGER trg_StajyerMesai ON ALL SERVER</code>. <span class="pill i">Ek bilgi</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fTrgDY" data-title="Trigger: doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">07 · Trigger <span class="src">Ders ekranı 8 Ara</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Trigger: doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:9px;max-width:1000px">
+    <div class="dyr" data-a="Y"><p>1 · Bir DML trigger, <code>EXEC</code> ile adı yazılarak elle de çalıştırılabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: trigger'ı olay çalıştırır; exec ile çağrılmaz, parametre almaz.</div></div>
+    <div class="dyr" data-a="D"><p>2 · DELETE trigger'ında <code>inserted</code> tablosu boştur, silinen satırlar <code>deleted</code>'dadır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: DELETE yeni satır üretmez; INSERT'te ise tersine deleted boştur.</div></div>
+    <div class="dyr" data-a="D"><p>3 · UPDATE trigger'ında eski değerler <code>deleted</code>, yeni değerler <code>inserted</code> tablosundadır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: iki tablo id üzerinden JOIN'lenerek eski ↔ yeni karşılaştırılır. <span class="pill i">Ek bilgi</span></div></div>
+    <div class="dyr" data-a="Y"><p>4 · <code>ALTER TRIGGER</code> derleme hatasıyla (ör. Msg 121) başarısız olursa trigger silinir, tablo trigger'sız kalır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: ALTER derlenmedi; eski tanım aynen çalışmaya devam eder.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · MSSQL'de "her ay sonu çalış" diye zaman bazlı trigger tanımlanabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: trigger olayla çalışır; zamanlanmış iş için SQL Server Agent Job.</div></div>
+  </div>
+  <div class="tip" style="font-size:15.5px;margin-top:12px"><span class="lbl">Daha da kısası</span>exec yok · DELETE → deleted · UPDATE → deleted eski, inserted yeni · başarısız ALTER eskiyi bozmaz · saat değil olay</div>
+</section>
+
 <!-- FİNAL TEKRAR · DİKKAT 1 -->
-<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/5): kısıtlar">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 5 <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Kısıtlarda sık düşülen tuzaklar</h2></div>
+<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/6): kısıtlar">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 6 <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Kısıtlarda sık düşülen tuzaklar</h2></div>
   <div class="wg2">
     <div class="warn"><b>NO ACTION “hiçbir şey yapma” değildir</b>Referansı olan parent satırın silinmesini/güncellenmesini <strong>engeller</strong> (Msg 547, komut iptal). Referansı olmayan satır yine silinir: <code>delete from cinsiyet where id = 2</code> hatasız çalışır.</div>
     <div class="warn"><b>ADD CHECK eski satırları da denetler</b>Tek bir ihlal yeter, kural hiç oluşmaz (Msg 547). Hoca bu yüzden önce -57’yi 57 yaptı, sonra kuralı ekledi. İstisna: <code>with nocheck</code> <span class="pill i">Ek bilgi</span></div>
@@ -5388,8 +6034,8 @@ exec up_MusteriGetir</pre>
 </section>
 
 <!-- FİNAL TEKRAR · DİKKAT 2 + D/Y -->
-<section class="slide" id="fRev2" data-title="Dikkat (2/5): FK eylemleri, D/Y">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 5 <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Hata kodları, FK eylemleri ve doğru / yanlış</h2></div>
+<section class="slide" id="fRev2" data-title="Dikkat (2/6): FK eylemleri, D/Y">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 6 <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span></p><h2>Hata kodları, FK eylemleri ve doğru / yanlış</h2></div>
   <div class="fRevG">
     <div class="col" style="gap:8px">
       <div class="warn"><b class="h">2627 ≠ 547</b>UNIQUE/PK ihlali <b>Msg 2627</b> (“Violation of UNIQUE KEY…”), CHECK/FK ihlali <b>Msg 547</b>. UNIQUE kolona yalnız <b>bir</b> NULL girer.</div>
@@ -5411,8 +6057,8 @@ exec up_MusteriGetir</pre>
 
 <!-- parça: 93-dikkat-view.html -->
 <!-- FİNAL TEKRAR · DİKKAT 3: View ve CTE -->
-<section class="slide" id="fRev3" data-title="Dikkat (3/5): View ve CTE">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 3 / 5 <span class="src">SQLQuery8</span> <span class="src">arkadaş notu</span></p><h2>View ve CTE'de sık düşülen tuzaklar</h2></div>
+<section class="slide" id="fRev3" data-title="Dikkat (3/6): View ve CTE">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 3 / 6 <span class="src">SQLQuery8</span> <span class="src">arkadaş notu</span></p><h2>View ve CTE'de sık düşülen tuzaklar</h2></div>
   <div class="wg2">
     <div class="warn"><b>View veri saklamaz</b>Her çağrıda sorgu çalışır; <code>drop view</code> tablodaki tek satırı bile silmez. Kopya tutan yalnız indeksli view.</div>
     <div class="warn"><b>View'de her sütunun adı olmalı</b>Adsız <code>count(*)</code> → Msg 4511. <code>[urun sayisi]</code> ile çağrılır; <code>'urun sayisi'</code> WHERE'de metindir (Msg 245). <span class="pill i">Ek bilgi</span></div>
@@ -5445,8 +6091,8 @@ exec up_MusteriGetir</pre>
 
 <!-- parça: 94-dikkat-lab6.html -->
 <!-- FİNAL TEKRAR · DİKKAT 4: LAB6 -->
-<section class="slide" id="fRev4" data-title="Dikkat (4/5): LAB6">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 4 / 5 <span class="src">LAB6</span></p><h2>LAB6'da sık düşülen tuzaklar</h2></div>
+<section class="slide" id="fRev4" data-title="Dikkat (4/6): LAB6">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 4 / 6 <span class="src">LAB6</span></p><h2>LAB6'da sık düşülen tuzaklar</h2></div>
   <div class="wg2">
     <div class="warn"><b>CHECK OPTION yoksa satır sessizce kaçar</b><code>v_9sinif_serbest</code> üzerinden <code>Sinif = 10</code> başarılı: satır tabloda kalır, view'den kaybolur.</div>
     <div class="warn"><b>CHECK OPTION ihlali = Msg 550, 0 satır</b>View'de <b>görünmeyen</b> satıra UPDATE hata değil, <code>(0 rows affected)</code>. DELETE denetlenmez. <span class="pill i">Ek bilgi</span></div>
@@ -5460,8 +6106,8 @@ exec up_MusteriGetir</pre>
 </section>
 <!-- parça: 95-dikkat-sp.html -->
 <!-- FİNAL TEKRAR · DİKKAT 5: STORED PROCEDURE -->
-<section class="slide" id="fRev5" data-title="Dikkat (5/5): Stored procedure">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 5 / 5 <span class="src">SQLQuery9</span></p><h2>Stored procedure'de sık düşülen tuzaklar</h2></div>
+<section class="slide" id="fRev5" data-title="Dikkat (5/6): Stored procedure">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 5 / 6 <span class="src">SQLQuery9</span></p><h2>Stored procedure'de sık düşülen tuzaklar</h2></div>
   <div class="wg2">
     <div class="warn"><b>Yalın ad yalnız batch başında</b><code>up_MusteriGetir</code> tek başına çalışır; önünde komut varsa çağrılmaz (hata / yanlış yorum). <code>exec</code> / <code>execute</code> her yerde; tek başına <code>execute</code> satırı eksik.</div>
     <div class="warn"><b>CREATE PROCEDURE batch'in ilk ifadesi</b><code>use</code> / <code>select</code> ile birlikte F5 → <b>Msg 111</b>. Create bloğunu seç ya da önüne <code>GO</code>.</div>
@@ -5475,6 +6121,25 @@ exec up_MusteriGetir</pre>
 </section>
 
 <!-- parça: 91-sorular.html -->
+<!-- parça: 96-dikkat-trigger.html -->
+<!-- FİNAL TEKRAR · DİKKAT 6: TRIGGER -->
+<section class="slide" id="fRev6" data-title="Dikkat (6/6): Trigger">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 6 / 6 <span class="src">Ders ekranı 8 Ara</span></p><h2>Trigger'da sık düşülen tuzaklar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>Elle çağrılmaz, parametre almaz</b>SP <code>exec</code> ile; trigger'ı olay (INSERT, DROP_TABLE, LOGON) çalıştırır.</div>
+    <div class="warn"><b>inserted / deleted: adı sabit, yalnız gövdede</b>UPDATE → deleted eski, inserted yeni; dışarıda Msg 208. <span class="pill i">Ek bilgi</span></div>
+    <div class="warn"><b>İfade başına bir kez</b><code>select @id =</code> çok satırda tek audit, 0 satırda NULL audit; doğrusu <code>INSERT … SELECT FROM inserted</code>. <span class="pill i">Ek bilgi</span></div>
+    <div class="warn"><b>FOR = AFTER, INSTEAD OF = yerine</b>AFTER aynı transaction'da (ROLLBACK geri alır); INSTEAD OF'ta gövde INSERT yoksa satır sessizce eklenmez.</div>
+    <div class="warn"><b>INSTEAD OF gövdesindeki INSERT listesi</b>IDENTITY id → 544 · liste ↔ SELECT farklı → 121, ALTER başarısız · <code>ad</code> eksik → 515 <span class="pill i">Ek bilgi</span></div>
+    <div class="warn"><b>THROW 50001, 'mesaj', 1;</b>no ≥ 50000, önceki ifade <code>;</code> ile biter <span class="pill i">Ek bilgi</span>; tek ≤ 0 satır <span style="font-weight:700">hepsini</span> reddettirir.</div>
+    <div class="warn"><b>CHECK mi trigger mı?</b>CHECK → Msg 547; trigger özel mesaj verir. INSTEAD OF kısıtlardan önce, AFTER sonra çalışır. <span class="pill i">Ek bilgi</span></div>
+    <div class="warn"><b>DDL: ON DATABASE + ROLLBACK</b>DROP geri alınır: PRINT mesajı + <span style="font-weight:700">Msg 3609</span>, tablo yerinde; inserted/deleted yok.</div>
+    <div class="warn"><b>LOGON = ON ALL SERVER FOR LOGON</b><code>ORIGINAL_LOGIN()</code> + ROLLBACK → giriş reddedilir; hatalı koşul herkesi kilitler → DAC. <span class="pill i">Ek bilgi</span></div>
+    <div class="warn"><b>Zaman bazlı trigger yok</b>Ay sonu / gün sonu raporu → <span style="font-weight:700">SQL Server Agent Job</span>.</div>
+    <div class="warn" style="grid-column:1/-1"><b>Yazma sorusunda (20 puan) en sık kayıp</b>inserted / deleted karışması · ON eksik ya da yanlış düzey · INSTEAD OF'ta gövde INSERT'i unutmak · <code>select @id =</code> ile tek satır.</div>
+  </div>
+</section>
+
 <!-- FİNAL SORULAR · GİRİŞ -->
 <section class="slide cover" id="fQ0" data-sec="Final · Sorular" data-title="Final sorular: nasıl çalışır?">
   <div class="cover-text">
@@ -7537,6 +8202,170 @@ if ($('k6avg')) $('k6avg').textContent = trunc6(overallAvg);
   });
   init(); sync(); render(); idle();
   msg('fSpMsg', 'Bir tanım, @Cins, @Yas ve çağrı biçimi seç; ▶ çalıştır. Hangi satırlar maviye döner?');
+})();
+
+
+/* ================= final tezgâhları ================= */
+/* 07 · Trigger: anahtar kelimeler + renklendirme */
+(function(){
+  if (!$('fTrgNe') || typeof KW === 'undefined') return;
+  'trigger instead of for after begin end throw rollback commit logon server original_login datepart disable enable'.split(' ').forEach(w => KW.add(w));
+  document.querySelectorAll('section[id^="fTrg"] pre.sql, #fRev6 pre.sql').forEach(p => highlight(p));
+})();
+
+/* 07 · Trigger: D/Y (fTrgDY) */
+(function(){
+  const s = $('fTrgDY'); if (!s) return;
+  s.querySelectorAll('.dyr').forEach(function(r){
+    if (r.dataset.dyb) return; r.dataset.dyb = '1';
+    const bs = r.querySelectorAll('.dyb button');
+    bs.forEach(function(b){ b.addEventListener('click', function(){
+      const ok = b.textContent.trim() === r.dataset.a;
+      bs.forEach(function(x){ x.classList.remove('ok', 'no'); if (x.textContent.trim() === r.dataset.a) x.classList.add('ok'); });
+      if (!ok) b.classList.add('no');
+      r.classList.add('done');
+    }); });
+  });
+})();
+
+/* 07 · Trigger: tezgâh (fTrgBench) */
+(function(){
+  if (!$('fTrgBench')) return;
+  const URN0 = [[1, 'Çay', 29.75, '100', 1], [2, 'Makarna', 5.75, '101', 1], [3, 'Tereyagi', 49.75, '102', 2], [4, 'Tadelle', 24.5, '103', 3],
+    [5, 'Halley', 1.5, '104', 4], [6, 'Nero', 2.5, '105', 4], [7, 'Ekmek', 1.4, '106', 5], [8, 'Deterjan', 35.55, '107', 6],
+    [9, 'Yogurt', 57, '108', 2], [10, 'Pirinç', 59.95, '109', 1], [11, 'Fasulye', 79.75, '110', 1], [13, 'Margarin', 43.25, '112', 2]]
+    .map(a => ({id: a[0], ad: a[1], fiyat: a[2], barkod: a[3], kat: a[4]}));
+  const AUD0 = [{id: 1, AuditData: '12 id degerine sahip yeni ürün Dec  8 2026  9:42AM tarihinde eklendi'},
+    {id: 2, AuditData: '13 id degerine sahip yeni ürün Dec  8 2026  9:43AM tarihinde eklendi'},
+    {id: 3, AuditData: '12 id degerine sahip bir ürün Dec  8 2026  9:52AM tarihinde silindi'}];
+  const CMD = {
+    ins1: [{ad: 'Nohut', fiyat: 78.9, barkod: '113', kat: 1}],
+    ins2: [{ad: 'Mercimek', fiyat: 64.5, barkod: '114', kat: 1}, {ad: 'Bezelye', fiyat: 33.4, barkod: '115', kat: 1}],
+    neg: [{ad: 'Leblebi', fiyat: -5, barkod: '116', kat: 1}]
+  };
+  const COLS = [{k: 'id', t: 'id', num: true}, 'ad', {k: 'fiyat', t: 'fiyat', num: true}, 'barkod'];
+  const COLS3 = [{k: 'id', t: 'id', num: true}, 'ad', {k: 'fiyat', t: 'fiyat', num: true}];
+  let st, opt = {mode: 'after', aud: 'var', body: 'ins'};
+  function init(){
+    st = {rows: clone(URN0), audit: clone(AUD0), nextId: 14, nextAud: 4, tick: 0,
+      ins: [], del: [], insNoId: false, newIds: [], gone: [], chg: null, newAud: []};
+  }
+  function now(){
+    const m = 630 + (++st.tick), h = Math.floor(m / 60), mm = m % 60, h12 = h > 12 ? h - 12 : h;
+    return 'Dec  8 2026 ' + (h12 < 10 ? ' ' : '') + h12 + ':' + (mm < 10 ? '0' : '') + mm + (h < 12 ? 'AM' : 'PM');
+  }
+  function addAud(text){ const r = {id: st.nextAud++, AuditData: text}; st.audit.push(r); st.newAud.push(r); }
+  function defSql(){
+    let s;
+    const audLine = tb => opt.aud === 'var'
+      ? 'Select @id = id from ' + tb + '  -- tek değer\nInsert into TblUrunlerAudit values (CAST(@id …) + …)'
+      : 'INSERT INTO TblUrunlerAudit (AuditData)\nSELECT CAST(id as nvarchar(5)) + … FROM ' + tb;
+    if (opt.mode === 'after') {
+      s = '-- FOR INSERT / FOR DELETE (audit):\n' + audLine('inserted | deleted') +
+        '\n-- FOR UPDATE: … FROM deleted d JOIN inserted i ON d.id = i.id';
+    } else {
+      s = '-- INSTEAD OF INSERT (Kontrol) · AFTER audit trigger\'ları da açık\nIF EXISTS (SELECT 1 FROM INSERTED WHERE fiyat <= 0)\n  BEGIN THROW 50001, \'Ürün fiyatı pozitif olmalıdır!\', 1; END;\n' +
+        (opt.body === 'ins' ? 'INSERT INTO TblUrunler (ad, fiyat, barkod, urun_kategori_id)\nSELECT ad, fiyat, barkod, urun_kategori_id FROM inserted' : '-- INSERT yok');
+    }
+    $('fTrgDef').innerHTML = hlText(s);
+  }
+  function sync(){
+    const sel = (id, v) => $(id).querySelectorAll('button[data-k]').forEach(b => b.classList.toggle('sel-on', b.dataset.k === v));
+    sel('fTrgMode', opt.mode); sel('fTrgAud', opt.aud); sel('fTrgBody', opt.body);
+    $('fTrgBody').querySelectorAll('button').forEach(b => { b.disabled = opt.mode !== 'instead'; b.style.opacity = opt.mode === 'instead' ? '' : '.4'; });
+    defSql();
+  }
+  function render(){
+    let vis = st.rows.filter(r => r.id >= 9).concat(st.gone).sort((a, b) => a.id - b.id);
+    if (vis.length > 6) vis = vis.slice(-6);
+    $('fTrgTbl').innerHTML = dt(COLS, vis, {size: 'xs',
+      rowCls: r => st.gone.indexOf(r) >= 0 ? 'del' : (st.newIds.indexOf(r.id) >= 0 ? 'new' : ''),
+      cellCls: (r, k) => st.chg && k === 'fiyat' && r.id === st.chg.id ? 'chg' : '',
+      cell: (r, k) => st.chg && k === 'fiyat' && r.id === st.chg.id ? '<s>' + esc(st.chg.old) + '</s>' + esc(r.fiyat) : undefined});
+    $('fTrgInsT').innerHTML = dt(COLS3, st.ins, {size: 'xs', empty: '(boş)',
+      cell: (r, k) => k === 'id' && st.insNoId ? '—' : undefined});
+    $('fTrgInsN').textContent = st.insNoId ? '· id henüz üretilmedi' : '';
+    $('fTrgDel2').innerHTML = dt(COLS3, st.del, {size: 'xs', empty: '(boş)'});
+    $('fTrgAud2').innerHTML = dt([{k: 'id', t: 'id', num: true}, 'AuditData'], st.audit.slice(-4), {size: 'xs',
+      rowCls: r => st.newAud.indexOf(r) >= 0 ? 'new' : ''});
+  }
+  function fresh(){ st.ins = []; st.del = []; st.insNoId = false; st.newIds = []; st.gone = []; st.chg = null; st.newAud = []; }
+  function auditFor(list, kind){
+    // kind: 'ins' | 'del' ; returns number of audit rows written
+    const t = now();
+    const txt = id => (id === null ? null : id + (kind === 'ins' ? ' id degerine sahip yeni ürün ' : ' id degerine sahip bir ürün ') + t + (kind === 'ins' ? ' tarihinde eklendi' : ' tarihinde silindi'));
+    if (opt.aud === 'var') { addAud(txt(list.length ? list[list.length - 1].id : null)); return 1; }
+    list.forEach(r => addAud(txt(r.id))); return list.length;
+  }
+  function doInsert(src){
+    const added = src.map(r => Object.assign({id: st.nextId++}, r));
+    added.forEach(r => { st.rows.push(r); st.newIds.push(r.id); });
+    return added;
+  }
+  function run(a){
+    fresh();
+    if (a === 'ins1' || a === 'ins2' || a === 'neg') {
+      const src = CMD[a];
+      if (opt.mode === 'instead') {
+        st.ins = src.map(r => Object.assign({id: null}, r)); st.insNoId = true;
+        if (src.some(r => r.fiyat <= 0)) { now(); render(); return msg('fTrgMsg', 'Msg 50001, Level 16, State 1, Procedure trg_TblUrunler_Kontrol · Ürün fiyatı pozitif olmalıdır!<br>Batch iptal: tablo ve audit değişmedi.', 'err'); }
+        if (opt.body === 'none') { now(); render(); return msg('fTrgMsg', 'Hata yok ama satır eklenmedi: INSTEAD OF asıl INSERT\'in yerine çalıştı, gövdede INSERT yok.', 'inf'); }
+        const added = doInsert(src);
+        const k = auditFor(added, 'ins');
+        render();
+        return msg('fTrgMsg', affected(added.length) + ' · satırı trigger\'ın gövdesi ekledi (id ' + added.map(r => r.id).join(', ') + '); içteki INSERT forInsert2\'yi tetikledi → audit +' + k + '. <span class="pill i">Ek bilgi</span>' + note1(added, k), 'ok');
+      }
+      const added = doInsert(src);
+      st.ins = added;
+      const k = auditFor(added, 'ins');
+      render();
+      let t = affected(added.length) + ' · FOR INSERT trigger\'ı çalıştı: audit +' + k + '.' + note1(added, k);
+      if (a === 'neg') t += '<br>Fiyat -5 girdi: AFTER audit trigger\'ı yalnız kaydeder, kontrol yapmaz (CHECK de 01 · CHECK slaytında drop edilmişti).';
+      return msg('fTrgMsg', t, 'ok');
+    }
+    if (a === 'upd') {
+      const r = st.rows.find(x => x.id === 13);
+      now();
+      if (!r) { render(); return msg('fTrgMsg', '(0 rows affected) · trigger yine bir kez çalıştı, inserted/deleted boş → audit yok.', 'inf'); }
+      const old = Object.assign({}, r);
+      r.fiyat = 45;
+      st.del = [old]; st.ins = [Object.assign({}, r)];
+      if (old.fiyat !== 45) {
+        st.chg = {id: 13, old: old.fiyat};
+        addAud('13 id ürünün fiyatı ' + old.fiyat + ' -> 45');
+        render();
+        return msg('fTrgMsg', '(1 row affected) · FOR UPDATE: deleted = eski (43.25), inserted = yeni (45) → audit +1. UPDATE trigger\'ı her kipte aynı (set tabanlı).', 'ok');
+      }
+      render();
+      return msg('fTrgMsg', '(1 row affected) · fiyat aynı → WHERE d.fiyat &lt;&gt; i.fiyat → audit yok.', 'inf');
+    }
+    if (a === 'del' || a === 'big') {
+      const hit = st.rows.filter(r => a === 'del' ? r.id === 13 : r.fiyat > 50);
+      st.rows = st.rows.filter(r => hit.indexOf(r) < 0);
+      st.del = hit; st.gone = hit;
+      const k = auditFor(hit, 'del');
+      render();
+      if (!hit.length) {
+        if (opt.aud === 'var') return msg('fTrgMsg', '(0 rows affected) ama trigger çalıştı: @id NULL → NULL + \'…\' = NULL → audit\'e AuditData <b>NULL</b> satır.', 'inf');
+        return msg('fTrgMsg', '(0 rows affected) · trigger çalıştı, deleted boş → audit yok.', 'inf');
+      }
+      return msg('fTrgMsg', affected(hit.length) + ' · FOR DELETE trigger\'ı bir kez çalıştı: deleted ' + hit.length + ' satır → audit +' + k + '.' + note1(hit, k), 'ok');
+    }
+  }
+  function note1(list, k){
+    return list.length > 1 && k === 1 ? '<br><b>select @id =</b> tek değer aldı (' + list[list.length - 1].id + ', sıra garanti değil); ' + (list.length - 1) + ' satırın kaydı kayıp → set tabanlıyı dene.' : '';
+  }
+  $('fTrgBench').querySelector('.ctl').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.a === 'reset') { init(); render(); return msg('fTrgMsg', 'Sıfırlandı: tablo 12 satır, audit 3 satır. Bir komut seç.'); }
+    if (b.dataset.a) return run(b.dataset.a);
+    const k = b.dataset.k, row = b.parentNode.id; if (!k) return;
+    if (row === 'fTrgMode') opt.mode = k; else if (row === 'fTrgAud') opt.aud = k; else if (row === 'fTrgBody') opt.body = k;
+    sync();
+    msg('fTrgMsg', 'Trigger tanımı değişti (veri korunur). Bir komut seç.');
+  });
+  init(); sync(); render();
+  msg('fTrgMsg', 'Bir komut seç: trigger kendiliğinden çalışır.');
 })();
 
 /* DERS-JS-SON */
