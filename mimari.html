@@ -458,6 +458,35 @@ tr.frag,span.frag{transform:none}
 .bytes>div{height:40px;border:1.5px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 14px var(--mono);background:#fff}
 .bytes .w{background:repeating-linear-gradient(45deg,var(--red-bg),var(--red-bg) 5px,#fff 5px,#fff 9px);color:#9b2d1f}
 .mc.pd{background:#fff;border-style:dashed;color:var(--muted)}
+
+/* ---------- final ekleri ---------- */
+/* 06–07 · tek çevrim MIPS datapath tezgâhı (.dp-host) */
+.dp-host{display:grid;grid-template-columns:1fr 270px;gap:14px;align-items:start}
+.dp-host svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+.dp-pan{display:flex;flex-direction:column;gap:8px}.dp-pan .row{gap:6px}
+.dp-pan .btn{padding:4px 8px;font-size:14px}.dp-pan .btn.soft{opacity:.45}
+.dp-pan pre.code{font-size:14px;line-height:1.45;padding:8px 12px;white-space:pre-wrap}
+.dp-pan .warn,.dp-pan .sol{font-size:14px;padding:8px 12px;line-height:1.4}
+.dp-host .msg{border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4;background:var(--blue-bg);color:#1f449f}
+.dp-host .msg.ok{background:var(--green-bg);color:var(--green)}.dp-host .msg.wr{background:var(--amber-bg);color:#80500b}
+.dp-host text{font:600 14px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.dp-host text.el{font-size:15px;font-weight:800}.dp-host text.pt{font-weight:500;fill:var(--soft)}
+.dp-host .e>:not(text){fill:#fff;stroke:var(--ink);stroke-width:1.6;transition:fill .3s,stroke .3s}
+.dp-host .w polyline{fill:none;stroke:#7d8597;stroke-width:1.8}.dp-host .w .ah,.dp-host .w circle{fill:#7d8597}.dp-host .w text{fill:var(--soft)}
+.dp-host .e.on>:not(text),.dp-host .e.pk>:not(text){fill:var(--blue-bg);stroke:#1f449f;stroke-width:2.4}
+.dp-host .w.on polyline{stroke:#1f449f;stroke-width:3}.dp-host .w.on .ah,.dp-host .w.on circle{fill:#1f449f}
+.dp-host .e.new>:not(text){fill:var(--amber-bg);stroke:#c77700;stroke-width:2.4}
+.dp-host .w.new polyline{stroke:#c77700;stroke-width:3;stroke-dasharray:9 5;animation:dpflow .7s linear infinite}.dp-host .w.new .ah,.dp-host .w.new circle{fill:#c77700}
+.dp-host .w.idle polyline{stroke:#9aa1b0;stroke-width:2;stroke-dasharray:5 4}
+.dp-host .off{opacity:.18}.dp-host .hid{display:none}
+@keyframes dpflow{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){.dp-host .w.new polyline{animation:none;stroke-dasharray:none}}
+.dp-host .sg polyline{fill:none;stroke:#5b8fd6;stroke-width:1.5}.dp-host .sg>text{fill:#2f5fae}
+.dp-host .bd rect{fill:#eef1f6;stroke:#b8bfcc}.dp-host .bd text{font:800 14px var(--mono);text-anchor:middle;stroke-width:0;fill:var(--soft)}
+.dp-host .bd.v1 rect{fill:var(--green-bg);stroke:var(--green)}.dp-host .bd.v1 text{fill:var(--green)}.dp-host .bd.vx rect{fill:var(--violet-bg);stroke:var(--violet)}.dp-host .bd.vx text{fill:var(--violet)}
+.dp-host.boya .e:not(.auto){cursor:pointer}.dp-host.boya .e>:not(text){fill:#f3f4f7;stroke:#9aa1b0}
+.dp-host.boya .e.pk>:not(text){fill:var(--blue-bg);stroke:#1f449f;stroke-width:2.4}.dp-host .e.auto>:not(text){fill:#eef1f6;stroke:#7d8597;stroke-dasharray:4 3}
+.dp-host .e.ok>:not(text){fill:var(--green-bg);stroke:var(--green);stroke-width:3}.dp-host .e.miss>:not(text){fill:#fff;stroke:#c77700;stroke-width:3;stroke-dasharray:6 4}.dp-host .e.extra>:not(text){fill:var(--red-bg);stroke:var(--red);stroke-width:3}
 </style>
 </head>
 <body>
@@ -542,7 +571,7 @@ tr.frag,span.frag{transform:none}
 </section>
 
 <!-- 4 · CLOCK SÜRESİ -->
-<section class="slide" data-title="Clock süresi neye göre?">
+<section class="slide" id="vClk" data-title="Clock süresi neye göre?">
   <div class="hd"><p class="eyebrow">01 · Clock</p><h2>Clock süresi neye göre belirlenir?</h2></div>
   <div class="g2">
     <div class="card col">
@@ -569,7 +598,7 @@ tr.frag,span.frag{transform:none}
 </section>
 
 <!-- 5 · WAIT STATE -->
-<section class="slide" data-title="Wait state">
+<section class="slide" id="vWait" data-title="Wait state">
   <div class="hd"><p class="eyebrow">01 · Clock</p><h2>Boş clock’lar: wait state</h2></div>
   <p class="lead"><span class="star">★</span> <i>“Instructions requiring memory access often have empty clock cycles.”</i> Bellek erişimi gerektiren komutlar çoğu zaman boş clock’lara sahiptir.</p>
   <svg viewBox="0 0 1010 210" width="1010" height="210" role="img" aria-label="Zaman çizelgesi: CPU okuma isteği yapıyor, bellek hazır olana kadar iki clock bekliyor">
@@ -1905,9 +1934,9 @@ z++;</pre>
 <!-- F · FİNAL KAPAĞI -->
 <section class="slide cover final" id="fKapak" data-exam="final" data-sec="Final · Giriş" data-title="Final kapağı">
   <div class="cover-text">
-    <p class="eyebrow">Bilgisayar Organizasyonu ve Mimarisi · Final hazırlık · Bil. Mim. 03</p>
-    <h1>ISA ilkeleri ve tradeoff’lar <em>· final</em></h1>
-    <p class="lead">Vizeden sonraki konu: bir ISA’yı oluşturan 10 eleman ve RISC ↔ CISC. <span class="pill no">★ Sınavda · 25P</span> işaretli slaytlar: defterdeki 25 puanlık soru listesi. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
+    <p class="eyebrow">Bilgisayar Organizasyonu ve Mimarisi · Final hazırlık · Bil. Mim. 03 · 04</p>
+    <h1>ISA ilkeleri, tradeoff’lar ve tek çevrim datapath <em>· final</em></h1>
+    <p class="lead">Vizeden sonraki konu: bir ISA’yı oluşturan 10 eleman ve RISC ↔ CISC. <span class="pill no">★ Sınavda · 25P</span> işaretli slaytlar: defterdeki 25 puanlık soru listesi. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir. Bil. Mim. 04: komut işleme döngüsü, single/multi-cycle ve MIPS datapath tezgâhı (komut seç, yolu boya).</p>
     <div class="kh"><span><kbd>→</kbd>ilerlet</span><span><kbd>M</kbd>konu listesi (← → ile Vize/Final)</span></div>
   </div>
   <div class="cover-mem">
@@ -1922,13 +1951,18 @@ z++;</pre>
 
 <!-- F · FİNAL YOL HARİTASI -->
 <section class="slide" id="fYol" data-title="Final yol haritası">
-  <div class="hd"><p class="eyebrow">Final · Yol haritası <span class="src">Bil. Mim. 03 · 45 s.</span></p>
-    <h2>Dört bölüm: tasarım noktasından RISC ↔ CISC’e</h2></div>
+  <div class="hd"><p class="eyebrow">Final · Yol haritası <span class="src">Bil. Mim. 03 · 04 (s.1–56)</span></p>
+    <h2>Yedi bölüm: tasarım noktasından tek çevrim datapath’e</h2></div>
   <div class="recap">
     <div class="rc frag"><h3>01 · Tasarım noktası ve komut</h3><p>Design point ve 7 ölçüt · pek çok ISA · tradeoff tanımı · komut = opcode + operands · bit steering</p></div>
     <div class="rc frag with"><h3>02 · ISA elemanları 1–5</h3><p>0/1/2/3 adres · stack makinesi (postfix tezgâhı) · veri türleri ve semantic gap · bellek · register · komut sınıfları</p></div>
     <div class="rc frag with"><h3>03 · ISA elemanları 6–9</h3><p>Load/store ↔ memory · adresleme modları · fixed ↔ variable length · uniform decode · hizalama</p></div>
     <div class="rc frag with"><h3>04 · RISC vs CISC ve çeviri</h3><p>Complex ↔ simple komut · semantic gap · RISC ↔ CISC tablosu · x86 → µop çevirisi</p></div>
+  </div>
+  <div class="recap" style="margin-top:8px;grid-template-columns:repeat(3,1fr)">
+    <div class="rc frag"><h3>05 · Komut işleme ve single/multi-cycle</h3><p>Tradeoff özeti · 6 faz · CPI · state · 5 adım</p></div>
+    <div class="rc frag with"><h3>06 · Tek çevrim datapath</h3><p>ADD · ADDI · LW · SW · inşa + izle tezgâhı</p></div>
+    <div class="rc frag with"><h3>07 · Kontrol</h3><p>J · BEQ · kontrol tablosu · ALU control · boya tezgâhı · hardwired</p></div>
   </div>
   <div class="tip frag"><span class="lbl">★ 25P slaytları</span>Defterdeki “Sınav 25P” listesi (basılı s.3, 4, 8, 12, 23, 28, 32): <b>Design point · ISA’lar · Tradeoffs · Instruction · Data type tradeoffs · Load/store · Uniform decode</b>. Bu slaytlar <span class="pill no">★ Sınavda · 25P</span> taşır; kullanıcının önemli dediği diğerleri <span class="pill w">★ Sınavda</span>.</div>
   <div class="col frag">
@@ -1945,6 +1979,8 @@ z++;</pre>
       <span class="lg e" data-goto="vInd">11 · Indirect operand</span>
       <span class="lg e" data-goto="vLevels">11 · Levels</span>
       <span class="lg e" data-goto="vCfDf">13 · Control / Data flow</span>
+      <span class="lg e" data-goto="vClk">01 · Clock süresi</span>
+      <span class="lg e" data-goto="vWait">01 · Wait state</span>
     </div>
   </div>
 </section>
@@ -2737,9 +2773,561 @@ z++;</pre>
   </div>
 </section>
 
+
+
+
+<!-- parça: 05-islem-dongusu.html -->
+<!-- parça: 05-islem-dongusu.html -->
+<section class="slide" id="fTrOz" data-sec="05 · Komut işleme ve single/multi-cycle" data-title="Tradeoff özeti (+/−)">
+  <div class="hd"><p class="eyebrow">05 · Review <span class="src">Bil. Mim. 04 · s.2</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Her ayırt edicinin bir + ve bir − yönü var</h2></div>
+  <table class="t">
+    <tr><th>Ayırt edici</th><th>+ (kazanç)</th><th>− (bedel)</th><th></th></tr>
+    <tr class="frag"><td><b>Instruction length</b></td><td>Fixed: decode kolay. Variable: kompakt kod</td><td>Fixed: boşa bit, büyük kod. Variable: karmaşık decode</td><td><button class="btn ghost back" data-goto="fLen">↩</button></td></tr>
+    <tr class="frag"><td><b>Uniform decode</b></td><td>Alanlar hep aynı bitte, decode basit</td><td>Kodlama alanı israfı, ISA'yı genişletmek zor</td><td><button class="btn ghost back" data-goto="fUni">↩</button></td></tr>
+    <tr class="frag"><td><b>Register sayısı</b></td><td>Az load/store (spill)</td><td>Komutta bit ister, büyük RF yavaş, context switch pahalı</td><td><button class="btn ghost back" data-goto="fRegs">↩</button></td></tr>
+    <tr class="frag"><td><b>Addressing modes</b></td><td>Az komut, kompakt kod</td><td>Derleyici seçimi zor, karmaşık donanım</td><td><button class="btn ghost back" data-goto="fModes">↩</button></td></tr>
+    <tr class="frag hit"><td><b>Aligned vs unaligned</b></td><td><b>Aligned:</b> tek erişim, basit donanım. <b>Unaligned:</b> yer tasarrufu, esneklik</td><td><b>Aligned:</b> padding ile israf. <b>Unaligned:</b> iki erişim, karmaşık donanım, bazı ISA'larda exception</td><td><button class="btn ghost back" data-goto="fAlign">↩</button></td></tr>
+    <tr class="frag"><td><b>RISC vs CISC</b></td><td>RISC: basit donanım. CISC: küçük kod</td><td>RISC: büyük kod. CISC: karmaşık donanım</td><td><button class="btn ghost back" data-goto="fRvC1">↩</button></td></tr>
+  </table>
+  <div class="note frag"><span class="lbl">Defter</span>"Sınavda tradeoff'lar + ve − ile yazılmalı, ör. align üzerinden" → notun doğru.</div>
+</section>
+
+<section class="slide" id="fCycle" data-title="6 faz ve AS → AS'">
+  <div class="hd"><p class="eyebrow">05 · Komut işleme <span class="src">Bil. Mim. 04 · s.3–6, 14</span></p>
+    <h2>Komut işlemek = AS'yi ISA'ya göre AS''ye çevirmek</h2></div>
+  <p class="cap">Yol haritası: single-cycle → multi-cycle → microprogrammed → pipeline (bu derste ilk ikisi ve kontrol).</p>
+  <div class="g2" style="grid-template-columns:1.25fr 1fr">
+    <div class="card"><h3>6 faz (control unit yönetir)</h3>
+      <ol class="steps">
+        <li class="frag">Fetch</li><li class="frag">Decode</li><li class="frag">Evaluate Address</li><li class="frag">Fetch Operands</li><li class="frag">Execute</li><li class="frag">Store Result</li>
+      </ol></div>
+    <div class="card"><h3>von Neumann görünümü</h3>
+      <p><b>AS</b> (PC, register, bellek) → <b>combinational logic</b> → <b>AS'</b></p>
+      <p class="cap">Single-cycle: AS sequential logic'te (state) tutulur, saat kenarında yazılır.</p></div>
+  </div>
+  <div class="mq ok"><code>Her komut 6 fazın hepsini kullanır mı?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✓ Hayır.</b> ADD'de evaluate address yok; J'de fetch operands ve store result yok (yalnız PC değişir).</p></div>
+  <div class="note"><span class="lbl">Bağlantı</span>Vizedeki kaba hâli: <button class="btn ghost back" data-goto="vKomut">↩ 01 · Komutun işleyişi</button></div>
+</section>
+
+<section class="slide" id="fSvM" data-title="Single vs multi-cycle">
+  <div class="hd"><p class="eyebrow">05 · Komut işleme <span class="src">Bil. Mim. 04 · s.7, 9, 11</span></p>
+    <h2>Single: T = en yavaş komut · multi: T = en yavaş aşama</h2></div>
+  <table class="t t2">
+    <tr><th></th><th>Single-cycle</th><th>Multi-cycle</th></tr>
+    <tr class="frag"><td><b>Komut başına çevrim</b></td><td>1 (CPI = 1)</td><td>Birden çok (CPI &gt; 1, komuta göre değişir)</td></tr>
+    <tr class="frag"><td><b>T'yi ne belirler</b></td><td>En yavaş komut (uzun clock)</td><td>En yavaş aşama (kısa clock)</td></tr>
+    <tr class="frag"><td><b>State güncelleme</b></td><td>Komut sonunda</td><td>İç state ara çevrimlerde; AS yine komut sonunda</td></tr>
+    <tr class="frag"><td><b>Kontrol sinyali</b></td><td>Verinin işlendiği aynı çevrimde (seri)</td><td>Bir sonraki çevrimin sinyali önceki çevrimde, örtüşür</td></tr>
+    <tr class="frag"><td><b>von Neumann</b></td><td>Harfiyen izler</td><td>Harfiyen izler</td></tr>
+  </table>
+  <div class="warn frag"><b>Tuzak:</b> Multi-cycle'da <b>architectural</b> state yine yalnız komut sonunda değişir; komut ortasında değişen iç (mikromimari) state'tir.</div>
+  <div class="note frag"><span class="lbl">Bağlantı</span>Vizedeki "clock = en uzun komut" cümlesi single-cycle'dır. <button class="btn ghost back" data-goto="vClk">↩ 01 · Clock süresi</button></div>
+</section>
+
+<section class="slide" id="fDpCtl" data-title="Datapath vs control logic">
+  <div class="hd"><p class="eyebrow">05 · Komut işleme <span class="src">Bil. Mim. 04 · s.10</span></p>
+    <h2>Datapath veriyi taşır ve dönüştürür, control ne yapılacağını söyler</h2></div>
+  <div class="g2">
+    <div class="card"><h3>Datapath</h3><ul class="pl"><li>Fonksiyonel birimler: ALU, adder</li><li>Teller ve mux'lar (veri akışı)</li><li>Depolama: register'lar, bellek</li></ul></div>
+    <div class="card"><h3>Control logic</h3><ul class="pl"><li>Kontrol sinyallerini üretir</li><li>Örnek: RegWrite, ALUSrc, MemRead</li><li>Datapath'e "veriye ne yapacağını" söyler</li></ul></div>
+  </div>
+  <div class="mq ok"><code>Mux datapath'te mi, control'de mi?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✓ Mux datapath'te;</b> yalnız seçme girişi (RegDst, ALUSrc…) control logic'ten gelir.</p></div>
+  <div class="tip"><span class="lbl">Daha da kısası</span>Datapath = veri yolu (FU + tel/mux + register) · control = sinyal üretici.</div>
+</section>
+
+<section class="slide" id="fCpi" data-title="Performans: N × CPI × T">
+  <div class="hd"><p class="eyebrow">05 · Performans <span class="src">Bil. Mim. 04 · s.12</span> <span class="pill i">Ek bilgi</span></p>
+    <h2>Süre = #komut × ortalama CPI × T: iki serbestlik derecesi</h2></div>
+  <div class="split" style="grid-template-columns:1fr 520px">
+    <div class="col">
+      <div class="regbox">Süre = N × CPI<sub>ort</sub> × T</div>
+      <p>Single: CPI = 1, T uzun. Multi: CPI &gt; 1, T kısa.</p>
+      <div class="warn"><b>Tuzak:</b> CPI = 1 en hızlı demek değil; T de çarpan.</div>
+      <p class="cap">Sayılar varsayımsaldır; s.61 tablosu kapsam dışı. Aşama arası register gecikmesi ihmal edildi.</p>
+    </div>
+    <ol class="steps">
+      <li class="frag">Her aşama 2 ns (IF, ID, EX, MEM, WB)</li>
+      <li class="frag">Single: T = LW = 5 × 2 = <b>10 ns</b>, CPI = 1</li>
+      <li class="frag">Multi: T = 2 ns; CPI: LW 5, SW 4, R 4, BEQ 3, J 3; karışım %20 / 10 / 50 / 15 / 5</li>
+      <li class="frag">CPI<sub>ort</sub> = 1,00 + 0,40 + 2,00 + 0,45 + 0,15 = <b>4,0</b></li>
+      <li class="frag">100 komut: single 1000 ns · multi 100 × 4,0 × 2 = 800 ns → hızlanma <b>1,25</b></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" id="fState" data-title="State elemanları ve magic memory">
+  <div class="hd"><p class="eyebrow">05 · Datapath <span class="src">Bil. Mim. 04 · s.15–16</span></p>
+    <h2>State = PC, instruction memory, register file, data memory</h2></div>
+  <div class="g4">
+    <div class="card"><h3>PC</h3><p>Komut adresini tutar</p></div>
+    <div class="card"><h3>Instr. memory</h3><p>Girdi: adres · çıktı: komut</p></div>
+    <div class="card"><h3>Register file</h3><p>Read reg 1/2, Write reg: 5'er bit · RegWrite</p></div>
+    <div class="card"><h3>Data memory</h3><p>Address, Write data, Read data · MemRead, MemWrite</p></div>
+  </div>
+  <div class="card"><h3>"Magic" varsayımı</h3><ul class="pl"><li>Okuma <b>kombinasyonel</b></li><li>Yazma <b>senkron</b>: pozitif kenarda, write enable açıksa</li><li>Bellek tek çevrimde cevap verir (ready bit yok)</li></ul></div>
+  <div class="mq ok"><code>Register numarası neden 5 bit?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✓</b> 32 register var: log<sub>2</sub> 32 = 5.</p></div>
+  <div class="note"><span class="lbl">Bağlantı</span>Vizedeki wait state, magic memory'nin yok saydığı durumdur. <button class="btn ghost back" data-goto="vWait">↩ 01 · Wait state</button></div>
+</section>
+
+<section class="slide" id="fSteps" data-title="5 adım: IF ID EX MEM WB">
+  <div class="hd"><p class="eyebrow">05 · Datapath <span class="src">Bil. Mim. 04 · s.17</span></p>
+    <h2>P&amp;H'nin 5 adımı: IF → ID/RF → EX/AG → MEM → WB</h2></div>
+  <div class="g4" style="grid-template-columns:repeat(5,1fr)">
+    <div class="card frag"><h3>IF</h3><p>Instruction fetch</p></div>
+    <div class="card frag"><h3>ID/RF</h3><p>Decode + register oku</p></div>
+    <div class="card frag"><h3>EX/AG</h3><p>Execute / adres üret</p></div>
+    <div class="card frag"><h3>MEM</h3><p>Bellek operandı</p></div>
+    <div class="card frag"><h3>WB</h3><p>Sonucu yaz</p></div>
+  </div>
+  <table class="t t2 frag">
+    <tr><th>6 faz</th><th>5 adım</th></tr>
+    <tr><td>Fetch</td><td>IF</td></tr>
+    <tr><td>Decode + Fetch Operands (register)</td><td>ID/RF</td></tr>
+    <tr><td>Evaluate Address + Execute</td><td>EX/AG</td></tr>
+    <tr><td>Fetch Operands (bellek)</td><td>MEM</td></tr>
+    <tr><td>Store Result</td><td>WB</td></tr>
+  </table>
+  <div class="warn frag"><b>Tuzak:</b> Single-cycle'da 5 adım ayrı çevrim değil, tek çevrimin içindeki mantıksal sıradır.</div>
+  <p class="cap">Eşleme ek bilgidir. Sıradaki: bu adımları MIPS datapath'inde komut komut kuracağız.</p>
+</section>
+
+<section class="slide qs" id="fQ5a" data-title="05 · Soru 1 · Tradeoff + / −">
+  <div class="hd"><p class="eyebrow">05 · Soru 1 / 3 · Tradeoff <span class="pill w">★ Sınavda</span></p></div>
+  <p class="qtext">ISA tasarım kararlarının her biri için birer avantaj (+) ve dezavantaj (−) yazınız: a) aligned erişim zorunluluğu · b) çok sayıda register · c) variable-length komut.</p>
+  <div class="g3">
+    <div class="sol frag"><span class="lbl">a · Aligned</span><ul class="pl"><li><b>+</b> basit donanım, her erişim tek okuma</li><li><b>−</b> padding ile bellek israfı, hizalama yazılıma yük</li></ul><button class="btn ghost back" data-goto="fAlign">↩ Hizalama</button></div>
+    <div class="sol frag"><span class="lbl">b · Çok register</span><ul class="pl"><li><b>+</b> az load/store (spill)</li><li><b>−</b> register alanı bit ister, büyük RF yavaş, context switch pahalı</li></ul><button class="btn ghost back" data-goto="fRegs">↩ Register</button></div>
+    <div class="sol frag"><span class="lbl">c · Variable length</span><ul class="pl"><li><b>+</b> kompakt kod</li><li><b>−</b> decode karmaşık ve seri</li></ul><button class="btn ghost back" data-goto="fLen">↩ Length</button></div>
+  </div>
+  <div class="tip frag"><span class="lbl">Not</span>Unaligned destekli ise tersi: + yer tasarrufu · − iki erişim, karmaşık donanım.</div>
+</section>
+
+<section class="slide qs" id="fQ5b" data-title="05 · Soru 2 · CPI hesabı">
+  <div class="hd"><p class="eyebrow">05 · Soru 2 / 3 · Hesap <span class="pill i">Ek bilgi</span></p></div>
+  <p class="qtext">Single-cycle T = 8 ns, CPI = 1. Multi-cycle T = 2 ns. Program 200 komut. a) Ortalama CPI? b) İki sürenin oranı? c) Hangisi hızlı?</p>
+  <table class="t">
+    <tr><th>Komut</th><th>LW</th><th>SW</th><th>R</th><th>BEQ</th></tr>
+    <tr><td>Multi CPI</td><td class="m">5</td><td class="m">4</td><td class="m">4</td><td class="m">3</td></tr>
+    <tr><td>Karışım</td><td class="m">%25</td><td class="m">%10</td><td class="m">%50</td><td class="m">%15</td></tr>
+  </table>
+  <div class="sol frag"><span class="lbl">a</span>CPI = 0,25·5 + 0,10·4 + 0,50·4 + 0,15·3 = 1,25 + 0,40 + 2,00 + 0,45 = <b>4,10</b></div>
+  <div class="sol frag"><span class="lbl">b</span>Single: 200 × 1 × 8 = 1600 ns · multi: 200 × 4,10 × 2 = 1640 ns → oran 1640 / 1600 = <b>1,025</b></div>
+  <div class="sol frag"><span class="lbl">c</span><b>Single biraz hızlı.</b> Multi T'yi 4 kat kısaltır ama CPI 4,1 olur (8 / 2 = 4 &lt; 4,1). Multi-cycle her zaman kazanmaz.</div>
+</section>
+
+<section class="slide qs" id="fQ5c" data-title="05 · Soru 3 · Single-cycle kısa">
+  <div class="hd"><p class="eyebrow">05 · Soru 3 / 3 · Single-cycle <span class="src">Bil. Mim. 04 · s.9, 15</span></p></div>
+  <p class="qtext">Single-cycle makinede a) saat periyodunu ne belirler? b) architectural state ne zaman güncellenir? c) Register file okuma ve yazması zamanlama olarak nasıldır?</p>
+  <div class="g3">
+    <div class="mq ok"><code>a) Saat periyodu</code><span class="tap">tıkla</span><p class="ans"><b>✓</b> En yavaş komut (LW).</p></div>
+    <div class="mq ok"><code>b) State güncelleme</code><span class="tap">tıkla</span><p class="ans"><b>✓</b> Komutun sonunda, saat kenarında.</p></div>
+    <div class="mq ok"><code>c) RF okuma / yazma</code><span class="tap">tıkla</span><p class="ans"><b>✓</b> Okuma kombinasyonel; yazma senkron (pozitif kenar, RegWrite = 1).</p></div>
+  </div>
+</section>
+
+<section class="slide" id="fDY5" data-title="05 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">05 · Doğru / Yanlış · Single/multi-cycle</p></div>
+  <div class="col">
+    <div class="dyr" data-a="Y"><p>1 · Multi-cycle makinede architectural state komutun ortasında güncellenebilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: iç state değişir, AS yalnız komut sonunda.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Mux datapath'in elemanıdır; seçme girişi control logic'ten gelir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Single-cycle makinede kontrol sinyalleri bir önceki çevrimde üretilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: aynı çevrimde; önden üretmek multi-cycle'ın özelliği.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Her komut altı fazın hepsinden geçer.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: ADD'de evaluate address, J'de operand/store result yok.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · CPI'si 1 olan makine her zaman daha hızlıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: T de çarpandır.</div></div>
+  </div>
+</section>
+
+<!-- parça: 06-datapath-r-i-ls.html -->
+<!-- 06 · Tek çevrim datapath: R, I, LW, SW -->
+<section class="slide" id="fRtype" data-sec="06 · Tek çevrim datapath: R, I, LW, SW" data-title="R-type: ADD">
+  <div class="hd"><p class="eyebrow">06 · Tek çevrim datapath <span class="src">Bil. Mim. 04 · s.19–22</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>ADD rd, rs, rt: iki register oku, topla, rd'ye yaz</h2></div>
+  <table class="t">
+    <tr><th>31–26</th><th>25–21</th><th>20–16</th><th>15–11</th><th>10–6</th><th>5–0</th></tr>
+    <tr><td class="m op">000000 · opcode</td><td class="m rg">rs</td><td class="m rg">rt</td><td class="m rg">rd</td><td class="m">shamt</td><td class="m op">100000 · funct</td></tr>
+  </table>
+  <div class="g2" style="grid-template-columns:1fr 1.1fr;gap:22px">
+    <div class="col" style="gap:10px">
+<pre class="code"><span class="k">add</span> <span class="r">$t0</span>, <span class="r">$s1</span>, <span class="r">$s2</span>   <span class="c"># rd, rs, rt</span>
+GPR[rd] ← GPR[rs] + GPR[rt]
+PC ← PC + 4</pre>
+      <div class="tip" style="font-size:16px"><span class="lbl">Daha da kısası</span>rs, rt oku → ALU(+) → rd'ye yaz · PC + 4 · sign extend ve data memory <b>yok</b>.</div>
+    </div>
+    <ol class="steps">
+      <li class="frag" style="font-size:16px">PC → instruction memory; Add: PC + 4 → PC.</li>
+      <li class="frag" style="font-size:16px">[25:21] → Read reg 1 · [20:16] → Read reg 2 · [15:11] → Write reg.</li>
+      <li class="frag" style="font-size:16px">Read data 1 ve 2 → ALU, işlem <b>add</b>.</li>
+      <li class="frag" style="font-size:16px">ALU sonucu → Write data · <b>RegWrite = 1</b>.</li>
+    </ol>
+  </div>
+  <div class="g2" style="gap:16px">
+    <div class="warn" style="font-size:15px"><b>Sıra tuzağı:</b> assembly <code>ADD rd, rs, rt</code>; makine kodunda alan sırası <b>rs, rt, rd</b>. s.48'deki "ADD rs rt rd" alan sırasıdır, assembly değil.</div>
+    <div class="note" style="font-size:15px"><span class="lbl">Bağlantı</span>opcode + operand ve R formatı <button class="btn ghost back" data-goto="fInstr" style="padding:3px 9px;font-size:14px">↩ 01 · Instruction</button> <button class="btn ghost back" data-goto="vFmt" style="padding:3px 9px;font-size:14px">↩ vize · Komut formatı</button></div>
+  </div>
+</section>
+
+<section class="slide" id="fItype" data-title="I-type: ADDI">
+  <div class="hd"><p class="eyebrow">06 · Tek çevrim datapath <span class="src">Bil. Mim. 04 · s.23–25</span> <span class="src">defter</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>ADDI rt, rs, imm: rt hedef, 2. operand sext(imm)</h2></div>
+  <table class="t">
+    <tr><th>31–26</th><th>25–21</th><th>20–16</th><th>15–0</th></tr>
+    <tr><td class="m op">001000 · opcode (8)</td><td class="m rg">rs</td><td class="m rg">rt (hedef)</td><td class="m ad">immediate 16</td></tr>
+  </table>
+  <div class="g2" style="grid-template-columns:1fr 1fr;gap:22px">
+    <div class="col" style="gap:10px">
+<pre class="code"><span class="k">addi</span> <span class="r">$t0</span>, <span class="r">$s1</span>, <span class="n">-4</span>  <span class="c"># rt, rs, imm</span>
+GPR[rt] ← GPR[rs] + sext(imm)
+PC ← PC + 4</pre>
+      <p class="cap" style="font-size:15px">R-type datapath'ine eklenen 3 eleman:</p>
+      <ol class="steps">
+        <li class="frag" style="font-size:16px"><b>RegDst mux:</b> Write reg ← rt [20:16] (RegDst = 0).</li>
+        <li class="frag" style="font-size:16px"><b>Sign extend:</b> imm16 → 32 bit.</li>
+        <li class="frag" style="font-size:16px"><b>ALUSrc mux:</b> ALU'nun 2. girişi ← sext(imm) (ALUSrc = 1).</li>
+      </ol>
+    </div>
+    <div class="col" style="gap:12px">
+      <div class="warn" style="font-size:15px"><b>Defter (2): "I-type'ta read reg2 yok"</b> → notun <b>eksik</b>. ADDI ve LW'de Read data 2 <b>kullanılmaz</b> (RegDst 0 → rt yazılır, ALUSrc 1 → imm). Bit 20:16 Read register 2'ye yine bağlı, okunur ama <b>seçilmez</b> → boyamada çizilmez. SW ve BEQ de I-format ama Read data 2'yi <b>kullanır</b>.</div>
+      <div class="mq ok"><code>−4 = 0xFFFC (16 bit) → sign extend?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>0xFFFF_FFFC</b> · üst 16 bit işaret biti (1) ile dolar, −4 korunur. Zero extend olsaydı 0x0000_FFFC = 65532 olurdu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fLwSw" data-title="LW ve SW">
+  <div class="hd"><p class="eyebrow">06 · Tek çevrim datapath <span class="src">Bil. Mim. 04 · s.26–32</span> <span class="src">defter</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>LW/SW: EA = GPR[base] + sext(offset)</h2></div>
+  <div class="g2" style="gap:20px">
+    <div class="card col" style="gap:8px;padding:14px 18px"><h3>LW rt, offset(base) · opcode 35 (100011)</h3>
+<pre class="code" style="font-size:14px;padding:10px 14px">EA = GPR[rs] + sext(offset)
+GPR[rt] ← MEM[EA]
+PC ← PC + 4</pre>
+      <p style="font-size:15.5px">ALU (add) → Address · Read data → Write data. <b>MemRead 1 · MemWrite 0 · RegWrite 1 · MemtoReg 1</b> · ALUSrc 1 · RegDst 0.</p></div>
+    <div class="card col" style="gap:8px;padding:14px 18px"><h3>SW rt, offset(base) · opcode 43 (101011)</h3>
+<pre class="code" style="font-size:14px;padding:10px 14px">EA = GPR[rs] + sext(offset)
+MEM[EA] ← GPR[rt]
+PC ← PC + 4</pre>
+      <p style="font-size:15.5px">Read data 2 (GPR[rt]) → DM Write data. <b>MemWrite 1 · MemRead 0 · RegWrite 0</b> · RegDst <b>X</b> · MemtoReg <b>X</b>.</p></div>
+  </div>
+  <div class="g3" style="gap:14px">
+    <div class="note" style="font-size:14.5px"><span class="lbl">Defter (3), (4)</span>(3) "Load/store için data memory şart" → <b>notun doğru</b>. (4) Store notu <b>doğru ama eksik</b>: RegWrite 0 ve RegDst, MemtoReg X da yazılmalı.</div>
+    <div class="warn" style="font-size:14.5px">Slaytta s.29 "Apply LW" kutusunda ADDI semantiği yazıyor, doğrusu LW: EA = GPR[rs] + sext(off), GPR[rt] ← MEM[EA].</div>
+    <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Belleğe yalnız load/store erişir. <button class="btn ghost back" data-goto="fLs" style="padding:3px 9px;font-size:14px">↩ 03 · Load/store</button></div>
+  </div>
+</section>
+
+<section class="slide" id="fBuild1" data-title="Datapath'i adım adım kur (1/2)">
+  <div class="hd"><p class="eyebrow">06 · Tek çevrim datapath <span class="src">Bil. Mim. 04 · s.21 → 25 → 28 → 31 → 33 → 34</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Datapath komut komut büyür: R → I → LW → SW</h2></div>
+  <div class="dp-host" id="dpB1" data-mode="build" data-stages="1-6"></div>
+</section>
+
+<section class="slide" id="fTz1" data-title="Tezgâh · İzle: ADD, ADDI, LW, SW">
+  <div class="hd"><p class="eyebrow">06 · Tek çevrim datapath <span class="src">Bil. Mim. 04 · s.48–50</span> <span class="pill w">★ Sınavda</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Komut seç: yol boyanır, sinyaller tellerde</h2></div>
+  <div class="dp-host" id="dpT1" data-mode="izle" data-cmds="ADD,ADDI,LW,SW" data-default-cmd="LW"></div>
+</section>
+
+<section class="slide" id="fUse1" data-title="Hangi eleman kullanılır?">
+  <div class="hd"><p class="eyebrow">06 · Tek çevrim datapath <span class="src">Bil. Mim. 04 · s.22, 24, 29, 32</span> <span class="src">defter</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Sınavda tüm elemanlar verilir: yalnız kullanılanı boya</h2></div>
+  <table class="t asm1" style="font-size:15.5px">
+    <tr><th>Eleman</th><th>ADD</th><th>ADDI</th><th>LW</th><th>SW</th></tr>
+    <tr class="frag"><td><b>Read data 2</b> (rt oku)</td><td>✓ → ALU</td><td><span class="pill g">okunur, seçilmez</span></td><td><span class="pill g">okunur, seçilmez</span></td><td>✓ → DM Write data</td></tr>
+    <tr class="frag"><td><b>Register yazma</b></td><td>✓ rd</td><td>✓ rt</td><td>✓ rt</td><td>– (RegWrite 0)</td></tr>
+    <tr class="frag"><td><b>RegDst mux</b></td><td>✓ 1</td><td>✓ 0</td><td>✓ 0</td><td>– (X)</td></tr>
+    <tr class="frag"><td><b>Sign extend</b></td><td><span class="pill g">çalışır, seçilmez</span></td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr class="frag"><td><b>ALUSrc mux</b></td><td>✓ 0</td><td>✓ 1</td><td>✓ 1</td><td>✓ 1</td></tr>
+    <tr class="frag"><td><b>Data memory</b></td><td>–</td><td>–</td><td>✓ oku</td><td>✓ yaz</td></tr>
+    <tr class="frag"><td><b>MemtoReg mux</b></td><td>✓ 0</td><td>✓ 0</td><td>✓ 1</td><td>– (X)</td></tr>
+  </table>
+  <div class="g2" style="gap:16px">
+    <div class="note" style="font-size:14.5px"><span class="lbl">Defter (5)</span><b>Notun doğru:</b> sınavda bütün elemanlar dağınık verilir (s.22, 24, 29, 32 "Apply" tuvalleri); data memory yalnız LW/SW'de bağlanır. Boyanan = çıkışı bir mux tarafından <b>seçilen</b> eleman.</div>
+    <div class="warn" style="font-size:14.5px">Slaytta s.22–32 tuvallerinde memory'lerin yanında "RegWrite" yazıyor, doğrusu data memory'de <b>MemWrite/MemRead</b>, instruction memory'de yazma sinyali yok. s.32 başlığı "Apply LW" ama büyük olasılıkla SW.</div>
+  </div>
+</section>
+
+<section class="slide qs" id="fQ6a" data-title="06 · Soru 1 · LW'yi boya">
+  <div class="hd"><p class="eyebrow">06 · Soru 1 / 3 · Boya + sinyal <span class="pill w">★ Sınavda</span> <span class="pill i">Etkileşimli</span></p></div>
+  <p class="qtext" style="font-size:22px"><code>lw $t0, 8($s1)</code> için verilen tek çevrim datapath'inde kullanılan elemanları boyayın; RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, ALUOp değerlerini yazın.</p>
+  <div class="dp-host" id="dpQ6" data-mode="boya" data-cmds="LW">
+    <div class="sol frag"><span class="lbl">Sinyaller</span>RegDst <b>0</b> · ALUSrc <b>1</b> · MemtoReg <b>1</b> · RegWrite <b>1</b> · MemRead <b>1</b> · MemWrite <b>0</b> · ALUOp <b>00</b></div>
+    <div class="sol frag"><span class="lbl">Boyanır</span>Registers (Read 1 + yazma), RegDst mux, Sign extend, ALUSrc mux, ALU, ALU control, Data memory, MemtoReg mux. <b>Read data 2 boyanmaz.</b></div>
+  </div>
+</section>
+
+<section class="slide qs" id="fQ6b" data-title="06 · Soru 2 · rt'nin rolü">
+  <div class="hd"><p class="eyebrow">06 · Soru 2 / 3 · rt ve Read data 2</p></div>
+  <p class="qtext">Aşağıdaki kodlamalara göre cevaplayın: a) ADDI'de rt hangi rolü oynar, RegDst kaç olur? b) ADDI'de Read data 2 kullanılır mı? c) SW de I-format; SW'de Read data 2 kullanılır mı, nereye gider?</p>
+  <table class="t asm1" style="font-size:15.5px">
+    <tr><th>Komut</th><th>31–26</th><th>25–21</th><th>20–16</th><th>15–0</th></tr>
+    <tr><td class="m">addi rt, rs, imm</td><td class="m op">001000</td><td class="m rg">rs</td><td class="m rg">rt</td><td class="m ad">imm16</td></tr>
+    <tr><td class="m">sw rt, off(rs)</td><td class="m op">101011</td><td class="m rg">rs</td><td class="m rg">rt</td><td class="m ad">offset16</td></tr>
+  </table>
+  <div class="g3" style="gap:16px">
+    <div class="mq ok"><code>a) ADDI'de rt?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>Hedef register</b> (yazılan). RegDst = <b>0</b> → Write register = rt [20:16] (s.45: 1 → rd).</p></div>
+    <div class="mq ok"><code>b) ADDI'de Read data 2?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>Hayır.</b> rt Read register 2'ye bağlı olduğu için okunur, ama ALUSrc = 1 sext(imm)'i seçer → Read data 2 boyanmaz.</p></div>
+    <div class="mq ok"><code>c) SW'de Read data 2?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>Evet:</b> GPR[rt] saklanacak değerdir → data memory <b>Write data</b> girişine. ALU'ya rs + sext(off) gider.</p></div>
+  </div>
+</section>
+
+<section class="slide qs" id="fQ6c" data-title="06 · Soru 3 · SW sinyalleri">
+  <div class="hd"><p class="eyebrow">06 · Soru 3 / 3 · Sinyal tablosu <span class="pill w">★ Sınavda</span></p></div>
+  <p class="qtext"><code>sw rt, offset(rs)</code> için kontrol sinyallerini yazın; X olanların neden X olduğunu açıklayın.</p>
+  <div class="g2" style="grid-template-columns:1fr 1fr;gap:22px">
+    <table class="t asm1" style="font-size:14.5px">
+      <tr><th lang="en">Sinyal (s.45)</th><th>0</th><th>1</th></tr>
+      <tr><td class="m">RegDst</td><td>Write reg = rt</td><td>Write reg = rd</td></tr>
+      <tr><td class="m">RegWrite</td><td>yok</td><td>Write reg ← Write data</td></tr>
+      <tr><td class="m">ALUSrc</td><td>ALU 2. giriş = Read data 2</td><td>= sext(imm)</td></tr>
+      <tr><td class="m">MemRead</td><td>yok</td><td>Read data ← MEM[Addr]</td></tr>
+      <tr><td class="m">MemWrite</td><td>yok</td><td>MEM[Addr] ← Write data</td></tr>
+      <tr><td class="m">MemtoReg</td><td>Write data ← ALU</td><td>← data memory</td></tr>
+      <tr><td class="m">Branch · ALUOp</td><td colspan="2">Branch 1 = BEQ · ALUOp 00 add, 01 sub, 10 funct</td></tr>
+    </table>
+    <div class="col" style="gap:10px">
+      <div class="sol frag"><span class="lbl">Sinyaller</span>
+        <table class="t t2"><tr><td class="m">RegDst <b>X</b></td><td class="m">ALUSrc <b>1</b></td><td class="m">MemtoReg <b>X</b></td></tr>
+          <tr><td class="m">RegWrite <b>0</b></td><td class="m">MemRead <b>0</b></td><td class="m">MemWrite <b>1</b></td></tr>
+          <tr><td class="m">Branch <b>0</b></td><td class="m" colspan="2">ALUOp <b>00</b> (add → EA)</td></tr></table></div>
+      <div class="sol frag"><span class="lbl">Neden X?</span>RegWrite = 0 → hiçbir register yazılmaz; hangi numaranın (RegDst) ve hangi verinin (MemtoReg) seçildiği <b>hiçbir state'e ulaşmaz</b>. RegWrite ve MemWrite ise asla X olmaz.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fDY6" data-title="06 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">06 · Doğru / Yanlış · R, I, LW, SW datapath'i</p></div>
+  <div class="col">
+    <div class="dyr" data-a="Y"><p>1 · R-type ADD'de sign extend çıkışı ALU'ya gider.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: ALUSrc = 0 → ALU'ya Read data 2 gider; sign extend çalışır ama seçilmez.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Tek çevrim datapath'te beş adımın (IF, ID, EX, MEM, WB) hepsini kullanan komut LW'dir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: bellek okur ve register yazar → en uzun yol, T'yi LW belirler.</div></div>
+    <div class="dyr" data-a="D"><p>3 · SW'de RegWrite = 0 olduğu için RegDst don't care'dir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: yazma yoksa seçilen register numarası hiçbir state'e ulaşmaz.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Tüm I-type komutlarda Read data 2 kullanılmaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: yalnız ADDI ve LW. SW (saklanacak değer) ve BEQ (karşılaştırma) kullanır.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · s.33'teki RegWrite = !isStore ifadesi BEQ için de doğru sonuç verir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: BEQ store değil → ifade 1 verir, ama BEQ'de RegWrite 0 olmalı. İfade yalnız ADD, ADDI, LW, SW kümesinde doğru.</div></div>
+  </div>
+</section>
+
+<!-- parça: 07-kontrol.html -->
+<!-- 07 · Kontrol akışı ve kontrol birimi (datapath tezgâhının JS'i 06 parçasında) -->
+<section class="slide" id="fJmp" data-sec="07 · Kontrol akışı ve kontrol birimi" data-title="J: koşulsuz atlama">
+  <div class="hd"><p class="eyebrow">07 · Kontrol akışı <span class="src">Bil. Mim. 04 · s.35–38, 54</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>J: PC ← {PC+4[31:28], imm26, 00}</h2></div>
+  <div class="g2" style="grid-template-columns:1.1fr 1fr;gap:22px">
+    <div class="col" style="gap:10px">
+      <table class="t asm1"><tr><th>31–26</th><th>25–0</th></tr><tr><td class="m op">000010 · opcode (2)</td><td class="m ad">address · imm26</td></tr></table>
+      <div class="mg" style="grid-template-columns:5fr 19fr 3fr">
+        <div class="mc vd"><small>31–28</small><b style="font-size:16px">PC+4</b></div>
+        <div class="mc vb"><small>27–2</small><b style="font-size:16px">imm26</b></div>
+        <div class="mc vw"><small>1–0</small><b style="font-size:16px">00</b></div>
+      </div>
+      <p class="cap" style="font-size:15px">4 + 26 + 2 = 32 bit. imm26 sola 2 kayar (×4) → 28 bit; üst 4 bit PC+4'ten → yalnız aynı 256 MB bölgeye atlar.</p>
+      <ol class="steps">
+        <li class="frag" style="font-size:15.5px">PC = 0x1000_0040, imm26 = 0x000_0100</li>
+        <li class="frag" style="font-size:15.5px">PC+4 = 0x1000_0044 → üst 4 bit <b>0001</b></li>
+        <li class="frag" style="font-size:15.5px">imm26 × 4 = 0x000_0400 (28 bit)</li>
+        <li class="frag" style="font-size:15.5px">hedef = <b>0x1000_0400</b></li>
+      </ol>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="warn" style="font-size:15px">Slaytta (s.36) <code>{PC[31:28], imm26, 00}</code> yazıyor, doğrusu <b>PC+4[31:28]</b> (s.54 şekli). Fark yalnız PC bölgenin son kelimesindeyse çıkar.</div>
+      <div class="mq ok"><code>JR, JAL, JALR? (s.37)</code><span class="tap">cevap için tıkla</span><p class="ans">Bu datapath'te yok. JR PC'yi register'dan alır, JAL $ra'ya PC+4 yazar → PC mux'una, RegDst ve MemtoReg mux'larına <b>ek girişler</b> gerekir (s.45 notu).</p></div>
+      <div class="note" style="font-size:15px"><span class="lbl">Bağlantı</span>Son 2 bit hep 00: komutlar 4 bayt hizalı, kodlamaya konmaz, menzil 4 kat büyür. <button class="btn ghost back" data-goto="fAlign" style="padding:3px 9px;font-size:14px">↩ 03 · Hizalama</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fBeq" data-title="BEQ: koşullu dallanma">
+  <div class="hd"><p class="eyebrow">07 · Kontrol akışı <span class="src">Bil. Mim. 04 · s.39–40</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>BEQ: hedef = PC+4 + sext(imm)×4, PCSrc = Branch AND Zero</h2></div>
+  <div class="g2" style="grid-template-columns:1.1fr 1fr;gap:22px">
+    <div class="col" style="gap:10px">
+<pre class="code" style="font-size:15px"><span class="k">beq</span> <span class="r">$s1</span>, <span class="r">$s2</span>, L    <span class="c"># rs, rt, imm16 (opcode 4)</span>
+target = PC+4 + sext(imm) × 4
+if GPR[rs] == GPR[rt]: PC ← target
+else:                  PC ← PC + 4</pre>
+      <div class="card" style="padding:12px 16px"><h3>Karşılaştırma ALU'da</h3><p style="font-size:15.5px">ALUSrc 0, ALUOp 01 → ALU control 0110 (<b>sub</b>). rs − rt = 0 ise <b>Zero = 1</b> (hocanın adı: bcond). Paralelde Shift left 2 + Add hedefi hesaplar; Read data 2 <b>kullanılır</b>.</p></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <ol class="steps">
+        <li class="frag" style="font-size:15.5px">PC = 0x0040_0100, imm = 0x0003</li>
+        <li class="frag" style="font-size:15.5px">PC+4 = 0x0040_0104</li>
+        <li class="frag" style="font-size:15.5px">sext(0x0003) × 4 = 12 = 0x0000_000C</li>
+        <li class="frag" style="font-size:15.5px">alınırsa <b>0x0040_0110</b> · alınmazsa <b>0x0040_0104</b></li>
+      </ol>
+      <div class="warn" style="font-size:15px"><b>PC'ye değil PC+4'e eklenir:</b> offset bir sonraki komuta göredir (s.40 "watch out": PC+4 instruction datapath'inden gelir).</div>
+      <p class="cap" style="font-size:14.5px"><span class="pill i">Ek bilgi</span> Delay slot yok varsayımı (s.39). Gerçek MIPS'te daldan sonraki komut her durumda çalışır; s.40'taki "How to uphold delayed branch semantics?" sorusu bunu soruyor.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fBuild2" data-title="Datapath'i adım adım kur (2/2)">
+  <div class="hd"><p class="eyebrow">07 · Kontrol akışı <span class="src">Bil. Mim. 04 · s.34 → 37 → 40 → 41</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>J ve BEQ eklenince tam datapath</h2></div>
+  <div class="dp-host" id="dpB2" data-mode="build" data-stages="6-9"></div>
+</section>
+
+<section class="slide" id="fCtlSig" data-title="Kontrol sinyallerinin anlamı">
+  <div class="hd"><p class="eyebrow">07 · Kontrol birimi <span class="src">Bil. Mim. 04 · s.42–45</span></p>
+    <h2>Kontrol = f(opcode): her sinyal bir mux seçimi ya da yazma izni</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 1.15fr;gap:20px">
+    <div class="col" style="gap:10px">
+      <table class="t asm1" style="font-size:14.5px">
+        <tr><th></th><th>31–26</th><th>25–21</th><th>20–16</th><th>15–11</th><th>10–6</th><th>5–0</th></tr>
+        <tr><td><b>R</b></td><td class="m op">op</td><td class="m rg">rs</td><td class="m rg">rt</td><td class="m rg">rd</td><td class="m">shamt</td><td class="m op">funct</td></tr>
+        <tr><td><b>I</b></td><td class="m op">op</td><td class="m rg">rs</td><td class="m rg">rt</td><td class="m ad" colspan="3">immediate 16</td></tr>
+        <tr><td><b>J</b></td><td class="m op">op</td><td class="m ad" colspan="5">address 26</td></tr>
+      </table>
+      <p class="cap" style="font-size:14.5px">Single-cycle'da kontrol, Inst = MEM[PC]'nin <b>kombinasyonel</b> fonksiyonu (hardwired).</p>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>rs ve rt her formatta aynı bitlerde (25:21, 20:16) → register'lar opcode çözülmeden okunabilir. <button class="btn ghost back" data-goto="fUni" style="padding:3px 9px;font-size:14px">↩ 03 · Uniform decode</button></div>
+      <div class="warn" style="font-size:14.5px"><b>RegDst = 1 → rd</b> (R-type). Slaytta s.25–34'te "RegDest = isItype" yazıyor, doğrusu bu tabloya göre RegDst = !isItype.</div>
+    </div>
+    <table class="t asm1" style="font-size:14.5px">
+      <tr><th lang="en">Sinyal</th><th>0</th><th>1</th></tr>
+      <tr><td class="m">RegDst</td><td>Write reg = rt [20:16]</td><td>Write reg = rd [15:11]</td></tr>
+      <tr><td class="m">RegWrite</td><td>yok</td><td>Write reg ← Write data</td></tr>
+      <tr><td class="m">ALUSrc</td><td>ALU 2. giriş = Read data 2</td><td>= sext(imm16)</td></tr>
+      <tr><td class="m">PCSrc</td><td>PC ← PC + 4</td><td>PC ← dal hedefi</td></tr>
+      <tr><td class="m">MemRead</td><td>yok</td><td>Read data ← MEM[Address]</td></tr>
+      <tr><td class="m">MemWrite</td><td>yok</td><td>MEM[Address] ← Write data</td></tr>
+      <tr><td class="m">MemtoReg</td><td>Write data ← ALU sonucu</td><td>← data memory</td></tr>
+      <tr><td class="m">Branch <span class="pill i">Ek</span></td><td>—</td><td>BEQ: PCSrc = Branch AND Zero</td></tr>
+      <tr><td class="m">Jump <span class="pill i">Ek</span></td><td>—</td><td>PC ← jump address</td></tr>
+      <tr><td class="m">ALUOp <span class="pill i">Ek</span></td><td colspan="2">2 bit → ALU control: 00 add · 01 sub · 10 funct'a bak</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="slide" id="fCtlTab" data-title="Ana kontrol tablosu">
+  <div class="hd"><p class="eyebrow">07 · Kontrol birimi <span class="src">Bil. Mim. 04 · s.46, 53</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Opcode → 9 sinyal: X = hiçbir state'e ulaşmayan seçim</h2></div>
+  <table class="t asm1" style="font-size:15px;text-align:center">
+    <tr><th style="text-transform:none;letter-spacing:0">Komut</th><th style="text-transform:none;letter-spacing:0">Opcode</th><th style="text-transform:none;letter-spacing:0">RegDst</th><th style="text-transform:none;letter-spacing:0">ALUSrc</th><th style="text-transform:none;letter-spacing:0">MemtoReg</th><th style="text-transform:none;letter-spacing:0">RegWrite</th><th style="text-transform:none;letter-spacing:0">MemRead</th><th style="text-transform:none;letter-spacing:0">MemWrite</th><th style="text-transform:none;letter-spacing:0">Branch</th><th style="text-transform:none;letter-spacing:0">Jump</th><th style="text-transform:none;letter-spacing:0">ALUOp</th></tr>
+    <tr class="frag"><td style="text-align:left"><b>R-format</b></td><td class="m">000000</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">10</td></tr>
+    <tr class="frag"><td style="text-align:left"><b>ADDI</b> <span class="pill i">Ek</span></td><td class="m">001000</td><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">00</td></tr>
+    <tr class="frag"><td style="text-align:left"><b>LW</b></td><td class="m">100011</td><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">1</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">00</td></tr>
+    <tr class="frag"><td style="text-align:left"><b>SW</b></td><td class="m">101011</td><td class="m" style="color:var(--violet)">X</td><td class="m">1</td><td class="m" style="color:var(--violet)">X</td><td class="m">0</td><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">00</td></tr>
+    <tr class="frag"><td style="text-align:left"><b>BEQ</b></td><td class="m">000100</td><td class="m" style="color:var(--violet)">X</td><td class="m">0</td><td class="m" style="color:var(--violet)">X</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">01</td></tr>
+    <tr class="frag"><td style="text-align:left"><b>J</b> <span class="pill i">Ek</span></td><td class="m">000010</td><td class="m" style="color:var(--violet)">X</td><td class="m" style="color:var(--violet)">X</td><td class="m" style="color:var(--violet)">X</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m" style="color:var(--violet)">X (0)</td><td class="m">1</td><td class="m" style="color:var(--violet)">XX</td></tr>
+  </table>
+  <div class="g3" style="gap:14px">
+    <div class="mq ok"><code>Neden SW'de RegDst X?</code><span class="tap">cevap için tıkla</span><p class="ans">RegWrite = 0 → hiçbir register yazılmaz; seçilen numara hiçbir state'e ulaşmaz. MemtoReg de aynı nedenle X.</p></div>
+    <div class="mq ok"><code>Neden BEQ'de MemRead X değil 0?</code><span class="tap">cevap için tıkla</span><p class="ans">ALU'nun çıkardığı anlamsız adresten okumak gerçek bellekte istisna/yan etki doğurabilir → güvenli değer <b>0</b>. RegWrite, MemWrite asla X olmaz.</p></div>
+    <div class="col" style="gap:8px">
+      <div class="warn" style="font-size:14px;padding:8px 12px">Slaytta s.46 başlığı "ALU Control" yazıyor, doğrusu bu ana <b>Control</b> tablosu (ALU control s.47).</div>
+      <div class="warn" style="font-size:14px;padding:8px 12px">Slaytta s.51'de BEQ için MemRead = 1 yazıyor, doğrusu <b>0</b>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fAluCtl" data-title="ALU control">
+  <div class="hd"><p class="eyebrow">07 · Kontrol birimi <span class="src">Bil. Mim. 04 · s.47, 55</span></p>
+    <h2>Control → ALUOp (2 bit) → ALU control → ALU operation (4 bit)</h2></div>
+  <div class="g2" style="grid-template-columns:1.35fr 1fr;gap:20px">
+    <div class="col" style="gap:10px">
+      <table class="t asm1" style="font-size:14.5px">
+        <tr><th>Opcode</th><th lang="en">ALUOp</th><th>İşlem</th><th lang="en">Funct</th><th>ALU action</th><th>ALU control</th></tr>
+        <tr><td>LW</td><td class="m">00</td><td>load word</td><td class="m">XXXXXX</td><td>add</td><td class="m">0010</td></tr>
+        <tr><td>SW</td><td class="m">00</td><td>store word</td><td class="m">XXXXXX</td><td>add</td><td class="m">0010</td></tr>
+        <tr><td>BEQ</td><td class="m">01</td><td>branch equal</td><td class="m">XXXXXX</td><td>subtract</td><td class="m">0110</td></tr>
+        <tr><td>R</td><td class="m">10</td><td>add</td><td class="m">100000</td><td>add</td><td class="m">0010</td></tr>
+        <tr><td>R</td><td class="m">10</td><td>subtract</td><td class="m">100010</td><td>subtract</td><td class="m">0110</td></tr>
+        <tr><td>R</td><td class="m">10</td><td>AND</td><td class="m">100100</td><td>AND</td><td class="m">0000</td></tr>
+        <tr><td>R</td><td class="m">10</td><td>OR</td><td class="m">100101</td><td>OR</td><td class="m">0001</td></tr>
+        <tr><td>R</td><td class="m">10</td><td>set on less than</td><td class="m">101010</td><td>slt</td><td class="m">0111</td></tr>
+      </table>
+      <p class="cap" style="font-size:14.5px">s.21–40'taki "ALU operation 3 bit" P&amp;H eski baskısı; s.47 4 bit → sınavda <b>4 bit</b>. Neden iki seviye? Ana kontrol yalnız 6 bit opcode'a bakar; funct yalnız R-type'ta anlamlı.</p>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="mq ok" style="min-height:0"><code>ALUOp 10, funct 100010 → ?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>0110</b> · subtract (R-type sub).</p></div>
+      <div class="mq ok" style="min-height:0"><code>ALUOp 01 → ?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>0110</b> · BEQ'nin sub'ı; funct'a bakılmaz.</p></div>
+      <div class="mq ok" style="min-height:0"><code>ADDI → ALUOp? ALU control?</code><span class="tap">cevap için tıkla</span><p class="ans"><span class="pill i">Ek bilgi</span> ALUOp <b>00</b> → <b>0010</b> (add). Alt 6 bit imm'in parçası, funct gibi okunmaz.</p></div>
+      <div class="warn" style="font-size:14.5px"><b>ALUOp ≠ ALU operation:</b> ALUOp Control'ün 2 bitlik çıkışı, ALU operation ALU control'ün ALU'ya giden 4 bitlik çıkışı.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fTz2" data-title="Tezgâh · İzle + Boya: tüm komutlar">
+  <div class="hd"><p class="eyebrow">07 · Kontrol birimi <span class="src">Bil. Mim. 04 · s.41, 48–54</span> <span class="pill w">★ Sınavda</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Sınav provası: komut seç, yolu boya, kontrol et</h2></div>
+  <div class="dp-host" id="dpT2" data-mode="izle" data-cmds="ADD,ADDI,LW,SW,J,BEQ1,BEQ0" data-boya="1" data-default-cmd="BEQ1"></div>
+</section>
+
+<section class="slide" id="fHwMp" data-title="Hardwired vs microprogrammed">
+  <div class="hd"><p class="eyebrow">07 · Kontrol birimi <span class="src">Bil. Mim. 04 · s.56</span></p>
+    <h2>Hardwired: kombinasyonel, single-cycle'da şart</h2></div>
+  <div class="g2" style="gap:20px">
+    <div class="card col" style="gap:8px"><h3>Combinational logic → hardwired control</h3>
+      <p style="font-size:16px">Kontrol sinyalleri komuttan <b>kombinasyonel</b> olarak üretilir (opcode → kapılar → sinyal). Single-cycle mikromimaride <b>gereklidir</b>.</p>
+      <p style="font-size:15px"><span class="pill i">Ek bilgi</span> <b>+</b> hızlı · <b>−</b> değiştirmesi zor, karmaşık ISA'da devre büyür.</p></div>
+    <div class="card col" style="gap:8px"><h3>Sequential logic → microprogrammed control</h3>
+      <p style="font-size:16px">Bir bellek yapısı (<b>control store</b>) her komutun her adımının kontrol sinyallerini tutar; sırayla okunur.</p>
+      <p style="font-size:15px"><span class="pill i">Ek bilgi</span> <b>+</b> esnek, CISC komutu eklemek / hata düzeltmek kolay · <b>−</b> control store erişimi yavaş, adım başına bir mikrokomut.</p></div>
+  </div>
+  <div class="g2" style="gap:20px">
+    <div class="mq ok"><code>Neden single-cycle'da hardwired zorunlu?</code><span class="tap">cevap için tıkla</span><p class="ans">Control store'u sırayla okumak birden çok çevrim ister; tek çevrimde sinyaller komutla <b>aynı çevrimde</b> kombinasyonel üretilmeli.</p></div>
+    <div class="col" style="gap:10px">
+      <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>hardwired = kapılar, hızlı, single-cycle · microprogrammed = control store, esnek, multi-cycle.</div>
+      <div class="note" style="font-size:15px"><span class="lbl">Bağlantı</span>CISC ↔ mikroprogram, x86 µop çevirisi. <button class="btn ghost back" data-goto="fTrans" style="padding:3px 9px;font-size:14px">↩ 04 · ISA evrimi ve çeviri</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fQ7a" data-title="07 · Soru 1 · BEQ'yi boya">
+  <div class="hd"><p class="eyebrow">07 · Soru 1 / 3 · Boya + sinyal <span class="pill w">★ Sınavda</span> <span class="pill i">Etkileşimli</span></p></div>
+  <p class="qtext" style="font-size:22px"><code>beq $s1, $s2, L</code> ($s1 = $s2): kullanılan elemanları boyayın; RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, Jump, ALUOp, Zero ve PCSrc değerlerini yazın.</p>
+  <div class="dp-host" id="dpQ7" data-mode="boya" data-cmds="BEQ1">
+    <div class="sol frag"><span class="lbl">Sinyaller</span>RegDst <b>X</b> · ALUSrc <b>0</b> · MemtoReg <b>X</b> · RegWrite <b>0</b> · MemRead <b>0</b> · MemWrite <b>0</b> · Branch <b>1</b> · Jump <b>0</b> · ALUOp <b>01</b> · Zero <b>1</b> · PCSrc <b>1</b></div>
+    <div class="sol frag"><span class="lbl">Boyanır</span>Registers (Read 1, 2), Sign extend, ALUSrc mux, ALU, ALU control, Shift left 2, Add (dal), AND, dal mux'u. <b>Data memory, RegDst ve MemtoReg mux'u yok.</b></div>
+  </div>
+</section>
+
+<section class="slide qs" id="fQ7b" data-title="07 · Soru 2 · Opcode → sinyaller">
+  <div class="hd"><p class="eyebrow">07 · Soru 2 / 3 · Sinyal + ALU control</p></div>
+  <p class="qtext">Opcode 000000, funct 100010 olan komut geliyor. a) Komut nedir, formatı? b) Ana kontrolün 9 sinyali? c) ALUOp ve ALU control çıkışı?</p>
+  <div class="g2" style="grid-template-columns:1fr 1.1fr;gap:20px">
+    <table class="t asm1" style="font-size:14px">
+      <tr><th lang="en">ALUOp</th><th lang="en">Funct</th><th>ALU action</th><th>ALU control</th></tr>
+      <tr><td class="m">00</td><td class="m">XXXXXX</td><td>add (LW, SW)</td><td class="m">0010</td></tr>
+      <tr><td class="m">01</td><td class="m">XXXXXX</td><td>subtract (BEQ)</td><td class="m">0110</td></tr>
+      <tr><td class="m">10</td><td class="m">100000</td><td>add</td><td class="m">0010</td></tr>
+      <tr><td class="m">10</td><td class="m">100010</td><td>subtract</td><td class="m">0110</td></tr>
+      <tr><td class="m">10</td><td class="m">100100</td><td>AND</td><td class="m">0000</td></tr>
+      <tr><td class="m">10</td><td class="m">100101</td><td>OR</td><td class="m">0001</td></tr>
+      <tr><td class="m">10</td><td class="m">101010</td><td>slt</td><td class="m">0111</td></tr>
+    </table>
+    <div class="col" style="gap:10px">
+      <div class="sol frag" style="font-size:16px"><span class="lbl">a</span>Opcode 0 → <b>R-type</b>; funct 100010 = 32 + 2 = 34 → <b>sub</b> (<code>sub rd, rs, rt</code>).</div>
+      <div class="sol frag" style="font-size:16px"><span class="lbl">b</span>RegDst <b>1</b> · ALUSrc <b>0</b> · MemtoReg <b>0</b> · RegWrite <b>1</b> · MemRead <b>0</b> · MemWrite <b>0</b> · Branch <b>0</b> · Jump <b>0</b> · ALUOp <b>10</b></div>
+      <div class="sol frag" style="font-size:16px"><span class="lbl">c</span>ALUOp <b>10</b> + funct 100010 → ALU control <b>0110</b> (subtract).<br><b>Doğrulama:</b> R-type her zaman ALUOp 10 → funct'a bakılır; tabloda 100010 satırı da 0110 veriyor ✓.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fQ7c" data-title="07 · Soru 3 · J ve BEQ hedefi">
+  <div class="hd"><p class="eyebrow">07 · Soru 3 / 3 · Hedef adres <span class="pill w">★ Sınavda</span></p></div>
+  <p class="qtext">PC = 0x0040_0018. a) Buradaki <code>j</code> komutunun imm26 alanı 0x010_0008 ise hedef? b) Buradaki <code>beq</code> komutunun imm alanı 0xFFFE ise dal alındığında ve alınmadığında yeni PC?</p>
+  <table class="t asm1" style="font-size:15px">
+    <tr><th>Komut</th><th>31–26</th><th>25–21</th><th>20–16</th><th>15–0</th></tr>
+    <tr><td class="m">j</td><td class="m op">000010</td><td class="m ad" colspan="3">imm26 = 0x010_0008</td></tr>
+    <tr><td class="m">beq</td><td class="m op">000100</td><td class="m rg">rs</td><td class="m rg">rt</td><td class="m ad">imm16 = 0xFFFE</td></tr>
+  </table>
+  <div class="g2" style="gap:20px">
+    <div class="sol frag" style="font-size:16px"><span class="lbl">a · J</span>PC+4 = 0x0040_001C → üst 4 bit <b>0000</b><br>imm26 × 4 = 0x010_0008 × 4 = 0x040_0020<br>hedef = {0000, 0x040_0020} = <b>0x0040_0020</b><br><b>Doğrulama:</b> (hedef &amp; 0x0FFF_FFFF) / 4 = 0x040_0020 / 4 = 0x010_0008 = imm26 ✓</div>
+    <div class="sol frag" style="font-size:16px"><span class="lbl">b · BEQ</span>sext(0xFFFE) = 0xFFFF_FFFE = −2 → × 4 = −8<br>alınırsa 0x0040_001C − 8 = <b>0x0040_0014</b><br>alınmazsa PC+4 = <b>0x0040_001C</b><br><b>Doğrulama:</b> (0x0040_0014 − 0x0040_001C) / 4 = −8 / 4 = −2 = 0xFFFE ✓</div>
+  </div>
+</section>
+
+<section class="slide" id="fDY7" data-title="07 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">07 · Doğru / Yanlış · Kontrol akışı ve kontrol birimi</p></div>
+  <div class="col">
+    <div class="dyr" data-a="D"><p>1 · BEQ'de dal alınmasa da Branch sinyali 1'dir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: Branch opcode'dan gelir; alınmama Zero = 0 ile olur → PCSrc = 1 AND 0 = 0.</div></div>
+    <div class="dyr" data-a="D"><p>2 · J komutunda ALU kullanılmaz, ALUOp don't care'dir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: ALU sonucu hiçbir state'e ulaşmaz → ALUOp, ALUSrc X.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · ALUOp, ALU'ya doğrudan giden 4 bitlik sinyaldir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: ALUOp 2 bit ve ALU control'e girer; ALU'ya giden 4 bit ALU operation.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · BEQ'de ALU toplama yapar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: çıkarma (0110); rs − rt = 0 ise Zero = 1. Toplamayı dal hedefi için ayrı Add yapar.</div></div>
+    <div class="dyr" data-a="D"><p>5 · Single-cycle mikromimaride kontrol birimi hardwired olmak zorundadır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: control store'u sırayla okumak birden çok çevrim ister.</div></div>
+  </div>
+</section>
+
 <!-- parça: 90-dikkat.html -->
-<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/2)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 2</p><h2>Defter ve slayt: kontrol edilecek noktalar</h2></div>
+<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/4)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 4</p><h2>Defter ve slayt: kontrol edilecek noktalar</h2></div>
   <div class="wg2">
     <div class="warn"><b>1 · Hedef operand</b>Defterde "RISC add ax,bx,cx ⇒ cx = ax + bx" yazıyor → doğrusu (ARM/MIPS): ilk operand hedef, <code>add r1,r2,r3</code> → r1 = r2 + r3. Hedefi sona yazan yazım (Alpha, AT&amp;T) istisna.</div>
     <div class="warn"><b>2 · Kod boyu</b>Defterde "code size → CISC'te fazla" yazıyor → doğrusu: CISC kodu daha <b>küçük</b> (dense/compact encoding); büyük olan RISC kodu.</div>
@@ -2750,8 +3338,8 @@ z++;</pre>
   </div>
 </section>
 
-<section class="slide" id="fRev2" data-title="Dikkat (2/2)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 2</p><h2>Terimler, yönler ve numaralar</h2></div>
+<section class="slide" id="fRev2" data-title="Dikkat (2/4)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 4</p><h2>Terimler, yönler ve numaralar</h2></div>
   <div class="wg2">
     <div class="warn"><b>7 · x86 "memory/memory"</b>x86 2-adresli memory makinesi ama iki operand birden bellek olamaz: <code>mov [100],[200]</code> ✗ (vize MOV kuralı).</div>
     <div class="warn"><b>8 · Compiler kimin tarafında?</b>Slayt: compiler/programmer ↔ microarchitect; çok veri türü compiler'ı rahatlatır. "Az veri türü → compiler sever" RISC'in optimizasyon argümanı, slaytın eşleşmesi değil.</div>
@@ -2762,12 +3350,38 @@ z++;</pre>
   </div>
   </section>
 
+<!-- parça: 91-dikkat-04.html -->
+<!-- parça: 91-dikkat-04.html (Final · Tekrar devamı; data-sec yok) -->
+<section class="slide" id="fRev3" data-title="Dikkat (3/4)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 3 / 4</p><h2>Datapath: yönler, X'ler, kullanılmayan yollar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>13 · RegDst yönü</b>1 → rd (R-type), 0 → rt (ADDI, LW). Slayttaki "RegDest = isItype" ancak mux girişleri ters çizilirse tutar; sınavda s.45 kuralı: RegDst = !isItype.</div>
+    <div class="warn"><b>14 · "I-type → Read data 2 yok"</b>Yalnız ADDI ve LW için doğru. SW (saklanacak değer → data memory) ve BEQ (karşılaştırma) Read data 2'yi <b>kullanır</b>.</div>
+    <div class="warn"><b>15 · X ≠ 0</b>X yalnız seçtiği değer hiçbir state'e ulaşmayan sinyale verilir (SW/BEQ'de RegDst, MemtoReg; J'de çoğu). RegWrite ve MemWrite <b>hiçbir zaman</b> X olmaz.</div>
+    <div class="warn"><b>16 · BEQ'de MemRead = 0</b>Slaytta s.51'de 1 yazıyor, doğrusu 0: gereksiz bellek okuması yan etki doğurabilir, X bile değil.</div>
+    <div class="warn"><b>17 · PCSrc = Branch AND Zero</b>BEQ alınmazsa Branch yine 1, PCSrc 0. s.51'deki PCSrc = 1 yalnız rs = rt durumu.</div>
+    <div class="warn"><b>18 · Kullanılmayan eleman boyanmaz</b>Data memory yalnız LW/SW; sign extend R-type'ta ve J'de seçilmez; J'de register file, ALU, data memory hiç kullanılmaz.</div>
+  </div>
+</section>
+
+<section class="slide" id="fRev4" data-title="Dikkat (4/4)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 4 / 4</p><h2>Kontrol, ALU control, zamanlama</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>19 · Hedef adresler</b>BEQ → PC+4 + sext(imm) × 4 (PC'ye değil); J → {PC+4[31:28], imm26, 00}. Slaytta s.36'da PC[31:28] yazıyor, doğrusu PC+4[31:28].</div>
+    <div class="warn"><b>20 · ALUOp ≠ ALU operation</b>ALUOp 2 bit (Control → ALU control): LW/SW/ADDI 00, BEQ 01, R 10. ALU operation 4 bit: add 0010, sub 0110, AND 0000, OR 0001, slt 0111. s.21–40'taki "3 bit" eski baskı.</div>
+    <div class="warn"><b>21 · Assembly sırası</b><code>ADD rd, rs, rt</code> · <code>ADDI rt, rs, imm</code> · <code>LW rt, off(rs)</code>. s.48–50'deki "ADD rs rt rd", "ADD rs rt imm", "lw base(rs), rt, imm" alan sırası ya da hatalı yazım.</div>
+    <div class="warn"><b>22 · CPI = 1 hızlı demek değil</b>Süre = N × CPI × T; single-cycle'da T = en yavaş komut (LW), multi-cycle'da T = en yavaş aşama. Multi-cycle her zaman kazanmaz.</div>
+    <div class="warn"><b>23 · State ne zaman değişir</b>Single-cycle'da tüm state komut sonunda (saat kenarı); multi-cycle'da iç state ara adımlarda, architectural state yine komut sonunda. Register okuma kombinasyonel, yazma senkron.</div>
+    <div class="warn"><b>24 · 6 faz ≠ 5 adım · hardwired ≠ microprogrammed</b>P&amp;P'nin 6 fazı P&amp;H'nin 5 adımına eşlenir, her komut her fazı kullanmaz. Single-cycle'da kontrol hardwired olmak zorunda; control store multi-cycle ister.</div>
+  </div>
+</section>
+
 <!-- SON -->
 <section class="slide cover" data-title="Son">
   <div class="cover-text">
     <p class="eyebrow">Son</p>
     <h1>Bitti. Vizede ve finalde başarılar!</h1>
-    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd> ile konu listesini aç. Etkileşimli slaytlar: register parçaları, label + offset, little endian, MOV kartları, büyük örnek, 2’ye tümleyen ve bayrak simülatörü. Finalde stack makinesi tezgâhında postfix ifadelerini adım adım izleyebilirsin.</p>
+    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd> ile konu listesini aç. Etkileşimli slaytlar: register parçaları, label + offset, little endian, MOV kartları, büyük örnek, 2’ye tümleyen ve bayrak simülatörü. Finalde stack makinesi tezgâhında postfix ifadelerini adım adım izleyebilirsin. Finalde MIPS datapath tezgâhında komut seçip yolu izleyebilir ve boyama provası yapabilirsin.</p>
   </div>
 </section>
 
@@ -3104,6 +3718,373 @@ z++;</pre>
 
 /* goto: vize <-> final baglantilari */
   document.addEventListener('click', function(e){ var b = e.target.closest('[data-goto]'); if(!b) return; var t = document.getElementById(b.dataset.goto); if(!t) return; var i = slides.indexOf(t); if(i >= 0) go(i, false); });
+
+/* ================= final tezgâhları ================= */
+(function(){
+  if(!$('fCycle')) return;
+  each('#fCycle .mq, #fDpCtl .mq, #fState .mq, #fQ5c .mq', function(c){
+    c.addEventListener('click', function(e){ if (e.target.closest('[data-goto]')) return; c.classList.toggle('open'); });
+  });
+})();
+/* 06–07 · tek çevrim MIPS datapath tezgâhı: tüm .dp-host'lar (dpB1 dpT1 dpQ6 dpB2 dpT2 dpQ7) */
+(function(){
+  var hosts = document.querySelectorAll('.dp-host'); if (!hosts.length) return;
+  var STN = ['IF', 'ID', 'EX', 'MEM', 'WB'];
+  /* elemanlar: t şekil, st İzle adımı (0 IF … 4 WB), lb etiket, pl port etiketi, io mux giriş no */
+  var EL = {
+    PC:     {t:'rect', x:20,  y:250, w:34,  h:70,  st:0, lb:['PC']},
+    IM:     {t:'rect', x:78,  y:225, w:104, h:120, st:0, lb:['Instruction', 'memory']},
+    ADD4:   {t:'alu',  x:96,  y:55,  w:44,  h:60,  st:0, lb:['Add']},
+    CTRL:   {t:'ell',  cx:290, cy:150, rx:32, ry:46, st:1, lb:['Control']},
+    SL2J:   {t:'ell',  cx:306, cy:40,  rx:44, ry:16, st:1, lb:['Shift left 2']},
+    MUX_RD: {t:'mux',  x:286, y:290, w:16,  h:46,  st:1, io:[[302, '0'], [324, '1']]},
+    REG:    {t:'rect', x:320, y:222, w:160, h:160, st:1, lb:['Registers'], ly:370,
+             pl:[[324, 245, 's', 'Read reg 1'], [324, 277, 's', 'Read reg 2'], [324, 318, 's', 'Write reg'], [324, 357, 's', 'Write data'], [476, 255, 'e', 'Read data 1'], [476, 316, 'e', 'Read data 2']]},
+    SEXT:   {t:'ell',  cx:398, cy:440, rx:46, ry:22, st:1, lb:['Sign', 'extend']},
+    SL2B:   {t:'ell',  cx:546, cy:160, rx:44, ry:16, st:2, lb:['Shift left 2']},
+    BADD:   {t:'alu',  x:620, y:100, w:44,  h:60,  st:2, lb:['Add']},
+    MUX_ALU:{t:'mux',  x:524, y:299, w:16,  h:46,  st:2, io:[[311, '0'], [333, '1']]},
+    ALU:    {t:'alu',  x:580, y:226, w:64,  h:120, st:2, lb:['ALU']},
+    ALUCTL: {t:'ell',  cx:604, cy:472, rx:52, ry:17, st:2, lb:['ALU control']},
+    AND:    {t:'and',  x:744, y:150, w:34,  h:28,  st:2},
+    DM:     {t:'rect', x:664, y:246, w:116, h:140, st:3, lb:['Data', 'memory'], ly:338,
+             pl:[[668, 302, 's', 'Address'], [668, 368, 's', 'Write data'], [776, 284, 'e', 'Read data']]},
+    MUX_MTR:{t:'mux',  x:830, y:280, w:16,  h:50,  st:4, io:[[292, '1'], [318, '0']]},
+    MUX_PC: {t:'mux',  x:800, y:71,  w:16,  h:56,  st:4, io:[[85, '0'], [113, '1']]},
+    MUX_J:  {t:'mux',  x:864, y:26,  w:16,  h:56,  st:4, io:[[40, '1'], [68, '0']]}
+  };
+  /* teller: p nokta listesi, st adım, d bağlantı noktaları, lb etiket, na ok ucu yok, tmp yalnız İnşa modunda */
+  var W = {
+    pc_im:   {st:0, p:[[54,285],[78,285]]},
+    pc_add4: {st:0, p:[[54,285],[66,285],[66,67],[96,67]], d:[[66,285]]},
+    four:    {st:0, p:[[82,103],[96,103]], lb:[76,108,'e','4']},
+    pc4:     {st:0, p:[[140,85],[800,85]]},
+    pc4_badd:{st:2, p:[[140,85],[600,85],[600,112],[620,112]], d:[[600,85]]},
+    pc4_top: {st:2, p:[[140,85],[390,85],[390,40]], na:1, d:[[390,85],[390,40]], lb:[396,68,'s','PC+4 [31:28]']},
+    i25_0:   {st:1, p:[[182,285],[200,285],[200,40],[262,40]], lb:[206,34,'s','[25:0]']},
+    jaddr:   {st:2, p:[[350,40],[864,40]], lb:[580,33,'m','Jump address [31:0]']},
+    op:      {st:1, p:[[182,285],[200,285],[200,150],[258,150]], d:[[200,150]], lb:[206,144,'s','[31:26]']},
+    rs:      {st:1, p:[[182,285],[200,285],[200,240],[320,240]], d:[[200,240]], lb:[206,234,'s','[25:21]']},
+    rt_rr2:  {st:1, p:[[182,285],[200,285],[200,272],[320,272]], d:[[200,272]], lb:[206,266,'s','[20:16]']},
+    rt_mux:  {st:1, p:[[182,285],[200,285],[200,272],[250,272],[250,302],[286,302]], d:[[250,272]]},
+    rd_mux:  {st:1, p:[[182,285],[200,285],[200,324],[286,324]], d:[[200,324]], lb:[206,318,'s','[15:11]']},
+    wreg:    {st:4, p:[[302,313],[320,313]]},
+    imm:     {st:1, p:[[182,285],[200,285],[200,440],[352,440]], lb:[206,434,'s','[15:0]']},
+    funct:   {st:1, p:[[182,285],[200,285],[200,440],[290,440],[290,472],[552,472]], d:[[290,440]], lb:[470,466,'s','[5:0]']},
+    rd1:     {st:1, p:[[480,250],[580,250]]},
+    rd2_mux: {st:1, p:[[480,311],[524,311]]},
+    rd2_dm:  {st:3, p:[[480,311],[500,311],[500,364],[664,364]], d:[[500,311]]},
+    sext_mux:{st:2, p:[[444,440],[514,440],[514,333],[524,333]]},
+    sext_sl2:{st:2, p:[[444,440],[488,440],[488,160],[502,160]], d:[[488,440]]},
+    sl2_badd:{st:2, p:[[590,160],[604,160],[604,148],[620,148]]},
+    alub:    {st:2, p:[[540,322],[580,322]]},
+    aluop4:  {st:2, p:[[604,455],[604,334]]},
+    zero:    {st:2, p:[[644,268],[654,268],[654,171],[744,171]], lb:[660,200,'s','Zero']},
+    res_dm:  {st:3, p:[[644,298],[664,298]]},
+    res_mtr: {st:4, p:[[644,298],[654,298],[654,402],[816,402],[816,318],[830,318]], d:[[654,298]]},
+    dm_mtr:  {st:3, p:[[780,292],[830,292]]},
+    wdata:   {st:4, p:[[846,305],[922,305],[922,500],[310,500],[310,352],[320,352]]},
+    and_pc:  {st:2, p:[[778,164],[808,164],[808,127]]},
+    badd_pc: {st:2, p:[[664,130],[786,130],[786,113],[800,113]]},
+    pcm_j:   {st:4, p:[[816,99],[846,99],[846,68],[864,68]]},
+    j_pc:    {st:4, p:[[880,54],[932,54],[932,6],[8,6],[8,285],[20,285]]},
+    /* İnşa ara aşamaları (mux gelmeden önce düz tel) */
+    t_pc4_pc:  {tmp:1, p:[[140,85],[156,85],[156,6],[8,6],[8,285],[20,285]]},
+    t_rd_wr:   {tmp:1, p:[[182,285],[200,285],[200,324],[262,324],[262,313],[320,313]], d:[[200,324]], lb:[206,318,'s','[15:11]']},
+    t_rd2_alu: {tmp:1, p:[[480,311],[560,311],[560,322],[580,322]]},
+    t_alu_wd:  {tmp:1, p:[[644,298],[654,298],[654,402],[900,402],[900,500],[310,500],[310,352],[320,352]], d:[[654,298]]},
+    t_dm_wd:   {tmp:1, p:[[780,292],[900,292],[900,402]], na:1, d:[[900,402]]},
+    t_pc4_muxj:{tmp:1, p:[[140,85],[846,85],[846,68],[864,68]]},
+    t_zero_pc: {tmp:1, p:[[644,268],[654,268],[654,171],[808,171],[808,127]], lb:[660,200,'s','Zero (bcond)']}
+  };
+  /* kontrol sinyalleri: kısa tel (p), rozet (b), etiket (l); el = bağlı eleman */
+  var SG = {
+    RegDst:  {el:'MUX_RD',  p:[[294,336],[294,348]], b:[294,358], l:[280,362,'e']},
+    ALUSrc:  {el:'MUX_ALU', p:[[532,299],[532,288]], b:[532,280], l:[532,266,'m']},
+    RegWrite:{el:'REG',     p:[[400,222],[400,210]], b:[400,202], l:[416,206,'s']},
+    MemWrite:{el:'DM',      p:[[690,246],[690,232]], b:[690,224], l:[704,228,'s']},
+    MemRead: {el:'DM',      p:[[740,386],[740,414]], b:[740,424], l:[756,428,'s']},
+    MemtoReg:{el:'MUX_MTR', p:[[838,330],[838,348]], b:[838,358], l:[852,362,'s']},
+    Branch:  {el:'AND',     p:[[716,157],[744,157]], b:[704,157], l:[742,146,'e']},
+    Jump:    {el:'MUX_J',   p:[[872,26],[872,14]],   b:[890,14],  l:[862,18,'e']},
+    ALUOp:   {el:'ALUCTL',  p:[[656,472],[672,472]], b:[688,472], l:[706,477,'s']},
+    PCSrc:   {el:'AND',     b:[872,148], l:[814,152,'s']},
+    Zero:    {el:'ALU',     b:[704,196]},
+    ALUctl:  {el:'ALUCTL',  b:[604,420]}
+  };
+  var IFT = 'PC → Instruction memory: komut okunur. Add: PC + 4. (Tek çevrimde adımlar mantıksal sıradır, ayrı saat çevrimi değil.)';
+  var CMD = {
+    ADD:  {asm:'<span class="k">add</span> <span class="r">$t0</span>, <span class="r">$s1</span>, <span class="r">$s2</span>', sem:'GPR[rd] ← GPR[rs] + GPR[rt]\nPC ← PC + 4',
+           el:['PC','ADD4','IM','CTRL','REG','MUX_RD','MUX_ALU','ALU','ALUCTL','MUX_MTR','MUX_PC','MUX_J'],
+           w:['pc_im','pc_add4','four','pc4','op','rs','rt_rr2','rd_mux','wreg','funct','rd1','rd2_mux','alub','aluop4','res_mtr','wdata','pcm_j','j_pc'],
+           idle:['imm','sext_mux'],
+           s:{RegDst:'1',ALUSrc:'0',MemtoReg:'0',RegWrite:'1',MemRead:'0',MemWrite:'0',Branch:'0',Jump:'0',ALUOp:'10',ALUctl:'0010',PCSrc:'0'},
+           d:[IFT, 'opcode 000000 → Control: R-type. rs [25:21] ve rt [20:16] okunur. RegDst = 1 → Write register = rd [15:11].', 'ALUSrc = 0 → ALU’nun 2. girişi Read data 2. ALUOp 10 + funct 100000 → ALU control 0010 (add).', 'Data memory kullanılmaz: MemRead = MemWrite = 0.', 'MemtoReg = 0 → ALU sonucu Write data’ya; RegWrite = 1 → rd yazılır. PC ← PC + 4 (saat kenarında).'],
+           x:'Sign extend çalışır ama ALUSrc = 0 onu seçmez (kesikli). Data memory kullanılmaz.'},
+    ADDI: {asm:'<span class="k">addi</span> <span class="r">$t0</span>, <span class="r">$s1</span>, <span class="n">-4</span>', sem:'GPR[rt] ← GPR[rs] + sext(imm)\nPC ← PC + 4', ek:'ADDI satırı s.46 tablosunda yok (s.49’da var)',
+           el:['PC','ADD4','IM','CTRL','REG','MUX_RD','SEXT','MUX_ALU','ALU','ALUCTL','MUX_MTR','MUX_PC','MUX_J'],
+           w:['pc_im','pc_add4','four','pc4','op','rs','rt_mux','wreg','imm','sext_mux','rd1','alub','aluop4','res_mtr','wdata','pcm_j','j_pc'],
+           idle:['rt_rr2','rd2_mux'],
+           s:{RegDst:'0',ALUSrc:'1',MemtoReg:'0',RegWrite:'1',MemRead:'0',MemWrite:'0',Branch:'0',Jump:'0',ALUOp:'00',ALUctl:'0010',PCSrc:'0'},
+           d:[IFT, 'opcode 001000 → Control. rs okunur; rt Read register 2’ye bağlı, okunur ama kullanılmaz (kesikli). imm16 → Sign extend. RegDst = 0 → hedef rt.', 'ALUSrc = 1 → ALU’ya sext(imm). ALUOp 00 → 0010 (add).', 'Data memory kullanılmaz.', 'MemtoReg = 0 → ALU sonucu rt’ye; RegWrite = 1. PC ← PC + 4.'],
+           x:'Read data 2 okunur ama ALUSrc = 1 seçmez (kesikli). Hedef rt → RegDst 0.'},
+    LW:   {asm:'<span class="k">lw</span> <span class="r">$t0</span>, <span class="n">8</span>(<span class="r">$s1</span>)', sem:'EA = GPR[rs] + sext(off)\nGPR[rt] ← MEM[EA]\nPC ← PC + 4',
+           el:['PC','ADD4','IM','CTRL','REG','MUX_RD','SEXT','MUX_ALU','ALU','ALUCTL','DM','MUX_MTR','MUX_PC','MUX_J'],
+           w:['pc_im','pc_add4','four','pc4','op','rs','rt_mux','wreg','imm','sext_mux','rd1','alub','aluop4','res_dm','dm_mtr','wdata','pcm_j','j_pc'],
+           idle:['rt_rr2','rd2_mux'],
+           s:{RegDst:'0',ALUSrc:'1',MemtoReg:'1',RegWrite:'1',MemRead:'1',MemWrite:'0',Branch:'0',Jump:'0',ALUOp:'00',ALUctl:'0010',PCSrc:'0'},
+           d:[IFT, 'opcode 100011 → Control. rs (base) okunur; offset → Sign extend. RegDst = 0 → hedef rt; Read data 2 okunur ama seçilmez.', 'ALUSrc = 1, ALUOp 00 → add: EA = GPR[rs] + sext(offset).', 'MemRead = 1 → Data memory[EA] okunur (Address ← ALU sonucu).', 'MemtoReg = 1 → okunan veri rt’ye; RegWrite = 1. PC ← PC + 4.'],
+           x:'Read data 2 okunur ama seçilmez (kesikli). LW 5 adımın hepsini kullanır → single-cycle’da T’yi LW belirler.'},
+    SW:   {asm:'<span class="k">sw</span> <span class="r">$t0</span>, <span class="n">8</span>(<span class="r">$s1</span>)', sem:'EA = GPR[rs] + sext(off)\nMEM[EA] ← GPR[rt]\nPC ← PC + 4',
+           el:['PC','ADD4','IM','CTRL','REG','SEXT','MUX_ALU','ALU','ALUCTL','DM','MUX_PC','MUX_J'],
+           w:['pc_im','pc_add4','four','pc4','op','rs','rt_rr2','imm','sext_mux','rd1','rd2_dm','alub','aluop4','res_dm','pcm_j','j_pc'],
+           idle:[],
+           s:{RegDst:'X',ALUSrc:'1',MemtoReg:'X',RegWrite:'0',MemRead:'0',MemWrite:'1',Branch:'0',Jump:'0',ALUOp:'00',ALUctl:'0010',PCSrc:'0'},
+           d:[IFT, 'opcode 101011 → Control. rs (base) ve rt (saklanacak değer) okunur; offset → Sign extend.', 'ALUSrc = 1, ALUOp 00 → add: EA = GPR[rs] + sext(offset).', 'MemWrite = 1 → Read data 2 (GPR[rt]) Data memory[EA]’ya yazılır.', 'RegWrite = 0 → register yazılmaz. Yalnız PC ← PC + 4.'],
+           x:'RegWrite 0 → RegDst, MemtoReg X: yazılacak register numarası ve veri hiçbir state’e ulaşmaz.'},
+    BEQ1: {name:'BEQ alınır', asm:'<span class="k">beq</span> <span class="r">$s1</span>, <span class="r">$s2</span>, L  <span class="c"># rs = rt</span>', sem:'target = PC+4 + sext(imm)×4\nrs == rt → PC ← target',
+           el:['PC','ADD4','IM','CTRL','REG','SEXT','MUX_ALU','ALU','ALUCTL','SL2B','BADD','AND','MUX_PC','MUX_J'],
+           w:['pc_im','pc_add4','four','pc4_badd','op','rs','rt_rr2','imm','sext_sl2','sl2_badd','rd1','rd2_mux','alub','aluop4','zero','and_pc','badd_pc','pcm_j','j_pc'],
+           idle:['pc4'],
+           s:{RegDst:'X',ALUSrc:'0',MemtoReg:'X',RegWrite:'0',MemRead:'0',MemWrite:'0',Branch:'1',Jump:'0',ALUOp:'01',ALUctl:'0110',Zero:'1',PCSrc:'1'},
+           d:[IFT, 'opcode 000100 → Control: Branch = 1. rs ve rt okunur; imm → Sign extend.', 'ALUSrc = 0, ALUOp 01 → sub: rs − rt = 0 → Zero = 1. Paralelde Shift left 2 + Add → hedef = PC+4 + sext(imm)×4.', 'Data memory kullanılmaz: MemRead = 0, MemWrite = 0.', 'PCSrc = Branch AND Zero = 1 → PC ← hedef. Register yazılmaz.'],
+           x:'RegWrite 0 → RegDst, MemtoReg X. MemRead 0, X bile değil (slaytta s.51’de 1 yazıyor, doğrusu 0). PC+4 hesaplanır ama seçilmez (kesikli).'},
+    BEQ0: {name:'BEQ alınmaz', asm:'<span class="k">beq</span> <span class="r">$s1</span>, <span class="r">$s2</span>, L  <span class="c"># rs ≠ rt</span>', sem:'target hesaplanır\nrs ≠ rt → PC ← PC + 4',
+           w:['pc_im','pc_add4','four','pc4','pc4_badd','op','rs','rt_rr2','imm','sext_sl2','sl2_badd','rd1','rd2_mux','alub','aluop4','zero','and_pc','pcm_j','j_pc'],
+           idle:['badd_pc'],
+           s:{RegDst:'X',ALUSrc:'0',MemtoReg:'X',RegWrite:'0',MemRead:'0',MemWrite:'0',Branch:'1',Jump:'0',ALUOp:'01',ALUctl:'0110',Zero:'0',PCSrc:'0'},
+           d:[IFT, 'opcode 000100 → Control: Branch = 1. rs ve rt okunur; imm → Sign extend.', 'ALUSrc = 0, sub: rs − rt ≠ 0 → Zero = 0. Hedef yine hesaplanır (kesikli: seçilmeyecek).', 'Data memory kullanılmaz.', 'PCSrc = 1 AND 0 = 0 → PC ← PC + 4. Branch yine 1.'],
+           x:'Branch yine 1, PCSrc = Branch AND Zero = 0. Dal hedefi hesaplanır ama seçilmez (kesikli).'},
+    J:    {asm:'<span class="k">j</span> L', sem:'PC ← {PC+4[31:28], imm26, 00}', ek:'J satırı s.46 tablosunda yok (P&amp;H)',
+           el:['PC','ADD4','IM','CTRL','SL2J','MUX_J'],
+           w:['pc_im','pc_add4','four','op','i25_0','pc4_top','jaddr','j_pc'],
+           idle:['pc4','pcm_j'],
+           s:{RegDst:'X',ALUSrc:'X',MemtoReg:'X',RegWrite:'0',MemRead:'0',MemWrite:'0',Branch:'X',Jump:'1',ALUOp:'XX',ALUctl:'X',PCSrc:'X'},
+           d:['PC → Instruction memory; Add: PC + 4 (üst 4 biti hedef için lazım).', 'opcode 000010 → Control: Jump = 1. Instruction [25:0] → Shift left 2 (26 → 28 bit).', 'Jump address = {PC+4[31:28], imm26, 00}. ALU kullanılmaz → ALUSrc, ALUOp X.', 'Data memory kullanılmaz.', 'Jump = 1 → Jump mux hedefi seçer: PC ← jump address. Register yazılmaz.'],
+           x:'Register/bellek yazılmaz, ALU sonucu kullanılmaz → RegDst, ALUSrc, MemtoReg, ALUOp X. Jump mux dal mux’unu ezer → Branch X (0 da doğru).'}
+  };
+  CMD.BEQ0.el = CMD.BEQ1.el;
+  var PUAN = {
+    ADD:['REG','MUX_RD','MUX_ALU','ALU','ALUCTL','MUX_MTR'],
+    ADDI:['REG','MUX_RD','SEXT','MUX_ALU','ALU','ALUCTL','MUX_MTR'],
+    LW:['REG','MUX_RD','SEXT','MUX_ALU','ALU','ALUCTL','DM','MUX_MTR'],
+    SW:['REG','SEXT','MUX_ALU','ALU','ALUCTL','DM'],
+    BEQ1:['REG','SEXT','MUX_ALU','ALU','ALUCTL','SL2B','BADD','AND','MUX_PC'],
+    J:['SL2J','MUX_J']
+  };
+  PUAN.BEQ0 = PUAN.BEQ1;
+  var AUTO = ['PC', 'IM', 'ADD4', 'CTRL'], NEUT = ['MUX_PC', 'MUX_J'];
+  var NM = {REG:'Registers', MUX_RD:'RegDst mux', SEXT:'Sign extend', MUX_ALU:'ALUSrc mux', ALU:'ALU', ALUCTL:'ALU control', DM:'Data memory', MUX_MTR:'MemtoReg mux',
+            SL2B:'Shift left 2 (dal)', BADD:'Add (dal)', AND:'AND', MUX_PC:'dal mux’u', SL2J:'Shift left 2 (jump)', MUX_J:'Jump mux'};
+  /* İnşa aşamaları (hocanın sırası) */
+  var STG = [
+    {n:1, s:'s.21', t:'R-type ALU (ADD)', e:['PC','ADD4','IM','REG','ALU'], w:['pc_im','pc_add4','four','t_pc4_pc','rs','rt_rr2','t_rd_wr','rd1','t_rd2_alu','t_alu_wd'],
+     ex:'RegWrite = 1\nALU operation = add', c:'rd [15:11] doğrudan Write register’a, ALU sonucu doğrudan Write data’ya. Slaytta ALU operation 3 bit; s.47’de 4 bit (P&amp;H yeni baskı) → sınavda 4 bit.'},
+    {n:2, s:'s.25', t:'R + I-type (ADDI)', e:['SEXT','MUX_RD','MUX_ALU'], w:['rt_mux','rd_mux','wreg','imm','sext_mux','rd2_mux','alub'], rm:['t_rd_wr','t_rd2_alu'],
+     ex:'ALUSrc = isItype\nRegDest = isItype', c:'Yeni: Sign extend, RegDst mux, ALUSrc mux.',
+     wr:'Slaytta RegDest = isItype yazıyor, doğrusu RegDst = !isItype (s.45: 1 → rd, R-type). Hocanınki ancak mux girişleri ters çizilirse tutar.'},
+    {n:3, s:'s.28', t:'LW', e:['DM'], w:['res_dm','t_dm_wd'],
+     ex:'MemRead = 1 · MemWrite = 0\nRegWrite = 1 · ALU = add', c:'Yeni: Data memory (Address ← ALU). Write data’ya şimdilik iki kaynak (ALU, bellek) bağlı → s.34’te MemtoReg mux seçecek.'},
+    {n:4, s:'s.31', t:'SW', e:[], w:['rd2_dm'],
+     ex:'MemWrite = 1 · MemRead = 0\nRegWrite = 0', c:'Yeni: Read data 2 → Data memory Write data (saklanacak GPR[rt]).'},
+    {n:5, s:'s.33', t:'Load + store birlikte', e:[], w:[],
+     ex:'MemRead  = isLoad\nMemWrite = isStore\nRegWrite = !isStore', c:'Yeni eleman yok: sinyaller komut türünün boolean fonksiyonu. !isStore yalnız ADD, ADDI, LW, SW kümesinde doğru (BEQ, J’de de RegWrite 0).'},
+    {n:6, s:'s.34', t:'Non-control-flow: tek datapath', e:['MUX_MTR'], w:['dm_mtr','res_mtr','wdata'], rm:['t_alu_wd','t_dm_wd'],
+     ex:'MemtoReg = isLoad', c:'Yeni: MemtoReg mux (1 → bellek, 0 → ALU). ADD, ADDI, LW, SW aynı datapath’te.'},
+    {n:7, s:'s.37', t:'J', e:['SL2J','MUX_J'], w:['i25_0','pc4_top','jaddr','j_pc','t_pc4_muxj'], rm:['t_pc4_pc'],
+     ex:'PCSrc = isJ\nRegWrite = 0\nMemRead = MemWrite = 0\nALU = X', c:'Yeni: Instruction [25:0] → Shift left 2, PC+4 [31:28] ile birleştirme, PC’nin önüne mux (P&amp;H adı: Jump).',
+     wr:'Slaytta (s.36) PC[31:28] yazıyor, doğrusu PC+4[31:28] (s.54 şekli).'},
+    {n:8, s:'s.40', t:'BEQ', e:['SL2B','BADD','MUX_PC'], w:['pc4','pcm_j','pc4_badd','sext_sl2','sl2_badd','badd_pc','t_zero_pc'], rm:['t_pc4_muxj'],
+     ex:'ALU = sub\nRegWrite = 0\nPCSrc = bcond (Zero)', c:'Yeni: Shift left 2 + Add (hedef = PC+4 + sext(imm)×4) ve dal mux’u. Slayttaki “for you to finish” kısmının tamamlanmış hâli.'},
+    {n:9, s:'s.41', t:'Tam datapath (= s.18)', e:['CTRL','ALUCTL','AND'], w:['op','funct','aluop4','zero','and_pc'], rm:['t_zero_pc'],
+     ex:'PCSrc1 = Jump\nPCSrc2 = Br Taken\n       = Branch AND Zero', c:'Yeni: Control (opcode → 9 sinyal), ALU control (ALUOp + funct → 4 bit), AND kapısı. Hocanın PCSrc1 / PCSrc2 = P&amp;H’de Jump / PCSrc.'}
+  ];
+
+  /* ---- SVG (bir kez üretilir, her host'a kopyalanır; içinde id yok) ---- */
+  function pts(p){ return p.map(function(q){ return q[0] + ',' + q[1]; }).join(' '); }
+  function tx(x, y, a, s, c){ return '<text x="' + x + '" y="' + y + '" text-anchor="' + ({s:'start', m:'middle', e:'end'})[a] + '"' + (c ? ' class="' + c + '"' : '') + '>' + s + '</text>'; }
+  function wireSvg(id, w){
+    var p = w.p.slice(), n = p.length, e = p[n - 1], q = p[n - 2], h = '<g class="w" data-w="' + id + '">';
+    var dx = e[0] - q[0], dy = e[1] - q[1], L = Math.sqrt(dx * dx + dy * dy) || 1; dx /= L; dy /= L;
+    if (!w.na) {
+      p[n - 1] = [e[0] - dx * 7, e[1] - dy * 7];
+      var bx = e[0] - dx * 10, by = e[1] - dy * 10;
+      h += '<polyline points="' + pts(p) + '"/><path class="ah" d="M' + e[0] + ' ' + e[1] + 'L' + (bx - dy * 4.5) + ' ' + (by + dx * 4.5) + 'L' + (bx + dy * 4.5) + ' ' + (by - dx * 4.5) + 'Z"/>';
+    } else h += '<polyline points="' + pts(p) + '"/>';
+    (w.d || []).forEach(function(d){ h += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="3.2"/>'; });
+    if (w.lb) h += tx(w.lb[0], w.lb[1], w.lb[2], w.lb[3]);
+    return h + '</g>';
+  }
+  function elSvg(id, e){
+    var h = '<g class="e" data-el="' + id + '">', x = e.x, y = e.y, w = e.w, k = e.h;
+    if (e.t === 'rect' || e.t === 'mux') h += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + k + '" rx="' + (e.t === 'mux' ? 8 : 4) + '"/>';
+    else if (e.t === 'ell') h += '<ellipse cx="' + e.cx + '" cy="' + e.cy + '" rx="' + e.rx + '" ry="' + e.ry + '"/>';
+    else if (e.t === 'alu') h += '<polygon points="' + pts([[x, y], [x + w, y + k * .3], [x + w, y + k * .7], [x, y + k], [x, y + k * .6], [x + w * .3, y + k * .5], [x, y + k * .4]]) + '"/>';
+    else if (e.t === 'and') h += '<path d="M' + x + ' ' + y + 'H' + (x + w - k / 2) + 'A' + k / 2 + ' ' + k / 2 + ' 0 0 1 ' + (x + w - k / 2) + ' ' + (y + k) + 'H' + x + 'Z"/>';
+    var lb = e.lb || [], cx = e.t === 'ell' ? e.cx : e.t === 'alu' ? x + w * .6 : x + w / 2, cy = e.ly || (e.t === 'ell' ? e.cy : y + k / 2);
+    lb.forEach(function(s, i){ h += tx(cx, cy + 5 + (i - (lb.length - 1) / 2) * 16, 'm', s, 'el'); });
+    (e.pl || []).forEach(function(q){ h += tx(q[0], q[1], q[2], q[3], 'pt'); });
+    (e.io || []).forEach(function(q){ h += tx(x + w / 2, q[0] + 5, 'm', q[1], 'pt'); });
+    return h + '</g>';
+  }
+  function sgSvg(id, s){
+    var h = '<g class="sg" data-sig="' + id + '">';
+    if (s.p) h += '<polyline points="' + pts(s.p) + '"/>';
+    if (s.l) h += tx(s.l[0], s.l[1], s.l[2], id);
+    return h + '<g class="bd hid"><rect y="' + (s.b[1] - 10) + '" height="20" rx="5"/><text x="' + s.b[0] + '" y="' + (s.b[1] + 5) + '"></text></g></g>';
+  }
+  var SVG = '<svg viewBox="0 0 940 510" role="img" aria-label="Tek çevrim MIPS datapath (P&amp;H, jump dahil)"><g class="dp-w">';
+  Object.keys(W).forEach(function(id){ SVG += wireSvg(id, W[id]); });
+  SVG += '</g>';
+  Object.keys(EL).forEach(function(id){ SVG += elSvg(id, EL[id]); });
+  Object.keys(SG).forEach(function(id){ SVG += sgSvg(id, SG[id]); });
+  SVG += '</svg>';
+  var RANK = {hid:0, off:1, '':2, idle:3, on:4, new:5};
+
+  Array.prototype.forEach.call(hosts, function(host){
+    var mode = host.dataset.mode || 'izle';
+    var cmds = (host.dataset.cmds || '').split(',').filter(function(c){ return CMD[c]; });
+    var extra = Array.prototype.slice.call(host.children);
+    host.innerHTML = '<div class="dp-svg">' + SVG + '</div><div class="dp-pan"></div>';
+    var pan = host.querySelector('.dp-pan'), svg = host.querySelector('svg'), wl = svg.querySelector('.dp-w');
+    function qa(r, sel, fn){ Array.prototype.forEach.call(r.querySelectorAll(sel), fn); }
+    var G = {e:{}, w:{}, s:{}};
+    qa(svg, '.e', function(g){ G.e[g.dataset.el] = g; });
+    qa(svg, '.w', function(g){ G.w[g.dataset.w] = g; });
+    qa(svg, '.sg', function(g){ G.s[g.dataset.sig] = g; });
+
+    var ph = '', rng = [1, 9];
+    if (host.dataset.boya) ph += '<div class="row dp-mode"><button class="btn ghost" data-m="izle">İzle</button><button class="btn ghost" data-m="boya">Boya</button><span class="cap">mod</span></div>';
+    if (mode === 'build') {
+      rng = (host.dataset.stages || '1-9').split('-').map(Number);
+      ph += '<div class="row dp-stg">';
+      STG.forEach(function(g){ if (g.n >= rng[0] && g.n <= rng[1]) ph += '<button class="btn ghost mono" data-g="' + g.n + '">' + g.n + ' · ' + g.s + '</button>'; });
+      ph += '</div><div class="msg dp-msg"></div><pre class="code dp-sem"></pre><p class="cap dp-cap"></p><div class="warn dp-wr"></div>';
+    } else {
+      if (cmds.length > 1) ph += '<div class="row dp-cmd">' + cmds.map(function(c){ return '<button class="btn ghost mono" data-c="' + c + '">' + (CMD[c].name || c) + '</button>'; }).join('') + '</div>';
+      ph += '<div class="row dp-step">' + STN.map(function(s, k){ return '<button class="btn ghost mono" data-k="' + k + '">' + s + '</button>'; }).join('') + '<button class="btn ghost" data-k="5">Hepsi</button></div>';
+      ph += '<pre class="code dp-sem"></pre>';
+      ph += '<div class="row dp-chk"><button class="btn" data-a="chk">Kontrol et</button><button class="btn ghost" data-a="rst">Sıfırla</button></div>';
+      ph += '<div class="msg dp-msg"></div><p class="cap dp-cap"></p>';
+    }
+    pan.innerHTML = ph;
+    extra.forEach(function(n){ pan.appendChild(n); });
+    var $p = function(s){ return pan.querySelector(s); };
+    var S = {mode: mode, cmd: null, step: 5, pk: {}, chk: false, stg: rng[0]};
+    if (mode === 'boya' || mode === 'izle') S.cmd = host.dataset.defaultCmd || (cmds.length === 1 || mode === 'boya' ? cmds[0] : null);
+
+    function paint(es, ws){
+      for (var a in G.e) G.e[a].setAttribute('class', 'e' + (es[a] ? ' ' + es[a] : ''));
+      var arr = [];
+      for (var b in G.w) { var c = W[b].tmp && mode !== 'build' ? 'hid' : (ws[b] || ''); G.w[b].setAttribute('class', 'w' + (c ? ' ' + c : '')); arr.push([RANK[c], G.w[b]]); }
+      arr.sort(function(x, y){ return x[0] - y[0]; }).forEach(function(x){ wl.appendChild(x[1]); });
+    }
+    function sigs(v, vis){
+      for (var id in G.s) {
+        var g = G.s[id], bd = g.querySelector('.bd'), val = v ? v[id] : null;
+        g.setAttribute('class', 'sg' + (vis && !vis(id) ? ' hid' : ''));
+        if (val == null) { bd.setAttribute('class', 'bd hid'); continue; }
+        var wd = 12 + 9 * val.length, r = bd.querySelector('rect');
+        bd.setAttribute('class', 'bd ' + (val === '1' ? 'v1' : /X/.test(val) ? 'vx' : 'v0'));
+        bd.querySelector('text').textContent = val;
+        r.setAttribute('x', SG[id].b[0] - wd / 2); r.setAttribute('width', wd);
+      }
+    }
+    function msg(cls, h){ var m = $p('.dp-msg'); m.className = 'msg dp-msg' + (cls ? ' ' + cls : ''); m.innerHTML = h; }
+    function cap(h){ var c = $p('.dp-cap'); c.innerHTML = h || ''; c.style.display = h ? '' : 'none'; }
+    function sem(c){ var p = $p('.dp-sem'); p.innerHTML = c ? c.asm + '\n' + c.sem : ''; p.style.display = c ? '' : 'none'; }
+    function show(sel, on){ var x = $p(sel); if (x) x.style.display = on ? '' : 'none'; }
+    function selOn(sel, attr, val){ qa(pan, sel + ' button', function(b){ b.classList.toggle('sel-on', b.getAttribute(attr) === String(val)); }); }
+    function stepCls(c){ /* izle: seçili komutta yeni bir şey olmayan faz soluk (PC güncellemesi sayılmaz) */
+      var pcu = ['pcm_j', 'j_pc', 'MUX_PC', 'MUX_J', 'PC'];
+      qa(pan, '.dp-step button', function(b){
+        var k = +b.dataset.k, has = k === 5 || !c || c.w.some(function(w){ return W[w].st === k && pcu.indexOf(w) < 0; }) || c.el.some(function(e){ return EL[e].st === k && pcu.indexOf(e) < 0; });
+        b.classList.toggle('soft', !has);
+      });
+    }
+    function ekPill(c){ return c && c.ek ? '<span class="pill i">Ek bilgi</span> ' + c.ek + '<br>' : ''; }
+
+    function izle(){
+      var c = CMD[S.cmd], k = S.step, es = {}, ws = {};
+      host.classList.remove('boya');
+      show('.dp-step', true); show('.dp-chk', false); selOn('.dp-cmd', 'data-c', S.cmd); selOn('.dp-step', 'data-k', c ? k : -1); stepCls(c); sem(c);
+      if (!c) { paint(es, ws); sigs(null); msg('', 'Bir komut seç: kullanılan elemanlar ve teller boyanır, sinyal değerleri rozetlerde.'); cap(''); return; }
+      Object.keys(EL).forEach(function(id){ var st = EL[id].st; es[id] = c.el.indexOf(id) < 0 ? 'off' : (k === 5 || st < k) ? 'on' : st === k ? 'new' : 'off'; });
+      Object.keys(W).forEach(function(id){
+        var st = W[id].st;
+        ws[id] = c.w.indexOf(id) >= 0 ? ((k === 5 || st < k) ? 'on' : st === k ? 'new' : 'off') : (c.idle.indexOf(id) >= 0 && (k === 5 || st <= k)) ? 'idle' : 'off';
+      });
+      paint(es, ws); sigs(k >= 1 ? c.s : null);
+      msg('', ekPill(c) + (k === 5 ? '<b>Hepsi</b> · ' + c.x : '<b>' + STN[k] + '</b> · ' + c.d[k]));
+      cap('Mavi: kullanılır · amber: bu adımda · kesikli: hesaplanır ama seçilmez · soluk: kullanılmaz. Rozet: <b>1</b> yeşil, 0 gri, <b>X</b> mor.');
+    }
+    function boya(){
+      var c = CMD[S.cmd], sc = PUAN[S.cmd] || [], es = {}, ws = {};
+      host.classList.add('boya');
+      show('.dp-step', false); show('.dp-chk', true); selOn('.dp-cmd', 'data-c', S.cmd); sem(c);
+      Object.keys(EL).forEach(function(id){
+        var p = !!S.pk[id];
+        if (AUTO.indexOf(id) >= 0) es[id] = 'auto';
+        else if (!S.chk || (NEUT.indexOf(id) >= 0 && sc.indexOf(id) < 0)) es[id] = p ? 'pk' : '';
+        else es[id] = sc.indexOf(id) >= 0 ? (p ? 'ok' : 'miss') : (p ? 'extra' : '');
+      });
+      if (S.chk) Object.keys(W).forEach(function(id){ ws[id] = c.w.indexOf(id) >= 0 ? 'on' : c.idle.indexOf(id) >= 0 ? 'idle' : 'off'; });
+      paint(es, ws); sigs(S.chk ? c.s : null);
+      if (!S.chk) { msg('', 'Kullanılan elemanlara tıkla, sonra <b>Kontrol et</b>. PC, Instruction memory, Add (PC+4) ve Control hep kullanılır (kesikli, puanlanmaz).'); cap(''); return; }
+      var ok = sc.filter(function(id){ return S.pk[id]; }), miss = sc.filter(function(id){ return !S.pk[id]; });
+      var ex = Object.keys(S.pk).filter(function(id){ return S.pk[id] && sc.indexOf(id) < 0 && NEUT.indexOf(id) < 0; });
+      var nm = function(a){ return a.map(function(id){ return NM[id]; }).join(', '); };
+      msg(miss.length || ex.length ? 'wr' : 'ok', '<b>' + ok.length + '/' + sc.length + ' doğru</b>' + (miss.length ? ' · eksik: ' + nm(miss) : '') + (ex.length ? ' · fazla: ' + nm(ex) : '') + (!miss.length && !ex.length ? ' · tam isabet' : ''));
+      cap('Yeşil doğru · amber kesikli eksik · kırmızı fazla. ' + c.x);
+    }
+    function build(){
+      var k = S.stg, es = {}, ws = {}, vis = {e:{}, w:{}}, nw = {e:{}, w:{}}, g = null;
+      STG.forEach(function(x){
+        if (x.n > k) return;
+        x.e.forEach(function(id){ vis.e[id] = 1; }); x.w.forEach(function(id){ vis.w[id] = 1; });
+        (x.rm || []).forEach(function(id){ delete vis.w[id]; });
+        if (x.n === k) { g = x; x.e.forEach(function(id){ nw.e[id] = 1; }); x.w.forEach(function(id){ nw.w[id] = 1; }); }
+      });
+      Object.keys(EL).forEach(function(id){ es[id] = !vis.e[id] ? 'hid' : nw.e[id] ? 'new' : ''; });
+      Object.keys(W).forEach(function(id){ ws[id] = !vis.w[id] ? 'hid' : nw.w[id] ? 'new' : ''; });
+      paint(es, ws); sigs(null, function(id){ return !!vis.e[SG[id].el]; });
+      selOn('.dp-stg', 'data-g', k);
+      msg('', '<b>Aşama ' + g.n + ' · ' + g.s + ' · ' + g.t + '</b><br>Hocanın kontrol ifadeleri:');
+      $p('.dp-sem').textContent = g.ex; cap(g.c);
+      var wr = $p('.dp-wr'); wr.innerHTML = g.wr || ''; wr.style.display = g.wr ? '' : 'none';
+    }
+    function draw(){ if (S.mode === 'build') build(); else if (S.mode === 'boya') boya(); else izle(); }
+
+    pan.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if (!b || !pan.contains(b)) return;
+      if (b.dataset.m) { S.mode = b.dataset.m; S.pk = {}; S.chk = false; selOn('.dp-mode', 'data-m', S.mode); }
+      else if (b.dataset.c) { S.cmd = b.dataset.c; S.step = 5; S.pk = {}; S.chk = false; }
+      else if (b.dataset.k) { if (!S.cmd) return; S.step = +b.dataset.k; }
+      else if (b.dataset.g) S.stg = +b.dataset.g;
+      else if (b.dataset.a === 'chk') S.chk = true;
+      else if (b.dataset.a === 'rst') { S.pk = {}; S.chk = false; }
+      else return;
+      draw();
+    });
+    svg.addEventListener('click', function(e){
+      if (S.mode !== 'boya') return;
+      var g = e.target.closest('.e'); if (!g) return;
+      var id = g.dataset.el; if (AUTO.indexOf(id) >= 0) return;
+      S.pk[id] = !S.pk[id]; S.chk = false; draw();
+    });
+    if (host.dataset.boya) selOn('.dp-mode', 'data-m', S.mode);
+    draw();
+  });
+})();
+/* 06 · tıkla-aç kartlar (yalnız bu bölümün slaytları) */
+  each('#fItype .mq, #fQ6b .mq', function(c){
+    c.addEventListener('click', function(e){ if (e.target.closest('[data-goto]')) return; c.classList.toggle('open'); });
+  });
+/* 07 · tıkla-aç kartlar (yalnız bu bölümün slaytları; datapath tezgâhı 06 parçasında) */
+  each('#fJmp .mq, #fCtlTab .mq, #fAluCtl .mq, #fHwMp .mq', function(c){
+    c.addEventListener('click', function(e){ if (e.target.closest('[data-goto]')) return; c.classList.toggle('open'); });
+  });
+
 /* ---------- gezinme ---------- */
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var n = slides.length, cur = 0;
