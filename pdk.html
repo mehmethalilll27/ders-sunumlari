@@ -567,6 +567,39 @@ svg .af.on{opacity:1}
 #vBtSt{min-height:300px}
 #vBtSt li{font-size:15.5px}
 #vDonus .t td,#vDonus .t th{padding:6px 10px}
+
+/* ---------- final ekleri ---------- */
+#hCagri ol.steps li{padding-left:52px}
+#hCagri ol.steps li::before{content:attr(data-n);width:40px;border-radius:14px}
+#hEK .hrec,#hS22a .hrec{display:flex;flex-direction:column-reverse;gap:3px}
+#hEK .hrec > div,#hS22a .hrec > div{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 14px var(--mono);border:1.5px solid var(--line);border-radius:7px;padding:3px 10px;background:#fff}
+#hEK .hrec em,#hS22a .hrec em{font:500 14px 'Inter',sans-serif;font-style:normal;color:var(--soft)}
+#hEK .hrec .y,#hS22a .hrec .y{border-color:var(--green);background:var(--green-bg)}
+#hEK .hrec .p,#hS22a .hrec .p{border-color:var(--blue);background:var(--blue-bg)}
+#hEK .hrec .b,#hS22a .hrec .b{border-color:var(--violet);background:var(--violet-bg)}
+#hEK .hrec .d,#hS22a .hrec .d{border-color:var(--amber);background:var(--amber-bg)}
+#hYigitTez .hyf{border:2px solid var(--ink);border-radius:10px;padding:4px 10px;display:flex;flex-direction:column;gap:2px;background:#fff;animation:popIn .3s both}
+#hYigitTez .hyf.top{border-color:var(--red);background:var(--red-bg)}
+#hYigitTez .hyf b{font:700 15px var(--mono)}
+#hYigitTez .hyf span{font:600 14px var(--mono);color:var(--teal)}
+#hYigitTez .hyf em{font:500 14px 'Inter',sans-serif;font-style:normal;color:var(--soft)}
+#hYigitTez #hYtStk{display:flex;flex-direction:column;gap:5px}
+.hfr{display:grid;grid-template-columns:170px 120px 170px 1fr;gap:12px;align-items:center}
+.hbx{font:600 15px var(--mono);border:2px solid var(--ink);border-radius:8px;background:#fff;padding:3px 12px;text-align:center}
+.hbx.al{border-style:dashed;border-color:var(--violet);color:var(--violet)}
+.hbx.gn{border-color:var(--green);background:var(--green-bg)}
+.hbx.dd{border-color:var(--line);color:var(--muted)}
+.hfr > b{font:800 24px var(--mono);text-align:center;color:var(--blue)}
+.hfr > span{font-size:15px;color:var(--soft)}
+#hDortTez .hdv{display:flex;flex-wrap:wrap;gap:8px;min-height:40px;align-items:flex-start}
+#hDortTez .hdc{display:flex;align-items:center;gap:8px;font:600 15px var(--mono);border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:4px 10px}
+#hDortTez .hdc i{font-style:normal;color:var(--soft)}
+#hDortTez .hdc b{color:var(--teal);font-size:17px}
+#hDortTez .hdc em{font:700 14px 'Inter',sans-serif;font-style:normal;border-radius:999px;padding:0 8px;background:var(--amber-bg);color:#80500b}
+#hDortTez .hdc.al{border-style:dashed;border-color:var(--violet)} #hDortTez .hdc.al b{color:var(--violet)}
+#hDortTez .hdc.tx b{color:#80500b}
+#hDortTez .hdc.ch{border-color:var(--red);background:var(--red-bg)} #hDortTez .hdc.ch b{color:var(--red)}
+#hDortTez .t td.c{font-family:var(--mono);font-weight:700}
 </style>
 </head>
 <body>
@@ -2060,9 +2093,9 @@ c)  {x &gt; <span class="n">10</span>}  a = x / <span class="n">2</span> + <span
 <!-- FİNAL KAPAĞI -->
 <section class="slide cover final" id="fCover" data-exam="final" data-sec="Final · Giriş" data-title="Final kapağı">
   <div class="cover-text">
-    <p class="eyebrow">Programlama Dillerinin Kavramları · Final hazırlık · Hafta 5–7 <span class="src">Hafta 5 · s.1</span></p>
+    <p class="eyebrow">Programlama Dillerinin Kavramları · Final hazırlık · Hafta 5–8 <span class="src">Hafta 5 · s.1</span></p>
     <h1>Sözcüksel ve sözdizim analizi <em>· final</em></h1>
-    <p class="lead">Vizeden sonraki konu (Sebesta 4): tarayıcı karakterleri token’a, ayrıştırıcı token’ları ağaca çevirir. Vizeyle bağlantılı yerler “Bağlantı” kutusunda; M → Vize sekmesinden eski slayta dönülebilir. Hafta 6 (Sebesta 5: isimler, bağlamalar, kapsamlar) 06–13 bölümlerinde, Hafta 7 (Sebesta 6: veri tipleri) 14–20 bölümlerinde. Sonra üç tekrar bölümü (Hafta 5, 6, 7) ve en sonda Final · Sorular (F1–F22).</p>
+    <p class="lead">Vizeden sonraki konu (Sebesta 4): tarayıcı karakterleri token’a, ayrıştırıcı token’ları ağaca çevirir. Vizeyle bağlantılı yerler “Bağlantı” kutusunda; M → Vize sekmesinden eski slayta dönülebilir. Hafta 6 (Sebesta 5: isimler, bağlamalar, kapsamlar) 06–13 bölümlerinde, Hafta 7 (Sebesta 6: veri tipleri) 14–20 bölümlerinde. Hafta 8 (Sebesta 9: alt programlar ve parametre geçirme, s.1–30) 21–24 bölümlerinde. Sonra dört tekrar bölümü (Hafta 5, 6, 7, 8) ve en sonda Final · Sorular (F1–F25).</p>
     <div class="kh"><span><kbd>→</kbd>ilerlet</span><span><kbd>M</kbd>konu listesi (← → ile Vize/Final)</span><span><kbd>F</kbd>tam ekran</span></div>
   </div>
   <div class="cart" aria-hidden="true">
@@ -3136,6 +3169,7 @@ cout &lt;&lt; x;</pre>
       <div class="note small"><span class="lbl">Bağlantı</span>Vize · #12’deki <b>örtüşme (aliasing)</b> ile aynı kavram; terim farklı. Okuyucu, hücreyi değiştirebilen tüm isimleri hatırlamak zorunda.</div>
     </div>
   </div>
+  <div class="note small"><span class="lbl">Bağlantı</span>Parametrede takma ad = referans ile çağırma (Hafta 8): Final · #226.</div>
 </section>
 
 <section class="slide" id="gLR" data-title="l-değer ve r-değer">
@@ -3373,7 +3407,7 @@ void f(void) {
     </div>
   </div>
   <div class="sol small frag"><span class="lbl">Sınavda</span>Hoca: "Statik vs dinamik tip bağlama istediğinde s.20'dekileri yazmalıyız, örnekler üzerinden anlat." → açık, örtülü, çıkarım + örnek + örtülü bildirimin bedeli.</div>
-  <div class="note small"><span class="lbl">Bağlantı</span>Kâğıt cevabı: Final · #135 (gTipKalip)</div>
+  <div class="note small"><span class="lbl">Bağlantı</span>Kâğıt cevabı: Final · #118 (gTipKalip)</div>
 </section>
 
 <!-- gDinTip -->
@@ -3460,7 +3494,7 @@ toplam + <span class="n">5</span>            <span class="c"># TypeError (çalı
         </table>
       </div>
       <div class="tip small frag"><span class="lbl">5 · Sonuç</span>Tip ne kadar <b>erken</b> bağlanırsa güvenilirlik ve hız artar, esneklik azalır.</div>
-      <p class="cap" style="margin:0">Ayrıntı: Final · #132–134 (statik, dinamik, karşılaştırma tablosu).</p>
+      <p class="cap" style="margin:0">Ayrıntı: Final · #115–117 (statik, dinamik, karşılaştırma tablosu).</p>
     </div>
   </div>
 </section>
@@ -3558,6 +3592,7 @@ toplam + <span class="n">5</span>            <span class="c"># TypeError (çalı
       <div class="note small"><span class="pill i">Ek bilgi</span> Sebesta: statik değişkenler arasında bellek paylaşılamaz; aynı anda kullanılmayan büyük diziler bile ayrı yer kaplar.</div>
     </div>
   </div>
+  <div class="note small"><span class="lbl">Bağlantı</span>Etkinlik kaydı ve çağrı yığıtı (Hafta 8): Final · #217–219; Python <code>l=[]</code> varsayılanı da statik yerel gibi davranır: Final · #238.</div>
 </section>
 
 <!-- gYigit -->
@@ -3696,7 +3731,7 @@ p = <span class="k">new int</span>;      <span class="c">// heap'te isimsiz hüc
     </div>
     <div class="sol small"><span class="lbl">Sınavda</span>Hoca: “<b>s.29 önemli.</b>” Boş şablon verilip doldurtulabilir. Kâğıt kalıbı: önce yaşam süresi tanımı (tahsis → geri verme), sonra dört satırlık tablo (bellek bağlaması, geri verme, örnek, artı, eksi), en sonda “geç bağlama = esneklik, yavaşlık” cümlesi.</div>
   </div>
-  <div class="note small"><span class="lbl">Bağlantı</span>Dizi kategorileri → Final · #197 (vKat4)</div>
+  <div class="note small"><span class="lbl">Bağlantı</span>Dizi kategorileri → Final · #178 (vKat4)</div>
 </section>
 
 <!-- 10 · SORU 1 -->
@@ -4177,7 +4212,7 @@ $gday = $GLOBALS[<span class="r">'day'</span>];</pre>
 <span class="k">void</span> main() { <span class="k">int</span> c, d; <span class="c">/* ③ */</span> sub2(); }</pre>
       <p class="small" style="margin:0"><b>Etkin (active) altprogram:</b> çalışması başlamış ama bitmemiş. Sıra <b>main → sub2 → sub1</b>. (C gerçekte statik kapsamlıdır; bu bir dinamik kapsam varsayımıdır.)</p>
       <div class="warn small"><b>Yığıtta en üstteki tanım kazanır:</b> aynı adlı daha yeni tanım eskisini gizler (hoca notu).</div>
-      <div class="sol small"><span class="lbl">Sınavda</span>Hoca (s.41): dinamik kapsamda <b>fonksiyon çağrı sırası önemli</b>. → Final · #168 (gRefSira): aynı kod, iki çağrı sırası.</div>
+      <div class="sol small"><span class="lbl">Sınavda</span>Hoca (s.41): dinamik kapsamda <b>fonksiyon çağrı sırası önemli</b>. → Final · #151 (gRefSira): aynı kod, iki çağrı sırası.</div>
     </div>
     <div class="col" style="gap:8px">
       <div class="mq in"><span class="qq">① sub1'de?</span><span class="tap">tıkla</span><div class="ans"><b>a, b</b> (sub1) · <b>c</b> (sub2) · <b>d</b> (main) · gizli: <s>main.c</s>, <s>sub2.b</s></div></div>
@@ -4229,7 +4264,7 @@ $gday = $GLOBALS[<span class="r">'day'</span>];</pre>
         </div>
       </div>
       <div class="note small frag"><span class="lbl">Fark</span>İsim kümesi ikisinde de {a, b, c, d}; değişen <b>sahipler</b>: c sub2 ↔ main, d main ↔ sub3. Aynı <code>d = 1;</code> A'da main.d'yi, B'de sub3.d'yi değiştirir.</div>
-      <div class="warn small"><b>Varsayım:</b> C gerçekte statik kapsamlıdır; bu kod dinamik kapsam varsayımıyla okunur (Final · #167 gibi).</div>
+      <div class="warn small"><b>Varsayım:</b> C gerçekte statik kapsamlıdır; bu kod dinamik kapsam varsayımıyla okunur (Final · #150 gibi).</div>
       <div class="sol small frag"><span class="lbl">Sınavda</span>Hoca: “s.41, dinamik kapsamda fonksiyon çağrı sırası önemli.” → Önce çağrı sırasına göre yığıtı çiz, sonra her adı en üstten ara; gizlenenleri de yaz.</div>
     </div>
   </div>
@@ -4276,7 +4311,7 @@ ort = top / OGR;</pre>
     <div class="mq in"><span class="qq">5 · Metin mi, çağrı mı?</span><span class="tap">tıkla</span><div class="ans"><b>Statik</b> kapsam program metnine, <b>dinamik</b> kapsam çağrı sırasına bakar.</div></div>
     <div class="mq in"><span class="qq">6 · Kapsam ≠ yaşam</span><span class="tap">tıkla</span><div class="ans">Değişken yaşayıp görünmeyebilir; <b>static yerel</b> ikisini ayırır.</div></div>
   </div>
-  <div class="note small"><span class="lbl">Bağlantı</span>Hafta 7 (Veri tipleri) → Final · #176 (vRoad)</div>
+  <div class="note small"><span class="lbl">Bağlantı</span>Hafta 7 (Veri tipleri) → Final · #157 (vRoad)</div>
 </section>
 
 <!-- 13 · Bölüm soruları -->
@@ -4331,7 +4366,7 @@ ort = top / OGR;</pre>
       <p>Hafta 6'da bir değişkenin altı özelliği vardı (isim, adres, değer, <b>tip</b>, yaşam süresi, kapsam). Bu hafta yalnız <b>tip</b>: bitlere anlam veren sözleşme.</p>
       <pre class="code" style="font-size:19px"><span class="k">int</span> a[<span class="n">10</span>];
 a[<span class="n">10</span>] = <span class="n">5</span>;   <span class="c">// ?</span></pre>
-      <p class="small soft">Hafta 6 özeti: Final · #170 (M → Final sekmesi).</p></div>
+      <p class="small soft">Hafta 6 özeti: Final · #153 (M → Final sekmesi).</p></div>
     <div class="mq in"><span class="qq">Merak: <code>a[10] = 5</code> derleyici hatası verir mi, çalışınca ne olur?</span><span class="tap">tıkla</span><div class="ans">Derlenir, çalışınca <b>tanımsız davranış</b>. Cevap: <b>a[10] = 5 neden hata vermez?</b> slaytında.</div></div>
   </div>
   <div class="g4" style="gap:10px">
@@ -4383,7 +4418,7 @@ a[<span class="n">10</span>] = <span class="n">5</span>;   <span class="c">// �
     <div class="card gt frag"><h3>Dizi tanımlayıcısı: <code>int a[10];</code></h3><table class="t cmp"><tbody><tr><td>Eleman tipi</td><td class="m">int</td></tr><tr><td>İndis aralığı</td><td class="m">int / 0 .. 9</td></tr><tr><td>Eleman sayısı</td><td class="m">10</td></tr></tbody></table></div>
   </div>
   <div class="g2" style="gap:14px">
-    <div class="note small frag"><span class="lbl">Bağlantı</span>Tanımlayıcı, Final · #118'deki altı özelliğin (gDegisken) tip sütununun genişlemiş hâlidir; statikse yalnız derlemede gerekir.</div>
+    <div class="note small frag"><span class="lbl">Bağlantı</span>Tanımlayıcı, Final · #101'deki altı özelliğin (gDegisken) tip sütununun genişlemiş hâlidir; statikse yalnız derlemede gerekir.</div>
     <div class="tip small frag"><span class="lbl">Daha da kısası</span>C tanımlayıcıyı çalışmada <b>saklamaz</b> (sınır denetimi yok); Java dizisi <code>length</code> taşır → istisna atabilir.</div>
   </div>
 </section>
@@ -4577,7 +4612,7 @@ a[<span class="n">10</span>] = <span class="n">5</span>;   <span class="c">// �
         <tr class="frag hit"><td class="m">öğrenci</td><td class="m"><b>9</b> (ö, ğ 2’şer)</td><td class="m">10 / 10</td><td><b>tam sığdı</b></td></tr>
         <tr class="frag"><td class="m">programlama</td><td class="m">11</td><td class="m"><b>12 / 10</b></td><td><b>taşma</b>: <code>strcpy</code> denetlemez</td></tr>
       </table>
-      <div class="warn small"><b>strlen harf değil bayt sayar</b> ve <code>\0</code>’ı bulana kadar sayar: C uzunluğu saklamaz, tanımlayıcıdaki “şu anki uzunluk” kavramsaldır. “programlama” 2 baytı komşu belleğe yazar (tanımsız davranış): merak sorusunun katar hâli (Final · #177).</div>
+      <div class="warn small"><b>strlen harf değil bayt sayar</b> ve <code>\0</code>’ı bulana kadar sayar: C uzunluğu saklamaz, tanımlayıcıdaki “şu anki uzunluk” kavramsaldır. “programlama” 2 baytı komşu belleğe yazar (tanımsız davranış): merak sorusunun katar hâli (Final · #158).</div>
     </div>
   </div>
 </section>
@@ -4599,7 +4634,7 @@ a[<span class="n">10</span>] = <span class="n">5</span>;   <span class="c">// �
     </div>
     <div class="col" style="gap:10px">
       <div class="warn small frag"><b>İki tuzak:</b> (1) “Bağlı liste en esnek, o yüzden en iyi” <b>yanlış</b>: esnek olan tahsis, sık yapılan iş okuma. (2) Gösterici dizisi “ek bellek yok” <b>değil</b>: her karakter için bir gösterici (64 bit sistemde 8 bayt) tutar.</div>
-      <div class="sol small frag"><span class="lbl">Sınavda</span>Hoca: “<b>Sayfa 18 önemli</b>; stringte büyüme için yapılacak şeyler, <b>3 çözümü var</b>.” Üçünü adıyla say, her birine yerleşim + artı + eksi yaz, karşılaştırma cümlesiyle bitir. Kalıp: Final · #193.</div>
+      <div class="sol small frag"><span class="lbl">Sınavda</span>Hoca: “<b>Sayfa 18 önemli</b>; stringte büyüme için yapılacak şeyler, <b>3 çözümü var</b>.” Üçünü adıyla say, her birine yerleşim + artı + eksi yaz, karşılaştırma cümlesiyle bitir. Kalıp: Final · #174.</div>
     </div>
   </div>
 </section>
@@ -4678,7 +4713,7 @@ System.out.println(d);</pre>
 <span class="k">subtype</span> Not_Tipi <span class="k">is</span> Integer <span class="k">range</span> <span class="n">0</span>..<span class="n">100</span>;
 n : Not_Tipi;</pre>
       <div class="tip small"><span class="lbl">Daha da kısası</span>altalan = sıralı tipin alt aralığı (Pascal → Modula-2, Ada) · kural tipte → aralık dışı → Ada <code>Constraint_Error</code>, C sessiz.</div>
-      <div class="note small"><span class="lbl">Bağlantı</span>Merak sorusu (Final · #177): Ada’da <code>array (0..9)</code> indisi de bir altalandır; <code>a(10) := 5</code> aynı aralık denetimine takılır, C’de sessizce yan belleğe yazar.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Merak sorusu (Final · #158): Ada’da <code>array (0..9)</code> indisi de bir altalandır; <code>a(10) := 5</code> aynı aralık denetimine takılır, C’de sessizce yan belleğe yazar.</div>
     </div>
     <div class="col" style="gap:10px">
       <p class="cap">Aynı atamalar: Ada <code>n : Not_Tipi;</code> ↔ C <code>int n;</code></p>
@@ -4715,7 +4750,7 @@ n : Not_Tipi;</pre>
         <tr class="hit"><td><b>Bitişik</b></td><td>en hızlı</td><td>en az</td><td>yavaş (taşıma)</td></tr>
       </table>
       <p class="cap frag with" style="margin:0">“—”: kaynak söylemez; kâğıtta uydurma.</p>
-      <div class="note small"><span class="lbl">Kâğıt sırası</span>giriş cümlesi → üç yöntem (her biri: <b>yerleşim + artı + eksi</b>) → karşılaştırma cümlesi + gerçek dünya örneği. Çizim istenirse: Final · #190 izi.</div>
+      <div class="note small"><span class="lbl">Kâğıt sırası</span>giriş cümlesi → üç yöntem (her biri: <b>yerleşim + artı + eksi</b>) → karşılaştırma cümlesi + gerçek dünya örneği. Çizim istenirse: Final · #171 izi.</div>
       <div class="warn small"><b>Puan kaçıran:</b> yalnız adları saymak; “bağlı liste en esnek, en iyi” demek; gösterici dizisine “ek bellek yok” yazmak.</div>
     </div>
   </div>
@@ -4781,7 +4816,7 @@ System.out.println(Durum.Aktif);
       <tr><td class="m">A[3]</td><td>Pascal, C/C++, C#, Java</td><td>belirsizlik yok</td></tr>
     </table>
     <div class="col" style="gap:8px">
-      <div class="warn small"><b>Denetim:</b> güvenilirlik kazandırır, her erişime küçük maliyet ekler; C hızı seçti. Java’da <code>a[10] = 5;</code> (10 eleman) <b>çalışmada</b> <code>ArrayIndexOutOfBoundsException</code>, derleme hatası değil (Final · #177).</div>
+      <div class="warn small"><b>Denetim:</b> güvenilirlik kazandırır, her erişime küçük maliyet ekler; C hızı seçti. Java’da <code>a[10] = 5;</code> (10 eleman) <b>çalışmada</b> <code>ArrayIndexOutOfBoundsException</code>, derleme hatası değil (Final · #158).</div>
       <div class="tip small"><span class="lbl">Daha da kısası</span>indis tipi · aralık denetimi · aralık bağlama · tahsis anı · düzensiz/dikdörtgen · boyut · ilk değer · dilim: hız mı, güvenlik mi, esneklik mi?</div>
     </div>
   </div>
@@ -4808,7 +4843,7 @@ System.out.println(Durum.Aktif);
   <div class="g3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
     <div class="tip small"><span class="lbl">Daha da kısası</span>Bağlama <b>geç kaldıkça</b> esneklik ↑, verimlilik ↓. C# <code>ArrayList</code>: dinamik dizi için ikinci seçenek.</div>
     <div class="warn small"><b>En çok karışan:</b> Java dizisi (<b>sabit</b> heap-dinamik, uzunluk sabit) ↔ Python listesi (heap-dinamik, <code>append</code>).</div>
-    <div class="note small"><span class="lbl">Bağlantı</span>Hafta 6 değişken kategorileriyle paralel (statik · yığıt-dinamik · heap-dinamik): Final · #147.</div>
+    <div class="note small"><span class="lbl">Bağlantı</span>Hafta 6 değişken kategorileriyle paralel (statik · yığıt-dinamik · heap-dinamik): Final · #130.</div>
   </div>
 </section>
 
@@ -4867,7 +4902,7 @@ cin &gt;&gt; uzunluk;
 }
 <span class="k">int</span> *p = DiziOlusturSifirla(uzunluk);
 cout &lt;&lt; p[<span class="n">1</span>];</pre>
-        <div class="msg sans err"><b>Derlenir ama çalışmaz.</b> Derleyici “yerel değişkenin adresi döndürülüyor” diye uyarır. <code>sayilar</code> fonksiyon dönünce yığıttan silinir; <code>p</code> <b>sarkan gösterge</b> → <code>p[1]</code> çöp değer ya da çökme (Final · #212).</div>
+        <div class="msg sans err"><b>Derlenir ama çalışmaz.</b> Derleyici “yerel değişkenin adresi döndürülüyor” diye uyarır. <code>sayilar</code> fonksiyon dönünce yığıttan silinir; <code>p</code> <b>sarkan gösterge</b> → <code>p[1]</code> çöp değer ya da çökme (Final · #193).</div>
       </div>
       <div class="col" data-u="2" style="gap:9px;display:none">
 <pre class="code sm"><span class="k">int</span>* DiziOlusturSifirla(<span class="k">int</span> uzunluk) {
@@ -4894,7 +4929,7 @@ System.out.println(dizi.length); <span class="c">// uzunluğu taşır; GC toplar
     <div class="col" style="gap:10px">
       <div class="tip small"><span class="lbl">Daha da kısası</span>Uzunluk bir kez belirlenince sabit → büyütmek = <b>yeni dizi + kopya</b> · C’de uzunluğu ayrıca taşı · yerel dizinin adresini döndürme → sarkan.</div>
       <div class="warn small"><b>Derleniyor ≠ doğru:</b> sekme 2 derlenir ama tanımsız davranış. <b><code>new[]</code> ↔ <code>delete[]</code>:</b> <code>delete p</code> yanlış (tanımsız davranış).</div>
-      <div class="note small"><span class="lbl">Hatırlatma · bellek bölgeleri</span><b>statik</b> (global, <code>static</code>) · <b>yığıt</b> (yerel, çağrıyla doğar-ölür) · <b>heap</b> (<code>malloc</code>/<code>new</code>, göstericiyle) · <b>kod</b> (makine kodu). Ayrıntı: Final · #139–#147 (Hafta 6 · 09–10).</div>
+      <div class="note small"><span class="lbl">Hatırlatma · bellek bölgeleri</span><b>statik</b> (global, <code>static</code>) · <b>yığıt</b> (yerel, çağrıyla doğar-ölür) · <b>heap</b> (<code>malloc</code>/<code>new</code>, göstericiyle) · <b>kod</b> (makine kodu). Ayrıntı: Final · #122–#130 (Hafta 6 · 09–10).</div>
     </div>
   </div>
 </section>
@@ -4944,7 +4979,7 @@ System.out.println(dizi.length); <span class="c">// uzunluğu taşır; GC toplar
         <tr><td><b>i = 1</b></td><td class="m">5 / 1</td><td class="m">6 / 4</td><td class="m">7 / 7</td><td class="m">8 / 10</td><td class="m">9 / 13</td></tr>
         <tr><td><b>i = 2</b></td><td class="m">10 / 2</td><td class="m">11 / 5</td><td class="m">12 / 8</td><td class="m" style="background:var(--red-bg);color:var(--red)"><b>13 / 11</b></td><td class="m">14 / 14</td></tr>
       </table>
-      <p class="cap">Sıra numarası = önündeki eleman sayısı. Tezgâhta aynı hesap: bu bölümün 3. slaytı (Final · #198).</p>
+      <p class="cap">Sıra numarası = önündeki eleman sayısı. Tezgâhta aynı hesap: bu bölümün 3. slaytı (Final · #179).</p>
     </div>
     <div class="col" style="gap:9px">
       <div class="sol frag"><span class="lbl">a · 2052</span>n = 5 sütun: 2000 + ((2 × 5) + 3) × 4 = 2000 + 13 × 4 = 2000 + 52 = <b>2052</b>.<br><small>Kontrol: önünde 2 tam satır (10) + 3 = 13 eleman ✓ (tabloda 13).</small></div>
@@ -4974,7 +5009,7 @@ DegerArttir(); DegerArttir();
 topla(<span class="n">21</span>, <span class="n">10</span>); topla(<span class="n">5</span>, <span class="n">7</span>);</pre>
       <div class="mco ls"><button>1, 1, 31, 12</button><button>1, 2, 31, 12</button><button>0, 1, 31, 12</button><button>1, 2, 31, 43</button></div><div class="mce"><code>sayac</code> statik bölgede, ilk değer <b>bir kez</b> → 1, 2. <code>sonuc</code> yığıtta, her çağrıda yeni → 31, 12.</div></div>
   </div>
-  <div class="sol frag"><span class="lbl">Cevaplar · 1a · 2b · 3b</span>statik · sabit heap-dinamik + heap-dinamik · <b>1, 2, 31, 12</b> (<code>static int sayac = 0;</code> her çağrıda sıfırlanmaz; bölgeler: Final · #139).</div>
+  <div class="sol frag"><span class="lbl">Cevaplar · 1a · 2b · 3b</span>statik · sabit heap-dinamik + heap-dinamik · <b>1, 2, 31, 12</b> (<code>static int sayac = 0;</code> her çağrıda sıfırlanmaz; bölgeler: Final · #122).</div>
 </section>
 
 <!-- 17 · D/Y -->
@@ -5154,9 +5189,9 @@ myTuple[<span class="n">0</span>] = <span class="n">5</span>        <span class=
         <div class="card bt" style="padding:10px 14px"><h3 style="margin:0 0 4px">1 · Bellek etkin</h3><p style="margin:0">Sabit büyüklükte, genelde tek bellek yerine sığar.</p></div>
         <div class="card gt" style="padding:10px 14px"><h3 style="margin:0 0 4px">2 · Dinamik yapılar</h3><p style="margin:0">Bağlı liste, ikili ağaç kolay kurulur.</p></div>
         <div class="card at" style="padding:10px 14px"><h3 style="margin:0 0 4px">3 · Kopyasız aktarım</h3><p style="margin:0">Dizi ve katar fonksiyona kopyalanmadan geçer.</p></div>
-        <div class="card vt" style="padding:10px 14px"><h3 style="margin:0 0 4px">4 · Çok değer döndürme</h3><p style="margin:0">Adres parametreleriyle birden fazla sonuç (gelecek hafta: adresle geçirme).</p></div>
+        <div class="card vt" style="padding:10px 14px"><h3 style="margin:0 0 4px">4 · Çok değer döndürme</h3><p style="margin:0">Adres parametreleriyle birden fazla sonuç (Hafta 8: gösterici ile çağırma, Final · #227).</p></div>
       </div>
-      <div class="note small"><span class="lbl">Tezgâh</span>Değiş tokuş (swap) örneğinde <b>değerler değil yönler</b> değişir: <code>p = r; r = tmp;</code> sonrası x ve y aynı kalır. Adım adım iz: Final · #214, sekme 1.</div>
+      <div class="note small"><span class="lbl">Tezgâh</span>Değiş tokuş (swap) örneğinde <b>değerler değil yönler</b> değişir: <code>p = r; r = tmp;</code> sonrası x ve y aynı kalır. Adım adım iz: Final · #195, sekme 1.</div>
       <div class="mq in"><span class="qq"><code>int *tmp = p;</code> x'in değerini mi kopyalar?</span><span class="tap">tıkla</span><div class="ans">Hayır. p'nin <b>değerini</b>, yani bir <b>adresi</b> (x'in adresi) kopyalar. Değeri kopyalamak için <code>int t = *p;</code> gerekir.</div></div>
     </div>
   </div>
@@ -5189,7 +5224,7 @@ cout &lt;&lt; s2-&gt;Deger();        <span class="c">// 5</span>
       </table>
       <div class="warn small frag"><b>Çıktı tanımsız davranıştır:</b> tipik olarak <b>500</b> (s3 aynı hücreyi alır). “100 yazar” <b>yanlış</b>, “kesin 500” <b>eksik</b>. Ayrıca <code>delete s1</code> nesneyi siler, göstericiyi değil: s1 de sarkar.</div>
       <div class="note small"><span class="lbl">Neden tehlikeli</span>Sessizdir: program çökmeden <b>yanlış veriyi</b> okur ya da başka nesneyi bozar. Yerel dizinin adresini döndürmek de sarkan gösterge üretir (yığıt versiyonu, s.28).</div>
-      <div class="sol small frag"><span class="lbl">Sınavda</span>Hoca: “s.40 sorulabilir; dangling pointer ve bellek sızıntısı önemli.” → Tanım + Kod 6.32 izi + önleme. Adım adım: Final · #214, sekme 2.</div>
+      <div class="sol small frag"><span class="lbl">Sınavda</span>Hoca: “s.40 sorulabilir; dangling pointer ve bellek sızıntısı önemli.” → Tanım + Kod 6.32 izi + önleme. Adım adım: Final · #195, sekme 2.</div>
     </div>
   </div>
 </section>
@@ -5215,7 +5250,7 @@ p1 = <span class="k">new</span> <span class="k">int</span>(<span class="n">9</sp
       <div class="warn small frag"><b>Tek kodda iki problem:</b> 2. satır <b>sızıntı</b> (1 hücre: 6000), 3. satırdan sonra p1 <b>sarkan</b>. C++'ta çöp toplayıcı yok; döngüde olursa bellek sürekli azalır.</div>
       <div class="warn small frag"><b>GC de her şeyi çözmez:</b> çöp toplayıcı yalnız <b>erişilemeyen</b> nesneyi alır; hâlâ referansla tutulan ama kullanılmayan nesneler (büyüyen listede unutulanlar) <b>mantıksal sızıntı</b> yapar.</div>
       <div class="tip small"><span class="lbl">Daha da kısası</span>p1 = new(7) → p1 = new(9) → 7 sahipsiz → çöp · birikirse sızıntı · C++'ta GC yok.</div>
-      <div class="sol small frag"><span class="lbl">Sınavda</span>Tanım (ayrılmış, erişilemeyen) + örnek (delete'siz yeniden atama) + sonuç (program bitene kadar boşa) + önleme. Adım adım: Final · #214, sekme 3.</div>
+      <div class="sol small frag"><span class="lbl">Sınavda</span>Tanım (ayrılmış, erişilemeyen) + örnek (delete'siz yeniden atama) + sonuç (program bitene kadar boşa) + önleme. Adım adım: Final · #195, sekme 3.</div>
     </div>
   </div>
 </section>
@@ -5434,6 +5469,7 @@ printf(<span class="r">"p:%d r:%d"</span>, *p, *r);</pre>
     <div class="sol small"><span class="lbl">Sınavda · ★ Hoca vurgusu</span><b>Katar büyütme:</b> üç yolu say (bağlı liste, gösterici dizisi, bitişik hücreye taşıma) → 16 · Katarlar (vBuyut, vBuyutIz).</div>
     <div class="sol small"><span class="lbl">Sınavda · ★ Hoca vurgusu</span><b>Sarkan gösterge ve bellek sızıntısı:</b> tanım + kod örneği → 19 · Göstericiler (vSarkan, vSizinti).</div>
   </div>
+  <div class="note small"><span class="lbl">Bağlantı</span>Hafta 8 (Alt programlar) → Final · #208.</div>
 </section>
 
 <!-- 20 · SORU 1 -->
@@ -5485,6 +5521,995 @@ printf(<span class="r">"p:%d r:%d"</span>, *p, *r);</pre>
   </div>
   <button class="btn ghost cxAll cxtop">Tüm cevapları göster / gizle</button>
 </section>
+<!-- parça: 21-alt-programlar.html -->
+<!-- 21 · ALT PROGRAMLAR · HAFTA 8 YOL HARİTASI -->
+<section class="slide" id="hRoad" data-sec="21 · Alt programlar" data-title="Hafta 8 yol haritası">
+  <div class="hd"><p class="eyebrow">21 · Hafta 8 yol haritası <span class="src">Hafta 8 · s.1, s.5</span></p><h2>Tek yapı, çağrı yığıtı: alt programdan parametre geçirmeye</h2></div>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div class="pan"><h4>Hafta 7 → Hafta 8</h4>
+      <p>Hafta 7'de tipler ve göstericiler vardı. Bu hafta <b>alt programlar</b> (Sebesta 9): bir çağrı olduğunda bellekte ne kurulur, parametre hangi yolla gider?</p>
+      <p class="small soft">Geçen hafta: Final · #204 vOzet7 (M → Final sekmesi).</p>
+      <p class="small soft">Köprü cümlesi (s.5): iyi tasarlanmış alt program, bağımsız test edilebilen en küçük birimdir.</p></div>
+    <div class="col" style="gap:10px">
+      <div class="tip"><span class="lbl">Daha da kısası</span>Hafta 8 = alt program → etkinlik kaydı → yığıt → parametre geçirme (değer · sonuç · değer-sonuç · referans · gösterici · isim) → varsayılan · değişken sayıda</div>
+      <div class="note small"><span class="lbl">Kapsam</span>Kaynak s.31–63 (test, hata ayıklama, istisna) final kapsamı dışında: <b>s.30'a kadar sorumluyuz</b>.</div>
+    </div>
+  </div>
+  <div class="g4" style="gap:10px">
+    <div class="ag"><span class="num">21</span><h3>Alt programlar</h3><p>s.1–10 · üç kural · formal ↔ gerçek · konumsal ↔ anahtar · prototip</p></div>
+    <div class="ag frag"><span class="num">22</span><h3>Etkinlik kaydı ve çağrı yığıtı</h3><p>s.11–15 · çağrı/dönüş · dinamik bağ · tezgâh: #219 çağrı yığıtı</p></div>
+    <div class="ag frag with"><span class="num">23</span><h3>Parametre geçirme</h3><p>s.16–23 · in/out/inout · değer, referans, gösterici · tezgâh: #228 beş yöntem</p></div>
+    <div class="ag frag with"><span class="num">24</span><h3>Sonuç, isim ve ek özellikler</h3><p>s.24–30 · değer-sonuç · isim ile (Jensen) · varsayılan · değişken sayıda</p></div>
+  </div>
+</section>
+
+<!-- 21 · MERAK: degistir -->
+<section class="slide" id="hMerak" data-title="degistir(x, y) neden 1 2?">
+  <div class="hd"><p class="eyebrow">21 · Merak sorusu <span class="src">Hafta 8 · s.3–4</span> <span class="pill i">Etkileşimli</span></p><h2>degistir(x, y) neden <b>1 2</b> yazdı? Kopyalar takas edildi</h2></div>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px;min-height:0">
+    <div class="col" style="gap:8px">
+<pre class="code" style="font-size:14px;line-height:1.45;padding:8px 14px"><span class="k">void</span> degistir(<span class="k">int</span> a, <span class="k">int</span> b) {
+  <span class="k">int</span> t = a;  a = b;  b = t;
+}
+<span class="k">int</span> main() {
+  <span class="k">int</span> x = <span class="n">1</span>, y = <span class="n">2</span>;
+  degistir(x, y);
+  printf(<span class="r">"%d %d"</span>, x, y);   <span class="c">// ?</span>
+}</pre>
+      <table class="t cmp">
+        <tr><th>Adım</th><th style="text-transform:none">a</th><th style="text-transform:none">b</th><th style="text-transform:none">t</th><th style="text-transform:none">x</th><th style="text-transform:none">y</th></tr>
+        <tr class="frag"><td>çağrı: kayıt açıldı, değerler kopyalandı</td><td class="m">1</td><td class="m">2</td><td class="m">?</td><td class="m">1</td><td class="m">2</td></tr>
+        <tr class="frag"><td><code>t = a</code></td><td class="m">1</td><td class="m">2</td><td class="m">1</td><td class="m">1</td><td class="m">2</td></tr>
+        <tr class="frag"><td><code>a = b</code></td><td class="m">2</td><td class="m">2</td><td class="m">1</td><td class="m">1</td><td class="m">2</td></tr>
+        <tr class="frag"><td><code>b = t</code></td><td class="m">2</td><td class="m">1</td><td class="m">1</td><td class="m">1</td><td class="m">2</td></tr>
+        <tr class="frag"><td>dönüş: kayıt silindi</td><td class="m">–</td><td class="m">–</td><td class="m">–</td><td class="m">1</td><td class="m">2</td></tr>
+        <tr class="frag hit"><td><b>çıktı</b></td><td colspan="5" class="m">1 2</td></tr>
+      </table>
+      <div class="tip small frag"><span class="lbl">Daha da kısası</span>C → değer ile · a, b kopya → takas kopyada → kayıt silinir → x, y aynı (1 2)</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="card bt" style="padding:8px 12px;gap:4px"><p style="font-size:15px"><b>C · adres gönder</b> <span class="pill g">gösterici ile</span> → <b>2 1</b></p>
+<pre class="code" style="font-size:14px;padding:6px 12px"><span class="k">void</span> degistir(<span class="k">int</span> *a, <span class="k">int</span> *b)
+{ <span class="k">int</span> t = *a; *a = *b; *b = t; }
+degistir(&amp;x, &amp;y);</pre></div>
+      <div class="card gt" style="padding:8px 12px;gap:4px"><p style="font-size:15px"><b>C++ · referans al</b> <span class="pill g">referans ile</span> → <b>2 1</b></p>
+<pre class="code" style="font-size:14px;padding:6px 12px"><span class="k">void</span> degistir(<span class="k">int</span> &amp;a, <span class="k">int</span> &amp;b)
+{ <span class="k">int</span> t = a; a = b; b = t; }
+degistir(x, y);   <span class="c">// çağrı aynı</span></pre></div>
+      <div class="card at" style="padding:8px 12px;gap:4px"><p style="font-size:15px"><b>Python · sonucu döndür</b> <span class="pill g">demet</span> → <b>2 1</b></p>
+<pre class="code" style="font-size:14px;padding:6px 12px"><span class="k">def</span> degistir(a, b): <span class="k">return</span> b, a
+x, y = degistir(x, y)</pre></div>
+      <div class="warn small"><b>Java:</b> ilkel tipler için takas fonksiyonu <b>yazılamaz</b>; Java her zaman değer ile geçirir.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Gösterici kopyalarını takas etmek aynı hata: Final · #198 (vS19b).</div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · TEMELLER -->
+<section class="slide" id="hTemel" data-title="Alt program: üç kural, iki parametre">
+  <div class="hd"><p class="eyebrow">21 · Alt program temelleri <span class="src">Hafta 8 · s.6–7</span></p><h2>Alt program: adlı, parametreli, tekrar kullanılan hesaplama</h2></div>
+  <div class="g2" style="gap:12px">
+    <div class="card" style="padding:10px 14px;gap:4px"><h3>Süreç soyutlaması <span class="pill g">bugünün konusu</span></h3><p>“Nasıl”ı bir ada gizlemek: <code>sort(liste)</code>. Kazanç: modüler program, ayrı test, tekrar kullanım.</p></div>
+    <div class="card" style="padding:10px 14px;gap:4px"><h3>Veri soyutlaması</h3><p>Veriyi ve işlemlerini birlikte gizlemek: soyut veri tipi, sınıf (ör. yığın sınıfı).</p></div>
+  </div>
+  <div class="g3" style="gap:12px">
+    <div class="card bt frag" style="padding:10px 14px;gap:4px"><h3>1 · Tek giriş noktası</h3><p>Alt program hep başından başlar.</p></div>
+    <div class="card bt frag with" style="padding:10px 14px;gap:4px"><h3>2 · Çağıran askıda</h3><p>Çağrılan çalışırken çağıran bekler.</p></div>
+    <div class="card bt frag with" style="padding:10px 14px;gap:4px"><h3>3 · Hep çağırana dön</h3><p>Dönüş noktası birden çok olabilir (birkaç <code>return</code>).</p></div>
+  </div>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:14px">
+    <div class="col" style="gap:8px">
+<pre class="code" style="font-size:15px;padding:10px 16px"><span class="k">double</span> alan(<span class="k">double</span> <span style="background:var(--blue-bg);color:var(--blue)">en</span>, <span class="k">double</span> <span style="background:var(--blue-bg);color:var(--blue)">boy</span>) {
+  <span class="k">return</span> en * boy;
+}
+<span class="k">double</span> a = alan(<span style="background:var(--green-bg);color:var(--green)">3.0</span>, <span style="background:var(--green-bg);color:var(--green)">x + 1</span>);</pre>
+      <p class="small"><b style="color:var(--blue)">Formal:</b> başlıktaki yer tutucu ad (en, boy); bellek çağrı anında ayrılır, dönüşte boşalır. <b style="color:var(--green)">Gerçek:</b> çağrıdaki değer ya da adres (3.0, <code>x + 1</code>).</p>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="mq in"><span class="qq"><code>x + 1</code> gerçek parametre olabilir mi?</span><span class="tap">tıkla</span><div class="ans"><b>Evet.</b> Gerçek parametre bir <b>ifade</b> olabilir; değeri hesaplanıp formal parametreye verilir.</div></div>
+      <div class="mq in"><span class="qq">Tek giriş noktası = tek <code>return</code> mu?</span><span class="tap">tıkla</span><div class="ans"><b>Hayır.</b> Giriş tek, çıkış (return) birden çok olabilir; hepsi çağırana döner.</div></div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>tek giriş · çağıran bekler · hep çağırana dön · formal = başlıktaki ad, gerçek = çağrıdaki değer/ifade</div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · KONUMSAL / ANAHTAR SÖZCÜKLÜ -->
+<section class="slide" id="hKonum" data-title="Konumsal ve anahtar sözcüklü parametre">
+  <div class="hd"><p class="eyebrow">21 · Parametre eşleme <span class="src">Hafta 8 · s.8</span> <span class="pill i">Etkileşimli</span></p><h2>Konumsal sıra ile, anahtar sözcüklü ad ile bağlar</h2></div>
+  <div class="split" style="grid-template-columns:420px 1fr;gap:20px">
+    <div class="col" style="gap:10px">
+      <div class="card bt" style="padding:10px 14px;gap:5px"><h3>Konumsal (positional)</h3><p>1. gerçek → 1. formal, 2. → 2. … Güvenli, etkili; çoğu dilin varsayılanı.</p></div>
+      <div class="card gt" style="padding:10px 14px;gap:5px"><h3>Anahtar sözcüklü (keyword)</h3><p>Formal adı çağrıda yazılır: <code>sumer(length=n, list=a)</code>. Python, Ada, C#.</p>
+        <p><b style="color:var(--green)">+</b> sıra serbest, eşleşme hatası azalır<br><b style="color:var(--red)">−</b> kullanıcı formal adları <b>bilmek zorunda</b></p></div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>konumsal → sıra bağlar · anahtar sözcüklü → ad bağlar · karışıkta önce konumsal</div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code" style="font-size:15px;padding:8px 16px"><span class="k">def</span> kayit(ad, yas, sehir):
+    print(ad, yas, sehir)</pre>
+      <table class="t cmp">
+        <tr><th>Çağrı</th><th>Çıktı</th></tr>
+        <tr class="frag"><td class="m">① kayit("Ayşe", 21, "Konya")</td><td>Ayşe 21 Konya</td></tr>
+        <tr class="frag"><td class="m">② kayit(sehir="Konya", ad="Ayşe", yas=21)</td><td>Ayşe 21 Konya</td></tr>
+        <tr class="frag"><td class="m">③ kayit("Ayşe", sehir="Konya", yas=21)</td><td>Ayşe 21 Konya</td></tr>
+        <tr class="frag"><td class="m">④ kayit(21, "Ayşe", "Konya")</td><td><b>21 Ayşe Konya</b> <span class="pill no">sessiz</span></td></tr>
+        <tr class="frag"><td class="m">⑤ kayit(ad="Ayşe", 21, "Konya")</td><td><b>SyntaxError</b></td></tr>
+      </table>
+      <div class="warn small frag"><b>④ hata vermez:</b> sıra yanlış ama tipler denetlenmiyor, sessizce yanlış bağlanır (gizli böcek). <b>⑤ kuralı:</b> anahtar sözcüklüden sonra konumsal gelemez (positional argument follows keyword argument).</div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · PROSEDÜR / FONKSİYON / PROTOTİP -->
+<section class="slide" id="hProsFonk" data-title="Prosedür, fonksiyon ve prototip">
+  <div class="hd"><p class="eyebrow">21 · Prosedür, fonksiyon, prototip <span class="src">Hafta 8 · s.9</span></p><h2>Fonksiyon değer döndürür; prototip gövdeden önce imzayı söyler</h2></div>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px">
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th></th><th>Prosedür</th><th>Fonksiyon</th></tr>
+        <tr><td><b>Değer döndürür mü?</b></td><td>Hayır; sonucu parametre ya da dış değişkenle bırakır</td><td>Evet (matematiksel fonksiyon gibi)</td></tr>
+        <tr><td><b>Yan etki</b></td><td>Amacı zaten yan etki</td><td>İdeal olarak yok (pratikte yaygın)</td></tr>
+        <tr><td><b>Pascal</b></td><td class="m">procedure</td><td class="m">function</td></tr>
+        <tr><td><b>C ailesi</b></td><td><code>void</code> dönüşlü fonksiyon</td><td>değer dönüşlü fonksiyon</td></tr>
+      </table>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>prosedür → değer yok (void) · fonksiyon → değer + ideal yan etkisiz · prototip = önce imza, gövde sonra</div>
+      <div class="warn small"><b>Kaynak düzeltmesi:</b> orijinal slayttaki “dönüş türü int olan fonksiyonda prototip zorunlu değildir” yalnız <b>C89</b> için doğru; C99'dan beri geçersiz (kaynak sunum da bunu düzeltiyor).</div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code" style="font-size:15px;padding:10px 16px"><span class="k">int</span> kare(<span class="k">int</span>);              <span class="c">// prototip (imza)</span>
+<span class="k">int</span> main() { <span class="k">return</span> kare(<span class="n">3</span>); }
+<span class="k">int</span> kare(<span class="k">int</span> x) { <span class="k">return</span> x * x; }</pre>
+      <p class="small soft">C/C++'ta fonksiyon çağrıldığı yerden <b>önce bilinmeli</b>. İlk satır silinirse ne olur?</p>
+      <div class="card at frag" style="padding:9px 13px;gap:3px"><h3>C89</h3><p>Bilinmeyen fonksiyonun <code>int</code> döndürdüğü varsayılır (örtülü bildirim); derlenir.</p></div>
+      <div class="card rt frag" style="padding:9px 13px;gap:3px"><h3>C99 ve sonrası</h3><p>Örtülü bildirim <b>geçersiz</b>: gcc 13 uyarı verir, gcc 14 varsayılan olarak <b>hata</b> verir.</p></div>
+      <div class="card rt frag" style="padding:9px 13px;gap:3px"><h3>C++</h3><p>Her zaman hata: önce bildirilmeyen fonksiyon çağrılamaz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · TASARIM SORULARI -->
+<section class="slide" id="hTasarim" data-title="Dil tasarımcısının on bir sorusu">
+  <div class="hd"><p class="eyebrow">21 · Tasarım soruları <span class="src">Hafta 8 · s.10</span> <span class="pill i">Etkileşimli</span></p><h2>Dil tasarımcısının on bir sorusu</h2></div>
+  <div class="split" style="grid-template-columns:1fr 330px;gap:16px;min-height:0">
+    <table class="t cmp" style="font-size:14px">
+      <tr><th>No</th><th>Soru</th><th>Kısa cevap</th></tr>
+      <tr><td class="m">1 <span class="pill g">bu hafta</span></td><td>Yerel değişken statik mi dinamik mi?</td><td>Çoğu dilde yığıt-dinamik; C'de <code>static</code> ile statik</td></tr>
+      <tr><td class="m">2</td><td>İç içe alt program tanımlanabilir mi?</td><td>Python, JS, Ada evet; C hayır</td></tr>
+      <tr><td class="m">3 <span class="pill g">bu hafta</span></td><td>Hangi parametre geçirme yöntemleri?</td><td>Değer, sonuç, değer-sonuç, referans, gösterici, isim</td></tr>
+      <tr><td class="m">4</td><td>Parametre tipleri denetlenir mi?</td><td>C, Java derlemede; Python çalışmada</td></tr>
+      <tr><td class="m">5</td><td>Parametre olarak geçen alt programın başvuru ortamı?</td><td>Sığ, derin, ad-hoc; statik kapsamlıda çoğunlukla derin</td></tr>
+      <tr><td class="m">6 <span class="pill g">bu hafta</span></td><td>Fonksiyon yan etkisine izin var mı?</td><td>Çoğu dilde serbest; değerlendirme sırasıyla sürpriz</td></tr>
+      <tr><td class="m">7</td><td>Hangi tipler döndürülebilir?</td><td>C dizi/fonksiyon döndüremez (gösterici döndürür); Python her şeyi</td></tr>
+      <tr><td class="m">8 <span class="pill g">bu hafta</span></td><td>Kaç değer döndürülebilir?</td><td>Çoğu dilde bir; Python demetle çok</td></tr>
+      <tr><td class="m">9</td><td>Aşırı yükleme (overloading)?</td><td>C++, Java, C# var; C yok</td></tr>
+      <tr><td class="m">10</td><td>Generic alt program?</td><td>C++ şablon, Java/C# generic</td></tr>
+      <tr><td class="m">11</td><td>Kapanış (closure)?</td><td>Python, JS evet</td></tr>
+    </table>
+    <div class="col" style="gap:10px">
+      <div class="mq in"><span class="qq">C fonksiyonu dizi döndürebilir mi?</span><span class="tap">tıkla</span><div class="ans"><b>Hayır</b>, diziye <b>gösterici</b> döndürür. Gösterilen dizi yerelse kayıt silinince <b>sarkan gösterge</b> olur (Final · #193).</div></div>
+      <div class="mq in"><span class="qq">Python bir fonksiyondan kaç değer döndürür?</span><span class="tap">tıkla</span><div class="ans">Teknik olarak bir nesne, ama bu bir <b>demet</b> olabilir: <code>return b, a</code> → çok değer.</div></div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>Her cevap <b>güvenilirlik ↔ esneklik/verim</b> dengesi. Bugün derin işlenen: 1 (yerel), 3 (yöntem), 6 (yan etki), 8 (dönüş sayısı).</div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · SORU 1 (test) -->
+<section class="slide qs" id="hS21a" data-title="21 · Soru 1: çağrılar ve prototip (test)">
+  <div class="hd"><p class="eyebrow">21 · Soru 1 / 3 · test <span class="src">Hafta 8 · s.8–9</span></p></div>
+  <p class="qtext fqt" style="font-size:18px">Doğru şıkkı seçiniz. Şıkka tıklayınca gerekçe açılır; <kbd>→</kbd> üç cevabı özetler.</p>
+  <div class="row" style="gap:14px;align-items:stretch">
+<pre class="code" style="font-size:14px;padding:8px 14px;flex:1"><span class="c"># Python (1 ve 2 için)</span>
+<span class="k">def</span> kayit(ad, yas, sehir):
+    print(ad, yas, sehir)</pre>
+<pre class="code" style="font-size:14px;padding:8px 14px;flex:1"><span class="c">/* C (3 için), prototip yok */</span>
+<span class="k">int</span> main() { <span class="k">return</span> kare(<span class="n">3</span>); }
+<span class="k">int</span> kare(<span class="k">int</span> x) { <span class="k">return</span> x * x; }</pre>
+  </div>
+  <div class="mcg">
+    <div class="mc" data-a="1"><p class="mcq"><b>1</b><code>kayit(21, "Ayşe", "Konya")</code> çağrısı ne olur?</p><div class="mco ls"><button>TypeError</button><button>21 Ayşe Konya yazar</button><button>Ayşe 21 Konya yazar</button><button>SyntaxError</button></div><div class="mce">Konumsal eşleşme: ad=21, yas="Ayşe". Tip denetimi yok, hata yok: sessizce yanlış bağlar.</div></div>
+    <div class="mc" data-a="2"><p class="mcq"><b>2</b><code>kayit(ad="Ayşe", 21, "Konya")</code> çağrısı ne olur?</p><div class="mco ls"><button>Ayşe 21 Konya yazar</button><button>21 Ayşe Konya yazar</button><button>SyntaxError</button><button>yas = None olur</button></div><div class="mce">Anahtar sözcüklü parametreden sonra konumsal parametre gelemez; program hiç çalışmaz.</div></div>
+    <div class="mc" data-a="1"><p class="mcq"><b>3</b>gcc 14 (C99+ kuralı) yukarıdaki C kodunu derlerken ne yapar?</p><div class="mco ls"><button>Uyarısız derler, 9 döner</button><button>Örtülü bildirim hatası verir</button><button>kare'yi double varsayar</button><button>Bağlayıcı (linker) hatası verir</button></div><div class="mce">C89 int varsayardı; C99'dan beri örtülü bildirim geçersiz, gcc 14 bunu varsayılan olarak hata sayar.</div></div>
+  </div>
+  <div class="sol frag"><span class="lbl">Cevaplar · 1b · 2c · 3b</span>Konumsal eşleşme sıraya bakar · anahtar sözcükten sonra konumsal yok · prototip C99'dan beri zorunlu.</div>
+</section>
+
+<!-- 21 · SORU 2 (açık uçlu) -->
+<section class="slide qs" id="hS21b" data-title="21 · Soru 2: alt program (kâğıt cevabı)">
+  <div class="hd"><p class="eyebrow">21 · Soru 2 / 3 · Kâğıt cevabı <span class="src">Hafta 8 · s.6–9</span></p></div>
+  <p class="qtext fqt" style="font-size:19px">Alt program nedir? Temel özelliklerini, formal ve gerçek parametre farkını ve prosedür ile fonksiyon farkını aşağıdaki örnekle açıklayınız.</p>
+<pre class="code" style="font-size:16px;padding:10px 18px"><span class="k">double</span> alan(<span class="k">double</span> en, <span class="k">double</span> boy) { <span class="k">return</span> en * boy; }
+<span class="k">double</span> a = alan(<span class="n">3.0</span>, x + <span class="n">1</span>);</pre>
+  <div class="qgrid">
+    <div class="col" style="gap:8px">
+      <div class="sol frag"><span class="lbl">1 · Tanım</span>Adı olan, parametreli, tekrar kullanılabilen hesaplama: <b>süreç soyutlaması</b>.</div>
+      <div class="sol frag"><span class="lbl">2 · Üç kural</span>Tek giriş noktası · çalışırken çağıran askıya alınır · bitince denetim hep çağırana döner (birden çok <code>return</code> olabilir).</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="sol frag"><span class="lbl">3 · Formal ↔ gerçek</span><b>Formal</b> = <code>en</code>, <code>boy</code>: başlıktaki yer tutucu, belleği çağrıda ayrılır. <b>Gerçek</b> = <code>3.0</code>, <code>x + 1</code>: çağrıdaki değer; bir ifade olabilir.</div>
+      <div class="sol frag"><span class="lbl">4 · Prosedür ↔ fonksiyon</span>Prosedür değer döndürmez (<code>void</code>); fonksiyon döndürür, ideal olarak yan etkisizdir. <code>alan</code> bir <b>fonksiyondur</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · D/Y -->
+<section class="slide" id="hDY21" data-title="21 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">21 · Soru 3 / 3 · D/Y <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:8px 16px">
+    <div class="dyr" data-a="Y"><p>1 · Bir alt programın birden çok giriş noktası olabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Giriş noktası tektir; çıkış (return) birden çok olabilir.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Bir alt programda birden çok <code>return</code> deyimi olabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Hepsi denetimi çağırana döndürür.</div></div>
+    <div class="dyr" data-a="D"><p>3 · Gerçek parametre bir ifade olabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Örn. <code>alan(3.0, x + 1)</code>: ifadenin değeri aktarılır.</div></div>
+    <div class="dyr" data-a="D"><p>4 · Anahtar sözcüklü parametrenin dezavantajı, çağıranın formal parametre adlarını bilmek zorunda olmasıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Avantajı ise sıranın serbest olmasıdır.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · Güncel C standardında (C99+) prototipsiz çağrılan fonksiyonun dönüş tipi <code>int</code> varsayılır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Bu C89 kuralıydı; C99'dan beri örtülü bildirim geçersiz.</div></div>
+  </div>
+  <button class="btn ghost cxAll cxtop">Tüm cevapları göster / gizle</button>
+</section>
+
+<!-- parça: 22-etkinlik-kaydi.html -->
+<!-- 22 · ÇAĞRI VE DÖNÜŞ -->
+<section class="slide" id="hCagri" data-sec="22 · Etkinlik kaydı ve çağrı yığıtı" data-title="Çağrıda ve dönüşte ne olur?">
+  <div class="hd"><p class="eyebrow">22 · Çağrı ve dönüş <span class="src">Hafta 8 · s.11–12</span></p><h2>Her çağrı bir etkinlik kaydı kurar, her dönüş onu söker</h2></div>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px">
+    <div class="pan"><h4>Çağrı kısmı</h4>
+      <ol class="steps">
+        <li class="frag" data-n="0–2">Çağıranın <b>yürütme durumu</b> kaydedilir.</li>
+        <li class="frag" data-n="3"><b>Dönüş adresi</b> çalışma anı yığıtına atılır.</li>
+        <li class="frag" data-n="4"><b>Gerçek parametreler</b> yönteme göre aktarılır (değer, adres…).</li>
+        <li class="frag" data-n="5">Denetim alt programa geçer, <b>yereller</b> yığıta atılır.</li>
+      </ol>
+      <p class="small soft">Hepsi birlikte: <b>etkinlik kaydı (activation record)</b>.</p></div>
+    <div class="pan"><h4>Dönüş kısmı</h4>
+      <ol class="steps">
+        <li class="frag" data-n="1">Formal değerler gerçek parametrelere <b>geri kopyalanır*</b>.</li>
+        <li class="frag" data-n="2">Fonksiyonsa <b>dönüş değeri</b> çağıranın erişeceği yere konur.</li>
+        <li class="frag" data-n="3">Yereller yığıttan <b>çıkarılır</b>.</li>
+        <li class="frag" data-n="4">Dönüş adresi alınır, denetim <b>oraya atlar</b>.</li>
+      </ol>
+      <div class="warn small">*Geri kopya yalnız <b>sonuç</b> ve <b>değer-sonuç</b> yönteminde; referansta kopya yok.</div></div>
+  </div>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px">
+    <div class="col" style="gap:8px">
+      <div class="note small"><span class="pill g">Hatırlatma</span> Yerel değişken: <b>yığıt-dinamik</b> (her çağrıda doğar; özyineleme ✓, tarihçe ✗) ↔ <b>static</b> (bir kez doğar; tarihçe ✓, özyineleme ✗). Final · #123–124.</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>çağrı → durum sakla · dönüş adresi it · parametre aktar · yerelleri it · dönüş → (geri kopyala) · değer bırak · yerelleri at · adrese atla</div>
+    </div>
+    <div class="mq in"><span class="qq"><code>int adder(int list[3]){ static int sum = 0; for (int i = 0; i &lt; 3; i++) sum += list[i]; return sum; }</code> üç kez <code>adder({1,2,3})</code>. Sonuçlar? <code>static</code> silinirse?</span><span class="tap">tıkla</span><div class="ans"><code>static int sum</code> → <b>6, 12, 18</b> (değer korunur) · <code>int sum</code> → <b>6, 6, 6</b> (her çağrıda yeni kayıt, sum = 0).</div></div>
+  </div>
+</section>
+
+<!-- 22 · ETKİNLİK KAYDININ ANATOMİSİ -->
+<section class="slide" id="hEK" data-title="Etkinlik kaydının anatomisi">
+  <div class="hd"><p class="eyebrow">22 · Etkinlik kaydı <span class="src">Hafta 8 · s.13</span> <span class="pill i">Etkileşimli</span></p><h2>Kayıt alttan üste: dönüş adresi, bağlar, parametreler, yereller</h2></div>
+  <div class="split" style="grid-template-columns:1fr 440px;gap:20px;min-height:0">
+    <div class="col" style="gap:9px">
+<pre class="code" style="font-size:15px;padding:10px 16px"><span class="k">void</span> sub(<span class="k">double</span> toplam, <span class="k">int</span> parca) {
+  <span class="k">int</span> list[<span class="n">5</span>];
+  <span class="k">double</span> genelToplam;
+  <span class="c">/* … */</span>
+}</pre>
+      <div class="g2" style="gap:10px">
+        <div class="card vt" style="padding:9px 13px;gap:3px"><h3>Dinamik bağ</h3><p><b>Kim çağırdı?</b> Çağıranın kaydını gösterir. Bağların zinciri = çağrı zinciri.</p></div>
+        <div class="card vt" style="padding:9px 13px;gap:3px"><h3>Statik bağ</h3><p><b>Metinde kim kapsıyor?</b> İç içe alt programda (Ada, Pascal, Python) yerel olmayana erişim. C'de kullanılmaz.</p></div>
+      </div>
+      <div class="mq in" style="min-height:0"><span class="qq">sub'ın kaydı kaç satır (hücre)?</span><span class="tap">tıkla</span><div class="ans"><b>11</b> = 5 (list) + 1 (genelToplam) + 2 parametre + 3 (dinamik bağ, statik bağ, dönüş adresi).</div></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Statik bağ = statik kapsam (Final · #135); dinamik kapsamda isim aranırken izlenen zincir dinamik bağlardır (Final · #136).</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>alttan üste: dönüş adresi → statik bağ (kapsayan) → dinamik bağ (çağıran) → parametreler → yereller</div>
+    </div>
+    <div class="pan" style="gap:6px"><h4>Yığıt (tepe yukarıda)</h4>
+      <div class="hrec">
+        <div class="d frag">dönüş adresi<em>çağıranda kalınan yer</em></div>
+        <div class="b frag with">statik bağ<em>→ kapsayanın kaydı</em></div>
+        <div class="b frag with">dinamik bağ<em>→ çağıranın kaydı</em></div>
+        <div class="p frag">toplam<em>parametre</em></div>
+        <div class="p frag with">parca<em>parametre</em></div>
+        <div class="y frag">list[0]<em>yerel</em></div>
+        <div class="y frag with">list[1]<em>yerel</em></div>
+        <div class="y frag with">list[2]<em>yerel</em></div>
+        <div class="y frag with">list[3]<em>yerel</em></div>
+        <div class="y frag with">list[4]<em>yerel</em></div>
+        <div class="y frag with">genelToplam<em>yerel · tepe</em></div>
+      </div>
+      <p class="small soft">→ ile katman katman: önce bağlar, sonra parametreler, en son yereller.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 22 · TEZGÂH: ÇAĞRI YIĞITI -->
+<section class="slide" id="hYigitTez" data-title="Tezgâh: çağrı yığıtı adım adım">
+  <div class="hd"><p class="eyebrow">22 · Çağrı yığıtı <span class="src">Hafta 8 · s.14</span> <span class="pill i">Tezgâh</span></p><h2>Tezgâh: main → fun2 → fun1 → fun3, yığıt adım adım</h2></div>
+  <div class="split" id="hYtBox" style="grid-template-columns:430px 1fr;gap:18px;flex:1;min-height:0">
+    <div class="col" style="gap:8px;min-height:0">
+      <div class="row" style="gap:6px"><button class="btn sm" id="hYtStep">Adım ▸</button><button class="btn ghost sm" id="hYtBack">◂ Geri</button><button class="btn ghost sm" id="hYtPlay">Oynat</button><button class="btn ghost sm" id="hYtReset">⟲ Baştan</button><span class="cap" id="hYtCnt" style="margin-left:auto;font-family:var(--mono)"></span></div>
+      <pre class="code" id="hYtCode" style="font-size:14px;line-height:1.45;padding:8px 16px"></pre>
+      <div class="msg sans inf" id="hYtMsg" style="font-size:14.5px;min-height:66px"></div>
+    </div>
+    <div class="col" style="gap:8px;min-height:0">
+      <div class="mq in" style="min-height:0"><span class="qq">Merak: fun3 çalışırken yığıtta kaç etkinlik kaydı vardır?</span><span class="tap">tıkla</span><div class="ans"><b>4</b>: main, fun2, fun1, fun3. main de bir kayıttır.</div></div>
+      <div class="pan" style="flex:1;min-height:0;gap:6px"><h4>Çalışma anı yığıtı · tepe yukarıda</h4>
+        <div id="hYtStk"></div>
+        <div class="msg" id="hYtZin" style="margin-top:auto"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 · SORU 1 -->
+<section class="slide qs" id="hS22a" data-title="22 · Soru 1: etkinlik kaydını çiz">
+  <div class="hd"><p class="eyebrow">22 · Soru 1 / 3 · Etkinlik kaydını çiz <span class="src">Hafta 8 · s.11–13</span></p></div>
+  <p class="qtext fqt" style="font-size:18px">Aşağıdaki C kodunda <code>main</code> içinden <code>f(1, 2.5);</code> çağrılıyor. a) f'nin etkinlik kaydını yığıtın tepesinden aşağı sırayla yazınız; kaç satırdır? b) <code>c</code> dizisi <code>static int c[3];</code> olsaydı kayıt nasıl değişirdi? c) Dinamik bağ neyi gösterir, statik bağ C'de neden kullanılmaz?</p>
+  <div class="qgrid">
+    <div class="col" style="gap:6px">
+      <div class="sol frag" style="padding:8px 12px"><span class="lbl">a · Kayıt (tepe yukarıda)</span>
+        <div class="hrec" style="margin-top:6px">
+          <div class="d">dönüş adresi<em>main'de f(…) sonrası</em></div>
+          <div class="b">statik bağ<em>C'de kullanılmaz</em></div>
+          <div class="b">dinamik bağ<em>→ main'in kaydı</em></div>
+          <div class="p">a = 1<em>parametre</em></div>
+          <div class="p">b = 2.5<em>parametre</em></div>
+          <div class="y">c[0]<em>yerel</em></div>
+          <div class="y">c[1]<em>yerel</em></div>
+          <div class="y">c[2]<em>yerel</em></div>
+          <div class="y">d<em>yerel · tepe</em></div>
+        </div>
+        <p style="margin-top:6px">Sayım: 4 yerel (c×3, d) + 2 parametre + 3 (DB, SB, dönüş) = <b>9 satır</b>.</p></div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code" style="font-size:15px;padding:10px 16px"><span class="k">void</span> f(<span class="k">int</span> a, <span class="k">double</span> b) {
+  <span class="k">int</span> c[<span class="n">3</span>];
+  <span class="k">char</span> d;
+  <span class="c">/* … */</span>
+}
+<span class="k">int</span> main() { f(<span class="n">1</span>, <span class="n">2.5</span>); <span class="k">return</span> <span class="n">0</span>; }</pre>
+      <div class="sol frag"><span class="lbl">b · static c</span><code>c[0..2]</code> kayıttan çıkar, statik bölgede <b>bir kez</b> yaşar: d, b, a, dinamik bağ, statik bağ, dönüş adresi → <b>6 satır</b>.</div>
+      <div class="sol frag"><span class="lbl">c · Bağlar</span><b>Dinamik bağ</b> çağıranın (main) kaydını gösterir. C'de fonksiyonlar iç içe tanımlanamaz, hepsi en dış düzeyde; yerel olmayan değişken yalnız global olabilir → <b>statik bağ gerekmez</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 · SORU 2 -->
+<section class="slide qs" id="hS22b" data-title="22 · Soru 2: özyinelemede yığıt">
+  <div class="hd"><p class="eyebrow">22 · Soru 2 / 3 · Özyinelemede yığıt <span class="src">Hafta 8 · s.11, s.14</span></p></div>
+  <p class="qtext fqt" style="font-size:18px">a) En derin anda yığıtta kaç etkinlik kaydı vardır, hangileri? b) O anda dinamik zincir nedir? c) <code>r</code> kaç olur? d) Dil yerelleri ve parametreleri statik ayırsaydı (her fonksiyona tek kopya, eski FORTRAN gibi) bu kod neden çalışmazdı?</p>
+  <div class="qgrid">
+    <div class="col" style="gap:8px">
+<pre class="code" style="font-size:15px;padding:10px 16px"><span class="k">int</span> top(<span class="k">int</span> n) {
+  <span class="k">if</span> (n == <span class="n">0</span>) <span class="k">return</span> <span class="n">0</span>;
+  <span class="k">return</span> n + top(n - <span class="n">1</span>);
+}
+<span class="k">int</span> main() { <span class="k">int</span> r = top(<span class="n">2</span>); <span class="k">return</span> <span class="n">0</span>; }</pre>
+      <div class="sol frag"><span class="lbl">a · En derin an</span><b>4 kayıt</b> (alttan üste): main{r} · top(2){n=2} · top(1){n=1} · top(0){n=0}. Her çağrının <b>kendi n'i</b> var.</div>
+      <div class="sol frag"><span class="lbl">b · Dinamik zincir</span>top(0) → top(1) → top(2) → main</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="sol frag"><span class="lbl">c · Dönüşler (tersten)</span>top(0) = <b>0</b> · top(1) = 1 + 0 = <b>1</b> · top(2) = 2 + 1 = <b>3</b> → <b>r = 3</b>.<br><span class="soft">Kontrol: 2 + 1 + 0 = 3.</span></div>
+      <div class="sol frag"><span class="lbl">d · Statik ayırma</span>Tek <code>n</code> hücresi ve tek dönüş adresi olurdu: top(1) çağrısı n'i ve dönüş yerini ezer, top(2)'nin değerleri kaybolur. Statik ayırma <b>özyinelemeyi desteklemez</b>; yığıt-dinamik yerel bunun için gerekir (Final · #123).</div>
+      <div class="warn small frag"><b>Tuzak:</b> main de bir kayıttır; “3 kayıt” cevabı main'i unutur.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 · D/Y -->
+<section class="slide" id="hDY22" data-title="22 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">22 · Soru 3 / 3 · D/Y <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:8px 16px">
+    <div class="dyr" data-a="D"><p>1 · Bir alt programın etkinlik kaydı her çağrıda, çalışma anında oluşturulur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Kaydın biçimi derlemede bilinir, kaydın kendisi her çağrıda yığıtta kurulur.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · Dinamik bağ, metinde kapsayan alt programın kaydını gösterir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Dinamik bağ <b>çağıranı</b> gösterir; kapsayanı gösteren statik bağdır.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · C'de yerel olmayan değişkenlere statik bağ üzerinden erişilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">C'de iç içe fonksiyon yok; yerel olmayan değişken globaldir, statik bağ gerekmez.</div></div>
+    <div class="dyr" data-a="D"><p>4 · <code>static</code> yerel değişken etkinlik kaydında tutulmaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Statik bölgede bir kez ayrılır; bu yüzden değeri çağrılar arasında korunur.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · Dönüşte formal parametrelerin gerçek parametrelere geri kopyalanması her geçirme yönteminde yapılır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yalnız sonuç ve değer-sonuç yönteminde; değer ve referans ile çağırmada geri kopya yok.</div></div>
+  </div>
+  <button class="btn ghost cxAll cxtop">Tüm cevapları göster / gizle</button>
+</section>
+
+<!-- parça: 23-parametre-gecirme.html -->
+<!-- 23 · ÜÇ ANLAMSAL MODEL (s.16) -->
+<section class="slide" id="hModel" data-sec="23 · Parametre geçirme" data-title="Üç anlamsal model: in, out, inout">
+  <div class="hd"><p class="eyebrow">23 · Parametre geçirme <span class="src">Hafta 8 · s.16</span></p><h2>Üç anlamsal model: veri hangi yönde akar?</h2></div>
+  <div class="pan" style="gap:8px;padding:12px 16px">
+    <div class="hfr"><h4>Çağıran (gerçek)</h4><span></span><h4>Çağrılan (formal)</h4><span></span></div>
+    <div class="hfr frag"><span class="hbx">a</span><b>→</b><span class="hbx">x</span><span><b>in (giriş):</b> formal veri <b>alır</b>; çağrıda gelir.</span></div>
+    <div class="hfr frag"><span class="hbx">b</span><b>←</b><span class="hbx">y</span><span><b>out (çıkış):</b> formal veri <b>gönderir</b>; dönüşte gider.</span></div>
+    <div class="hfr frag"><span class="hbx">c</span><b>⇄</b><span class="hbx">z</span><span><b>inout (giriş-çıkış):</b> iki yönde aktarım.</span></div>
+  </div>
+  <div class="g3">
+    <div class="card bt"><h3>in</h3><p class="small">Ada <code>in</code></p></div>
+    <div class="card gt"><h3>out</h3><p class="small">Ada <code>out</code> · C# <code>out</code></p></div>
+    <div class="card at"><h3>inout</h3><p class="small">Ada <code>in out</code> · C# <code>ref</code> · C++ <code>&amp;</code></p></div>
+  </div>
+  <div class="g2" style="gap:14px">
+    <div class="tip"><span class="lbl">Daha da kısası</span>in → çağrıda gelir · out → dönüşte gider · inout → ikisi · aktarım = <b>kopya</b> ya da <b>adres</b> (erişim yolu)</div>
+    <div class="warn small"><b>Anlamsal ≠ uygulama modeli:</b> anlamsal model “ne olmalı” (yön); uygulama modeli “dil bunu nasıl yapıyor” (kopya mı, adres mi; sonraki slayt). Sık soru: C# <code>out</code> → out, C# <code>ref</code> → inout.</div>
+  </div>
+</section>
+
+<!-- 23 · ALTI UYGULAMA MODELİ (s.17) -->
+<section class="slide" id="hUyg" data-title="Altı uygulama modeli, tek tablo">
+  <div class="hd"><p class="eyebrow">23 · Parametre geçirme <span class="src">Hafta 8 · s.17</span></p><h2>Altı uygulama modeli: aynı yön, farklı mekanizma</h2></div>
+  <table class="t cmp">
+    <tr><th>Yöntem</th><th>Model</th><th>Nasıl</th><th>Dil örneği</th><th>Bedel / risk</th></tr>
+    <tr class="frag"><td><b>Değer ile</b></td><td>in</td><td>değer formale kopyalanır</td><td>C, Java, Python*, C#</td><td>büyük nesnede kopya maliyeti</td></tr>
+    <tr class="frag"><td><b>Sonuç ile</b></td><td>out</td><td>formal yerel gibi; dönüşte geri kopyalanır</td><td>C# <code>out</code></td><td>geri kopyalama sırası belirsiz olabilir</td></tr>
+    <tr class="frag"><td><b>Değer-sonuç ile</b></td><td>inout</td><td>girişte kopyala, dönüşte geri kopyala</td><td>Ada <code>in out</code> (skaler)</td><td>iki kez kopya</td></tr>
+    <tr class="frag"><td><b>Referans ile</b></td><td>inout</td><td>formal, gerçeğin takma adı</td><td>C++ <code>&amp;</code>, C# <code>ref</code></td><td>takma ad (aliasing), istenmeyen değişiklik</td></tr>
+    <tr class="frag"><td><b>Gösterici ile</b></td><td>inout</td><td>adres değer olarak kopyalanır</td><td>C, C++</td><td>gösterici yeniden yönlendirilebilir</td></tr>
+    <tr class="frag"><td><b>İsim ile</b></td><td>inout</td><td>metinsel yerine koyma; her kullanımda yeniden hesap</td><td>ALGOL 60</td><td>yavaş, anlaşılması zor</td></tr>
+  </table>
+  <div class="tip"><span class="lbl">Daha da kısası</span>değer (kopya, in) · sonuç (geri kopya, out) · değer-sonuç (iki kopya, inout) · referans (takma ad) · gösterici (adresin kopyası) · isim (her kullanımda yeniden hesap)</div>
+  <div class="g2" style="gap:14px">
+    <div class="note small"><span class="lbl">* Python ve Java</span>Nesnede kopyalanan şey <b>referansın değeri</b>: nesne değiştirilebilir, ama çağıranın değişkeni başka nesneye yönlendirilemez (bu bölümde Java slaytı).</div>
+    <div class="warn small"><b>Kaç yöntem?</b> Sebesta gösterici ile çağırmayı ayrı saymaz (C’deki “adres ile” = gösterici değerinin değer ile geçirilmesi) → <b>beş</b> yöntem: değer, sonuç, değer-sonuç, referans, isim. Türkçe kaynakta gösterici ayrı başlık.</div>
+  </div>
+</section>
+
+<!-- 23 · DEĞER İLE (s.18) -->
+<section class="slide" id="hDeger" data-title="Değer ile: kopya gider, asıl kalır">
+  <div class="hd"><p class="eyebrow">23 · Parametre geçirme <span class="src">Hafta 8 · s.18</span> <span class="pill i">Etkileşimli</span></p><h2>Değer ile çağırma: kopya gider, asıl yerinde kalır</h2></div>
+  <div class="split" style="grid-template-columns:1fr 520px;gap:22px">
+    <div class="col" style="gap:10px">
+      <p class="soft" style="font-size:17px">Formal parametre, gerçek parametreyle <b>ilklenmiş yerel değişken</b> gibidir.</p>
+      <div class="g3" style="gap:10px">
+        <div class="card bt"><h3>Tek yön</h3><p class="small">gerçek → formal; geri dönüş yok</p></div>
+        <div class="card gt"><h3>Fiziksel</h3><p class="small">formal için bellekte <b>ayrı yer</b></p></div>
+        <div class="card at"><h3>Güvenli</h3><p class="small">çağıranın verisi bozulamaz</p></div>
+      </div>
+      <div class="warn"><b>Bedeli kopya:</b> 1 MB’lık yapıyı değerle geçirmek 1 MB kopyalamaktır. Bu yüzden büyük veri çoğu dilde referans ya da adresle gider.</div>
+      <div class="tip"><span class="lbl">Daha da kısası</span>değer ile → ayrı kutu · kopya · tek yön · güvenli · büyükse pahalı</div>
+    </div>
+    <div class="col" style="gap:10px">
+<pre class="code" style="font-size:15px;line-height:1.5"><span class="c">// Java · Kod 9.7 (+ bir satır)</span>
+<span class="k">public class</span> Sayi {
+  <span class="k">private int</span> deger;
+  <span class="k">public void</span> DegerAta(<span class="k">int</span> yeniDeger) {
+    deger = yeniDeger;
+<span class="hl">    yeniDeger = <span class="n">0</span>;   <span class="c">// kopya</span></span>
+  }
+  <span class="k">public int</span> Deger() { <span class="k">return</span> deger; }
+}
+Sayi s = <span class="k">new</span> Sayi();
+<span class="k">int</span> x = <span class="n">10</span>;
+s.DegerAta(x);
+System.out.println(s.Deger() + <span class="r">" "</span> + x);</pre>
+      <div class="mq ok"><span class="qq">Çıktı ne?</span><span class="tap">tıkla</span><div class="ans"><b>10 10</b> · <code>yeniDeger = 0</code> yalnız kopyayı sıfırladı; deger zaten 10 almıştı, çağıranın x’i 10 kaldı.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · REFERANS İLE (s.19) -->
+<section class="slide" id="hRef" data-title="Referans ile: aynı belleğe ikinci ad">
+  <div class="hd"><p class="eyebrow">23 · Parametre geçirme <span class="src">Hafta 8 · s.19</span></p><h2>Referans ile çağırma: aynı belleğe ikinci bir ad</h2></div>
+  <div class="split" style="grid-template-columns:360px 1fr;gap:20px">
+    <div class="col" style="gap:10px">
+      <div class="pan" style="gap:8px;padding:10px 14px">
+        <h4><span style="text-transform:none">main</span> · kutular</h4>
+        <div class="row" style="gap:8px"><span class="hbx">a · 1000 · <b>100</b></span><span class="hbx">b · 1004 · <b>500</b></span></div>
+        <h4><span style="text-transform:none">Degistir</span> · kutu YOK</h4>
+        <div class="row" style="gap:8px"><span class="hbx al">x ≡ a</span><span class="hbx al">y ≡ b</span></div>
+      </div>
+      <p class="small soft">Formal için <b>ayrı bellek ayrılmaz</b>; x ve y, a ve b’nin takma adıdır. C ve Java’da yok.</p>
+      <div class="fcon frag" style="flex:none;font-size:15px"><div class="cm">// çıktı (ikisi de)</div><div>a:500</div><div>b:100</div></div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>formal = takma ad · değişiklik anında çağırana yansır · C++ <code>&amp;</code> · C# <code>ref</code> (çağrıda da yazılır: okuyan değişebileceğini görür)</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="g2" style="gap:10px">
+<pre class="code" style="font-size:14px;line-height:1.45;padding:10px 14px"><span class="c">// C++ · Kod 9.8</span>
+<span class="k">void</span> Degistir(<span class="k">int</span>&amp; x, <span class="k">int</span>&amp; y) {
+  <span class="k">int</span> z = x;
+  x = y;
+  y = z;
+}
+<span class="k">int</span> main() {
+  <span class="k">int</span> a = <span class="n">100</span>, b = <span class="n">500</span>;
+  Degistir(a, b);
+  cout &lt;&lt; <span class="r">"a:"</span> &lt;&lt; a;
+  cout &lt;&lt; <span class="r">"\nb:"</span> &lt;&lt; b;
+}</pre>
+<pre class="code" style="font-size:14px;line-height:1.45;padding:10px 14px"><span class="c">// C# · Kod 9.8</span>
+<span class="k">static void</span> Degistir(<span class="k">ref int</span> x,
+                     <span class="k">ref int</span> y) {
+  <span class="k">int</span> z = x;
+  x = y;
+  y = z;
+}
+<span class="k">static void</span> Main() {
+  <span class="k">int</span> a = <span class="n">100</span>, b = <span class="n">500</span>;
+  Degistir(<span class="k">ref</span> a, <span class="k">ref</span> b);
+  Console.WriteLine(<span class="r">"a:"</span> + a);
+  Console.WriteLine(<span class="r">"b:"</span> + b);
+}</pre>
+      </div>
+      <div class="warn small"><b>Takma ad riski:</b> <code>Degistir(a, a)</code> → x ve y <b>aynı hücre</b>. İki formalın aynı değişkeni gösterdiği çağrıyı bu bölümdeki tezgâhta <code>p(n, n)</code> ile dene.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Takma ad kaynakları (gösterici, referans değişken, union): Final · #102 (gAlias).</div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · GÖSTERİCİ İLE (s.20) -->
+<section class="slide" id="hGost" data-title="Gösterici ile: adresin kopyası">
+  <div class="hd"><p class="eyebrow">23 · Parametre geçirme <span class="src">Hafta 8 · s.20</span> <span class="pill i">Etkileşimli</span></p><h2>Gösterici ile çağırma: adres, değer olarak gider</h2></div>
+  <div class="split" style="grid-template-columns:400px 1fr;gap:20px">
+    <div class="col" style="gap:10px">
+<pre class="code" style="font-size:15px;line-height:1.5"><span class="c">// C++ · ortak main</span>
+<span class="k">int</span> a = <span class="n">50</span>;
+<span class="k">int</span> *r = &amp;a;
+cout &lt;&lt; <span class="r">"a:"</span> &lt;&lt; *r;
+degistir(r);
+cout &lt;&lt; <span class="r">" a:"</span> &lt;&lt; *r;</pre>
+      <p class="small soft">Çağrıda <b>adres</b> gönderilir; gerçek (r) ve formal (p) bellekte <b>ayrı yer</b> kaplar. p, r’nin kopyası. Risk referanstan yüksek: gösterici başka yere yönlendirilebilir; mümkünse referans tercih edilir.</p>
+      <div class="tip"><span class="lbl">Daha da kısası</span>adresin kopyası · <code>*p = …</code> çağırana yansır · <code>p = …</code> yansımaz</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="g2" style="gap:12px">
+        <div class="card gt" style="gap:8px"><h3>A</h3>
+<pre class="code" style="font-size:14.5px;line-height:1.5"><span class="k">void</span> degistir(<span class="k">int</span> *p) {
+  *p = <span class="n">100</span>;
+}</pre>
+          <div class="mq ok"><span class="qq">Çıktı?</span><span class="tap">tıkla</span><div class="ans"><b>a:50 a:100</b> · <code>*p</code>, a’nın kendisi.</div></div>
+        </div>
+        <div class="card rt" style="gap:8px"><h3>B</h3>
+<pre class="code" style="font-size:14.5px;line-height:1.5"><span class="k">void</span> degistir(<span class="k">int</span> *p) {
+  <span class="k">int</span> b = <span class="n">2</span>;
+  p = &amp;b;
+}</pre>
+          <div class="mq wr"><span class="qq">Çıktı?</span><span class="tap">tıkla</span><div class="ans"><b>a:50 a:50</b> · p kopya gösterici; onu yönlendirmek r’yi etkilemez.</div></div>
+        </div>
+      </div>
+      <div class="warn small"><b>B neyi kanıtlar?</b> Gösterici ile çağırma aslında “adresin <b>değer ile</b> geçirilmesi”. Bu yüzden Sebesta onu ayrı yöntem saymaz.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Hafta 7’de “çok değer döndürme: gelecek hafta adresle geçirme” denmişti: Final · #192 (vGost), gösterici izi tezgâhı #195.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · TEZGÂH: AYNI ÇAĞRI, BEŞ YÖNTEM (s.21 + s.26 önizleme) -->
+<section class="slide" id="hDortTez" data-title="Tezgâh: aynı çağrı, beş yöntem">
+  <div class="hd"><p class="eyebrow">23 · Parametre geçirme <span class="src">Hafta 8 · s.21 · s.26</span> <span class="pill i">Tezgâh</span></p><h2>Tezgâh: aynı çağrı, beş yöntem, farklı sonuç</h2></div>
+  <div class="split" id="hDtBox" style="grid-template-columns:450px 1fr;gap:20px;flex:1;min-height:0">
+    <div class="col" style="gap:8px;min-height:0">
+      <div class="row" style="gap:6px"><span class="cap" style="width:62px">Senaryo</span><div class="seg" id="hDtSen"><button class="btn ghost sm sel-on" data-v="A">A · p(n, n)</button><button class="btn ghost sm" data-v="B">B · swap(i, x[i])</button></div></div>
+      <div class="row" style="gap:6px;align-items:flex-start"><span class="cap" style="width:62px;padding-top:5px">Yöntem</span><div class="seg" id="hDtYon" style="flex:1"><button class="btn ghost sm sel-on" data-v="deg">Değer</button><button class="btn ghost sm" data-v="ref">Referans</button><button class="btn ghost sm" data-v="dsl">D-S soldan sağa</button><button class="btn ghost sm" data-v="dsr">D-S sağdan sola</button><button class="btn ghost sm" data-v="isim">İsim</button></div></div>
+      <div class="row" style="gap:6px"><button class="btn sm" id="hDtStep">Adım ▸</button><button class="btn ghost sm" id="hDtAll">Tümü</button><button class="btn ghost sm" id="hDtReset">⟲ Baştan</button><span class="cap" id="hDtCnt" style="margin-left:auto;font-family:var(--mono)"></span></div>
+      <pre class="code" id="hDtCode" style="font-size:14.5px;line-height:1.5;padding:10px 16px"></pre>
+      <div class="msg sans inf" id="hDtMsg" style="font-size:14.5px;min-height:64px"></div>
+    </div>
+    <div class="col" style="gap:8px;min-height:0">
+      <div class="pan" style="padding:8px 12px;gap:6px"><h4>Çağıran · değişkenler</h4><div class="hdv" id="hDtCal"></div></div>
+      <div class="pan" style="padding:8px 12px;gap:6px"><h4 id="hDtRecH">Çağrılanın kaydı</h4><div class="hdv" id="hDtRec"></div></div>
+      <table class="t cmp" id="hDtRes"></table>
+      <div class="note small"><span class="pill i">Ek bilgi</span>Değer-sonuçta geri kopyalama <b>adresi çağrı anında</b> hesaplanır (Sebesta): B’de b’nin hedefi x[2] olarak sabitlenir.</div>
+      <div class="warn small"><b>Ada:</b> <code>p(n, n)</code> gibi takma ad oluşturan çağrıyı <b>hatalı program</b> sayar; sonuç sıraya bağlı kalmasın diye.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · JAVA (s.22) -->
+<section class="slide" id="hJava" data-title="Java: hep değer ile, nesnede referans kopyası">
+  <div class="hd"><p class="eyebrow">23 · Parametre geçirme <span class="src">Hafta 8 · s.22</span> <span class="pill i">Etkileşimli</span></p><h2>Java: her şey değer ile; nesnede kopyalanan referans</h2></div>
+  <div class="split" style="grid-template-columns:470px 1fr;gap:22px">
+    <div class="col" style="gap:10px">
+<pre class="code" style="font-size:15px;line-height:1.5"><span class="k">class</span> Kisi {
+  String isim;
+  Kisi(String i) { isim = i; }
+}
+<span class="k">static void</span> degistir(Kisi p) {
+<span class="hl">  p.isim = <span class="r">"Ali"</span>;         <span class="c">// (1)</span></span>
+<span class="hl">  p = <span class="k">new</span> Kisi(<span class="r">"Veli"</span>);   <span class="c">// (2)</span></span>
+  p.isim = <span class="r">"Can"</span>;
+}
+Kisi k = <span class="k">new</span> Kisi(<span class="r">"Ayşe"</span>);
+degistir(k);
+System.out.println(k.isim);</pre>
+      <div class="mq ok"><span class="qq">k.isim ne yazar? (Ayşe, Ali, Veli, Can)</span><span class="tap">tıkla</span><div class="ans"><b>Ali</b> · (1) p ile k aynı nesne → çağıran görür. (2) p kopya referans; yeni nesneye yönlendirmek k’yi etkilemez, “Veli”/“Can” kaybolur.</div></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="pan" style="gap:8px;padding:10px 14px">
+        <h4>Referanslar → heap’teki isimsiz nesneler</h4>
+        <div class="hfr" style="grid-template-columns:110px 50px 1fr"><span class="hbx">k</span><b>→</b><span class="hbx gn">Kisi · isim: <s>"Ayşe"</s> "Ali"</span></div>
+        <div class="hfr" style="grid-template-columns:110px 50px 1fr"><span class="hbx">p (1)</span><b>↗</b><span class="small soft">çağrıda k’nin değeri (referans) kopyalandı: aynı nesne</span></div>
+        <div class="hfr frag" style="grid-template-columns:110px 50px 1fr"><span class="hbx">p (2)</span><b>→</b><span class="hbx dd">Kisi · isim: <s>"Veli"</s> "Can" (kaybolur)</span></div>
+      </div>
+      <div class="tip"><span class="lbl">Daha da kısası</span>Java → hep değer ile · nesnede kopyalanan = referans · <code>p.alan = …</code> yansır · <code>p = new …</code> yansımaz. Python da aynı: <b>call by sharing</b> (nesneyi paylaşarak çağırma).</div>
+      <div class="warn small"><b>Kaynak düzeltmesi:</b> “Java’da nesneler adres ile çağrılır” ifadesi yanıltıcı: Java’da C++ <code>&amp;</code> anlamında referans ile çağırma <b>yoktur</b>. Davranış C’deki gösterici ile çağırmaya (B örneği) benzer. Sonuç: Java’da iki Kisi değişkenini <b>takas eden metot yazılamaz</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · YAN ETKİ VE DEĞERLENDİRME SIRASI (s.23) -->
+<section class="slide" id="hYanEtki" data-title="t1 ve t2: yan etki ve değerlendirme sırası">
+  <div class="hd"><p class="eyebrow">23 · Parametre geçirme <span class="src">Hafta 8 · s.23</span></p><h2>t1 ve t2: sonuç, işlenenlerin değerlendirme sırasına bağlı</h2></div>
+  <div class="split" style="grid-template-columns:450px 1fr;gap:22px">
+    <div class="col" style="gap:10px">
+<pre class="code" style="font-size:15px;line-height:1.5"><span class="c">// C · Kod 9.13</span>
+<span class="k">int</span> fonksiyon(<span class="k">int</span> *k) {
+  *k += <span class="n">4</span>;
+  <span class="k">return</span> <span class="n">3</span> * (*k) - <span class="n">1</span>;
+}
+<span class="k">void</span> main() {
+  <span class="k">int</span> i = <span class="n">10</span>, j = <span class="n">10</span>, t1, t2;
+  t1 = (i / <span class="n">2</span>) + fonksiyon(&amp;i);
+  t2 = fonksiyon(&amp;j) + (j / <span class="n">2</span>);
+}</pre>
+      <p class="small soft">fonksiyon, parametresi üzerinden çağıranın değişkenini değiştirir (<b>yan etki</b>) ve aynı ifadede o değişken bir kez daha okunur.</p>
+      <div class="warn small"><b>Kaynak düzeltmesi:</b> orijinal slayttaki <code>int i=10; j=10; t1, t2;</code> yazım hatası; doğrusu <code>int i = 10, j = 10, t1, t2;</code></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th>Sıra</th><th>Hedef</th><th>Önce</th><th>Sonra</th><th>Sonuç</th></tr>
+        <tr class="frag"><td>soldan sağa</td><td class="m">t1</td><td><code>i / 2</code> = 5</td><td><code>fonksiyon(&amp;i)</code>: i = 14 → 41</td><td class="m">5 + 41 = <b>46</b></td></tr>
+        <tr class="frag"><td>soldan sağa</td><td class="m">t2</td><td><code>fonksiyon(&amp;j)</code>: j = 14 → 41</td><td><code>j / 2</code> = 7</td><td class="m">41 + 7 = <b>48</b></td></tr>
+        <tr class="frag"><td>sağdan sola</td><td class="m">t1</td><td><code>fonksiyon(&amp;i)</code>: i = 14 → 41</td><td><code>i / 2</code> = 7</td><td class="m">41 + 7 = <b>48</b></td></tr>
+        <tr class="frag"><td>sağdan sola</td><td class="m">t2</td><td><code>j / 2</code> = 5</td><td><code>fonksiyon(&amp;j)</code>: j = 14 → 41</td><td class="m">5 + 41 = <b>46</b></td></tr>
+      </table>
+      <div class="warn"><b>C sırayı belirtmez</b> (unspecified): kaynakta denenen gcc 13 ve clang ikisi de 46, 48 verdi; başka derleyici farklı verebilir. <b>Java soldan sağa garanti eder</b> → 46, 48.</div>
+      <div class="tip"><span class="lbl">Daha da kısası</span>yan etkili fonksiyon + aynı değişken aynı ifadede → sonuç sıraya bağlı · C belirtmez · Java soldan sağa. <b>Ders:</b> böyle yazma.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · SORU 1 -->
+<section class="slide qs" id="hS23a" data-title="23 · Soru 1: değer, referans, gösterici">
+  <div class="hd"><p class="eyebrow">23 · Soru 1 / 3 · Değer, referans, gösterici <span class="src">Hafta 8 · s.18–20</span></p></div>
+  <p class="qtext fqt">Aşağıdaki C++ programının çıktısı nedir? <code>f</code>’nin her parametresi hangi yöntemle geçirilir?</p>
+  <div class="qgrid" style="grid-template-columns:450px 1fr">
+<pre class="code" style="font-size:16px;line-height:1.55"><span class="k">void</span> f(<span class="k">int</span> a, <span class="k">int</span> &amp;b, <span class="k">int</span> *c) {
+  a = a + <span class="n">1</span>;
+  b = b + <span class="n">10</span>;
+  *c = *c + <span class="n">100</span>;
+  c = &amp;a;
+  *c = <span class="n">0</span>;
+}
+<span class="k">int</span> main() {
+  <span class="k">int</span> x = <span class="n">1</span>, y = <span class="n">2</span>, z = <span class="n">3</span>;
+  f(x, y, &amp;z);
+  cout &lt;&lt; x &lt;&lt; <span class="r">" "</span> &lt;&lt; y &lt;&lt; <span class="r">" "</span> &lt;&lt; z;
+}</pre>
+    <div class="col" style="gap:8px">
+      <table class="t cmp">
+        <tr><th>Satır</th><th>a (kopya)</th><th>x</th><th>y (≡ b)</th><th>z (= *c)</th></tr>
+        <tr class="frag"><td class="m">çağrı</td><td class="m">1</td><td class="m">1</td><td class="m">2</td><td class="m">3</td></tr>
+        <tr class="frag"><td class="m">a = a + 1</td><td class="m">2</td><td class="m">1</td><td class="m">2</td><td class="m">3</td></tr>
+        <tr class="frag"><td class="m">b = b + 10</td><td class="m">2</td><td class="m">1</td><td class="m">12</td><td class="m">3</td></tr>
+        <tr class="frag"><td class="m">*c += 100</td><td class="m">2</td><td class="m">1</td><td class="m">12</td><td class="m">103</td></tr>
+        <tr class="frag"><td class="m">c = &amp;a; *c = 0</td><td class="m">0</td><td class="m">1</td><td class="m">12</td><td class="m">103</td></tr>
+      </table>
+      <div class="sol frag"><span class="lbl">Çıktı · 1 12 103</span><b>a</b> değer ile (kopya; x değişmez) · <b>b</b> referans ile (y’nin takma adı) · <b>c</b> gösterici ile (z’nin adresi değer olarak). <code>c = &amp;a</code> yalnız kopya göstericiyi yerel a’ya çevirir; <code>*c = 0</code> yerel a’yı sıfırlar, z’ye dokunmaz.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · SORU 2 -->
+<section class="slide qs" id="hS23b" data-title="23 · Soru 2: Java dizi parametresi">
+  <div class="hd"><p class="eyebrow">23 · Soru 2 / 3 · Java dizi parametresi <span class="src">Hafta 8 · s.22</span></p></div>
+  <p class="qtext fqt">Aşağıdaki Java kodu ne yazdırır? Her satırın çağırana yansıyıp yansımadığını gerekçelendiriniz.</p>
+  <div class="qgrid" style="grid-template-columns:520px 1fr">
+<pre class="code" style="font-size:16px;line-height:1.55"><span class="k">static void</span> g(<span class="k">int</span>[] d, <span class="k">int</span> n) {
+  d[<span class="n">0</span>] = <span class="n">9</span>;
+  n = <span class="n">9</span>;
+  d = <span class="k">new int</span>[]{<span class="n">7</span>, <span class="n">7</span>};
+  d[<span class="n">1</span>] = <span class="n">7</span>;
+}
+<span class="c">// main içinde</span>
+<span class="k">int</span>[] a = {<span class="n">1</span>, <span class="n">2</span>};
+<span class="k">int</span> n = <span class="n">1</span>;
+g(a, n);
+System.out.println(a[<span class="n">0</span>] + <span class="r">" "</span> + a[<span class="n">1</span>] + <span class="r">" "</span> + n);</pre>
+    <div class="col" style="gap:8px">
+      <div class="sol frag small"><span class="lbl">Çağrı</span>d ← a’daki <b>referansın kopyası</b> (aynı dizi {1, 2}); n ← 1 (değerin kopyası).</div>
+      <div class="sol frag small"><span class="lbl">d[0] = 9 · yansır</span>d ve a aynı diziyi gösteriyor → a = {9, 2}.</div>
+      <div class="sol frag small"><span class="lbl">n = 9 · yansımaz</span>yalnız yerel kopya değişti; çağıranın n’si 1.</div>
+      <div class="sol frag small"><span class="lbl">d = new … · yansımaz</span>kopya referans yeni diziye döndü; a hâlâ eski diziyi gösteriyor. <code>d[1] = 7</code> yeni diziye yazar.</div>
+      <div class="sol frag"><span class="lbl">Çıktı · 9 2 1</span>Java’da her şey <b>değer ile</b> geçer; dizide (nesnede) kopyalanan değer <b>referanstır</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · SORU 3 -->
+<section class="slide qs" id="hS23c" data-title="23 · Soru 3: değerlendirme sırası">
+  <div class="hd"><p class="eyebrow">23 · Soru 3 / 3 · Değerlendirme sırası <span class="src">Hafta 8 · s.23</span></p></div>
+  <p class="qtext fqt">a) İşlenenler soldan sağa değerlendirilirse t1 ve t2? b) Sağdan sola? c) Java sürümü hangi sonucu garanti eder?</p>
+  <div class="qgrid" style="grid-template-columns:470px 1fr">
+    <div class="col" style="gap:8px">
+<pre class="code" style="font-size:15px;line-height:1.5"><span class="c">// C</span>
+<span class="k">int</span> f(<span class="k">int</span> *k) {
+  *k += <span class="n">2</span>;
+  <span class="k">return</span> <span class="n">2</span> * (*k);
+}
+<span class="k">int</span> i = <span class="n">6</span>, j = <span class="n">6</span>, t1, t2;
+t1 = i + f(&amp;i);
+t2 = f(&amp;j) + j;</pre>
+<pre class="code" style="font-size:15px;line-height:1.5"><span class="c">// Java (gösterici yerine tek elemanlı dizi)</span>
+<span class="k">static int</span> f(<span class="k">int</span>[] k) {
+  k[<span class="n">0</span>] += <span class="n">2</span>;
+  <span class="k">return</span> <span class="n">2</span> * k[<span class="n">0</span>];
+}
+<span class="k">int</span>[] i = {<span class="n">6</span>}, j = {<span class="n">6</span>};
+<span class="k">int</span> t1 = i[<span class="n">0</span>] + f(i);
+<span class="k">int</span> t2 = f(j) + j[<span class="n">0</span>];</pre>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="sol frag small"><span class="lbl">a · t1 = 22</span>soldan sağa: önce i = 6 okunur; sonra f(&amp;i): i = 8, dönüş 16 → 6 + 16 = <b>22</b>.</div>
+      <div class="sol frag small"><span class="lbl">a · t2 = 24</span>önce f(&amp;j): j = 8, dönüş 16; sonra j = 8 → 16 + 8 = <b>24</b>.</div>
+      <div class="sol frag small"><span class="lbl">b · t1 = 24</span>sağdan sola: önce f(&amp;i) → 16 (i = 8); sonra i = 8 → 8 + 16 = <b>24</b>.</div>
+      <div class="sol frag small"><span class="lbl">b · t2 = 22</span>önce j = 6 okunur; sonra f(&amp;j) → 16 → 16 + 6 = <b>22</b>.</div>
+      <div class="sol frag"><span class="lbl">c · 22, 24</span>Java soldan sağa sırayı <b>garanti eder</b> → t1 = 22, t2 = 24. C sırayı belirtmez: iki sonuç da olası.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · D/Y -->
+<section class="slide" id="hDY23" data-title="23 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">23 · D/Y · Parametre geçirme <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:8px 16px">
+    <div class="dyr" data-a="Y"><p>1 · Referans ile çağırmada formal parametre için bellekte ayrı yer açılır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Ayrı yer yok: formal, gerçeğin takma adıdır. Ayrı yer değer ile (ve gösterici ile) çağırmada açılır.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · Gösterici ile çağırmada fonksiyon içinde <code>p = &amp;b;</code> yazmak çağıranın göstericisini de yönlendirir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">p, adresin kopyası; yalnız <code>*p = …</code> çağırana yansır.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Java’da nesneler C++ <code>&amp;</code> anlamında referans ile geçirilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Referansın değeri kopyalanır (değer ile); bu yüzden Java’da takas metodu yazılamaz.</div></div>
+    <div class="dyr" data-a="D"><p>4 · C, bir ifadedeki işlenenlerin değerlendirme sırasını belirtmez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Unspecified; yan etkili fonksiyonla sonuç derleyiciye göre değişebilir. Java soldan sağa garanti eder.</div></div>
+    <div class="dyr" data-a="D"><p>5 · C# <code>ref</code>, giriş-çıkış (inout) anlamsal modeline karşılık gelir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">C# <code>out</code> → out, <code>ref</code> → inout (Ada <code>in out</code>, C++ <code>&amp;</code> gibi).</div></div>
+  </div>
+  <button class="btn ghost cxAll cxtop">Tüm cevapları göster / gizle</button>
+</section>
+
+<!-- parça: 24-sonuc-isim-ek.html -->
+<!-- 24 · SONUÇ, İSİM VE EK ÖZELLİKLER -->
+<section class="slide" id="hSonuc" data-sec="24 · Sonuç, isim ve ek özellikler" data-title="Sonuç ile ve değer-sonuç ile">
+  <div class="hd"><p class="eyebrow">24 · Sonuç ve değer-sonuç ile <span class="src">Hafta 8 · s.24</span></p>
+    <h2>Sonuç ile değer götürmez; değer-sonuç dönüşte geri yazar</h2></div>
+  <div class="g2" style="gap:14px">
+    <div class="card at"><h3>Sonuç ile (out)</h3><p>Alt programa değer <b>götürmez</b>. Formal yerel değişken gibidir: içeride değer alır, <b>dönüşte çağırana kopyalanır</b>. C# <code>out</code>: derleyici metodun out parametresine atama yapmayı <b>zorunlu</b> kılar. C++'ta referansla benzetilir.</p></div>
+    <div class="card bt"><h3>Değer-sonuç ile (inout)</h3><p>Girişte kopyala, dönüşte geri kopyala. Referanstan farkı: alt program çalışırken <b>çağıranın değişkeni değişmez</b>, değişiklik dönüşte yansır. <code>p(n, n)</code>, n = 2 → değer-sonuç <b>20</b>, referans 30 (Final · #228).</p></div>
+  </div>
+  <div class="split" style="grid-template-columns:560px 1fr;gap:16px">
+    <div class="col" style="gap:8px">
+<pre class="code" style="font-size:14px;line-height:1.5"><span class="c">// C# · sonuç ile (out)</span>
+<span class="k">static void</span> Faktoriyel(<span class="k">int</span> sayi, <span class="k">out int</span> sonuc) {
+  sonuc = <span class="n">1</span>;
+  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">2</span>; i &lt;= sayi; i++) sonuc *= i;
+}
+<span class="k">int</span> snc;                  <span class="c">// ilk değer yok: out ile serbest</span>
+Faktoriyel(<span class="n">5</span>, <span class="k">out</span> snc);
+Console.WriteLine(<span class="r">"Sonuc="</span> + snc);</pre>
+<pre class="code" style="font-size:14px;line-height:1.5"><span class="c">// C++ · out'un benzetimi: referans</span>
+<span class="k">void</span> Faktoriyel(<span class="k">int</span> sayi, <span class="k">int</span> &amp;sonuc) { <span class="c">/* aynı gövde */</span> }</pre>
+      <div class="fcon" style="flex:none;font-size:14px"><div class="ex">Sonuc=120</div><div class="cm">// 1 · 2 · 3 · 4 · 5</div></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="warn small"><b>out ≠ ref:</b> ilk değeri olmayan <code>snc</code> <code>out</code> ile verilebilir; aynı çağrı <code>ref</code> ile yazılırsa <b>derleme hatası</b> (atanmamış değişken).</div>
+      <div class="note small"><span class="lbl">Sıra</span>Sebesta: <code>sub(p1, p1)</code> gibi iki gerçek parametre aynı değişkense hangi değerin kalacağı <b>geri kopyalama sırasına</b> bağlıdır. <span class="pill i">Ek bilgi</span> <code>Fixer(out x, out y){ x = 17; y = 35; }</code>, <code>Fixer(out a, out a)</code>: önce x kopyalanırsa a = 35, önce y ise 17. C#/.NET <code>out</code>'u aslında referansla gerçekleştirir (a = 35); "out = sonuç ile" anlamsal modeldir.</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>sonuç → içeride doldur, dönüşte geri kopyala (out) · değer-sonuç → gir kopyala + çık kopyala · referans → anında yansır</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="hIsim" data-title="İsim ile: her kullanımda yeniden hesap">
+  <div class="hd"><p class="eyebrow">24 · İsim ile çağırma <span class="src">Hafta 8 · s.25</span></p>
+    <h2>İsim ile: ifade metni gider, her kullanımda yeniden hesaplanır</h2></div>
+  <div class="split" style="grid-template-columns:1fr 430px;gap:20px">
+    <div class="col" style="gap:9px">
+      <p class="small"><b>Metinsel yerine koyma</b> (ALGOL 60): formal parametre çağrıda yalnız bir erişim yöntemine bağlanır; değere ya da adrese asıl bağlama formal <b>her okunduğunda veya atandığında</b> olur. Her isim parametresi için küçük bir alt program (<b>thunk</b>) üretilir: esnek ama <b>yavaş</b>.</p>
+<pre class="code" style="font-size:14.5px;line-height:1.5"><span class="k">int</span> summation(<span class="k">name int</span> exp, <span class="k">name int</span> i,
+              <span class="k">int</span> start, <span class="k">int</span> stop) {
+  <span class="k">int</span> acc = <span class="n">0</span>;
+  <span class="k">for</span> (i = start; i &lt;= stop; i++)   <span class="c">// i++ aslında x++</span>
+    acc = acc + exp;                <span class="c">// exp: o anki x ile</span>
+  <span class="k">return</span> acc;
+}
+<span class="k">int</span> x;
+<span class="k">int</span> y = summation(<span class="n">2</span>*x*x - <span class="n">2</span>*x + <span class="n">1</span>, x, <span class="n">1</span>, <span class="n">10</span>);</pre>
+      <div class="mq in"><span class="qq">Çağrı anında exp kaç kez hesaplanır? Döngüde kaç kez?</span><span class="tap">tıkla</span><div class="ans">Çağrıda <b>hiç</b>: exp ve i yalnız ifade metnine bağlanır. Döngüde exp her okunuşta yeniden hesaplanır: <b>10 kez</b>, her seferinde o anki x ile (Jensen'in hilesi).</div></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <table class="t cmp" style="font-size:14px">
+        <tr lang="en"><th>x (= i)</th><th>exp = 2x² − 2x + 1</th><th>acc</th></tr>
+        <tr class="frag"><td class="m">1</td><td class="m">1</td><td class="m">1</td></tr>
+        <tr class="frag"><td class="m">2</td><td class="m">5</td><td class="m">6</td></tr>
+        <tr class="frag"><td class="m">3</td><td class="m">13</td><td class="m">19</td></tr>
+        <tr class="frag"><td class="m">4</td><td class="m">25</td><td class="m">44</td></tr>
+        <tr class="frag"><td class="m">5</td><td class="m">41</td><td class="m">85</td></tr>
+        <tr class="frag with"><td class="m">6</td><td class="m">61</td><td class="m">146</td></tr>
+        <tr class="frag with"><td class="m">7</td><td class="m">85</td><td class="m">231</td></tr>
+        <tr class="frag with"><td class="m">8</td><td class="m">113</td><td class="m">344</td></tr>
+        <tr class="frag with"><td class="m">9</td><td class="m">145</td><td class="m">489</td></tr>
+        <tr class="frag hit"><td class="m">10</td><td class="m">181</td><td class="m"><b>670</b> → y</td></tr>
+      </table>
+      <div class="tip small frag"><span class="lbl">Kontrol</span>Σ(2x² − 2x + 1), x = 1…10 = 2·385 − 2·55 + 10 = 770 − 110 + 10 = <b>670</b> ✓</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>isim ile → ifade metni gider · her kullanımda o anki değerlerle yeniden hesap · thunk · esnek ama yavaş</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="hIsimSwap" data-title="swap(i, x[i]) isimle neden bozulur?">
+  <div class="hd"><p class="eyebrow">24 · İsim ile çağırmanın tuzağı <span class="src">Hafta 8 · s.26</span></p>
+    <h2>swap(i, x[i]) isimle: x[i] yeniden hesaplanır, yanlış hücreye yazılır</h2></div>
+  <div class="split" style="grid-template-columns:430px 1fr;gap:20px">
+    <div class="col" style="gap:9px">
+<pre class="code" style="font-size:14.5px;line-height:1.5"><span class="k">procedure</span> swap(a, b);
+  <span class="k">integer</span> a, b, temp;
+<span class="k">begin</span>
+  temp := a;
+  a := b;
+  b := temp
+<span class="k">end</span>;
+<span class="c">{ başta i = 2, x[2] = 5 }</span>
+swap(i, x[i]);</pre>
+      <p class="cap">İsimle yerine konmuş gövde:</p>
+<pre class="code" style="font-size:14.5px;line-height:1.5">temp := i;
+i    := x[i];
+x[i] := temp;    <span class="c">{ i artık 5! }</span></pre>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp" style="font-size:14px">
+        <tr lang="en"><th>Adım</th><th>i</th><th>x[2]</th><th>x[5]</th><th>temp</th></tr>
+        <tr><td>başta</td><td class="m">2</td><td class="m">5</td><td class="m">?</td><td class="m">—</td></tr>
+        <tr class="frag"><td class="m">temp := i</td><td class="m">2</td><td class="m">5</td><td class="m">?</td><td class="m">2</td></tr>
+        <tr class="frag"><td class="m">i := x[i]</td><td class="m"><b>5</b></td><td class="m">5</td><td class="m">?</td><td class="m">2</td></tr>
+        <tr class="frag"><td class="m">x[i] := temp</td><td class="m">5</td><td class="m">5</td><td class="m"><b>2</b></td><td class="m">2</td></tr>
+        <tr class="frag hit"><td>sonuç</td><td class="m">5 ✓</td><td class="m">5 <span class="pill no">değişmedi</span></td><td class="m">2 <span class="pill no">istenmedi</span></td><td class="m">—</td></tr>
+      </table>
+      <p class="small frag with">Beklenen takas: i = 5, x[2] = 2. Üçüncü satırda <code>x[i]</code> <b>yeni i (5)</b> ile hesaplanır.</p>
+      <div class="note small frag"><span class="lbl">Referans ile</span>b, çağrıda (i = 2 iken) <b>x[2]'nin adresine</b> bağlanır → temp = 2, i = 5, x[2] = 2: takas doğru. Referans adresi çağrıda bir kez bağlar, isim her kullanımda yeniden hesaplar (tezgâh: Final · #228).</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>swap(i, x[i]) isimle → temp := i · i := x[i] · x[i] := temp (i artık yeni!) → yanlış hücre · modern dillerde yok, fikri tembel değerlendirmede (lazy evaluation)</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="hVarsay" data-title="Varsayılan parametre">
+  <div class="hd"><p class="eyebrow">24 · Varsayılan parametre <span class="src">Hafta 8 · s.27</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Varsayılan parametre: verilmezse bu değer, listenin sonunda</h2></div>
+  <div class="split" style="grid-template-columns:520px 1fr;gap:18px">
+    <div class="col" style="gap:8px">
+<pre class="code" style="font-size:14px;line-height:1.5"><span class="c">// C++</span>
+<span class="k">bool</span> Asalmi(<span class="k">int</span> sayi, <span class="k">int</span> bolen = <span class="n">2</span>) {
+  <span class="k">if</span> (sayi == bolen) <span class="k">return true</span>;
+  <span class="k">if</span> (sayi % bolen == <span class="n">0</span>) <span class="k">return false</span>;
+  <span class="k">return</span> Asalmi(sayi, bolen + <span class="n">1</span>);
+}
+Asalmi(<span class="n">7</span>);    <span class="c">// dışarıdan: bolen = 2 ile başlar</span></pre>
+<pre class="code" style="font-size:14px;line-height:1.5"><span class="c"># Python</span>
+<span class="k">def</span> asalmi(sayi, bolen=<span class="n">2</span>):
+    <span class="k">if</span> sayi == bolen: <span class="k">return True</span>
+    <span class="k">if</span> sayi % bolen == <span class="n">0</span>: <span class="k">return False</span>
+    <span class="k">return</span> asalmi(sayi, bolen + <span class="n">1</span>)</pre>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="g2" style="gap:10px">
+        <div class="card gt" style="padding:10px 13px;gap:4px"><h3>Destekler</h3><p>C++, C#, Python</p></div>
+        <div class="card rt" style="padding:10px 13px;gap:4px"><h3>Desteklemez</h3><p>C, Java (Java aşırı yükleme ile benzetir)</p></div>
+      </div>
+      <div class="warn small"><b>Kural:</b> varsayılanlı parametreler listenin <b>sonunda</b>: <code>f(int a = 1, int b)</code> ✗ (konumsal eşleşme çözülemez).</div>
+      <div class="warn small"><b>Python tuzağı:</b> <code>def ekle(x, l=[])</code>: varsayılan liste <b>bir kez</b> oluşturulur, çağrılar arasında paylaşılır (statik yerel gibi, Final · #123): <code>ekle(1)</code> → [1], <code>ekle(2)</code> → <b>[1, 2]</b>.</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>varsayılan → verilmezse bu · C++ C# Python ✓ · C Java ✗ · varsayılanlılar sonda</div>
+    </div>
+  </div>
+  <div class="g3" style="gap:12px">
+    <div class="mq in"><code>Asalmi(9)</code><span class="tap">tıkla</span><div class="ans">9 % 2 = 1 → bolen 3: 9 % 3 = 0 → <b>false</b> (asal değil).</div></div>
+    <div class="mq in"><code>Asalmi(7): kaç çağrı?</code><span class="tap">tıkla</span><div class="ans">bolen 2, 3, 4, 5, 6 bölmez; bolen = 7 = sayi → true. <b>6 çağrı</b>.</div></div>
+    <div class="mq no"><code>Asalmi(1)</code><span class="tap">tıkla</span><div class="ans">bolen 2'den başlar, 1'e hiç eşit olmaz; 1 % bolen hep 1 → <b>sonsuz özyineleme</b> (Python RecursionError).</div></div>
+  </div>
+</section>
+
+<section class="slide" id="hDegisken" data-title="Değişken sayıda parametre">
+  <div class="hd"><p class="eyebrow">24 · Değişken sayıda parametre <span class="src">Hafta 8 · s.28</span></p>
+    <h2>Değişken sayıda parametre: Java dizi, Python demet, C biçim dizgisi</h2></div>
+  <div class="g3" style="gap:14px">
+    <div class="card bt"><h3>Java · <code>T...</code></h3>
+<pre class="code" style="font-size:14px;line-height:1.5"><span class="k">char</span> Uret(<span class="k">char</span>... karakterler)
+<span class="c">// karakterler: char[] dizisi</span>
+<span class="c">// kaç tane? karakterler.length</span>
+r1.Uret(<span class="r">'v'</span>);
+r1.Uret(<span class="r">'a'</span>, <span class="r">'b'</span>, <span class="r">'c'</span>);</pre>
+      <p>Parametreler arka planda <b>bir dizide</b> toplanır. Farklı tipler için <code>Object...</code>.</p></div>
+    <div class="card gt"><h3>Python · <code>*args</code></h3>
+<pre class="code" style="font-size:14px;line-height:1.5"><span class="k">def</span> toplam(*sayilar):
+    <span class="k">return</span> sum(sayilar)
+
+toplam(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>)   <span class="c"># 6</span></pre>
+      <p><code>sayilar</code> bir <b>demettir</b>; içinde gezilir ya da <code>sum</code> gibi işlevlere verilir.</p></div>
+    <div class="card at"><h3>C · <code>...</code></h3>
+<pre class="code" style="font-size:14px;line-height:1.5"><span class="k">int</span> printf(<span class="k">const char</span> *fmt, ...);
+
+printf(<span class="r">"%d %d\n"</span>, a, b);
+<span class="c">// sayı: fmt'deki %'lerden</span></pre>
+      <p>Kaç parametre geldiğini <b>biçim dizgisinden</b> çıkarır; dil sayıyı ve tipi denetlemez.</p></div>
+  </div>
+  <div class="g2" style="gap:12px">
+    <div class="warn small"><b><code>printf("%d %d", x);</code></b> derleyicinin yakalayamayabileceği bir hatadır. <span class="pill i">Ek bilgi</span> İkinci <code>%d</code> çöp değer okur (tanımsız davranış); gcc <code>-Wformat</code> uyarabilir.</div>
+    <div class="tip small"><span class="lbl">Kural</span>Java ve C#'ta değişken sayıda parametre listenin <b>sonunda</b> ve <b>en fazla bir</b> tane (C#: <code>params int[] sayilar</code>).</div>
+    <div class="note small"><span class="lbl">Denge</span>Esneklik artar; dizi taşımayan dillerde (C) tip ve sayı denetimi zayıflar.</div>
+    <div class="tip small"><span class="lbl">Daha da kısası</span>Java <code>T...</code> (dizi, length) · Python <code>*args</code> (demet) · C <code>...</code> (biçim dizgisi, denetim zayıf)</div>
+  </div>
+</section>
+
+<section class="slide" id="hOzet8" data-title="Özet: Hafta 8'de aklında kalacaklar">
+  <div class="hd"><p class="eyebrow">24 · Özet <span class="src">Hafta 8 · s.30</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Hafta 8 özeti: tek yapı çağrı yığıtı, beş yöntem, bir denge</h2></div>
+  <div class="g3" style="gap:14px">
+    <div class="card bt"><h3>Çağrı yığıtı</h3><p>Her çağrı bir etkinlik kaydı: yereller, parametreler, dinamik bağ, dönüş adresi. Dönüşte silinir.</p></div>
+    <div class="card gt"><h3>Parametre geçirme</h3><p>Değer (kopya) · referans (takma ad) · gösterici (adresin kopyası) · sonuç (geri kopya) · isim (yeniden hesaplama).</p></div>
+    <div class="card at"><h3>Tasarım dengesi</h3><p>Güvenlik mi, esneklik mi? Yan etkiler ve takma adlar okunabilirliğin ve doğruluğun düşmanı.</p></div>
+  </div>
+  <p class="small"><b>Dört gizli böcek.</b> Her birinde sor: <b>derleme hatası verir mi?</b></p>
+  <div class="g4" style="gap:12px">
+    <div class="mq wr"><code>def kayit(ad, yas, sehir): …
+kayit(21, "Ayşe", "Konya")</code><span class="tap">tıkla</span><div class="ans"><b>Hayır.</b> Konumsal eşleşme: ad = 21 → "21 Ayşe Konya" sessizce yazılır.</div></div>
+    <div class="mq wr"><code>// fonksiyon(&amp;i) i'yi değiştirir
+t1 = (i / 2) + fonksiyon(&amp;i);</code><span class="tap">tıkla</span><div class="ans"><b>Hayır.</b> C işlenen sırasını belirtmez: i = 10 ise 46 ya da 48.</div></div>
+    <div class="mq wr"><code>// isim ile çağırma
+swap(i, x[i]);</code><span class="tap">tıkla</span><div class="ans"><b>Hayır.</b> x[i] ikinci kez yeni i ile hesaplanır → yanlış hücre.</div></div>
+    <div class="mq wr"><code>// bolen = 2 varsayılan
+Asalmi(1);</code><span class="tap">tıkla</span><div class="ans"><b>Hayır.</b> bolen 1'e hiç eşit olmaz → sonsuz özyineleme, çalışmada yığıt taşar.</div></div>
+  </div>
+  <div class="tip"><span class="lbl">Daha da kısası</span>kayıt = yerel + param + DB + dönüş · değer / referans / gösterici / sonuç / isim · yan etki + takma ad = düşman · dört böceğin hiçbiri derleme hatası vermez</div>
+</section>
+
+<!-- 24 · SORU 1 -->
+<section class="slide qs" id="hS24a" data-title="24 · Soru 1: isim ile iz">
+  <div class="hd"><p class="eyebrow">24 · Soru 1 / 3 · İsim ile iz <span class="src">Hafta 8 · s.25–26</span></p></div>
+  <p class="qtext fqt">a) <code>name</code> parametreler isim ile geçirilir: y kaçtır? b) swap önce <b>isim ile</b>, sonra (aynı başlangıçla) <b>referans ile</b> çağrılırsa son i, x[1], x[3] nedir?</p>
+  <div class="qgrid" style="grid-template-columns:500px 1fr">
+    <div class="col" style="gap:10px">
+<pre class="code" style="font-size:14.5px;line-height:1.5"><span class="c">/* a */</span>
+<span class="k">int</span> summation(<span class="k">name int</span> exp, <span class="k">name int</span> i,
+              <span class="k">int</span> start, <span class="k">int</span> stop) {
+  <span class="k">int</span> acc = <span class="n">0</span>;
+  <span class="k">for</span> (i = start; i &lt;= stop; i++)
+    acc = acc + exp;
+  <span class="k">return</span> acc;
+}
+<span class="k">int</span> x;
+<span class="k">int</span> y = summation(x*x + <span class="n">1</span>, x, <span class="n">1</span>, <span class="n">3</span>);</pre>
+<pre class="code" style="font-size:14.5px;line-height:1.5"><span class="c">{ b }</span>
+<span class="k">procedure</span> swap(a, b);
+  <span class="k">integer</span> a, b, temp;
+<span class="k">begin</span> temp := a; a := b; b := temp <span class="k">end</span>;
+<span class="c">{ başta: i = 1, x[1] = 3, x[3] = 8 }</span>
+swap(i, x[i]);</pre>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="sol frag small"><span class="lbl">a · y = 17</span>i ≡ x, exp ≡ "x*x + 1": x = 1 → 2 · x = 2 → 5 · x = 3 → 10 → acc = 2 + 5 + 10 = <b>17</b>.</div>
+      <div class="tip small frag with"><span class="lbl">Kontrol</span>Σx² + Σ1 = (1 + 4 + 9) + 3 = 14 + 3 = 17 ✓</div>
+      <div class="sol frag small"><span class="lbl">b · isim ile</span>Gövde: <code>temp := i; i := x[i]; x[i] := temp</code> → temp = 1 · i := x[1] = <b>3</b> · x[i] = x[3] := 1 → <b>i = 3, x[1] = 3, x[3] = 1</b> (takas bozuk: x[1] değişmedi).</div>
+      <div class="sol frag small"><span class="lbl">b · referans ile</span>a ≡ i, b ≡ <b>x[1]</b> (çağrıda, i = 1 iken bağlandı) → temp = 1 · i = 3 · x[1] = 1 → <b>i = 3, x[1] = 1, x[3] = 8</b> (doğru takas).</div>
+      <div class="warn small frag"><b>Fark:</b> referans adresi çağrıda bir kez bağlar; isim ifadeyi her kullanımda o anki i ile yeniden hesaplar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 · SORU 2 -->
+<section class="slide qs" id="hS24b" data-title="24 · Soru 2: sonuç, varsayılan, değişken (test)">
+  <div class="hd"><p class="eyebrow">24 · Soru 2 / 3 · Sonuç, varsayılan, değişken sayıda · test <span class="src">Hafta 8 · s.24, s.27–28</span></p></div>
+  <p class="qtext fqt">Doğru şıkkı seçiniz; gerekçe açılır.</p>
+  <div class="mcg" style="grid-template-columns:1fr 1.3fr 1fr">
+    <div class="mc" data-a="1"><p class="mcq"><b>1</b>Sonuç ile (out) geçirme, Sebesta:</p>
+<pre class="code" style="font-size:14px;line-height:1.5;padding:8px 12px"><span class="k">void</span> Fixer(<span class="k">out int</span> x,
+           <span class="k">out int</span> y) {
+  x = <span class="n">17</span>; y = <span class="n">35</span>;
+}
+Fixer(<span class="k">out</span> a, <span class="k">out</span> a);</pre>
+      <p class="mcq">Geri kopyalama <b>soldan sağa</b> (önce x) yapılırsa a kaç olur?</p>
+      <div class="mco ls"><button>17</button><button>35</button><button>52</button><button>tanımsız</button></div><div class="mce">Önce x → a = 17, sonra y → a = 35: son yazan kazanır. Sağdan sola olsaydı 17.</div></div>
+    <div class="mc" data-a="2"><p class="mcq"><b>2</b>C++:</p>
+<pre class="code" style="font-size:14px;line-height:1.5;padding:8px 12px"><span class="k">bool</span> Asalmi(<span class="k">int</span> sayi, <span class="k">int</span> bolen = <span class="n">2</span>) {
+  <span class="k">if</span> (sayi == bolen) <span class="k">return true</span>;
+  <span class="k">if</span> (sayi % bolen == <span class="n">0</span>)
+    <span class="k">return false</span>;
+  <span class="k">return</span> Asalmi(sayi, bolen + <span class="n">1</span>);
+}</pre>
+      <p class="mcq"><code>Asalmi(1)</code> çağrısının sonucu?</p>
+      <div class="mco ls"><button>true</button><button>false</button><button>Sonsuz özyineleme / yığıt taşması</button><button>Derleme hatası</button></div><div class="mce">bolen 2'den başlar ve artar, 1'e hiç eşit olmaz; 1 % bolen hep 1, sıfır olmaz. Derleme sorunsuz, hata çalışmada.</div></div>
+    <div class="mc" data-a="2"><p class="mcq"><b>3</b>Hangisi geçerli bir bildirimdir?</p>
+      <div class="mco ls"><button>C++ <code>void f(int a = 1, int b);</code></button><button>Java <code>void f(int... a, int b)</code></button><button>C# <code>void f(int a, params int[] b)</code></button><button>C <code>void f(int a, int b = 2);</code></button></div><div class="mce">Varsayılanlı ve değişken sayıda parametre listenin sonunda olmalı; C varsayılan değeri hiç desteklemez.</div></div>
+  </div>
+  <div class="sol frag"><span class="lbl">Cevaplar · 1b · 2c · 3c</span>Geri kopyada son yazan kazanır · Asalmi(1) taban durumuna hiç ulaşmaz · varsayılan ve değişken sayıda parametre sonda (C'de varsayılan yok).</div>
+</section>
+
+<!-- 24 · D/Y -->
+<section class="slide" id="hDY24" data-title="24 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">24 · Soru 3 / 3 · D/Y <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:10px 16px">
+    <div class="dyr" data-a="Y"><p>1 · Sonuç ile çağırmada formal parametre, çağrı anında gerçek parametrenin değerini alır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Sonuç (out) değer götürmez; formal içeride değer alır, dönüşte çağırana kopyalanır.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Değer-sonuç ile çağırmada alt program çalışırken çağıranın değişkeni değişmez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Değişiklik yalnız dönüşte, geri kopyalamada yansır. Referansta anında yansır.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · İsim ile çağırmada gerçek parametre ifadesi çağrı anında bir kez hesaplanır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Çağrıda hiç hesaplanmaz; formal her kullanıldığında o anki değerlerle yeniden hesaplanır (thunk).</div></div>
+    <div class="dyr" data-a="D"><p>4 · C++'ta varsayılan değerli parametreler listenin sonunda olmalıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><code>f(int a = 1, int b)</code> geçersiz: konumsal eşleşme çözülemez.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · Python'da <code>def f(x, l=[])</code> için varsayılan liste her çağrıda yeniden oluşturulur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Bir kez (tanım anında) oluşturulur ve çağrılar arasında paylaşılır: ekle(1), ekle(2) → [1, 2].</div></div>
+  </div>
+  <button class="btn ghost cxAll cxtop">Tüm cevapları göster / gizle</button>
+</section>
+
 
 
 <!-- parça: 90-tekrar.html -->
@@ -5690,21 +6715,86 @@ printf(<span class="r">"p:%d r:%d"</span>, *p, *r);</pre>
     <tr><td><b>Heap-dinamik</b></td><td>değişir</td><td>heap, defalarca</td><td class="m">Python listesi · JS dizisi</td></tr>
   </table>
 </section>
+<!-- parça: 90-dikkat-h8.html -->
+<!-- FİNAL · TEKRAR (HAFTA 8) · DİKKAT 1 -->
+<section class="slide" id="hDik1" data-sec="Final · Tekrar (Hafta 8)" data-title="Dikkat (1/2): alt program ve yığıt">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Final · Dikkat (Hafta 8) · 1 / 2</p><h2>Alt program ve çağrı yığıtı: sık karıştırılanlar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>1 · <code>degistir(x, y)</code> C'de 1 2 yazar</b>C yalnız değer ile çağırır, takas kopyada kalır; gösterici kopyalarını takas etmek de x, y'yi değiştirmez (Final · #198). Düzeltme: C <code>&amp;x</code> + <code>*a</code>, C++ <code>int&amp;</code>, Python <code>x, y = y, x</code>; Java'da ilkel tipte yazılamaz.</div>
+    <div class="warn"><b>2 · Formal ↔ gerçek</b>Formal başlıkta (yer tutucu, bellek çağrıda açılır), gerçek çağrıda (ifade olabilir: <code>x + 1</code>). Tek giriş ≠ tek dönüş: birden çok <code>return</code> serbest.</div>
+    <div class="warn"><b>3 · Anahtar sözcüklü parametre</b>Sıra serbest ama formal adları bilmek gerekir. <code>kayit(21, "Ayşe", "Konya")</code> hata vermez (sessiz yanlış); <code>kayit(ad="Ayşe", 21, …)</code> SyntaxError.</div>
+    <div class="warn"><b>4 · Prototip, prosedür, fonksiyon</b>C89 bilinmeyen fonksiyonu <code>int</code> varsayardı; C99+ geçersiz (gcc 14 hata), C++'ta hep hata. Prosedür = <code>void</code>; fonksiyon değer döndürür (ideali yan etkisiz).</div>
+    <div class="warn"><b>5 · Etkinlik kaydı</b>Her çağrıda çalışmada oluşur. Alttan: dönüş adresi → statik bağ → dinamik bağ → parametreler → yereller. Dinamik bağ = çağıran, statik bağ = metinde kapsayan; C'de statik bağ kullanılmaz; <code>static</code> yerel kayıtta değil.</div>
+    <div class="warn"><b>6 · Çağrı yığıtı sayımı</b>main de bir kayıttır (main → fun2 → fun1 → fun3 = 4). Dönüşte tersten silinir. Geri kopyalama yalnız sonuç / değer-sonuçta ve yalnız dönüşte olur.</div>
+  </div>
+</section>
+
+<!-- FİNAL · TEKRAR (HAFTA 8) · DİKKAT 2 -->
+<section class="slide" id="hDik2" data-title="Dikkat (2/2): parametre geçirme">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Final · Dikkat (Hafta 8) · 2 / 2</p><h2>Parametre geçirme tuzakları</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>7 · Anlamsal model ↔ uygulama</b>in / out / inout "ne"; değer / sonuç / … "nasıl". C# <code>out</code> = out, C# <code>ref</code> = inout, C++ <code>&amp;</code> = inout. Sebesta 5 yöntem sayar (gösterici = adresin değer ile geçirilmesi).</div>
+    <div class="warn"><b>8 · <code>p(n, n)</code>, n = 2</b>Değer 2 · referans 30 · değer-sonuç 20 (sağdan sola kopyalarsa 3) · isim 30. Değer-sonuçta çalışırken n değişmez; referansta anında değişir.</div>
+    <div class="warn"><b>9 · Gösterici ile</b><code>*p = …</code> çağırana yansır, <code>p = &amp;b</code> yansımaz (a:50 a:50). Referans ile formal için ayrı yer yok; gösterici ile adres kopyası için var.</div>
+    <div class="warn"><b>10 · Java / Python</b>Her şey değer ile; nesnede kopyalanan referans. <code>p.isim = "Ali"</code> yansır, <code>p = new …</code> yansımaz → Ali. Java'da takas metodu yazılamaz; "Java nesneyi referansla geçirir" yanlış.</div>
+    <div class="warn"><b>11 · t1 / t2</b>Soldan sağa 46 / 48, sağdan sola 48 / 46. C sırayı belirtmez, Java soldan sağa garanti eder. Yan etkili fonksiyonu değiştirdiği değişkenle aynı ifadede kullanma.</div>
+    <div class="warn"><b>12 · İsim ve ek özellikler</b>İsim ile ifade her kullanımda yeniden hesaplanır (Jensen 670, thunk, yavaş); <code>swap(i, x[i])</code> yanlış hücreye yazar. Varsayılan sonda (C, Java yok), Asalmi(1) sonsuz; Python <code>l=[]</code> bir kez oluşur; Java/C# değişken sayıda parametre sonda ve tek; <code>printf</code> sayıyı biçimden çıkarır, denetim zayıf.</div>
+  </div>
+</section>
+
+<!-- FİNAL · TEKRAR (HAFTA 8) · D/Y -->
+<section class="slide" id="hDYT" data-title="Doğru mu, yanlış mı? (Hafta 8)">
+  <div class="hd"><p class="eyebrow">Final · Tekrar (Hafta 8) <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:10px 16px">
+    <div class="dyr" data-a="Y"><p>1 · Değer-sonuç ile referans ile çağırma her programda aynı sonucu verir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Takma ad varken ya da alt program çalışırken çağıranın değişkeni okunursa ayrışır: p(n, n) → 20 ↔ 30.</div></div>
+    <div class="dyr" data-a="D"><p>2 · <code>p(x, y){ x = x + 1; y = y * 10; }</code>, <code>p(n, n)</code> çağrısında isim ile çağırma referans ile aynı sonucu verir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Gövde <code>n = n + 1; n = n * 10;</code> olur → n = 2 ise 30, referansla da 30. Farkı dizi indisli ifadeler gösterir (swap(i, x[i])).</div></div>
+    <div class="dyr" data-a="D"><p>3 · Java'da bir metot, parametre olarak aldığı nesnenin alanını değiştirirse çağıran bunu görür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Referansın kopyası aynı nesneyi gösterir; yalnız <code>p = new …</code> çağırana yansımaz.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Dinamik bağ, metinde alt programı kapsayan birimin etkinlik kaydını gösterir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">O statik bağdır; dinamik bağ çağıranın kaydını gösterir.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · C ve Java varsayılan parametre değerini destekler.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">C++, C#, Python destekler; Java aşırı yükleme ile benzetir, C'de yok.</div></div>
+  </div>
+  <button class="btn ghost cxAll cxtop">Tüm cevapları göster / gizle</button>
+</section>
+
+<!-- FİNAL · TEKRAR (HAFTA 8) · TEK BAKIŞ -->
+<section class="slide" id="hTekBak" data-title="Sınavdan önce tek bakış (Hafta 8)">
+  <div class="hd"><p class="eyebrow">Final · Tekrar (Hafta 8) <span class="src">Hafta 8 · s.1–30</span></p><h2>Sınavdan önce tek bakış</h2></div>
+  <div class="recap">
+    <div class="rc"><h3>Alt program</h3><p>Adlı, parametreli, tekrar kullanılır · tek giriş · çağıran askıda · hep çağırana döner.</p></div>
+    <div class="rc"><h3>Parametre eşleme</h3><p>Formal (başlık) ↔ gerçek (çağrı, ifade olabilir). Anahtar sözcüklü: sıra serbest, adlar bilinmeli; ondan sonra konumsal yok.</p></div>
+    <div class="rc"><h3>Prosedür / fonksiyon</h3><p><code>void</code> ↔ değer döndürür. Prototip: C89 <code>int</code> varsayar, C99+ hata.</p></div>
+    <div class="rc"><h3>Yerel değişken</h3><p>Yığıt-dinamik (özyineleme ✓, tarihçe ✗) ↔ static (tarihçe ✓, özyineleme ✗) · adder 6, 12, 18 / 6, 6, 6.</p></div>
+    <div class="rc"><h3>Etkinlik kaydı</h3><p>Alttan: dönüş adresi · statik bağ (kapsayan) · dinamik bağ (çağıran) · parametreler · yereller. Her çağrıda yeni.</p></div>
+    <div class="rc"><h3>Çağrı yığıtı</h3><p>main → fun2 → fun1 → fun3 = 4 kayıt · dinamik zincir = çağrı zinciri · dönüşte tersten silinir.</p></div>
+    <div class="rc"><h3>Değerlendirme sırası</h3><p>t1 / t2: soldan 46 / 48, sağdan 48 / 46 · C belirtmez, Java soldan sağa.</p></div>
+    <div class="rc"><h3>Ek özellikler</h3><p>Varsayılan sonda (C, Java yok), Asalmi(1) sonsuz · değişken sayıda: Java <code>T...</code>, Python <code>*args</code>, C <code>...</code>.</p></div>
+  </div>
+  <table class="t cmp" style="font-size:14px">
+    <tr><th>Yöntem</th><th>Model</th><th>Ne aktarılır</th><th lang="en" style="text-transform:none">p(n, n), n = 2</th><th>Dil</th></tr>
+    <tr><td><b>Değer</b></td><td>in</td><td>değerin kopyası</td><td class="m">2</td><td>C, Java, C#</td></tr>
+    <tr><td><b>Sonuç</b></td><td>out</td><td>dönüşte geri kopya</td><td class="m">—</td><td class="m">C# out</td></tr>
+    <tr><td><b>Değer-sonuç</b></td><td>inout</td><td>girişte + dönüşte kopya</td><td class="m">20 (sağdan sola 3)</td><td class="m">Ada in out</td></tr>
+    <tr class="hit"><td><b>Referans</b></td><td>inout</td><td>hiçbir şey: takma ad</td><td class="m">30</td><td class="m">C++ &amp;, C# ref</td></tr>
+    <tr><td><b>Gösterici</b></td><td>inout</td><td>adresin kopyası</td><td class="m">—</td><td>C, C++</td></tr>
+    <tr><td><b>İsim</b></td><td>inout</td><td>ifade metni (thunk)</td><td class="m">30</td><td>ALGOL 60</td></tr>
+  </table>
+  <div class="tip small"><span class="lbl">Java / Python</span>Değer ile; nesnede referansın kopyası (call by sharing) → alan değişikliği yansır, yeniden atama yansımaz (Kisi örneği: Ali).</div>
+</section>
+
 
 <!-- parça: 91-sorular.html -->
 <!-- FİNAL · SORULAR GİRİŞ -->
 <section class="slide cover" id="fSorular" data-sec="Final · Sorular" data-title="Final · Sorular: nasıl çalışır?">
   <div class="cover-text">
-    <p class="eyebrow">Final · Sorular <span class="src">Hafta 5–7</span></p>
-    <h1>22 soru. Önce sen çöz.</h1>
+    <p class="eyebrow">Final · Sorular <span class="src">Hafta 5–8</span></p>
+    <h1>25 soru. Önce sen çöz.</h1>
     <p class="lead">Her soruda <kbd>→</kbd> çözümü adım adım açar, <kbd>←</kbd> geri gizler. Test sorularında şıkka tıklayınca gerekçe görünür. Konuya dönmek için <kbd>M</kbd>.</p>
-    <p class="soft">F1–F12 Hafta 5 slaytlarındaki örneklerin, iki ara değerlendirmenin ve front.c kodunun değiştirilmiş halleri: token sayma ve sembol tablosu, iki usta (test), <code>sum+</code> izi, front.c çıktısı, <code>x = 1</code> tuzağı, hangi aşama yakalar, <code>a + 47 * b</code> türetmeleri, top-down / bottom-up (test), Enter/Exit izi, O(n³) hesabı, EBNF’ten fonksiyona, tarayıcı ↔ ayrıştırıcı karşılaştırması (F12, hoca vurgusu). F13–F17 Hafta 6 (isimler, bağlama, kapsam ve yaşam süresi), F18–F22 Hafta 7 (veri tipleri: dizi adresi, union, gösterici, dönüşüm, katar).</p>
+    <p class="soft">F1–F12 Hafta 5 slaytlarındaki örneklerin, iki ara değerlendirmenin ve front.c kodunun değiştirilmiş halleri: token sayma ve sembol tablosu, iki usta (test), <code>sum+</code> izi, front.c çıktısı, <code>x = 1</code> tuzağı, hangi aşama yakalar, <code>a + 47 * b</code> türetmeleri, top-down / bottom-up (test), Enter/Exit izi, O(n³) hesabı, EBNF’ten fonksiyona, tarayıcı ↔ ayrıştırıcı karşılaştırması (F12, hoca vurgusu). F13–F17 Hafta 6 (isimler, bağlama, kapsam ve yaşam süresi), F18–F22 Hafta 7 (veri tipleri: dizi adresi, union, gösterici, dönüşüm, katar), F23–F25 Hafta 8 (aynı çağrının dört yöntemle sonucu, çağrı yığıtı ve dinamik bağ, referans ↔ değer-sonuç).</p>
   </div>
 </section>
 
 <!-- fS1 -->
 <section class="slide qs" id="fS1" data-title="F1 · Token sayma ve sembol tablosu">
-  <div class="hd"><p class="eyebrow">Final sorusu 1 / 22 · token sayma ve sembol tablosu <span class="src">Hafta 5 · s.15–16</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 1 / 25 · token sayma ve sembol tablosu <span class="src">Hafta 5 · s.15–16</span></p></div>
   <p class="qtext fqt">a) Birinci deyim kaç token’dan, kaç karakterden (boşluklar dahil) oluşur? b) Tarama bitince sembol tablosunda kaç kayıt olur (tabloya yalnız tanımlayıcılar girer; aynı ad ikinci kez yeni kayıt açmaz)? c) İkinci deyimin token dizisini ve sembol tablosunu yazınız.</p>
 <pre class="code" style="font-size:18px;align-self:flex-start">1)  <span class="k">while</span> (sayac &lt;= <span class="n">100</span>) sayac++;
 2)  Toplam = ogrSayisi * <span class="n">20</span> + Toplam;</pre>
@@ -5728,7 +6818,7 @@ printf(<span class="r">"p:%d r:%d"</span>, *p, *r);</pre>
 
 <!-- fS2 -->
 <section class="slide qs" id="fS2" data-title="F2 · İki usta (test)">
-  <div class="hd"><p class="eyebrow">Final sorusu 2 / 22 · iki usta · test <span class="src">Hafta 5 · s.7–8, s.16</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 2 / 25 · iki usta · test <span class="src">Hafta 5 · s.7–8, s.16</span></p></div>
   <p class="qtext fqt">Doğru şıkkı seçiniz. Şıkka tıklayınca gerekçe açılır; <kbd>→</kbd> üç cevabı birlikte özetler.</p>
   <div class="mcg">
     <div class="mc" data-a="0"><p class="mcq"><b>1</b>Sözcüksel çözümleyicinin matematiksel modeli hangisidir?</p><div class="mco ls"><button>Sonlu otomat</button><button>Yığıtlı otomat</button><button>Turing makinesi</button><button>Bağlamdan bağımsız gramer</button><button>Hiçbiri</button></div><div class="mce">Token’lar düzenli bir dildir; onları sonlu otomat tanır. Yığıtlı otomat ayrıştırıcının modelidir (parantez eşleştirmek için yığıt gerekir). CFG bir model değil, ayrıştırıcının dayandığı gramer.</div></div>
@@ -5741,7 +6831,7 @@ printf(<span class="r">"p:%d r:%d"</span>, *p, *r);</pre>
 
 <!-- fS3 -->
 <section class="slide qs" id="fS3" data-title="F3 · sum+ izi">
-  <div class="hd"><p class="eyebrow">Final sorusu 3 / 22 · getChar ve addChar izi <span class="src">Hafta 5 · s.20, s.22</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 3 / 25 · getChar ve addChar izi <span class="src">Hafta 5 · s.20, s.22</span></p></div>
   <p class="qtext fqt">front.c’nin girdisi <code>sum+</code>. main’in ilk <code>getChar()</code> çağrısından <code>lex()</code>’in ilk token’ı döndürmesine kadar her çağrıdan sonra <code>nextChar</code>, <code>charClass</code> ve <code>lexeme</code> ne olur? <code>lex()</code> dönünce <code>+</code> nerededir?</p>
   <div class="note small"><span class="lbl">front.c kuralları</span><code>getChar()</code>: bir karakter okur, <code>nextChar</code>’a koyar, <code>charClass</code>’ı belirler (LETTER 0 · DIGIT 1 · diğer UNKNOWN 99; dosya bitince EOF). <code>addChar()</code>: <code>nextChar</code>’ı lexeme’e ekler. <code>getNonBlank()</code>: boşlukları atlar. <code>lex()</code>: LETTER → harf/rakam bitene dek okur, IDENT (11) · DIGIT → rakam bitene dek, INT_LIT (10) · UNKNOWN → <code>lookup</code>: <code>( ) + - * /</code> → 25 26 21 22 23 24, başka her karakter → <code>addChar()</code> ve EOF (-1) · dosya bitmişse EOF. Her <code>lex()</code> sonunda <code>Next token is: &lt;kod&gt; Next lexeme is &lt;lexeme&gt;</code> basar. main: <code>getChar(); do { lex(); } while (nextToken != EOF);</code></div>
   <div class="split" style="grid-template-columns:1fr 430px;gap:18px;align-items:start">
@@ -5763,7 +6853,7 @@ printf(<span class="r">"p:%d r:%d"</span>, *p, *r);</pre>
 
 <!-- fS4 -->
 <section class="slide qs" id="fS4" data-title="F4 · front.c çıktısı">
-  <div class="hd"><p class="eyebrow">Final sorusu 4 / 22 · front.c çıktısı <span class="src">Hafta 5 · s.22–23</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 4 / 25 · front.c çıktısı <span class="src">Hafta 5 · s.22–23</span></p></div>
   <p class="qtext fqt">front.in dosyasında <code>(sum + 47) / total</code> yazıyor. front.c’nin bastığı satırları sırayla yazınız. Kaç satır basılır?</p>
   <div class="note small"><span class="lbl">front.c kuralları</span><code>getChar()</code>: bir karakter okur, <code>nextChar</code>’a koyar, <code>charClass</code>’ı belirler (LETTER 0 · DIGIT 1 · diğer UNKNOWN 99; dosya bitince EOF). <code>addChar()</code>: <code>nextChar</code>’ı lexeme’e ekler. <code>getNonBlank()</code>: boşlukları atlar. <code>lex()</code>: LETTER → harf/rakam bitene dek okur, IDENT (11) · DIGIT → rakam bitene dek, INT_LIT (10) · UNKNOWN → <code>lookup</code>: <code>( ) + - * /</code> → 25 26 21 22 23 24, başka her karakter → <code>addChar()</code> ve EOF (-1) · dosya bitmişse EOF. Her <code>lex()</code> sonunda <code>Next token is: &lt;kod&gt; Next lexeme is &lt;lexeme&gt;</code> basar. main: <code>getChar(); do { lex(); } while (nextToken != EOF);</code></div>
   <div class="split" style="grid-template-columns:1fr 330px;gap:18px;align-items:start">
@@ -5788,7 +6878,7 @@ printf(<span class="r">"p:%d r:%d"</span>, *p, *r);</pre>
 
 <!-- fS5 -->
 <section class="slide qs" id="fS5" data-title="F5 · x = 1 tuzağı">
-  <div class="hd"><p class="eyebrow">Final sorusu 5 / 22 · lookup ve = tuzağı <span class="src">Hafta 5 · s.21–22</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 5 / 25 · lookup ve = tuzağı <span class="src">Hafta 5 · s.21–22</span></p></div>
   <p class="qtext fqt">front.c iki ayrı girdiyle çalıştırılıyor. Her biri için çıktıyı yazınız. front.c ASSIGN_OP (20) kodunu hiç basar mı?</p>
   <div class="note small"><span class="lbl">front.c kuralları</span><code>getChar()</code>: bir karakter okur, <code>nextChar</code>’a koyar, <code>charClass</code>’ı belirler (LETTER 0 · DIGIT 1 · diğer UNKNOWN 99; dosya bitince EOF). <code>addChar()</code>: <code>nextChar</code>’ı lexeme’e ekler. <code>getNonBlank()</code>: boşlukları atlar. <code>lex()</code>: LETTER → harf/rakam bitene dek okur, IDENT (11) · DIGIT → rakam bitene dek, INT_LIT (10) · UNKNOWN → <code>lookup</code>: <code>( ) + - * /</code> → 25 26 21 22 23 24, başka her karakter → <code>addChar()</code> ve EOF (-1) · dosya bitmişse EOF. Her <code>lex()</code> sonunda <code>Next token is: &lt;kod&gt; Next lexeme is &lt;lexeme&gt;</code> basar. main: <code>getChar(); do { lex(); } while (nextToken != EOF);</code> (EOF dönünce döngü biter)</div>
 <pre class="code" style="font-size:18px;align-self:flex-start">a)  x = <span class="n">1</span>          b)  toplam - <span class="n">3</span> ;</pre>
@@ -5811,7 +6901,7 @@ printf(<span class="r">"p:%d r:%d"</span>, *p, *r);</pre>
 
 <!-- fS6 -->
 <section class="slide qs" id="fS6" data-title="F6 · Hangi aşama yakalar?">
-  <div class="hd"><p class="eyebrow">Final sorusu 6 / 22 · hata sınıflama <span class="src">Hafta 5 · s.12, s.24</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 6 / 25 · hata sınıflama <span class="src">Hafta 5 · s.12, s.24</span></p></div>
   <p class="qtext fqt">Her satırdaki hatayı hangi aşama yakalar: <b>sözcüksel</b>, <b>sözdizim</b> ya da <b>anlamsal</b>? Gerekçesini yazınız.</p>
   <table class="t fq">
     <tr><th>#</th><th>Satır</th><th>Aşama</th><th>Gerekçe</th></tr>
@@ -5826,7 +6916,7 @@ printf(<span class="r">"p:%d r:%d"</span>, *p, *r);</pre>
 
 <!-- fS7 -->
 <section class="slide qs" id="fS7" data-title="F7 · a + 47 * b iki türetme">
-  <div class="hd"><p class="eyebrow">Final sorusu 7 / 22 · en soldan ve en sağdan ters türetme <span class="src">Hafta 5 · s.27, s.30</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 7 / 25 · en soldan ve en sağdan ters türetme <span class="src">Hafta 5 · s.27, s.30</span></p></div>
   <p class="qtext fqt"><code>a + 47 * b</code> için a) yukarıdan aşağı ayrıştırıcının izlediği <b>en soldan türetmeyi</b>, b) aşağıdan yukarı ayrıştırıcının izlediği <b>en sağdan türetmenin tersini</b> her adımda tutamacı göstererek yazınız.</p>
 <pre class="code sm" style="align-self:flex-start"><span class="nt">&lt;expr&gt;</span> → <span class="nt">&lt;expr&gt;</span> <span class="tm">+</span> <span class="nt">&lt;term&gt;</span> | <span class="nt">&lt;term&gt;</span>    <span class="nt">&lt;term&gt;</span> → <span class="nt">&lt;term&gt;</span> <span class="tm">*</span> <span class="nt">&lt;factor&gt;</span> | <span class="nt">&lt;factor&gt;</span>    <span class="nt">&lt;factor&gt;</span> → <span class="tm">id</span> | <span class="tm">int</span></pre>
   <div class="qgrid" style="grid-template-columns:400px 1fr">
@@ -5856,7 +6946,7 @@ printf(<span class="r">"p:%d r:%d"</span>, *p, *r);</pre>
 
 <!-- fS8 -->
 <section class="slide qs" id="fS8" data-title="F8 · Top-down / bottom-up (test)">
-  <div class="hd"><p class="eyebrow">Final sorusu 8 / 22 · top-down ve bottom-up · test <span class="src">Hafta 5 · s.26, s.29–30, s.35</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 8 / 25 · top-down ve bottom-up · test <span class="src">Hafta 5 · s.26, s.29–30, s.35</span></p></div>
   <p class="qtext fqt">Doğru şıkkı seçiniz. <kbd>→</kbd> cevapları gerekçesiyle açar.</p>
   <div class="mcg two" style="gap:10px 14px">
     <div class="mc" data-a="0"><p class="mcq"><b>1</b>Yukarıdan aşağı ayrıştırıcı hangi türetmenin sırasını izler?</p><div class="mco"><button>En soldan türetme</button><button>En sağdan türetme</button><button>En sağdan türetmenin tersi</button><button>Rastgele</button></div><div class="mce">Ağacı kökten, önce-kök (preorder) sırasıyla kurar. “En sağdan türetmenin tersi” aşağıdan yukarınındır.</div></div>
@@ -5869,7 +6959,7 @@ printf(<span class="r">"p:%d r:%d"</span>, *p, *r);</pre>
 
 <!-- fS9 -->
 <section class="slide qs" id="fS9" data-title="F9 · Enter/Exit izi">
-  <div class="hd"><p class="eyebrow">Final sorusu 9 / 22 · özyinelemeli iniş izi <span class="src">Hafta 5 · s.33–35</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 9 / 25 · özyinelemeli iniş izi <span class="src">Hafta 5 · s.33–35</span></p></div>
   <p class="qtext fqt" style="font-size:18px"><code>expr</code>, <code>term</code>, <code>factor</code> ile <code>(sum + 47) / total</code> ayrıştırılıyor (main önce <code>lex()</code>, sonra <code>expr()</code>). a) Enter &lt;expr&gt;, &lt;term&gt;, &lt;factor&gt; kaçar kez basılır, iz kaç satır? b) <code>/</code> görülünce yeni <code>term()</code> açılır mı? c) Girdi <code>(a + b</code> olsaydı hatayı hangi fonksiyon yakalardı?</p>
   <div class="note small"><span class="lbl">Kurallar</span><code>&lt;expr&gt; → &lt;term&gt; {(+ | -) &lt;term&gt;}</code> · <code>&lt;term&gt; → &lt;factor&gt; {(* | /) &lt;factor&gt;}</code> · <code>&lt;factor&gt; → id | int_constant | ( &lt;expr&gt; )</code>. Her fonksiyon girişte <code>Enter &lt;x&gt;</code>, çıkışta <code>Exit &lt;x&gt;</code> basar; <code>lex()</code> her çağrıda <code>Next token is: … Next lexeme is …</code> basar; terminal beklenenle uyuşmazsa <code>error()</code>.</div>
   <div class="split" style="grid-template-columns:auto 1fr;gap:16px;align-items:start">
@@ -5911,7 +7001,7 @@ Exit &lt;expr&gt;</span></pre>
 
 <!-- fS10 -->
 <section class="slide qs" id="fS10" data-title="F10 · O(n³) ile O(n) hesabı">
-  <div class="hd"><p class="eyebrow">Final sorusu 10 / 22 · ayrıştırma karmaşıklığı <span class="src">Hafta 5 · s.31, s.35</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 10 / 25 · ayrıştırma karmaşıklığı <span class="src">Hafta 5 · s.31, s.35</span></p></div>
   <p class="qtext fqt">Bilgisayar saniyede 10⁹ işlem yapıyor. n = 10.000 ve n = 100.000 token’lık bir program için genel ayrıştırıcı (O(n³)) ve derleyici ayrıştırıcısı (O(n)) ne kadar sürer? Derleyiciler bu farkı nasıl kazanır?</p>
   <div class="qgrid">
     <div class="col" style="gap:9px">
@@ -5933,7 +7023,7 @@ Exit &lt;expr&gt;</span></pre>
 
 <!-- fS11 -->
 <section class="slide qs" id="fS11" data-title="F11 · EBNF kuralından fonksiyona">
-  <div class="hd"><p class="eyebrow">Final sorusu 11 / 22 · EBNF’ten fonksiyona · kod <span class="src">Hafta 5 · s.32–33</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 11 / 25 · EBNF’ten fonksiyona · kod <span class="src">Hafta 5 · s.32–33</span></p></div>
   <p class="qtext fqt">Özyinelemeli iniş için iki kuralın C fonksiyonunu yazınız. Tarayıcı front.c’deki <code>lex()</code>; güncel token <code>nextToken</code>’da; hata için <code>error()</code>.</p>
 <pre class="code sm" style="align-self:flex-start"><span class="nt">&lt;term&gt;</span>   → <span class="nt">&lt;factor&gt;</span> {(<span class="tm">*</span> | <span class="tm">/</span>) <span class="nt">&lt;factor&gt;</span>}        <span class="nt">&lt;factor&gt;</span> → <span class="tm">id</span> | <span class="tm">int_constant</span> | <span class="tm">(</span> <span class="nt">&lt;expr&gt;</span> <span class="tm">)</span></pre>
   <div class="sol small frag"><span class="lbl">Kural</span>Her nonterminal → bir fonksiyon · sağ taraftaki nonterminal → onun fonksiyonunu <b>çağır</b> · terminal → <code>nextToken</code> ile karşılaştır, eşleşirse <code>lex()</code>, eşleşmezse <code>error()</code> · <code>{ }</code> → <code>while</code> · birden fazla sağ taraf → <code>nextToken</code>’a bakan <code>if</code>.</div>
@@ -5968,7 +7058,7 @@ Exit &lt;expr&gt;</span></pre>
 <!-- parça: 00-f12-karsilastir.html -->
 <!-- fS12 -->
 <section class="slide qs" id="fS12" data-title="F12 · Sözcüksel ↔ sözdizim (klasik)">
-  <div class="hd"><p class="eyebrow">Final sorusu 12 / 22 · tarayıcı ↔ ayrıştırıcı · açık uçlu <span class="src">Hafta 5 · s.7–8, s.13, s.24</span> <span class="pill w">★ Hoca vurgusu</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 12 / 25 · tarayıcı ↔ ayrıştırıcı · açık uçlu <span class="src">Hafta 5 · s.7–8, s.13, s.24</span> <span class="pill w">★ Hoca vurgusu</span></p></div>
   <p class="qtext fqt">Sözcüksel analiz ile sözdizim analizini karşılaştırınız. Neden ayrı tutulurlar?</p>
   <div class="qgrid" style="grid-template-columns:1.25fr 1fr;gap:14px">
     <div class="col" style="gap:8px">
@@ -5998,7 +7088,7 @@ Exit &lt;expr&gt;</span></pre>
 <!-- parça: 93-sorular-h6-h7.html -->
 <!-- fS13 -->
 <section class="slide qs" id="fS13" data-title="F13 · Bağlama zamanı eşleştirme (test)">
-  <div class="hd"><p class="eyebrow">Final sorusu 13 / 22 · bağlama zamanları · test <span class="src">Hafta 6 · s.16–19</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 13 / 25 · bağlama zamanları · test <span class="src">Hafta 6 · s.16–19</span></p></div>
   <p class="qtext fqt">C programında global <code>static float toplam;</code> ve bir fonksiyonun içinde <code>float alan = PI * r * r;</code> var. Her bağlama ne zaman olur? Şıkka tıklayınca gerekçe açılır. Hangileri statiktir?</p>
   <div class="mcg">
     <div class="mc" data-a="0"><p class="mcq"><b>1</b><code>*</code> sembolünün çarpma işlemine bağlanması</p><div class="mco"><button>Dil tasarımı</button><button>Derleyici tasarımı</button><button>Derleme</button><button>Yükleme</button><button>Çalışma</button></div><div class="mce">Dilin kuralı: <code>*</code> çarpmadır. Dil tasarlanırken bağlanır.</div></div>
@@ -6013,7 +7103,7 @@ Exit &lt;expr&gt;</span></pre>
 
 <!-- fS14 -->
 <section class="slide qs" id="fS14" data-title="F14 · Yaşam süresi kategorileri">
-  <div class="hd"><p class="eyebrow">Final sorusu 14 / 22 · yaşam süresi kategorileri <span class="src">Hafta 6 · s.21–29</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 14 / 25 · yaşam süresi kategorileri <span class="src">Hafta 6 · s.21–29</span></p></div>
   <p class="qtext fqt">a) (1)–(6) hangi yaşam süresi kategorisinde; bellekleri ne zaman bağlanır, ne zaman bırakılır? b) <code>uret(4)</code> döndükten sonra hangileri hâlâ yaşar? c) Çağıran yalnız <code>uret(4);</code> yazıp sonucu saklamazsa ne olur?</p>
   <div class="qgrid" style="grid-template-columns:470px 1fr">
 <pre class="code" style="font-size:14.5px;line-height:1.5"><span class="c">// C++</span>
@@ -6046,7 +7136,7 @@ liste = <span class="r">"bitti"</span>;</pre>
 
 <!-- fS15 -->
 <section class="slide qs" id="fS15" data-title="F15 · Statik ↔ dinamik kapsam izi">
-  <div class="hd"><p class="eyebrow">Final sorusu 15 / 22 · statik ↔ dinamik kapsam <span class="src">Hafta 6 · s.32–33</span> <span class="pill w">★ Hoca vurgusu</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 15 / 25 · statik ↔ dinamik kapsam <span class="src">Hafta 6 · s.32–33</span> <span class="pill w">★ Hoca vurgusu</span></p></div>
   <p class="qtext fqt">Program ne yazdırır? a) statik kapsamda b) dinamik kapsamda. Son satır c) <code>h();</code> d) <code>f();</code> olsaydı, iki kural için ne yazardı?</p>
   <div class="qgrid" style="grid-template-columns:450px 1fr">
     <div class="col" style="gap:10px">
@@ -6072,7 +7162,7 @@ liste = <span class="r">"bitti"</span>;</pre>
 
 <!-- fS16 -->
 <section class="slide qs" id="fS16" data-title="F16 · Bloklar, global, kapsam ≠ yaşam (test)">
-  <div class="hd"><p class="eyebrow">Final sorusu 16 / 22 · bloklar, global, kapsam ≠ yaşam · test <span class="src">Hafta 6 · s.35–39</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 16 / 25 · bloklar, global, kapsam ≠ yaşam · test <span class="src">Hafta 6 · s.35–39</span></p></div>
   <p class="qtext fqt">Doğru şıkkı seçiniz. Şıkka tıklayınca gerekçe açılır; <kbd>→</kbd> üç cevabı özetler.</p>
   <div class="mcg">
     <div class="mc" data-a="0"><p class="mcq"><b>1</b>Python çıktısı?</p>
@@ -6108,7 +7198,7 @@ dis(); print(x)</pre>
 
 <!-- fS17 -->
 <section class="slide qs" id="fS17" data-title="F17 · Takma ad, l-değer, r-değer izi">
-  <div class="hd"><p class="eyebrow">Final sorusu 17 / 22 · takma ad, l-değer ve r-değer <span class="src">Hafta 6 · s.6–8</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 17 / 25 · takma ad, l-değer ve r-değer <span class="src">Hafta 6 · s.6–8</span></p></div>
   <p class="qtext fqt">a) Her satırdan sonra a, b ve <code>*p</code> kaçtır? b) a'yı değiştiren satırlar hangileri, hangi isimle? c) <code>r = *p + 1;</code> satırında r ve <code>*p</code> hangi özellikleriyle (l-değer / r-değer) kullanılır?</p>
   <div class="qgrid" style="grid-template-columns:300px 1fr">
 <pre class="code" style="font-size:16px;line-height:1.6"><span class="k">int</span> a = <span class="n">3</span>, b = <span class="n">4</span>;
@@ -6137,7 +7227,7 @@ b = r + b;</pre>
 
 <!-- fS18 -->
 <section class="slide qs" id="fS18" data-title="F18 · Dizi adres hesabı">
-  <div class="hd"><p class="eyebrow">Final sorusu 18 / 22 · dizi adres hesabı <span class="src">Hafta 7 · s.27</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 18 / 25 · dizi adres hesabı <span class="src">Hafta 7 · s.27</span></p></div>
   <p class="qtext fqt"><code>double M[4][6]</code> (eleman 8 bayt), taban adres 1000, indisler 0'dan. a) M[3][2] satır öncelikli yerleşimde nerededir? b) Sütun öncelikli yerleşimde? c) Satır öncelikli yerleşimde 1104 adresinde hangi eleman vardır? d) Pascal <code>A : array[1..5, 1..4] of integer</code> (eleman 2 bayt), taban 300, satır öncelikli: A[3,2] nerededir?</p>
   <div class="qgrid">
     <div class="col" style="gap:10px">
@@ -6154,7 +7244,7 @@ b = r + b;</pre>
 
 <!-- fS19 -->
 <section class="slide qs" id="fS19" data-title="F19 · union, struct ve sizeof">
-  <div class="hd"><p class="eyebrow">Final sorusu 19 / 22 · birleşim, kayıt ve sizeof <span class="src">Hafta 7 · s.33, s.35</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 19 / 25 · birleşim, kayıt ve sizeof <span class="src">Hafta 7 · s.33, s.35</span></p></div>
   <p class="qtext fqt">64 bit, küçük uçlu (x86) makine: char 1 · short 2 · int 4 · double 8 bayt; her alan kendi boyutunun katı olan adreste başlar, struct boyutu en büyük alanın katına tamamlanır. a) sizeof(U)? b) S ve T'nin alan offset'leri ve sizeof? c) printf ne yazar?</p>
   <div class="qgrid" style="grid-template-columns:510px 1fr">
 <pre class="code" style="font-size:15.5px;line-height:1.6"><span class="k">union</span>  U { <span class="k">char</span> c; <span class="k">short</span> s; <span class="k">int</span> i; <span class="k">double</span> d; };
@@ -6175,7 +7265,7 @@ printf(<span class="r">"%c"</span>, u.c);</pre>
 
 <!-- fS20 -->
 <section class="slide qs" id="fS20" data-title="F20 · Sarkan gösterge ve sızıntı izi">
-  <div class="hd"><p class="eyebrow">Final sorusu 20 / 22 · sarkan gösterge ve bellek sızıntısı <span class="src">Hafta 7 · s.40</span> <span class="pill w">★ Hoca vurgusu</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 20 / 25 · sarkan gösterge ve bellek sızıntısı <span class="src">Hafta 7 · s.40</span> <span class="pill w">★ Hoca vurgusu</span></p></div>
   <p class="qtext fqt">a) Her satırdan sonra a, b, c neyi gösterir; H1–H3 hücrelerinin durumu nedir? b) Sonda sarkan gösterge hangisi, kayıp (sızan) hücre hangisi? c) Çıktı nedir? d) Sızıntıyı önlemek için 7. satırdan önce ne eklenmelidir?</p>
   <div class="qgrid" style="grid-template-columns:350px 1fr">
 <pre class="code" style="font-size:15.5px;line-height:1.6"><span class="c">1</span> <span class="k">int</span> *a = <span class="k">new int</span>(<span class="n">4</span>); <span class="c">// H1</span>
@@ -6206,7 +7296,7 @@ printf(<span class="r">"%c"</span>, u.c);</pre>
 
 <!-- fS21 -->
 <section class="slide qs" id="fS21" data-title="F21 · Tip dönüşümü sonucu">
-  <div class="hd"><p class="eyebrow">Final sorusu 21 / 22 · tip dönüşümü <span class="src">Hafta 7 · s.43–45</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 21 / 25 · tip dönüşümü <span class="src">Hafta 7 · s.43–45</span></p></div>
   <p class="qtext fqt">C'de her değişken yorumdaki biçimle yazdırılıyor. a) Çıktılar nedir? b) Hangi atamalarda daralan dönüşüm olur?</p>
   <div class="qgrid" style="grid-template-columns:480px 1fr">
     <div class="col" style="gap:10px">
@@ -6233,7 +7323,7 @@ printf(<span class="r">"%c"</span>, u.c);</pre>
 
 <!-- fS22 -->
 <section class="slide qs" id="fS22" data-title="F22 · Katar, dilim, dizi, dönüşüm (test)">
-  <div class="hd"><p class="eyebrow">Final sorusu 22 / 22 · katar, dilim, dizi, dönüşüm · test <span class="src">Hafta 7 · s.17, s.28–30, s.45</span></p></div>
+  <div class="hd"><p class="eyebrow">Final sorusu 22 / 25 · katar, dilim, dizi, dönüşüm · test <span class="src">Hafta 7 · s.17, s.28–30, s.45</span></p></div>
   <p class="qtext fqt">Doğru şıkkı seçiniz. Şıkka tıklayınca gerekçe açılır; <kbd>→</kbd> dört cevabı özetler.</p>
   <div class="mcg two">
     <div class="mc" data-a="1"><p class="mcq"><b>1</b>C: <code>char s[] = "Ali";</code> için <code>sizeof(s)</code> ve <code>strlen(s)</code>?</p><div class="mco"><button>3, 3</button><button>4, 3</button><button>4, 4</button><button>3, 4</button></div><div class="mce"><code>\0</code> yer kaplar (4 bayt), strlen onu saymaz (3). C katarı uzunluk tutmaz.</div></div>
@@ -6244,14 +7334,115 @@ printf(<span class="r">"%c"</span>, u.c);</pre>
   <div class="sol frag"><span class="lbl">Cevaplar · 1b · 2a · 3d · 4a</span><code>\0</code> sayılmaz ama yer kaplar · dilim [baş:son) ve kopya · yerel dizinin adresi sarkar · Java daralanı örtülü yapmaz.</div>
 </section>
 
+
+<!-- parça: 93-sorular-h8.html -->
+<!-- fS23 -->
+<section class="slide qs" id="fS23" data-title="F23 · Aynı çağrı, dört yöntem: q(a[i])">
+  <div class="hd"><p class="eyebrow">Final sorusu 23 / 25 · aynı çağrı, dört yöntem <span class="src">Hafta 8 · s.17, s.21, s.24–25</span></p></div>
+  <p class="qtext fqt">x parametresi a) değer b) referans c) değer-sonuç d) isim ile geçirilirse <code>q(a[i]);</code> çağrısından sonra i ve a dizisi ne olur? e) Sonuç ile (out) geçirmek bu gövdede neden anlamsızdır?</p>
+  <div class="qgrid" style="grid-template-columns:430px 1fr">
+    <div class="col" style="gap:10px">
+<pre class="code" style="font-size:16px;line-height:1.6"><span class="k">int</span> i = <span class="n">1</span>;                 <span class="c">// global</span>
+<span class="k">int</span> a[<span class="n">3</span>] = {<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>};  <span class="c">// global</span>
+
+<span class="k">void</span> q(? x) {
+  i = i + <span class="n">1</span>;
+  x = x + <span class="n">5</span>;
+}
+
+q(a[i]);</pre>
+      <div class="note small"><span class="lbl">Varsayım</span>c'de geri kopyalama adresi <b>çağrı anında</b> hesaplanır. <code>?</code> yerine yöntemin sözdizimi gelir.</div>
+    </div>
+    <div class="col" style="gap:7px">
+      <div class="sol frag small"><span class="lbl">Ortak</span>Dört yöntemde de <code>i = i + 1</code> globali değiştirir → <b>i = 2</b>.</div>
+      <div class="sol frag small"><span class="lbl">a · değer: {10, 20, 30}</span>x = a[1] = 20 kopya; x = 25 yalnız kopyada kalır.</div>
+      <div class="sol frag small"><span class="lbl">b · referans: {10, 25, 30}</span>x çağrıda (i = 1 iken) <b>a[1]</b>'e bağlanır; i = 2 olsa da x hâlâ a[1] → 20 + 5 = 25.</div>
+      <div class="sol frag small"><span class="lbl">c · değer-sonuç: {10, 25, 30}</span>Girişte x = 20; i = 2; x = 25; dönüşte a[1]'e yazılır. <span class="pill i">Ek bilgi</span> Adres dönüşte hesaplansaydı a[2] = 25 → {10, 20, 25} (Sebesta 9.5.2).</div>
+      <div class="sol frag small"><span class="lbl">d · isim: {10, 20, 35}</span>x ≡ "a[i]" metni. Önce i = 2, sonra <code>a[i] = a[i] + 5</code> → a[2] = 30 + 5 = <b>35</b>.</div>
+      <div class="sol frag small"><span class="lbl">e · sonuç ile</span>x çağrıda değer almaz; <code>x = x + 5</code> ilk değeri olmayan x'i okur (C# <code>out</code>'ta atanmamış out parametresini okumak derleme hatası).</div>
+      <div class="tip small frag"><span class="lbl">Ders</span>Referans ve değer-sonuç burada aynı (alt program a[1]'i okumuyor); isim tek ayrışan, çünkü i değişince ifade başka hücreyi gösterir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- fS24 -->
+<section class="slide qs" id="fS24" data-title="F24 · Çağrı yığıtı ve dinamik bağ">
+  <div class="hd"><p class="eyebrow">Final sorusu 24 / 25 · çağrı yığıtı ve dinamik bağ <span class="src">Hafta 8 · s.13–14</span></p></div>
+  <p class="qtext fqt">a) ①'e ilk varışta yığıtta hangi kayıtlar var (alttan üste, değerlerle)? b) O anda C'nin dinamik bağı ve dönüş adresi? c) ①'e ikinci varışta yığıt ve dinamik bağ? d) Toplam kaç kayıt oluşur, en fazla kaçı aynı anda yığıttadır?</p>
+  <div class="qgrid" style="grid-template-columns:360px 1fr">
+<pre class="code" style="font-size:16px;line-height:1.55"><span class="k">void</span> C(<span class="k">int</span> z) { <span class="c">/* <span style="font-family:Inter,sans-serif;font-size:18px;color:#f5c26b">①</span> */</span> }
+
+<span class="k">void</span> B(<span class="k">int</span> y) {
+  <span class="k">int</span> t = y + <span class="n">1</span>;
+  C(t);
+}
+<span class="k">void</span> A(<span class="k">int</span> x) {
+  <span class="k">int</span> s = <span class="n">2</span> * x;
+  B(s);
+  C(x);
+}
+<span class="k">int</span> main() {
+  <span class="k">int</span> p = <span class="n">3</span>;
+  A(p);
+}</pre>
+    <div class="col" style="gap:8px">
+      <div class="g2" style="gap:12px">
+        <div class="pan frag" style="padding:10px 13px;gap:6px"><h4>a · ilk varış (alttan üste)</h4>
+          <div class="fstk"><span>main { p = 3 }</span><span>A { x = 3, s = 6 }</span><span>B { y = 6, t = 7 }</span><span class="t">C { z = 7 }</span></div>
+          <p class="small"><b>4 kayıt</b> (main dahil)</p></div>
+        <div class="pan frag" style="padding:10px 13px;gap:6px"><h4>c · ikinci varış</h4>
+          <div class="fstk"><span>main { p = 3 }</span><span>A { x = 3, s = 6 }</span><span class="t">C { z = 3 }</span></div>
+          <p class="small"><b>3 kayıt</b>: B döndü, kaydı silindi</p></div>
+      </div>
+      <div class="sol frag small"><span class="lbl">b · ilk varışta</span>C'nin dinamik bağı → <b>B</b>'nin kaydı; dönüş adresi B'de <code>C(t);</code> sonrası.</div>
+      <div class="sol frag small"><span class="lbl">c · ikinci varışta</span>Dinamik bağ → <b>A</b>'nın kaydı; dönüş adresi A'da <code>C(x);</code> sonrası.</div>
+      <div class="sol frag small"><span class="lbl">d · 5 kayıt, en fazla 4</span>main, A, B, C, C → <b>5</b> kayıt oluşur (C iki kez, her çağrıda yeni kayıt); en derin anda <b>4</b>.</div>
+      <div class="tip small frag"><span class="lbl">Ders</span>Aynı fonksiyonun dinamik bağı çağırana göre değişir; statik bağ (metinde kapsayan) değişmezdi.</div>
+    </div>
+  </div>
+</section>
+
+<!-- fS25 -->
+<section class="slide qs" id="fS25" data-title="F25 · Referans ↔ değer-sonuç: çalışırken fark">
+  <div class="hd"><p class="eyebrow">Final sorusu 25 / 25 · referans ↔ değer-sonuç <span class="src">Hafta 8 · s.19, s.21, s.24–25</span></p></div>
+  <p class="qtext fqt">x parametresi a) değer b) referans c) değer-sonuç d) isim ile geçirilirse iki <code>print</code> ne yazar? e) Referans ile değer-sonuç farkını tek cümleyle yazın.</p>
+  <div class="qgrid" style="grid-template-columns:400px 1fr">
+    <div class="col" style="gap:10px">
+<pre class="code" style="font-size:16px;line-height:1.6"><span class="k">int</span> g = <span class="n">1</span>;          <span class="c">// global</span>
+
+<span class="k">void</span> r(? x) {
+  x = x + <span class="n">10</span>;
+  print(g);
+  x = x * <span class="n">2</span>;
+}
+
+r(g);
+print(g);</pre>
+      <div class="note small"><span class="lbl">Dikkat</span>Gövde x'i değiştirir ama <b>g'yi yazdırır</b>: soru, değişikliğin çağırana <b>ne zaman</b> yansıdığıdır.</div>
+    </div>
+    <div class="col" style="gap:7px">
+      <table class="t cmp frag" style="font-size:14px">
+        <tr lang="en"><th>Yöntem</th><th>x = x + 10</th><th>1. print</th><th>x = x * 2</th><th>dönüş</th><th>2. print</th></tr>
+        <tr><td><b>a · değer</b></td><td class="m">x = 11</td><td class="m">1</td><td class="m">x = 22</td><td>kopya silinir</td><td class="m"><b>1</b></td></tr>
+        <tr><td><b>b · referans</b></td><td class="m">g = 11</td><td class="m">11</td><td class="m">g = 22</td><td>—</td><td class="m"><b>22</b></td></tr>
+        <tr><td><b>c · değer-sonuç</b></td><td class="m">x = 11</td><td class="m">1</td><td class="m">x = 22</td><td class="m">g = 22</td><td class="m"><b>22</b></td></tr>
+        <tr><td><b>d · isim</b></td><td class="m">g = 11</td><td class="m">11</td><td class="m">g = 22</td><td>—</td><td class="m"><b>22</b></td></tr>
+      </table>
+      <div class="sol frag small"><span class="lbl">Cevaplar</span>a) <b>1 1</b> · b) <b>11 22</b> · c) <b>1 22</b> · d) <b>11 22</b> (gövde <code>g = g + 10; print(g); g = g * 2;</code> olur).</div>
+      <div class="sol frag small"><span class="lbl">e · tek cümle</span>Referansta değişiklik <b>anında</b> çağırana yansır; değer-sonuçta yalnız <b>dönüşte</b> (geri kopyada) yansır.</div>
+      <div class="tip small frag"><span class="lbl">Kontrol</span>Son değer üç inout yöntemde 22 = (1 + 10) · 2; fark yalnız gövde içindeki 1. print'te görünür. Değer ile g hiç değişmez.</div>
+    </div>
+  </div>
+</section>
+
 <!-- SON -->
 <section class="slide cover" data-title="Son">
   <div class="cover-text">
     <p class="eyebrow">Son</p>
     <h1>Bitti. Vizede ve finalde başarılar!</h1>
-    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd>. Etkileşimli slaytlar: mutlak adresleme, kriter tablosu, derleme süreci, A × B, yorumlayıcı sayacı, makro, lexeme tezgâhı, Chomsky, türetme ve ağaç motorları, kayan nokta, özellik grameri, M<sub>bin</sub>, durum, en zayıf önkoşul.</p>
+    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd>. Etkileşimli slaytlar: mutlak adresleme, kriter tablosu, derleme süreci, A × B, yorumlayıcı sayacı, makro, lexeme tezgâhı, Chomsky, türetme ve ağaç motorları, kayan nokta, özellik grameri, M<sub>bin</sub>, durum, en zayıf önkoşul, çağrı yığıtı, aynı çağrı beş yöntem.</p>
     <p class="soft">Klasik 3’ü tezgâhta (M → 06 · Türetme tezgâhı) kendi cümlelerinle tekrar et: leftmost ile rightmost’un aynı ağacı verdiğini gör.</p>
-    <p class="soft">Final konuları menüde Final sekmesinde: Hafta 5 (sözcüksel ve sözdizim analizi), Hafta 6 (isimler, bağlamalar ve kapsamlar) ve Hafta 7 (veri tipleri).</p>
+    <p class="soft">Final konuları menüde Final sekmesinde: Hafta 5 (sözcüksel ve sözdizim analizi), Hafta 6 (isimler, bağlamalar ve kapsamlar), Hafta 7 (veri tipleri) ve Hafta 8 (alt programlar ve parametre geçirme).</p>
   </div>
 </section>
 
@@ -7905,6 +9096,187 @@ printf(<span class="r">"%c"</span>, u.c);</pre>
   $('vBtAll').onclick = function(){ k = cur.s.length; draw(); };
   $('vBtReset').onclick = function(){ k = 0; draw(); };
   draw();
+})();
+
+
+/* ================= final tezgâhları ================= */
+(function(){
+  var box = $('hYtBox'); if (!box) return;
+  var K = function(x){ return '<span class="k">' + x + '</span>'; }, C = function(x){ return '<span class="c">' + x + '</span>'; };
+  var code = [
+    K('void') + ' fun1(' + K('int') + ' x) {', '  ' + K('int') + ' y;', '  fun3(y);', '}',
+    K('void') + ' fun2(' + K('double') + ' r) {', '  ' + K('int') + ' s, t;', '  fun1(s);', '}',
+    K('void') + ' fun3(' + K('int') + ' q) {', '  ' + C('/* … */'), '}',
+    K('int') + ' main() {', '  ' + K('double') + ' p;', '  fun2(p);', '}'
+  ];
+  var FM = {f: 'main', v: 'yerel: p', l: 'ilk kayıt · DB yok'};
+  var F2 = {f: 'fun2', v: 'r = p · yerel: s, t', l: 'DB → main · dönüş → main, fun2(p) sonrası'};
+  var F1 = {f: 'fun1', v: 'x = s · yerel: y', l: 'DB → fun2 · dönüş → fun2, fun1(s) sonrası'};
+  var F3 = {f: 'fun3', v: 'q = y', l: 'DB → fun1 · dönüş → fun1, fun3(y) sonrası'};
+  var steps = [
+    {ln: [], stk: [], cls: 'inf', msg: 'C kodu: main → fun2 → fun1 → fun3. Her çağrı yığıtın tepesine bir <b>etkinlik kaydı</b> ekler; dinamik bağ (DB) çağıranın kaydını gösterir. C\'de statik bağ kullanılmaz. Adım ▸ ile ilerle.'},
+    {ln: [12, 13], stk: [FM], cls: 'inf', msg: '<b>main başladı:</b> main\'in kaydı açıldı, yerel <code>p</code> bu kayıtta. Yığıtta <b>1</b> kayıt.'},
+    {ln: [14, 5, 6], stk: [FM, F2], cls: 'inf', msg: '<b>fun2(p):</b> yeni kayıt. Dönüş adresi, DB → main, parametre <code>r</code> (p\'nin değeri), yereller <code>s, t</code>. <b>2</b> kayıt.'},
+    {ln: [7, 1, 2], stk: [FM, F2, F1], cls: 'inf', msg: '<b>fun1(s):</b> yeni kayıt, <code>x</code> = s\'nin değeri, yerel <code>y</code>, DB → fun2. <b>3</b> kayıt.'},
+    {ln: [3, 9, 10], stk: [FM, F2, F1, F3], cls: 'ok', msg: '<b>fun3(y): en derin nokta.</b> <b>4</b> kayıt (main dahil). Dinamik zincir: fun3 → fun1 → fun2 → main (hata ayıklayıcının “traceback”i bu zincirdir).'},
+    {ln: [11, 3], stk: [FM, F2, F1], cls: 'wr', msg: '<b>fun3 döndü:</b> kaydı silindi; dönüş adresine göre denetim fun1\'de <code>fun3(y)</code> sonrasına geçti. <b>3</b> kayıt.'},
+    {ln: [4, 7], stk: [FM, F2], cls: 'wr', msg: '<b>fun1 döndü:</b> kaydı silindi (x, y öldü), denetim fun2\'de. <b>2</b> kayıt.'},
+    {ln: [8, 14], stk: [FM], cls: 'wr', msg: '<b>fun2 döndü:</b> kaydı silindi (r, s, t öldü), denetim main\'de. <b>1</b> kayıt.'},
+    {ln: [15], stk: [], cls: 'ok', msg: '<b>main bitti:</b> yığıt boş. Kayıtlar <b>açıldıkları sıranın tersiyle</b> silindi (son giren ilk çıkar).'}
+  ];
+  var k = 0, timer = null, n = steps.length - 1;
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } $('hYtPlay').textContent = 'Oynat'; }
+  function draw(){
+    var s = steps[k], L = s.stk.length;
+    $('hYtCode').innerHTML = code.map(function(l, i){ return s.ln.indexOf(i + 1) >= 0 ? '<span class="hl">' + l + '</span>' : l; }).join('\n');
+    $('hYtStk').innerHTML = L ? s.stk.slice().reverse().map(function(f, i){ return '<div class="hyf' + (i === 0 ? ' top' : '') + '"><div><b>' + f.f + '</b> &nbsp;<span>' + esc(f.v) + '</span></div><em>' + esc(f.l) + '</em></div>'; }).join('') : '<span class="cap">' + (k ? 'yığıt boş' : 'henüz çağrı yok') + '</span>';
+    var zin = s.stk.slice().reverse().map(function(f){ return f.f; }).join(' → ');
+    $('hYtZin').innerHTML = 'kayıt: <b>' + L + '</b>' + (L > 1 ? ' · dinamik zincir: ' + zin : '');
+    $('hYtCnt').textContent = 'adım ' + k + ' / ' + n;
+    setMsg($('hYtMsg'), s.cls, s.msg);
+    $('hYtStep').disabled = k >= n; $('hYtBack').disabled = k <= 0;
+    if (k >= n) stop();
+  }
+  $('hYtStep').onclick = function(){ if (k < n) { k++; draw(); } };
+  $('hYtBack').onclick = function(){ stop(); if (k > 0) { k--; draw(); } };
+  $('hYtReset').onclick = function(){ stop(); k = 0; draw(); };
+  $('hYtPlay').onclick = function(){
+    if (timer) { stop(); return; }
+    if (k >= n) k = 0;
+    $('hYtPlay').textContent = 'Durdur';
+    timer = setInterval(function(){
+      if (!box.closest('.slide').classList.contains('active') || k >= n) { stop(); return; }
+      k++; draw();
+    }, 1400);
+  };
+  onEnter('hYigitTez', function(){ stop(); });
+  draw();
+})();
+/* 23 · hDortTez: aynı çağrı, beş yöntem */
+(function(){
+  var box = $('hDtBox'); if (!box) return;
+  var K = function(x){ return '<span class="k">' + x + '</span>'; }, N = function(x){ return '<span class="n">' + x + '</span>'; }, C = function(x){ return '<span class="c">' + x + '</span>'; };
+  var ML = {deg: 'Değer', ref: 'Referans', dsl: 'Değer-sonuç (soldan sağa)', dsr: 'Değer-sonuç (sağdan sola)', isim: 'İsim'};
+  var HD = {deg: 'int', ref: 'int&amp;', dsl: 'in out int', dsr: 'in out int', isim: 'name int'};
+  var done = {}, steps = [], k = 0;
+  function code(s, m){
+    var t = HD[m], nm = m === 'isim';
+    if (s === 'A') return [
+      K('void') + ' p(' + t + ' x, ' + t + ' y) {',
+      '  x = x + ' + N(1) + ';' + (nm ? '    ' + C('// n = n + 1') : ''),
+      '  y = y * ' + N(10) + ';' + (nm ? '   ' + C('// n = n * 10') : ''),
+      '}',
+      K('int') + ' n = ' + N(2) + ';',
+      'p(n, n);',
+      'print(n);'];
+    return [
+      K('void') + ' swap(' + t + ' a, ' + t + ' b) {',
+      '  ' + K('int') + ' temp = a;' + (nm ? '  ' + C('// temp = i') : ''),
+      '  a = b;' + (nm ? '           ' + C('// i = x[i]') : ''),
+      '  b = temp;' + (nm ? '        ' + C('// x[i] = temp') : ''),
+      '}',
+      K('int') + ' i = ' + N(2) + ';  ' + C('// x[2] = 5, x[5] = 9'),
+      'swap(i, x[i]);'];
+  }
+  /* adım: {ln, cal:[[ad, değer]], rec:[[ad, değer, tür, etiket]] | null, ch:[değişen adlar], msg, cls, fin} */
+  function plan(s, m){
+    var S = [], v = s === 'A' ? {n: 2} : {i: 2, x2: 5, x5: 9};
+    function cal(){ return s === 'A' ? [['n', v.n]] : [['i', v.i], ['x[2]', v.x2], ['x[5]', v.x5]]; }
+    function st(ln, rec, ch, msg, cls, fin){ S.push({ln: ln, cal: cal(), rec: rec, ch: ch || [], msg: msg, cls: cls || 'inf', fin: fin}); }
+    var ds = m === 'dsl' || m === 'dsr';
+    if (s === 'A') {
+      if (m === 'deg' || ds) {
+        var ad = ds ? '→ n' : 'kopya';
+        st(6, [['x', 2, 'v', ad], ['y', 2, 'v', ad]], ['x', 'y'], 'Çağrı: n’nin <b>değeri</b> iki ayrı kutuya kopyalanır: x = 2, y = 2.' + (ds ? ' Dönüş adresleri de not edilir: ikisi de n.' : ''));
+        st(2, [['x', 3, 'v', ad], ['y', 2, 'v', ad]], ['x'], 'x = x + 1 → x = 3. Yalnız kopya değişti; <b>n hâlâ 2</b>.');
+        st(3, [['x', 3, 'v', ad], ['y', 20, 'v', ad]], ['y'], 'y = y * 10 → y = 2 * 10 = 20. n hâlâ 2.');
+        if (m === 'deg') {
+          st(4, null, [], 'Dönüş: kayıt ve kopyalar silinir; geri kopyalama yok.');
+          st(7, null, [], 'print(n) → <b>2</b>. Değer ile: tek yön (in), çağıran etkilenmez.', 'ok', '2');
+        } else {
+          var o = m === 'dsl' ? [['x', 3], ['y', 20]] : [['y', 20], ['x', 3]];
+          v.n = o[0][1]; st(4, [['x', 3, 'v', ad], ['y', 20, 'v', ad]], ['n'], 'Dönüş, ' + (m === 'dsl' ? 'soldan sağa' : 'sağdan sola') + ': önce ' + o[0][0] + ' geri kopyalanır → n = ' + o[0][1] + '.');
+          v.n = o[1][1]; st(4, [['x', 3, 'v', ad], ['y', 20, 'v', ad]], ['n'], 'Sonra ' + o[1][0] + ' geri kopyalanır → n = ' + o[1][1] + '. <b>Son yazan kazanır.</b>', 'wr');
+          st(7, null, [], 'print(n) → <b>' + v.n + '</b>. Değer-sonuçta sonuç geri kopyalama sırasına bağlı: soldan sağa 20, sağdan sola 3.', 'ok', String(v.n));
+        }
+      } else if (m === 'ref') {
+        st(6, [['x', 'n', 'a', 'takma ad'], ['y', 'n', 'a', 'takma ad']], [], 'Çağrı: x ve y için <b>kutu açılmaz</b>; ikisi de n’nin takma adı.');
+        v.n = 3; st(2, [['x', 'n', 'a', 'takma ad'], ['y', 'n', 'a', 'takma ad']], ['n'], 'x = x + 1 → doğrudan n = 2 + 1 = <b>3</b>.');
+        v.n = 30; st(3, [['x', 'n', 'a', 'takma ad'], ['y', 'n', 'a', 'takma ad']], ['n'], 'y = y * 10 → y da n: n = 3 * 10 = <b>30</b>.');
+        st(7, null, [], 'Dönüş, print(n) → <b>30</b>. Değişiklik anında yansıdı; geri kopyalama yok.', 'ok', '30');
+      } else {
+        st(6, [['x', '«n»', 't', 'metin'], ['y', '«n»', 't', 'metin'], ], [], 'Çağrı: hiçbir şey hesaplanmaz; x ve y, <b>n ifadesinin metnine</b> bağlanır (thunk).');
+        v.n = 3; st(2, [['x', '«n»', 't', 'metin'], ['y', '«n»', 't', 'metin']], ['n'], 'x = x + 1 yerine konmuş hali <b>n = n + 1</b> → n = 3.');
+        v.n = 30; st(3, [['x', '«n»', 't', 'metin'], ['y', '«n»', 't', 'metin']], ['n'], 'y = y * 10 → <b>n = n * 10</b> → n = 30.');
+        st(7, null, [], 'print(n) → <b>30</b>. Bu örnekte isim = referans; dizi indisi içeren çağrıda ayrışır (senaryo B).', 'ok', '30');
+      }
+      return S;
+    }
+    var fs = function(){ return 'i=' + v.i + ' · x[2]=' + v.x2 + ' · x[5]=' + v.x5; };
+    if (m === 'deg' || ds) {
+      var ta = ds ? '→ i' : 'kopya', tb = ds ? '→ x[2]' : 'kopya';
+      st(7, [['a', 2, 'v', ta], ['b', 5, 'v', tb]], ['a', 'b'], 'Çağrı: x[i] çağrıda hesaplanır (i = 2 → x[2] = 5). a = 2, b = 5 kopyalanır.' + (ds ? ' Dönüş adresleri: a → i, b → <b>x[2]</b>.' : ''));
+      st(2, [['a', 2, 'v', ta], ['b', 5, 'v', tb], ['temp', 2, 'v', 'yerel']], ['temp'], 'temp = a = 2.');
+      st(3, [['a', 5, 'v', ta], ['b', 5, 'v', tb], ['temp', 2, 'v', 'yerel']], ['a'], 'a = b → a = 5 (yalnız kopya).');
+      st(4, [['a', 5, 'v', ta], ['b', 2, 'v', tb], ['temp', 2, 'v', 'yerel']], ['b'], 'b = temp → b = 2. Kopyalar takas edildi; çağıran henüz aynı.');
+      if (m === 'deg') {
+        st(5, null, [], 'Dönüş: kopyalar silinir → ' + fs() + '. <b>Takas çağırana yansımadı.</b>', 'wr', 'i=2 · x[2]=5 (değişmez)');
+      } else {
+        var rec = [['a', 5, 'v', ta], ['b', 2, 'v', tb], ['temp', 2, 'v', 'yerel']];
+        if (m === 'dsl') { v.i = 5; st(5, rec, ['i'], 'Dönüş, soldan sağa: a → i = 5.'); v.x2 = 2; st(5, rec, ['x[2]'], 'Sonra b → x[2] = 2 (adres çağrıda sabitlendi, x[5] değil).'); }
+        else { v.x2 = 2; st(5, rec, ['x[2]'], 'Dönüş, sağdan sola: b → x[2] = 2 (adres çağrıda sabitlendi).'); v.i = 5; st(5, rec, ['i'], 'Sonra a → i = 5.'); }
+        st(5, null, [], fs() + '. Takas doğru; a ve b farklı hücrelere döndüğü için <b>sıra sonucu değiştirmez</b>.', 'ok', 'i=5 · x[2]=2');
+      }
+    } else if (m === 'ref') {
+      st(7, [['a', 'i', 'a', 'takma ad'], ['b', 'x[2]', 'a', 'takma ad']], [], 'Çağrı: a ≡ i; b’nin adresi <b>bir kez</b> hesaplanır: x[i] → x[2]. b ≡ x[2].');
+      st(2, [['a', 'i', 'a', 'takma ad'], ['b', 'x[2]', 'a', 'takma ad'], ['temp', 2, 'v', 'yerel']], ['temp'], 'temp = a → i = 2.');
+      v.i = 5; st(3, [['a', 'i', 'a', 'takma ad'], ['b', 'x[2]', 'a', 'takma ad'], ['temp', 2, 'v', 'yerel']], ['i'], 'a = b → i = x[2] = <b>5</b>.');
+      v.x2 = 2; st(4, [['a', 'i', 'a', 'takma ad'], ['b', 'x[2]', 'a', 'takma ad'], ['temp', 2, 'v', 'yerel']], ['x[2]'], 'b = temp → x[2] = 2. b hâlâ x[2]’ye bağlı; i değişse de adres sabit.');
+      st(5, null, [], 'Dönüş → ' + fs() + '. <b>Takas doğru.</b>', 'ok', 'i=5 · x[2]=2');
+    } else {
+      var R = function(tp){ var r = [['a', '«i»', 't', 'metin'], ['b', '«x[i]»', 't', 'metin']]; if (tp !== undefined) r.push(['temp', tp, 'v', 'yerel']); return r; };
+      st(7, R(), [], 'Çağrı: hiçbir şey hesaplanmaz; a → «i», b → <b>«x[i]»</b> metnine bağlanır.');
+      st(2, R(2), ['temp'], 'temp = a → temp = i = 2.');
+      v.i = 5; st(3, R(2), ['i'], 'a = b → i = x[i]: şu an i = 2 → x[2] = 5 → <b>i = 5</b>.');
+      v.x5 = 2; st(4, R(2), ['x[5]'], 'b = temp → x[i] := 2, ama x[i] <b>yeniden</b> hesaplanır: i artık 5 → <b>x[5] = 2</b>!', 'err');
+      st(5, null, [], 'Dönüş → ' + fs() + '. <b>Takas bozuldu:</b> x[2] değişmedi, x[5] bozuldu. Referans adresi çağrıda bir kez bağlar; isim her kullanımda yeniden hesaplar.', 'wr', 'i=5 · x[2]=5 · x[5]=2');
+    }
+    return S;
+  }
+  function cell(c, ch){
+    var cls = c[2] === 'a' ? ' al' : (c[2] === 't' ? ' tx' : '');
+    if (ch.indexOf(c[0]) >= 0) cls += ' ch';
+    var val = c[2] === 'a' ? '≡ ' + c[1] : c[1];
+    return '<div class="hdc' + cls + '"><i>' + c[0] + '</i><b>' + esc(val) + '</b>' + (c[3] ? '<em>' + c[3] + '</em>' : '') + '</div>';
+  }
+  function drawRes(){
+    var s = segVal('hDtSen'), m = segVal('hDtYon');
+    $('hDtRes').innerHTML = '<tr><th>Yöntem</th><th><span style="text-transform:none">A · n</span></th><th><span style="text-transform:none">B · i, x[2], x[5]</span></th></tr>' + ['deg', 'ref', 'dsl', 'dsr', 'isim'].map(function(y){
+      function c(z){ var x = done[z + y]; return '<td class="c">' + (x === undefined ? '?' : x) + '</td>'; }
+      return '<tr' + (y === m ? ' class="hit"' : '') + '><td>' + ML[y] + '</td>' + c('A') + c('B') + '</tr>';
+    }).join('');
+  }
+  function draw(){
+    var s = segVal('hDtSen'), m = segVal('hDtYon'), p = k ? steps[k - 1] : null;
+    var cd = code(s, m), ln = p ? p.ln : 0;
+    $('hDtCode').innerHTML = cd.map(function(l, i){ return i + 1 === ln ? '<span class="hl">' + l + '</span>' : l; }).join('\n');
+    var cal = p ? p.cal : (s === 'A' ? [['n', 2]] : [['i', 2], ['x[2]', 5], ['x[5]', 9]]), ch = p ? p.ch : [];
+    $('hDtCal').innerHTML = cal.map(function(c){ return cell([c[0], c[1], 'v'], ch); }).join('');
+    $('hDtRecH').textContent = (s === 'A' ? 'p' : 'swap') + ' · kaydı (' + ML[m] + ')';
+    $('hDtRec').innerHTML = p && p.rec ? p.rec.map(function(c){ return cell(c, ch); }).join('') : '<span class="cap">' + (p ? 'Kayıt silindi.' : 'Adım ▸ ile çağrıyı başlat.') + '</span>';
+    setMsg($('hDtMsg'), p ? p.cls : 'inf', p ? p.msg : 'Senaryo ve yöntemi seç; Adım ▸ çağrıyı satır satır yürütür. Kırmızı kutu: o adımda değişen hücre.');
+    if (p && p.fin !== undefined) done[s + m] = p.fin;
+    $('hDtCnt').textContent = 'adım ' + k + ' / ' + steps.length;
+    $('hDtStep').disabled = k >= steps.length;
+    drawRes();
+  }
+  function load(){ steps = plan(segVal('hDtSen'), segVal('hDtYon')); k = 0; draw(); }
+  seg('hDtSen', load);
+  seg('hDtYon', load);
+  $('hDtStep').onclick = function(){ if (k < steps.length) { k++; draw(); } };
+  $('hDtAll').onclick = function(){ k = steps.length; draw(); };
+  $('hDtReset').onclick = function(){ k = 0; draw(); };
+  load();
 })();
 
 /* =====================================================
