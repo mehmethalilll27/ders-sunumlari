@@ -835,6 +835,33 @@ h4 .nt{text-transform:none;letter-spacing:0;font-size:13.5px}
 #fTlGrid i{border:1.5px solid var(--line);background:#fff} #fTlGrid i.off{border-style:dashed}
 #fTlGrid i.m{background:var(--red-bg);border-color:var(--red);color:var(--red)} #fTlGrid i.h{background:var(--green-bg);border-color:var(--green);color:var(--green)}
 #fTlGrid b.m{color:var(--red)} #fTlGrid b.h{color:var(--green)} #fTlGrid em{font:700 12.5px var(--mono);color:var(--red)}
+
+/* ---------- final ekleri ---------- */
+#fCcDyBox{gap:6px 16px!important} #fCcDyBox .dyr{padding:6px 12px;gap:3px 12px} #fCcDyBox .dyr p{font-size:14px;line-height:1.35} #fCcDyBox .mce{font-size:12.5px;line-height:1.35}
+.fCcTr{display:none} .fCcTr.on{display:table}
+.fCcTr td.m,.fCcTr th{font-size:13.5px}
+#fTaDyBox{gap:6px 16px!important} #fTaDyBox .dyr{padding:6px 12px;gap:3px 12px} #fTaDyBox .dyr p{font-size:14px;line-height:1.35} #fTaDyBox .mce{font-size:12.5px;line-height:1.35}
+pre.code .ln.bad{background:rgba(220,60,60,.16);box-shadow:inset 3px 0 0 var(--red)}
+/* 12 · Lock'lar (1): donanım desteği */
+.t tr.fLkBad td{background:var(--red-bg);color:var(--red)}
+.thr.fLkIn{border-color:var(--green);background:var(--green-bg)}
+.thr.fLkSp{border-color:var(--amber)}
+.thr.fLkTwo{border-color:var(--red);background:var(--red-bg)}
+.thr li.fLkSpin{background:var(--amber-bg);color:var(--amber);box-shadow:inset 3px 0 0 var(--amber)}
+.vbox.fLkErr{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.vbox.fLkOk{background:var(--green-bg);border-color:var(--green)}
+.fLkKT{display:grid;grid-template-columns:34px 88px 1fr auto auto;gap:8px;align-items:center;padding:5px 9px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.fLkKT>b{font:800 20px var(--mono)}
+.fLkKT .m{font:700 14px var(--mono);color:var(--soft)}
+.fLkKT.in{border-color:var(--green);background:var(--green-bg)}
+.fLkKT.spin{border-color:var(--amber);background:var(--amber-bg)}
+#fLkKH td,#fLkKH th{padding:3px 8px;font-size:13.5px}
+#fLkKH tr.hit td{background:var(--blue-bg)}
+/* 13 · Lock'lar (2): OS desteği */
+.t tr.fLoBad td{background:var(--red-bg);color:var(--red)}
+#fLoOzT td,#fLoOzT th{padding:4px 8px;font-size:13.5px}
+#fLoIzT td,#fLoIzT th{padding:4px 9px;font-size:14px}
+#fYol .agg{gap:7px} #fYol .agg .ag p{font-size:13px;line-height:1.28} #fYol .agg .ag{padding-top:7px;padding-bottom:7px} #fYol .agg .ag h3{font-size:16px;line-height:1.2}
 </style>
 </head>
 <body>
@@ -1137,7 +1164,7 @@ int main(int argc, char *argv[]) {
         <div class="row"><button class="btn ghost" id="rBad">Kötü sıra oynat</button><button class="btn ghost" id="rGood">İyi sıra oynat</button><button class="btn ghost" id="rRst">Sıfırla</button></div>
         <div class="msg sans" id="rMsg"></div>
       </div>
-      <div class="note small"><span class="lbl">Neden?</span>Paylaşılan sayacı artırmak üç komuttur: değeri bellekten register’a yükle, artır, belleğe geri yaz. Bu üçü <b>atomik değil</b>; ikisinin arasına öbür thread girebilir. <b>Thread</b>: aynı bellek alanında çalışan fonksiyon; ikisi de worker() içinde başlar. OS aynı anda birçok işi idare eder; modern çok thread’li programlar da aynı eşzamanlılık sorununu taşır.</div>
+      <div class="note small"><span class="lbl">Neden?</span>Paylaşılan sayacı artırmak üç komuttur: değeri bellekten register’a yükle, artır, belleğe geri yaz. Bu üçü <b>atomik değil</b>; ikisinin arasına öbür thread girebilir. <b>Thread</b>: aynı bellek alanında çalışan fonksiyon; ikisi de worker() içinde başlar. OS aynı anda birçok işi idare eder; modern çok thread’li programlar da aynı eşzamanlılık sorununu taşır. <button class="btn ghost sm" data-goto="fCcRace">final: race izi ve lock →</button></div>
     </div>
   </div>
 </section>
@@ -2890,9 +2917,9 @@ int main(void) {
 <!-- parça: 00-giris.html -->
 <section class="slide cover final" data-exam="final" data-sec="Final · Giriş" data-title="Final kapağı" id="fKapak">
   <div class="cover-text">
-    <p class="eyebrow">İşletim Sistemleri · BIL303 · Final hazırlık · Hafta 7–10</p>
+    <p class="eyebrow">İşletim Sistemleri · BIL303 · Final hazırlık · Hafta 7–12</p>
     <h1>Bilet oranından sayfa tablosuna <em>· final</em></h1>
-    <p class="lead">Vizeden sonraki dokuz bölüm: orantılı pay zamanlama, Linux CFS, adres alanı ve bellek API’si, base &amp; bounds, segmentasyon, boş alan yönetimi, paging, TLB. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
+    <p class="lead">Vizeden sonraki on üç bölüm: orantılı pay zamanlama, Linux CFS, adres alanı ve bellek API’si, base &amp; bounds, segmentasyon, boş alan yönetimi, paging, TLB, eşzamanlılık (thread, Thread API, lock’lar). Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
     <div class="kh"><span><kbd>→</kbd>ilerlet</span><span><kbd>M</kbd>konu listesi (← → ile Vize/Final)</span><span><kbd>F</kbd>tam ekran</span></div>
   </div>
   <div class="cart" aria-hidden="true">
@@ -2911,7 +2938,7 @@ int main(void) {
 </section>
 
 <section class="slide" id="fYol" data-title="Final yol haritası">
-  <div class="hd"><p class="eyebrow">Final yol haritası</p><h2>Önce CPU’yu adil bölmek, sonra belleği sanallaştırmak</h2></div>
+  <div class="hd"><p class="eyebrow">Final yol haritası</p><h2>CPU’yu adil bölmek, belleği sanallaştırmak, eşzamanlılık</h2></div>
   <div class="agg five">
     <div class="ag"><span class="num">01 · Hafta 7.0</span><h3>Orantılı pay: Lottery ve Stride</h3><p>Bilet = pay · rastgele çekiliş · currency · U ölçüsü · stride ve pass</p><div class="lgs"><button class="lg e" data-goto="mlfq">vize: MLFQ</button></div></div>
     <div class="ag"><span class="num">02 · Hafta 7.0</span><h3>Linux CFS</h3><p>vruntime · sched_latency · min_granularity · nice → weight · red-black tree</p></div>
@@ -2922,14 +2949,17 @@ int main(void) {
     <div class="ag"><span class="num">07 · Hafta 9.4</span><h3>Boş alan yönetimi</h3><p>Bölme, birleştirme · header · gömülü free list · fit stratejileri · buddy</p></div>
     <div class="ag"><span class="num">08 · Hafta 10.0</span><h3>Paging’e giriş</h3><p>Sayfa ≠ çerçeve · VPN + offset · page table boyutu · PTE bitleri · bellek izi</p></div>
     <div class="ag"><span class="num">09 · Hafta 10.1</span><h3>TLB</h3><p>Hit / miss · %70 dizi örneği · locality · donanım / OS yönetimi · ASID · LRU · MIPS girdisi</p><div class="lgs"><button class="lg e" data-goto="cs">vize: context switch</button></div></div>
-    <div class="ag q"><span class="num">! ✎</span><h3>Tekrar + 12 soru</h3><p>20 tuzak + D/Y · stride, CFS, bounds, segment, heap, paging hesabı: → ile çözüm</p></div>
+    <div class="ag"><span class="num">10 · Hafta 11</span><h3>Thread ve race condition</h3><p>TCB · thread başına stack · t0.c izleri · race 50 → 51 · critical section</p><div class="lgs"><button class="lg e" data-goto="conc">vize: thread.c</button></div></div>
+    <div class="ag"><span class="num">11 · Hafta 12</span><h3>Thread API</h3><p>create · join · stack’ten dönüş · mutex · condition variable · while</p></div>
+    <div class="ag"><span class="num">12–13 · Hafta 12</span><h3>Lock’lar</h3><p>interrupt · TAS · CAS · LL/SC · ticket · yield · park · futex · two-phase</p></div>
+    <div class="ag q"><span class="num">! ✎</span><h3>Tekrar + 12 soru</h3><p>28 tuzak + D/Y · stride, CFS, bounds, segment, heap, paging hesabı: → ile çözüm</p></div>
   </div>
   <div class="legend">
-    <span class="lg x">Etkileşimli: 10 tezgâh (lottery, stride, CFS nice, CFS dilimi, base &amp; bounds, segment bitleri, fit, paging, TLB dizi, LRU)</span>
+    <span class="lg x">Etkileşimli: 12 tezgâh (… LRU, flag/TAS, ticket lock)</span>
     <span class="lg w">Dikkat: slayttaki hatalar ve sık karıştırılanlar</span>
     <span class="lg e">Mavi düğme: vizedeki ilgili slayta atlar</span>
   </div>
-  <p class="cap"><b>Kapsam:</b> Hafta 7.0 (Lottery, Stride, CFS) ve Hafta 9.0–10.1 (bellek sanallaştırma). Hafta 6.1 MLFQ vizede anlatıldı; burada yalnız 1 slaytlık hatırlatma ve bağlantı var. Sıra derslerin sırasıdır; slayttaki hatalar “Slaytta hata” kutusuyla düzeltildi.</p>
+  <p class="cap"><b>Kapsam:</b> Hafta 7.0 (Lottery, Stride, CFS) ve Hafta 9.0–10.1 (bellek sanallaştırma) ve Hafta 11–12 (eşzamanlılık). MLFQ vizede anlatıldı; burada 1 slaytlık hatırlatma var.</p>
 </section>
 
 <!-- parça: 01-orantili-pay.html -->
@@ -4551,6 +4581,1101 @@ else RaiseException(TLB_MISS);   // donanım tabloya gitmez</script></pre>
 
 <!-- parça: 90-tekrar.html -->
 <!-- FİNAL · TEKRAR · DİKKAT -->
+<!-- 10 · EŞZAMANLILIK · 1 -->
+<section class="slide" id="fCcThread" data-sec="10 · Eşzamanlılık: thread ve race condition" data-title="Thread: süreç içinde çok PC">
+  <div class="hd"><p class="eyebrow">10 · Eşzamanlılık <span class="src">Hafta 11 · s.3–4</span></p>
+    <h2>Thread: aynı adres alanında ayrı PC ve register; geçişte adres alanı değişmez</h2></div>
+  <div class="split" style="grid-template-columns:1fr 330px;gap:26px">
+    <div class="col" style="gap:10px">
+      <p class="lead" style="font-size:19px"><b>Thread</b>, tek süreç içinde yeni bir yürütme noktasıdır: çok thread'li programda birden fazla <b>PC</b> vardır. Kod, global veri ve heap <b>ortaktır</b>; her thread'in kendi PC'si ve register'ları <b>TCB</b>'de durur.</p>
+      <table class="t cmp">
+        <tr><th></th><th>süreç switch</th><th>thread switch</th></tr>
+        <tr class="frag" data-o="1"><td>register kaydet / yükle</td><td class="m">PCB</td><td class="m"><b>TCB</b></td></tr>
+        <tr class="frag" data-o="2"><td>adres alanı</td><td class="m">değişir</td><td class="m"><b>aynı</b></td></tr>
+        <tr class="frag" data-o="3"><td>page table, TLB <span class="pill i">Ek bilgi</span></td><td class="m">değişir (flush ya da ASID)</td><td class="m">dokunulmaz</td></tr>
+      </table>
+      <div class="tip small frag" data-o="4"><span class="lbl">Daha da kısası</span>thread = süreç içinde ayrı PC + register · adres alanı ortak</div>
+      <div class="warn small frag" data-o="4"><b>Kaynakta "one or more TCBs":</b> thread başına bir TCB tutulur; sayı sürecin thread sayısına göre değişir.</div>
+      <div class="mq s" style="min-height:0"><code>Thread geçişi neden süreç geçişinden ucuz?</code><span class="tap">tıkla</span><div class="ans">Adres alanı aynı: page table base değişmez, TLB boşaltılmaz. Yalnız PC ve register'lar TCB'ye kaydedilir.</div></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Aynı kaydet/yükle mekanizması:
+        <button class="btn ghost sm" data-goto="proc">vize: süreç →</button>
+        <button class="btn ghost sm" data-goto="cs">vize: context switch →</button>
+        <button class="btn ghost sm" data-goto="fTlbAsid">ASID →</button></div>
+    </div>
+    <div class="fasw">
+      <div class="asp" style="height:440px">
+        <div class="asg code" style="flex-direction:column;align-items:flex-start;gap:2px">Code (ortak)<small>PC₁, PC₂ burada</small></div>
+        <div class="asg heap">Heap (ortak)</div>
+        <div class="asg gap">(free)</div>
+        <div class="asg stack">Stack<small>thread başına</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · EŞZAMANLILIK · 2 -->
+<section class="slide" id="fCcStack" data-title="Thread başına bir stack">
+  <div class="hd"><p class="eyebrow">10 · Eşzamanlılık <span class="src">Hafta 11 · s.5</span> <span class="pill w">→ ile ikinci stack</span></p>
+    <h2>Her thread'in kendi stack'i: ikinci stack boşluğun ortasına yerleşir</h2></div>
+  <div class="split" style="grid-template-columns:190px 190px 1fr;gap:20px">
+    <div class="fasw">
+      <div class="fadr"><span>0KB</span><span>16KB</span></div>
+      <div class="asp" style="height:420px">
+        <div class="asg code">Code<small>0–1</small></div>
+        <div class="asg heap">Heap<small>1–2</small></div>
+        <div class="asg gap">(free)</div>
+        <div class="asg stack" style="height:46px">Stack (1)<small>15–16</small></div>
+      </div>
+      <p style="text-align:center;font-size:13px;margin:4px 0 0"><b>tek thread</b></p>
+    </div>
+    <div class="fasw">
+      <div class="fadr"><span>0KB</span><span>16KB</span></div>
+      <div class="asp" style="height:420px">
+        <div class="asg code">Code<small>0–1</small></div>
+        <div class="asg heap">Heap<small>1–2</small></div>
+        <div class="asg gap">(free)</div>
+        <div class="asg stack frag" style="height:46px">Stack (2)</div>
+        <div class="asg gap" style="flex:.4">(free)</div>
+        <div class="asg stack" style="height:46px">Stack (1)<small>15–16</small></div>
+      </div>
+      <p style="text-align:center;font-size:13px;margin:4px 0 0"><b>iki thread</b></p>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="card" style="gap:4px"><h3>Stack'te ne var?</h3><p>Yerel değişkenler, argümanlar, dönüş değerleri: hepsi <b>thread-local</b>. Code ve heap iki thread için ortak.</p></div>
+      <div class="warn small"><b>Şekildeki yön etiketleri:</b> kaynakta heap "grows downward", stack "grows upward" yazıyor. Şekilde 0KB üstte olduğu için "aşağı" = artan adres. Adres cinsinden <b>heap yukarı (artan), stack aşağı (azalan)</b> büyür; adres alanı slaytıyla tutarlı.</div>
+      <div class="warn small frag" data-o="2"><b>Stack thread bitince geri alınır:</b> thread'den stack adresi döndürmek tehlikelidir (11 · pthread_join).</div>
+      <div class="note small frag" data-o="2"><span class="lbl">Bağlantı</span><button class="btn ghost sm" data-goto="fAsSekil">adres alanı şekli →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · EŞZAMANLILIK · 3 -->
+<section class="slide" id="fCcNeden" data-title="Neden thread: paralellik ve I/O">
+  <div class="hd"><p class="eyebrow">10 · Eşzamanlılık <span class="src">Hafta 11 · s.6</span></p>
+    <h2>İki neden: işi CPU'lara bölmek, I/O beklerken çalışmaya devam etmek</h2></div>
+  <div class="col" style="gap:12px">
+    <div class="g2" style="gap:14px">
+      <div class="card" style="gap:5px"><h3>Paralellik</h3><p>Tek thread'li program basit ama yavaştır. İşi birden çok CPU'ya bölmek (<b>parallelization</b>) modern donanımda hızlanmanın doğal yoludur.</p></div>
+      <div class="card" style="gap:5px"><h3>I/O ile örtüşme</h3><p>Bir thread yavaş I/O beklerken öbürü hesap yapar. Multiprogramming'in süreçler arasında yaptığını thread'ler <b>tek program içinde</b> yapar.</p></div>
+    </div>
+    <div class="tip small"><span class="lbl">Daha da kısası</span>neden thread → paralellik (çok CPU) · I/O beklerken başka iş (program içinde örtüşme)</div>
+    <div class="mq" style="min-height:0"><code>Aynı işi fork ile de bölebilir miydik?</code><span class="tap">tıkla</span><div class="ans">Evet (vizedeki paralel Monte Carlo böyle yaptı), ama sonuçlar pipe ile taşınır. Thread'lerde adres alanı ortak olduğu için veri doğrudan paylaşılır. <span class="pill i">Ek bilgi</span></div></div>
+    <div class="mq" style="min-height:0"><code>Tek CPU'da thread'in hâlâ faydası var mı?</code><span class="tap">tıkla</span><div class="ans">Evet: paralellik olmaz ama <b>I/O örtüşmesi</b> kalır. Bir thread diskte beklerken öbürü CPU'yu kullanır.</div></div>
+    <div class="note small"><span class="lbl">Bağlantı</span>
+      <button class="btn ghost sm" data-goto="io">vize: I/O örtüşmesi →</button>
+      <button class="btn ghost sm" data-goto="mcPar">vize: paralel Monte Carlo →</button></div>
+  </div>
+</section>
+
+<!-- 10 · EŞZAMANLILIK · 4 -->
+<section class="slide" id="fCcT0" data-title="t0.c ve üç iz">
+  <div class="hd"><p class="eyebrow">10 · Eşzamanlılık <span class="src">Hafta 11 · s.7–10</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>join sırayı belirlemez: begin hep ilk, end hep son, A ile B her sırada</h2></div>
+  <div class="split" style="grid-template-columns:430px 1fr;gap:24px">
+    <div class="col" style="gap:10px">
+      <pre class="code sm" id="fCcT0Code"><script type="text/x-c">printf("main: begin\n");
+Pthread_create(&p1, NULL, mythread, "A");
+Pthread_create(&p2, NULL, mythread, "B");
+Pthread_join(p1, NULL);
+Pthread_join(p2, NULL);
+printf("main: end\n");</script></pre>
+      <p style="font-size:14.5px;margin:0"><code>mythread</code> kendi argümanını (A ya da B) yazar.</p>
+      <div class="mq s" style="min-height:0"><code>Kaç farklı çıktı?</code><span class="tap">tıkla</span><div class="ans"><b>2:</b> begin A B end ya da begin B A end. Üç iz yalnız bu iki çıktıyı üretir.</div></div>
+      <div class="warn small"><b>Kaynak yazım:</b> yorumda "thre threads" yazıyor ("the threads"); kodda kıvrık tırnak var, düz tırnak gerekir.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span><button class="btn ghost sm" data-goto="pgraph">vize: olası çıktı sayımı →</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="seg" id="fCcTrSeg"><button class="btn ghost" data-v="0">Trace 1</button><button class="btn ghost" data-v="1">Trace 2</button><button class="btn ghost" data-v="2">Trace 3</button></div>
+      <table class="t cmp fCcTr on" id="fCcTr0">
+        <tr><th>main</th><th>Thread 1</th><th>Thread 2</th></tr>
+        <tr><td class="m">begin</td><td></td><td></td></tr>
+        <tr><td class="m">create T1</td><td></td><td></td></tr>
+        <tr><td class="m">create T2</td><td></td><td></td></tr>
+        <tr><td class="m">join(T1): bekler</td><td></td><td></td></tr>
+        <tr><td></td><td class="m"><b>A</b> yazar, biter</td><td></td></tr>
+        <tr><td class="m">join(T2): bekler</td><td></td><td></td></tr>
+        <tr><td></td><td></td><td class="m"><b>B</b> yazar, biter</td></tr>
+        <tr><td class="m">end</td><td></td><td></td></tr>
+      </table>
+      <table class="t cmp fCcTr" id="fCcTr1">
+        <tr><th>main</th><th>Thread 1</th><th>Thread 2</th></tr>
+        <tr><td class="m">begin</td><td></td><td></td></tr>
+        <tr><td class="m">create T1</td><td></td><td></td></tr>
+        <tr><td></td><td class="m"><b>A</b> yazar, biter</td><td></td></tr>
+        <tr><td class="m">create T2</td><td></td><td></td></tr>
+        <tr><td></td><td></td><td class="m"><b>B</b> yazar, biter</td></tr>
+        <tr><td class="m">join(T1): hemen döner</td><td></td><td></td></tr>
+        <tr><td class="m">join(T2): hemen döner</td><td></td><td></td></tr>
+        <tr><td class="m">end</td><td></td><td></td></tr>
+      </table>
+      <table class="t cmp fCcTr" id="fCcTr2">
+        <tr><th>main</th><th>Thread 1</th><th>Thread 2</th></tr>
+        <tr><td class="m">begin</td><td></td><td></td></tr>
+        <tr><td class="m">create T1</td><td></td><td></td></tr>
+        <tr><td class="m">create T2</td><td></td><td></td></tr>
+        <tr><td></td><td></td><td class="m"><b>B</b> yazar, biter</td></tr>
+        <tr><td class="m">join(T1): bekler</td><td></td><td></td></tr>
+        <tr><td></td><td class="m"><b>A</b> yazar, biter</td><td></td></tr>
+        <tr><td class="m">join(T2): hemen döner</td><td></td><td></td></tr>
+        <tr><td class="m">end</td><td></td><td></td></tr>
+      </table>
+      <div class="msg inf sans" id="fCcTrMsg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · EŞZAMANLILIK · 5 -->
+<section class="slide" id="fCcRace" data-title="Race condition: 50 + 1 + 1 = 51">
+  <div class="hd"><p class="eyebrow">10 · Eşzamanlılık <span class="src">Hafta 11 · s.11–12</span> <span class="pill w">→ ile adım adım</span></p>
+    <h2>counter = counter + 1 üç komut: araya kesme girince 52 yerine 51</h2></div>
+  <div class="split" style="grid-template-columns:1fr 360px;gap:22px">
+    <div class="col" style="gap:9px">
+      <pre class="code sm" data-lang="asm" id="fCcRaceCode"><script type="text/x-c">100  mov 0x8049a1c, %eax
+105  add $0x1, %eax
+108  mov %eax, 0x8049a1c</script></pre>
+      <table class="t cmp">
+        <tr><th>Kim</th><th>Ne oldu</th><th>PC</th><th>%eax</th><th>counter</th></tr>
+        <tr class="frag" data-o="1"><td>T1</td><td>başlangıç</td><td class="m">100</td><td class="m">0</td><td class="m">50</td></tr>
+        <tr class="frag" data-o="2"><td>T1</td><td>mov → eax</td><td class="m">105</td><td class="m">50</td><td class="m">50</td></tr>
+        <tr class="frag" data-o="3"><td>T1</td><td>add</td><td class="m">108</td><td class="m">51</td><td class="m">50</td></tr>
+        <tr class="frag" data-o="4"><td>OS</td><td>kesme: T1 kaydet, T2 yükle</td><td class="m">100</td><td class="m">0</td><td class="m">50</td></tr>
+        <tr class="frag" data-o="5"><td>T2</td><td>mov → eax</td><td class="m">105</td><td class="m">50</td><td class="m">50</td></tr>
+        <tr class="frag" data-o="6"><td>T2</td><td>add</td><td class="m">108</td><td class="m">51</td><td class="m">50</td></tr>
+        <tr class="frag" data-o="7"><td>T2</td><td>mov → counter</td><td class="m">113</td><td class="m">51</td><td class="m">51</td></tr>
+        <tr class="frag" data-o="8"><td>OS</td><td>kesme: T2 kaydet, T1 yükle</td><td class="m">108</td><td class="m">51</td><td class="m">51</td></tr>
+        <tr class="frag hit" data-o="9"><td>T1</td><td>mov → counter</td><td class="m">113</td><td class="m">51</td><td class="m"><b>51</b></td></tr>
+      </table>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="warn small"><b>Kaynakta hata:</b> s.12'de "restore T1's state" satırında counter <b>50</b> yazıyor; doğrusu <b>51</b>. Bellek kaydedilmez, context switch yalnız register'ları (PC, %eax) geri yükler; T2'nin yazdığı 51 bellekte durur. Tablodaki satır 8 düzeltilmiş hâldir.</div>
+      <div class="warn small"><b>Küçük yazım hataları:</b> s.11'deki 105 / 108 / 113 komut adresi değil, komut <b>sonrası PC</b>'dir; s.14'teki "0x8049alc" doğrusu 0x8049a1c.</div>
+      <div class="tip small frag" data-o="9"><span class="lbl">Daha da kısası</span>her thread'in kendi %eax'i var (TCB), counter ortak → iki thread de 50 okudu → 51</div>
+      <div class="note small"><span class="lbl">Bağlantı</span><button class="btn ghost sm" data-goto="conc">vize: thread.c tezgâhında sırayı sen seç →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · EŞZAMANLILIK · 6 -->
+<section class="slide" id="fCcKritik" data-title="Critical section, mutual exclusion, lock">
+  <div class="hd"><p class="eyebrow">10 · Eşzamanlılık <span class="src">Hafta 11 · s.13–14</span></p>
+    <h2>Paylaşılan veriye dokunan kod critical section'dır: aynı anda tek thread girmeli</h2></div>
+  <div class="split" style="grid-template-columns:1fr 430px;gap:24px">
+    <div class="col" style="gap:10px">
+      <div class="kv" style="grid-template-columns:200px 1fr">
+        <code>race condition</code><b style="font:600 15.5px var(--sans,Inter);color:var(--ink)">sonuç zamanlamaya bağlı (indeterminate)</b>
+        <code>critical section</code><b style="font:600 15.5px var(--sans,Inter);color:var(--ink)">paylaşılan değişkene erişen kod parçası</b>
+        <code>mutual exclusion</code><b style="font:600 15.5px var(--sans,Inter);color:var(--ink)">içeride en fazla bir thread</b>
+        <code>atomik</code><b style="font:600 15.5px var(--sans,Inter);color:var(--ink)">hep ya da hiç, ara durum görünmez</b>
+      </div>
+      <div class="warn small"><b>Critical section ≠ race condition:</b> kritik bölge bir <b>kod parçası</b>, race bir <b>hata durumu</b>. Kritik bölge hep vardır; race ancak korunmazsa olur.</div>
+      <div class="warn small"><b>Atomik ≠ kesme olmaz:</b> lock'lu bölgede de kesme gelir, başka thread koşar; yalnız aynı lock'u isteyen giremez.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <pre class="code sm" id="fCcLockCode"><script type="text/x-c">lock(&mutex);
+balance = balance + 1;
+unlock(&mutex);</script></pre>
+      <div class="card" style="gap:4px"><h3>İdeal ve gerçek</h3><p><b>İdeal:</b> tek komut (<code>memory-add</code>), kesilemez. <b>Gerçek:</b> her iş için böyle komut yok; <b>lock</b> birkaç komutu tek atomik komutmuş gibi yürütür.</p></div>
+      <div class="note small"><span class="lbl">Sonraki</span>11 · pthread mutex nasıl kullanılır, 12 · lock nasıl yapılır.
+        <button class="btn ghost sm" data-goto="fTaMutex">pthread mutex →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · SORU 1 -->
+<section class="slide qs fq" id="fCcS1" data-title="10 · Soru 1: race izi">
+  <div class="hd"><p class="eyebrow">10 · Soru 1 / 3 · Eşzamanlılık <span class="pill w">Hesap</span></p></div>
+  <p class="qtext">Kod (iki thread de birer kez çalıştırır): <code>100 mov 0x8049a1c, %eax</code> · <code>105 add $0x1, %eax</code> · <code>108 mov %eax, 0x8049a1c</code>. counter başta 50; her thread'in kendi %eax'i var. Sıra: T1 mov · (kesme) T2 mov · T2 add · T2 mov · (kesme) T1 add · T1 mov. Her adımdan sonra çalışan thread'in PC'sini, %eax'ini ve counter'ı yaz. Son counter nedir, bir artış kaybolmasa ne olurdu?</p>
+  <div class="qgrid" style="grid-template-columns:300px 1fr">
+    <div class="pan"><ul class="pl">
+      <li>PC: komuttan sonraki adres (105, 108, 113)</li>
+      <li>Başlangıç: counter = 50, %eax = 0</li>
+      <li>Son counter? Beklenen?</li>
+    </ul></div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp">
+        <tr><th>adım</th><th>PC</th><th>%eax</th><th>counter</th></tr>
+        <tr class="frag" data-o="1"><td>T1 mov</td><td class="m">105</td><td class="m">50</td><td class="m">50</td></tr>
+        <tr class="frag" data-o="2"><td>T2 mov</td><td class="m">105</td><td class="m">50</td><td class="m">50</td></tr>
+        <tr class="frag" data-o="3"><td>T2 add</td><td class="m">108</td><td class="m">51</td><td class="m">50</td></tr>
+        <tr class="frag" data-o="4"><td>T2 mov</td><td class="m">113</td><td class="m">51</td><td class="m">51</td></tr>
+        <tr class="frag" data-o="5"><td>T1 add</td><td class="m">108</td><td class="m">51</td><td class="m">51</td></tr>
+        <tr class="frag hit" data-o="6"><td>T1 mov</td><td class="m">113</td><td class="m">51</td><td class="m"><b>51</b></td></tr>
+      </table>
+      <div class="sol small frag" data-o="7"><span class="lbl">Sonuç</span>Son counter <b>51</b>; kesintisiz çalışsa 50 → 51 → <b>52</b> olurdu. İki thread de 50 okudu; T1'in yüklediği 50 eskiydi, T1 kendi %eax'indeki 51'i yazıp T2'nin artışını ezdi.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · SORU 2 -->
+<section class="slide qs fq" id="fCcS2" data-title="10 · Soru 2: olası çıktılar">
+  <div class="hd"><p class="eyebrow">10 · Soru 2 / 3 · Eşzamanlılık <span class="pill w">İz</span></p></div>
+  <p class="qtext">Thread fonksiyonu: <code>void *mythread(void *arg) { printf("%s\n", (char *) arg); return NULL; }</code>. main aşağıdaki sırayı yürütür; <code>Pthread_create</code> thread'i başlatır, <code>Pthread_join</code> bitmesini bekler. Tüm olası çıktıları yaz; kaç tane?</p>
+  <div class="qgrid" style="grid-template-columns:430px 1fr">
+    <div class="pan"><pre class="code sm" id="fCcS2Code"><script type="text/x-c">printf("begin\n");
+Pthread_create(&p1, NULL, mythread, "A");
+printf("mid\n");
+Pthread_create(&p2, NULL, mythread, "B");
+Pthread_join(p1, NULL);
+Pthread_join(p2, NULL);
+printf("end\n");</script></pre></div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag" data-o="1"><span class="lbl">Kısıtlar</span><b>begin</b> hep ilk (thread yok henüz), <b>end</b> hep son (iki join'den sonra). <b>mid &lt; B</b>: B ancak ikinci create'ten sonra var. <b>A serbest</b>: ilk create'ten sonra her yerde olabilir.</div>
+      <div class="sol small frag" data-o="2"><span class="lbl">Çıktılar</span>begin A mid B end<br>begin mid A B end<br>begin mid B A end</div>
+      <div class="sol small frag" data-o="3"><span class="lbl">Sonuç</span><b>3 çıktı.</b> Kontrol: {A, mid, B} sıralamalarının 6 permütasyonundan mid, B'den önce gelenler yarısıdır: 3.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · SORU 3 -->
+<section class="slide qs fq" id="fCcS3" data-title="10 · Soru 3: thread geçişi">
+  <div class="hd"><p class="eyebrow">10 · Soru 3 / 3 · Eşzamanlılık <span class="pill i">Test</span></p></div>
+  <p class="qtext">Aynı sürecin T1 thread'inden T2 thread'ine context switch yapılırken aşağıdakilerden hangisi <b>değişmez</b>?</p>
+  <div class="qgrid" style="grid-template-columns:480px 1fr">
+    <div class="pan"><ul class="pl">
+      <li>a) PC</li>
+      <li>b) %eax gibi genel register'lar</li>
+      <li>c) stack pointer</li>
+      <li>d) page table base register'ı (adres alanı)</li>
+      <li>e) TCB'den yüklenen register durumu</li>
+    </ul></div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag" data-o="1"><span class="lbl">Cevap · d</span>Süreç aynı olduğu için <b>adres alanı</b> (page table base) değişmez.</div>
+      <div class="sol small frag" data-o="2"><span class="lbl">Diğerleri</span>a, b, e: thread'e özel, TCB'den yüklenir. c: her thread'in kendi stack'i olduğundan stack pointer da değişir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · D/Y -->
+<section class="slide" id="fCcDy" data-title="10 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">10 · Eşzamanlılık · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fCcDyBox">
+    <div class="dyr" data-a="D"><p>1 · Aynı sürecin iki thread'i aynı heap'i ve global değişkenleri görür, ama her birinin ayrı stack'i vardır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Code, global veri ve heap ortak; yerel değişkenler thread-local stack'te.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · Thread'ler arası context switch'te süreç değişmediği için hiçbir register kaydedilmez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">PC ve register'lar TCB'ye kaydedilir. Değişmeyen <b>adres alanıdır</b>.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · main önce T1'i, sonra T2'yi join ederse T1'in çıktısı T2'ninkinden önce gelmek zorundadır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">join yalnız <b>bekler</b>, sırayı belirlemez. T2 önce koşabilir (Trace 3).</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Race condition'da context switch, paylaşılan değişkenin bellekteki değerini de kaydedip geri yükler.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yalnız register'lar kaydedilir; bellek ortaktır. Kaynaktaki 50'li satır bu yüzden hatalıydı.</div></div>
+    <div class="dyr" data-a="D"><p>5 · Critical section, paylaşılan veriye erişen ve aynı anda birden fazla thread tarafından yürütülmemesi gereken kod parçasıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Kod parçasıdır; race ise korunmazsa ortaya çıkan hata durumudur.</div></div>
+  </div>
+</section>
+<!-- 11 · THREAD API · 1 -->
+<section class="slide" id="fTaCreate" data-sec="11 · Thread API" data-title="pthread_create: dört argüman">
+  <div class="hd"><p class="eyebrow">11 · Thread API <span class="src">Hafta 12 · s.3–5</span></p>
+    <h2>pthread_create(&amp;tid, attr, fonksiyon, arg): void* ile her türü geçirebilirsin</h2></div>
+  <div class="split" style="grid-template-columns:1fr 450px;gap:24px">
+    <div class="col" style="gap:10px">
+      <pre class="code sm" id="fTaCreateSig"><script type="text/x-c">int pthread_create(pthread_t *thread,
+    const pthread_attr_t *attr,
+    void *(*start_routine)(void *),
+    void *arg);</script></pre>
+      <div class="kv" style="grid-template-columns:130px 1fr">
+        <code>thread</code><b style="font:600 15px Inter,sans-serif;color:var(--ink)">kimlik; join gibi çağrılarda kullanılır</b>
+        <code>attr</code><b style="font:600 15px Inter,sans-serif;color:var(--ink)">stack boyutu, öncelik; çoğu zaman NULL</b>
+        <code>start_routine</code><b style="font:600 15px Inter,sans-serif;color:var(--ink)">başlanacak fonksiyon (void* alır, void* döner)</b>
+        <code>arg</code><b style="font:600 15px Inter,sans-serif;color:var(--ink)">fonksiyona verilen argüman (void*)</b>
+      </div>
+      <div class="warn small"><b>s.4'teki int alan / int dönen imzalar</b> yalnız "void* olmasaydı böyle görünürdü" örneğidir; pthread_create yalnız <code>void *(*)(void *)</code> kabul eder. <span class="pill i">Ek bilgi</span></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>fork: bir çağrı, iki dönüş, yeni adres alanı. create: verilen fonksiyonda başlayan, <b>aynı</b> adres alanında yeni yürütme.
+        <button class="btn ghost sm" data-goto="fork">vize: fork →</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <h3 style="margin:0">Birden çok değer: struct'a koy</h3>
+      <pre class="code sm" id="fTaCreateStr"><script type="text/x-c">typedef struct { int a; int b; } myarg_t;
+myarg_t args = { 10, 20 };
+Pthread_create(&p, NULL, mythread, &args);
+// thread içinde:
+myarg_t *m = (myarg_t *) arg;
+printf("%d %d\n", m->a, m->b);</script></pre>
+      <div class="sol small"><span class="lbl">Çıktı</span><code>10 20</code></div>
+      <div class="warn small"><b>&amp;args main'in stack'inde:</b> main join ile beklediği için güvenli. Beklemeden dönerse sarkan işaretçi olur.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · THREAD API · 2 -->
+<section class="slide" id="fTaJoin" data-title="join ve dönüş değeri: heap'te olmalı">
+  <div class="hd"><p class="eyebrow">11 · Thread API <span class="src">Hafta 12 · s.6–9</span></p>
+    <h2>pthread_join(tid, &amp;sonuç): dönen void* heap'te olmalı, stack'te değil</h2></div>
+  <div class="col" style="gap:10px">
+    <pre class="code sm" id="fTaJoinSig"><script type="text/x-c">int pthread_join(pthread_t thread, void **value_ptr);</script></pre>
+    <div class="g2" style="gap:14px">
+      <div class="pan"><h4>Doğru: malloc (heap)</h4><pre class="code sm" id="fTaJoinOk"><script type="text/x-c">myret_t *r = malloc(sizeof(myret_t));
+r->x = 1;
+r->y = 2;
+return (void *) r;</script></pre></div>
+      <div class="pan"><h4>Tehlikeli: yerel değişken (stack)</h4><pre class="code sm" id="fTaJoinBad"><script type="text/x-c">myret_t r;
+r.x = 1;
+r.y = 2;
+return (void *) &r;</script></pre></div>
+    </div>
+    <p style="font-size:15px;margin:0">main tarafı: <code>pthread_join(p, (void **) &amp;m); printf("returned %d %d\n", m-&gt;x, m-&gt;y);</code> → <b>returned 1 2</b></p>
+    <div class="warn small"><b>Stack adresi döndürmek = dangling pointer:</b> fonksiyon dönünce r geri alınır, <b>tanımsız davranış</b>. Bazen yine "1 2" çıkar; bu kodun doğru olduğunu göstermez. Malloc'lanan r'yi free etmek iyi pratiktir (program zaten bitiyorsa zorunlu değil).</div>
+    <div class="mq s" style="min-height:0"><code>Neden void** veriliyor?</code><span class="tap">tıkla</span><div class="ans">join, main'deki m'yi <b>değiştirir</b>; C değeri kopyalayarak geçirdiği için m'nin adresi gerekir. m zaten void* olduğundan &amp;m void** olur.</div></div>
+    <div class="note small"><span class="lbl">Bağlantı</span>
+      <button class="btn ghost sm" data-goto="wait">vize: wait (join ≈ wait) →</button>
+      <button class="btn ghost sm" data-goto="fLeak">sarkan işaretçi →</button></div>
+  </div>
+</section>
+
+<!-- 11 · THREAD API · 3 -->
+<section class="slide" id="fTaTek" data-title="Tek değer: (void *) 100">
+  <div class="hd"><p class="eyebrow">11 · Thread API <span class="src">Hafta 12 · s.10</span> <span class="pill w">→ ile adım adım</span></p>
+    <h2>Tek sayı işaretçinin içinde gider: 100 → returned 101, ama tür işaretçi boyunda olmalı</h2></div>
+  <div class="split" style="grid-template-columns:1fr 480px;gap:24px">
+    <div class="col" style="gap:10px">
+      <pre class="code sm" id="fTaTekCode"><script type="text/x-c">// thread
+int m = (int) arg;
+return (void *)(arg + 1);
+// main
+pthread_create(&p, NULL, mythread, (void *) 100);
+int rc, m;
+pthread_join(p, (void **) &m);</script></pre>
+      <p style="font-size:14.5px;margin:0">Çıktı (32-bit, kaynaktaki hâl): <code>100</code> ve <code>returned 101</code>. Değer işaretçinin içinde taşınır, malloc gerekmez.</p>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>32-bit'te int = işaretçi = 4 B, kaynak kod çalışır; 64-bit'te işaretçi 8 B, int 4 B</div>
+      <div class="note small"><span class="lbl">Ek bilgi</span><span class="pill i">Ek bilgi</span> OSTEP'in güncel sürümü <code>long long int</code> kullanır.</div>
+    </div>
+    <ol class="steps">
+      <li class="frag" data-o="1"><b>(int) arg</b> · 64-bit'te "farklı boyutlu cast" uyarısı; sonuç doğru çıkar. <b>İyi pratik:</b> <code>(long long) arg</code> ya da <code>(intptr_t)</code>.</li>
+      <li class="frag" data-o="2"><b>arg + 1</b> · void* aritmetiği standart C'de geçersiz, GCC uzantısı. Taşınabilir: <code>(void *)(m + 1)</code>.</li>
+      <li class="frag" data-o="3"><b>join(…, &amp;m)</b> · <b>zorunlu düzeltme:</b> <code>int m</code> için join 8 bayt yazar, m 4 bayt: komşu stack ezilir (tanımsız davranış). <code>long long m</code> kullan.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 11 · THREAD API · 4 -->
+<section class="slide" id="fTaMutex" data-title="Mutex: lock, init, trylock, timedlock">
+  <div class="hd"><p class="eyebrow">11 · Thread API <span class="src">Hafta 12 · s.11–14</span></p>
+    <h2>Mutex: ilkle, kilitle, bırak; trylock beklemez, timedlock süreyle bekler</h2></div>
+  <div class="split" style="grid-template-columns:1fr 340px;gap:22px">
+    <div class="col" style="gap:10px">
+      <pre class="code sm" id="fTaMutexCode"><script type="text/x-c">pthread_mutex_lock(&lock);
+x = x + 1;     // critical section
+pthread_mutex_unlock(&lock);</script></pre>
+      <table class="t cmp">
+        <tr><th>çağrı</th><th>ne yapar</th></tr>
+        <tr><td class="m">PTHREAD_MUTEX_INITIALIZER</td><td>statik ilkleme</td></tr>
+        <tr><td class="m">pthread_mutex_init(&amp;l, NULL)</td><td>dinamik ilkleme; <code>rc == 0</code> kontrol et</td></tr>
+        <tr><td class="m">pthread_mutex_lock</td><td>doluysa lock alınana kadar <b>dönmez</b></td></tr>
+        <tr><td class="m">pthread_mutex_trylock</td><td>doluysa <b>hemen hata</b> (EBUSY) <span class="pill i">Ek bilgi</span></td></tr>
+        <tr><td class="m">pthread_mutex_timedlock</td><td>lock alınınca <b>ya da</b> abs_timeout dolunca döner (ETIMEDOUT) <span class="pill i">Ek bilgi</span></td></tr>
+      </table>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="warn small"><b>Kaynakta hata:</b> s.13–14'te <code>pthread_mutex_timelock</code> yazıyor; doğrusu <b>pthread_mutex_timedlock</b>. s.13'teki "timeout sonrası döner" eksik, s.14'teki "zaman aşımı ya da lock alınınca" doğru.</div>
+      <div class="warn small"><b>İlkleme zorunlu</b> (ilklenmemiş mutex tanımsız davranış). rc kontrolü ve <code>Pthread_mutex_lock</code> sarmalayıcısı (assert) <b>iyi pratik</b>.</div>
+      <div class="mq s" style="min-height:0"><code>abs_timeout = 2 saniye mi demek?</code><span class="tap">tıkla</span><div class="ans">Hayır, <b>mutlak</b> zamandır: şimdi + 2 s. Göreli süre değil. <span class="pill i">Ek bilgi</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · THREAD API · 5 -->
+<section class="slide" id="fTaCond" data-title="Condition variable: wait ve signal">
+  <div class="hd"><p class="eyebrow">11 · Thread API <span class="src">Hafta 12 · s.15–16</span> <span class="pill w">→ ile adım adım</span></p>
+    <h2>cond_wait lock'u bırakıp uyur, uyanınca lock'u geri alır; signal en az birini uyandırır</h2></div>
+  <div class="col" style="gap:10px">
+    <div class="g2" style="gap:14px">
+      <div class="pan"><h4>Bekleyen</h4><pre class="code sm" id="fTaCondW"><script type="text/x-c">Pthread_mutex_lock(&lock);
+while (initialized == 0)
+    Pthread_cond_wait(&init, &lock);
+Pthread_mutex_unlock(&lock);</script></pre></div>
+      <div class="pan"><h4>Sinyal veren</h4><pre class="code sm" id="fTaCondS"><script type="text/x-c">Pthread_mutex_lock(&lock);
+initialized = 1;
+Pthread_cond_signal(&init);
+Pthread_mutex_unlock(&lock);</script></pre></div>
+    </div>
+    <ol class="steps">
+      <li class="frag" data-o="1">Bekleyen lock'u alır; initialized 0 → <code>cond_wait</code> çağırır.</li>
+      <li class="frag" data-o="2">wait <b>lock'u bırakır ve uyur</b> (bırakma ve uyuma atomik).</li>
+      <li class="frag" data-o="3">Sinyal veren lock'u alır, initialized = 1 yazar, signal verir.</li>
+      <li class="frag" data-o="4">Bekleyen uyanır ama <b>lock'u yeniden almadan dönmez</b>.</li>
+      <li class="frag" data-o="5">while koşula tekrar bakar: 1 → çıkar, unlock.</li>
+    </ol>
+    <div class="g2" style="gap:12px">
+      <div class="warn small"><b>"At least one":</b> kaynak doğru; POSIX metni de böyle der, hepsini uyandırmak için <code>cond_broadcast</code>. <span class="pill i">Ek bilgi</span></div>
+      <div class="warn small"><b>Lock tutarak wait zorunlu;</b> signal'ı lock tutarken vermek <b>iyi pratik</b>. Condition variable değer tutmaz: durum ayrı değişkende.</div>
+    </div>
+    <div class="note small"><span class="lbl">Bağlantı</span>Uyuyan thread = blocked durumu.
+      <button class="btn ghost sm" data-goto="states">vize: süreç durumları →</button></div>
+  </div>
+</section>
+
+<!-- 11 · THREAD API · 6 -->
+<section class="slide" id="fTaKural" data-title="while, spin yok, -pthread">
+  <div class="hd"><p class="eyebrow">11 · Thread API <span class="src">Hafta 12 · s.17–19</span></p>
+    <h2>Üç kural: koşulu while ile tekrar kontrol et, bayrakta spin etme, <span style="white-space:nowrap">-pthread</span> ile derle</h2></div>
+  <div class="col" style="gap:11px">
+    <div class="g3" style="gap:12px">
+      <div class="card" style="gap:5px"><h3>while, if değil</h3><p>Uyandın ≠ koşul doğru: <b>spurious wakeup</b> ya da başka thread koşulu yeniden bozmuş olabilir <span class="pill i">Ek bilgi</span>. Doğruluk için <b>zorunlu</b> say.</p></div>
+      <div class="card" style="gap:5px"><h3>Spin etme</h3><p><code>while (initialized == 0) ;</code> CPU israfı ve hataya açık. Kaynak: "Don't ever to this" (doğrusu "do this").</p></div>
+      <div class="card" style="gap:5px"><h3>Derleme</h3><p><code>#include &lt;pthread.h&gt;</code> ve<br><code>gcc -o main main.c -Wall -pthread</code><br>Kaynaktaki uzun çizgi yerine ASCII "-" yaz.</p></div>
+    </div>
+    <div class="mq" style="min-height:0"><code>if ile yazılan kod hep mi bozulur?</code><span class="tap">tıkla</span><div class="ans">Hayır, çoğu zaman çalışır; nadir durumda yanlış sonuç verir. Yine de <b>while</b> kullan.</div></div>
+    <div class="mq" style="min-height:0"><code>Spin neden tek CPU'da en kötü?</code><span class="tap">tıkla</span><div class="ans">Bayrağı yazacak thread o sırada koşamaz; bekleyen thread zaman dilimini boşa döner. Aynı israf spin lock'ta da var.</div></div>
+    <div class="note small"><span class="lbl">Bağlantı</span><button class="btn ghost sm" data-goto="conc">vize: konsolda gcc -pthread →</button></div>
+  </div>
+</section>
+
+<!-- 11 · SORU 1 -->
+<section class="slide qs fq" id="fTaS1" data-title="11 · Soru 1: (void *) 100">
+  <div class="hd"><p class="eyebrow">11 · Soru 1 / 3 · Thread API <span class="pill w">Kod çıktısı</span></p></div>
+  <p class="qtext"><code>void *mythread(void *arg) { int m = (int) arg; printf("%d\n", m); return (void *)(arg + 1); }</code> · main: <code>pthread_t p; int rc, m; pthread_create(&amp;p, NULL, mythread, (void *) 100); pthread_join(p, (void **) &amp;m); printf("returned %d\n", m);</code></p>
+  <div class="qgrid" style="grid-template-columns:400px 1fr">
+    <div class="pan"><ul class="pl">
+      <li>a) 32-bit sistemde GCC ile çıktı?</li>
+      <li>b) 64-bit (int 4 B, işaretçi 8 B): hangi satır <b>zorunlu</b> düzeltme ister, neden, nasıl?</li>
+      <li>c) Hangi satırlar yalnız uyarı / taşınabilirlik sorunu?</li>
+    </ul></div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag" data-o="1"><span class="lbl">a</span><code>100</code> ve <code>returned 101</code> (int = işaretçi = 4 B).</div>
+      <div class="sol small frag" data-o="2"><span class="lbl">b · zorunlu</span><code>pthread_join(p, (void **) &amp;m)</code> + <code>int m</code>: join 8 bayt yazar, m 4 bayt → komşu stack ezilir (tanımsız davranış). Çözüm: <code>long long m</code> (ya da intptr_t), printf'te <code>%lld</code>.</div>
+      <div class="sol small frag" data-o="3"><span class="lbl">c · uyarı</span><code>(int) arg</code> (farklı boyutlu cast) ve <code>arg + 1</code> (void* aritmetiği GCC uzantısı). Düzeltme: <code>(long long) arg</code>, <code>(void *)(m + 1)</code>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · SORU 2 -->
+<section class="slide qs fq" id="fTaS2" data-title="11 · Soru 2: üç hata">
+  <div class="hd"><p class="eyebrow">11 · Soru 2 / 3 · Thread API <span class="pill w">Hata bul</span></p></div>
+  <p class="qtext"><code>lock</code> ve <code>c</code>, <code>PTHREAD_..._INITIALIZER</code> ile ilklenmiş; <code>ready</code> global ve başta 0. Aşağıdaki kodda üç hata var: bul ve düzelt.</p>
+  <div class="qgrid" style="grid-template-columns:480px 1fr">
+    <div class="pan"><pre class="code xs" id="fTaS2Code"><script type="text/x-c">// thread A
+pthread_mutex_lock(&lock);
+if (ready == 0) pthread_cond_wait(&c, &lock);
+pthread_mutex_unlock(&lock);
+// thread B
+ready = 1;
+pthread_cond_signal(&c);
+// ayrı bir fonksiyon
+void *f(void *arg) {
+    int sonuc[2]; sonuc[0] = 1; sonuc[1] = 2;
+    return (void *) sonuc;
+}</script></pre></div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag" data-o="1"><span class="lbl">1 · if</span><code>if</code> yerine <code>while (ready == 0)</code>: uyanma ≠ koşul doğru.</div>
+      <div class="sol small frag" data-o="2"><span class="lbl">2 · lock'suz yazma</span>B ready'yi lock tutmadan yazıp sinyal veriyor. A koşulu kontrol edip wait'e girmeden önce araya B girerse sinyal kaybolur, A sonsuza kadar uyur. Düzeltme: B <code>lock · ready = 1 · signal · unlock</code>. Genel kural iyi pratik, ama <b>bu kodda zorunlu</b>.</div>
+      <div class="sol small frag" data-o="3"><span class="lbl">3 · stack adresi</span><code>sonuc</code> f'nin stack'inde; f dönünce geçersiz (dangling). Düzeltme: <code>int *sonuc = malloc(2 * sizeof(int));</code></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · SORU 3 -->
+<section class="slide qs fq" id="fTaS3" data-title="11 · Soru 3: boşluk doldurma">
+  <div class="hd"><p class="eyebrow">11 · Soru 3 / 3 · Thread API <span class="pill w">Boşluk doldurma</span></p></div>
+  <p class="qtext">Boşlukları doldur; cevaplar için boşluğa tıkla ya da → ile aç.</p>
+  <div class="col" style="gap:12px">
+    <div class="card" style="gap:8px;font-size:16.5px">
+      <p>1) Thread'in bitmesini bekleyip dönüş değerini alan çağrı: <code>pthread_<span class="blank frag" data-o="1">join</span></code></p>
+      <p>2) Lock doluysa beklemeden hata döndüren çağrı: <code>pthread_mutex_<span class="blank frag" data-o="2">trylock</span></code></p>
+      <p>3) <code>cond_wait</code> uyurken <span class="blank frag" data-o="3">mutex (lock)</span>'ı bırakır, dönmeden önce yeniden alır.</p>
+      <p>4) Statik ilkleme makrosu: <code>PTHREAD_MUTEX_<span class="blank frag" data-o="4">INITIALIZER</span></code></p>
+      <p>5) Derlemede eklenen bayrak: <code>-<span class="blank frag" data-o="5">pthread</span></code></p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · D/Y -->
+<section class="slide" id="fTaDy" data-title="11 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">11 · Thread API · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fTaDyBox">
+    <div class="dyr" data-a="D"><p>1 · pthread_create'e birden fazla değer geçirmek için değerler bir struct'a konur, struct'ın adresi void* olarak verilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Thread içinde <code>(myarg_t *) arg</code> ile geri çevrilir.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · Thread fonksiyonunun kendi stack'inde ayırdığı bir yapının adresini döndürmek, main join ile beklediği sürece güvenlidir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Thread dönünce stack çerçevesi geri alınır; join beklemesi bunu değiştirmez (dangling pointer).</div></div>
+    <div class="dyr" data-a="D"><p>3 · pthread_cond_wait, çağıranı uyutmadan önce tuttuğu mutex'i bırakır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Uyanıp dönmeden önce mutex'i yeniden alır.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Bekleyen thread signal ile uyandırıldıysa koşul kesin doğrudur, bu yüzden if ile kontrol yeterlidir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Spurious wakeup ya da başka thread'in koşulu bozması mümkün: <b>while</b> gerekir.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · pthread_mutex_trylock, lock başka bir thread'deyse lock serbest kalana kadar bekler.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Beklemez, hemen hata döner. Bekleyen çağrılar lock ve timedlock'tur.</div></div>
+  </div>
+</section>
+<!-- 12 · LOCK'LAR (1) · TEMEL -->
+<section class="slide" id="fLkTemel" data-sec="12 · Lock'lar (1): donanım desteği" data-title="Lock: available, acquired, owner">
+  <div class="hd"><p class="eyebrow">12 · Lock'lar <span class="src">Hafta 12 · s.3–8</span></p><h2>Lock değişkeni iki durumlu: available ya da acquired; tutan thread owner'dır</h2></div>
+  <div class="split" style="grid-template-columns:1fr 410px">
+    <div class="col" style="gap:11px">
+      <p class="lead">Lock, kritik bölgeyi <b>tek bir atomik komutmuş gibi</b> yürütür: kritik bölgenin çevresine <code>lock()</code> ve <code>unlock()</code> eklenir.</p>
+<pre class="code sm" id="fLkTmCode"><script type="text/x-c">lock_t mutex;            // global, ilklenmiş lock
+lock(&mutex);
+balance = balance + 1;   // critical section
+unlock(&mutex);</script></pre>
+      <div class="g2" style="gap:10px">
+        <div class="card"><h3>available</h3><p>unlocked, free: hiçbir thread tutmuyor. <code>lock()</code> lock'u alır, çağıran <b>owner</b> olur.</p></div>
+        <div class="card"><h3>acquired</h3><p>locked, held: <b>tam olarak bir</b> thread tutuyor, muhtemelen kritik bölgede. Diğerleri giremez.</p></div>
+      </div>
+      <div class="card"><h3>Fine-grained ≠ coarse-grained</h3><p>Farklı veri → farklı lock → daha çok paralellik (fine-grained). Tek büyük lock (coarse) da doğrudur ama thread'ler gereksiz yere bekler. POSIX lock'a <b>mutex</b> der.</p></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="card frag"><h3>1 · Mutual exclusion</h3><p>Doğruluk: lock, birden çok thread'in kritik bölgeye girmesini engelliyor mu?</p></div>
+      <div class="card frag"><h3>2 · Fairness</h3><p>Lock serbest kalınca her bekleyene şans var mı, yoksa biri hiç alamıyor mu (<b>starvation</b>)?</p></div>
+      <div class="card frag"><h3>3 · Performance</h3><p>Lock'un eklediği zaman: çekişmesiz tek thread · tek CPU'da çok thread · çok CPU'da çok thread.</p></div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>lock değişkeni = available | acquired · lock() alır, owner olur · unlock() bırakır</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Lock değişkeni de paylaşılan veridir; onu korumak donanım desteği ister. <button class="btn ghost sm" data-goto="fTaMutex">POSIX mutex →</button> <button class="btn ghost sm" data-goto="prio">vize: starvation →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · LOCK'LAR (1) · INTERRUPT KAPATMAK -->
+<section class="slide" id="fLkIntr" data-title="Interrupt kapatmak">
+  <div class="hd"><p class="eyebrow">12 · Lock'lar <span class="src">Hafta 12 · s.9</span></p><h2>Interrupt'ları kapat: tek CPU'da işe yarar, ama güvensiz ve çok CPU'da işe yaramaz</h2></div>
+  <div class="split" style="grid-template-columns:1fr 520px">
+    <div class="col" style="gap:11px">
+      <p class="lead">En eski çözüm, tek işlemcili sistemler için: interrupt yoksa context switch yok, kimse araya giremez.</p>
+<pre class="code sm"><script type="text/x-c">void lock() {
+    DisableInterrupts();
+}
+void unlock() {
+    EnableInterrupts();
+}</script></pre>
+      <div class="card"><h3>Nerede kullanılır?</h3><p>OS kendi içinde, çok kısa süreli. Uzun süre kapalı kalırsa interrupt kaybolabilir (ör. "disk işi bitti" sinyali). <span class="pill i">Ek bilgi</span></p></div>
+      <div class="mq" style="min-height:0"><code>User mode'daki program interrupt'ları kapatabilir mi?</code><span class="tap">tıkla</span><div class="ans">Hayır: interrupt kapatma <b>ayrıcalıklı (privileged) komut</b>tur. Bu yöntem uygulamaya o yetkiyi vermeyi gerektirir, sorun 1 de buradan çıkar.</div></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="warn frag"><b>Sorun 1 · Fazla güven:</b> açgözlü ya da kötü niyetli program lock() deyip interrupt'ları kapatır, işlemciyi tekeline alır; OS CPU'yu geri alamaz.</div>
+      <div class="warn frag"><b>Sorun 2 · Çok işlemcide çalışmaz:</b> interrupt'lar yalnız o CPU'da kapanır; başka CPU'daki thread yine kritik bölgeye girer.</div>
+      <div class="warn frag"><b>Sorun 3 · Yavaş:</b> interrupt maskeleyen / açan komutlar modern CPU'larda yavaş yürür.</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>interrupt kapat = tek CPU'da atomiklik · güven sorunu + çok CPU'da işe yaramaz + yavaş</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>OS CPU'yu timer interrupt ile geri alır; interrupt kapatmak bu korumayı kullanıcıya bırakmaktır. <button class="btn ghost sm" data-goto="coop">vize: timer interrupt →</button> <button class="btn ghost sm" data-goto="modes">vize: user / kernel mode →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · LOCK'LAR (1) · FLAG İLE İLK DENEME -->
+<section class="slide" id="fLkFlag" data-title="İlk deneme: flag ile lock">
+  <div class="hd"><p class="eyebrow">12 · Lock'lar <span class="src">Hafta 12 · s.10–11</span></p><h2>Test ve set ayrı komutlar: araya interrupt girerse iki thread birden içeride</h2></div>
+  <div class="split" style="grid-template-columns:420px 1fr">
+    <div class="col" style="gap:11px">
+<pre class="code sm"><script type="text/x-c">void lock(lock_t *mutex) {
+    while (mutex->flag == 1) ;  // test (spin)
+    mutex->flag = 1;            // set
+}
+void unlock(lock_t *mutex) { mutex->flag = 0; }</script></pre>
+      <div class="warn small"><b>Sorun 1 · mutual exclusion yok:</b> test ile set arasına interrupt girebilir (sağdaki iz).<br><b>Sorun 2 · spin-wait:</b> beklerken flag'i boşuna kontrol edip zaman harcar.</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>oku, karar ver, yaz: üç adım kesilebilir → çözüm, test ile set'i tek atomik komutta yapan donanım: <b>test-and-set</b></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Aynı load/store yarışı, bu kez lock'un kendisinde. <button class="btn ghost sm" data-goto="fCcRace">race izi: 50 → 51 →</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp">
+        <tr><th>#</th><th lang="en">Thread 1</th><th lang="en">Thread 2</th><th lang="en">flag</th></tr>
+        <tr><td class="m">0</td><td colspan="2">başta lock boş</td><td class="m">0</td></tr>
+        <tr class="frag" data-o="1"><td class="m">1</td><td>lock() → <code>while (flag == 1)</code>: <b>0 gördü</b>, döngüden çıktı</td><td></td><td class="m">0</td></tr>
+        <tr class="frag" data-o="2"><td class="m">2</td><td><i>interrupt → T2</i></td><td>lock() → <code>while (flag == 1)</code>: <b>0 gördü</b></td><td class="m">0</td></tr>
+        <tr class="frag" data-o="3"><td class="m">3</td><td></td><td><code>flag = 1</code>, kritik bölgeye girdi</td><td class="m">1</td></tr>
+        <tr class="frag fLkBad" data-o="4"><td class="m">4</td><td><i>interrupt → T1</i> · eski okumaya güvenip <code>flag = 1</code>, o da girdi</td><td>(hâlâ içeride)</td><td class="m">1</td></tr>
+      </table>
+      <div class="sol small frag" data-o="5"><span class="lbl">Sonuç</span><b>İkisi de kritik bölgede.</b> flag 1, ama T1 1 yazarken onun zaten 1 olduğunu bilmiyordu: testi 3. adımdan önce yapmıştı.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · LOCK'LAR (1) · TEST-AND-SET -->
+<section class="slide" id="fLkTas" data-title="Test-and-set ile spin lock">
+  <div class="hd"><p class="eyebrow">12 · Lock'lar <span class="src">Hafta 12 · s.12–14</span></p><h2>TestAndSet eskiyi döndürür ve 1 yazar, atomik: yalnız 0 gören girer</h2></div>
+  <div class="split" style="grid-template-columns:1fr 440px">
+    <div class="col" style="gap:10px">
+<pre class="code sm"><script type="text/x-c">int TestAndSet(int *ptr, int new) {
+    int old = *ptr;   // eskiyi oku (test)
+    *ptr = new;       // yeniyi yaz (set)
+    return old;       // üçü tek atomik komut
+}</script></pre>
+<pre class="code sm"><script type="text/x-c">void lock(lock_t *lock) {
+    while (TestAndSet(&lock->flag, 1) == 1) ;  // spin
+}
+void unlock(lock_t *lock) { lock->flag = 0; }</script></pre>
+      <table class="t cmp"><tr><td class="m" style="white-space:nowrap">TAS döndü 0</td><td>lock boştu, şimdi 1 yazdım → benim, gir</td></tr><tr><td class="m" style="white-space:nowrap">TAS döndü 1</td><td>zaten doluydu; 1 üzerine 1 yazdım, değişen yok → spin</td></tr></table>
+      <div class="warn small"><b>Tek CPU'da preemptive zamanlayıcı zorunlu:</b> timer interrupt yoksa spin eden thread CPU'yu hiç bırakmaz, lock sahibi koşamaz, flag hiç 0 olmaz → sonsuz döngü.</div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="g3" style="gap:8px">
+        <div class="stat"><b style="color:var(--green)">✓</b><span>doğruluk: iki thread birden 0 göremez</span></div>
+        <div class="stat"><b style="color:var(--red)">✗</b><span>adalet: sonsuza dek spin edebilir</span></div>
+        <div class="stat"><b>~</b><span>performans: tek CPU kötü, thread ≈ CPU iyi</span></div>
+      </div>
+      <ol class="steps">
+        <li class="frag" data-o="1"><b>Tek CPU, 5 thread:</b> sahibi kritik bölgedeyken kesildi; kalan 4 thread sırayla birer <b>tam dilim</b> spin eder. <span class="pill i">Ek bilgi</span></li>
+        <li class="frag" data-o="2"><b>Dilim 10 ms:</b> sahibi tekrar koşana kadar 4 × 10 = <b>40 ms</b> boşa.</li>
+      </ol>
+      <div class="warn small"><b>C kodu yalnız anlamı gösterir:</b> atomiklik donanım komutundan gelir (x86 <code>xchg</code>, SPARC <code>ldstub</code>) <span class="pill i">Ek bilgi</span>. Kaynak yazım: "quire painful" → quite.</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>while (TAS(&amp;flag, 1) == 1); → yalnız 0 gören girer · unlock: flag = 0</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · LOCK'LAR (1) · TEZGÂH: FLAG / TAS -->
+<section class="slide" id="fLkTez" data-title="Tezgâh: flag mı test-and-set mi?">
+  <div class="hd"><p class="eyebrow">12 · Lock'lar <span class="src">Hafta 12 · s.11, s.13</span> <span class="pill i">Etkileşimli</span></p><h2>Sırayı sen seç: flag lock'ta iki thread girebilir, test-and-set'te giremez</h2></div>
+  <div class="col" style="gap:10px">
+    <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap">
+      <span class="lab">lock türü</span><div class="seg" id="fLkTMode"><button class="btn ghost sel-on" data-v="flag">Flag lock</button><button class="btn ghost" data-v="tas">Test-and-set</button></div>
+      <span style="flex:1"></span>
+      <button class="btn ghost sm" id="fLkTBad">Kötü sırayı oynat</button><button class="btn ghost sm" id="fLkTRst">Sıfırla</button>
+    </div>
+    <div class="race" style="grid-template-columns:1fr 190px 1fr">
+      <div class="thr" id="fLkTB0"><h4>Thread 1</h4><ol id="fLkTI0"></ol><div class="vbox"><small id="fLkTL0">gördü</small><b id="fLkTR0">–</b></div><button class="btn sm" id="fLkTS0">Thread 1 adım</button></div>
+      <div class="shared" style="padding-top:28px"><div class="vbox big" id="fLkTF"><small>flag</small><b id="fLkTFv">0</b></div><div class="vbox" id="fLkTC" style="min-width:150px"><small>kritik bölgede</small><b id="fLkTCv">–</b></div><span class="hint" style="text-align:center">paylaşılan bellek</span></div>
+      <div class="thr" id="fLkTB1"><h4>Thread 2</h4><ol id="fLkTI1"></ol><div class="vbox"><small id="fLkTL1">gördü</small><b id="fLkTR1">–</b></div><button class="btn sm" id="fLkTS1">Thread 2 adım</button></div>
+    </div>
+    <div class="msg sans inf" id="fLkTMsg"></div>
+    <div class="tip small"><span class="lbl">Kötü sıra</span>Flag: T1 test · T2 test · T2 set · T1 set → ikisi içeride. Test-and-set: aynı sıra imkânsız; T1'in testi ve set'i tek komut, T2'nin TAS'ı 1 döner, spin eder.</div>
+  </div>
+</section>
+
+<!-- 12 · LOCK'LAR (1) · COMPARE-AND-SWAP -->
+<section class="slide" id="fLkCas" data-title="Compare-and-swap ve x86 cmpxchg">
+  <div class="hd"><p class="eyebrow">12 · Lock'lar <span class="src">Hafta 12 · s.15–16</span></p><h2>Compare-and-swap yalnız beklenen değeri görürse yazar; her durumda eskiyi döndürür</h2></div>
+  <div class="split" style="grid-template-columns:1fr 470px">
+    <div class="col" style="gap:10px">
+<pre class="code sm"><script type="text/x-c">int CompareAndSwap(int *ptr, int expected, int new) {
+    int actual = *ptr;
+    if (actual == expected)
+        *ptr = new;
+    return actual;
+}</script></pre>
+<pre class="code sm"><script type="text/x-c">void lock(lock_t *lock) {
+    while (CompareAndSwap(&lock->flag, 0, 1) == 1) ;  // spin
+}</script></pre>
+      <ol class="steps">
+        <li class="frag" data-o="1"><b>flag = 0:</b> CAS(&amp;flag, 0, 1) → 0 == 0, 1 yazar, <b>0 döner</b> → lock alındı, flag 1.</li>
+        <li class="frag" data-o="2"><b>Tekrar:</b> CAS(&amp;flag, 0, 1) → 1 ≠ 0, yazmaz, <b>1 döner</b> → spin, flag 1 kalır.</li>
+      </ol>
+      <div class="card"><h3>TAS ≠ CAS</h3><p>TAS koşulsuz yazar (dolu lock'a da 1), CAS yalnız beklenen değeri görünce. Spin lock'ta sonuç aynı; CAS lock-free yapılarda daha güçlü <span class="pill i">Ek bilgi</span>.</p></div>
+    </div>
+    <div class="col" style="gap:9px">
+<pre class="code sm" data-lang="asm"><script type="text/x-c">lock
+cmpxchgl %2,%1
+sete %0</script></pre>
+      <table class="t cmp"><tr><td class="m" style="white-space:nowrap">lock</td><td>önek: komut çok CPU'da atomik</td></tr><tr><td class="m" style="white-space:nowrap">cmpxchgl</td><td>eax (old) == *ptr ise new yaz, ZF = 1</td></tr><tr><td class="m" style="white-space:nowrap">sete</td><td>ret = ZF (bir bayt)</td></tr></table>
+      <div class="warn"><b>Dönüş anlamı farklı:</b> s.16'daki x86 sürümü (adı yine CompareAndSwap) eski değeri değil <b>başarı baytını</b> döndürür (1 = yazıldı). s.15'teki <code>== 1</code> döngüsüyle kullanılırsa ters çalışır (başarıda spin eder); doğrusu <code>while (CompareAndSwap(&amp;flag, 0, 1) == 0) ;</code> <span class="pill i">Ek bilgi</span></div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>CAS(p, beklenen, yeni): *p == beklenen ise yaz · eskiyi döndür · x86'da CAS = lock cmpxchg</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · LOCK'LAR (1) · LL/SC -->
+<section class="slide" id="fLkLlsc" data-title="LL/SC: arada yazan olursa SC başarısız">
+  <div class="hd"><p class="eyebrow">12 · Lock'lar <span class="src">Hafta 12 · s.17–18</span></p><h2>Load-linked okur ve izler; store-conditional ancak arada kimse yazmadıysa yazar</h2></div>
+  <div class="split" style="grid-template-columns:1fr 470px">
+    <div class="col" style="gap:10px">
+<pre class="code sm"><script type="text/x-c">void lock(lock_t *lock) {
+    while (1) {
+        while (LoadLinked(&lock->flag) == 1) ;  // spin
+        if (StoreConditional(&lock->flag, 1) == 1)
+            return;   // SC başarılı: lock alındı
+    }                 // değilse baştan dene
+}</script></pre>
+<pre class="code sm"><script type="text/x-c">while (LoadLinked(&lock->flag) || !StoreConditional(&lock->flag, 1)) ;</script></pre>
+      <div class="mq" style="min-height:0"><code>Kısa form doğru mu?</code><span class="tap">tıkla</span><div class="ans">Evet, <b>kısa devre</b>: LL 1 → <code>||</code> sağı hiç çalışmaz, spin · LL 0 → SC denenir · SC 1 → <code>!1 = 0</code> → koşul yanlış, çık · SC 0 → <code>!0 = 1</code> → tekrar dene. Uzun formla aynı.</div></div>
+      <div class="warn small"><b>Kaynak yazım:</b> s.17 "is not updates" → updated · s.18 satır 7 "otherwise: try it all over again" bir yorumdur (<code>//</code> eksik), kod değil.</div>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp">
+        <tr><th>#</th><th>olay</th><th>döner</th><th lang="en">flag</th></tr>
+        <tr class="frag" data-o="1"><td class="m">1</td><td>T1 LL</td><td class="m">0</td><td class="m">0</td></tr>
+        <tr class="frag" data-o="2"><td class="m">2</td><td>T2 LL (T1 kesildi)</td><td class="m">0</td><td class="m">0</td></tr>
+        <tr class="frag" data-o="3"><td class="m">3</td><td>T2 SC(1): arada store yok → yazar, girer</td><td class="m">1</td><td class="m">1</td></tr>
+        <tr class="frag fLkBad" data-o="4"><td class="m">4</td><td>T1 SC(1): LL'den beri store oldu → <b>yazmaz</b></td><td class="m">0</td><td class="m">1</td></tr>
+        <tr class="frag" data-o="5"><td class="m">5</td><td>T1 baştan: LL → 1, spin</td><td class="m">1</td><td class="m">1</td></tr>
+      </table>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>iki thread 0 görse bile yalnız biri SC'de başarır · SC başarısızsa belleğe dokunmaz, 0 döner</div>
+      <div class="note small"><span class="lbl">Mimari</span>LL/SC: MIPS (ayrıca ARM, PowerPC <span class="pill i">Ek bilgi</span>) · CAS: SPARC, x86 cmpxchg · TAS: x86 xchg</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · LOCK'LAR (1) · TEZGÂH: TICKET LOCK -->
+<section class="slide" id="fLkTicket" data-title="Tezgâh: ticket lock">
+  <div class="hd"><p class="eyebrow">12 · Lock'lar <span class="src">Hafta 12 · s.19–20</span> <span class="pill i">Etkileşimli</span></p><h2>Ticket lock: numara al, sıran gelince gir; fetch-and-add ile adalet (FIFO)</h2></div>
+  <div class="split" style="grid-template-columns:1fr 430px">
+    <div class="col" style="gap:8px">
+      <div class="fLkKT" id="fLkKRA"><b style="color:var(--blue)">A</b><span class="m" id="fLkKMA">myturn –</span><span id="fLkKSA">dışarıda</span><button class="btn sm" id="fLkKLA">A lock</button><button class="btn ghost sm" id="fLkKUA">A unlock</button></div>
+      <div class="fLkKT" id="fLkKRB"><b style="color:var(--violet)">B</b><span class="m" id="fLkKMB">myturn –</span><span id="fLkKSB">dışarıda</span><button class="btn sm" id="fLkKLB">B lock</button><button class="btn ghost sm" id="fLkKUB">B unlock</button></div>
+      <div class="fLkKT" id="fLkKRC"><b style="color:var(--teal)">C</b><span class="m" id="fLkKMC">myturn –</span><span id="fLkKSC">dışarıda</span><button class="btn sm" id="fLkKLC">C lock</button><button class="btn ghost sm" id="fLkKUC">C unlock</button></div>
+      <div class="row" style="gap:8px"><button class="btn ghost sm" id="fLkKPlay">Örnek sırayı oynat</button><button class="btn ghost sm" id="fLkKRst">Sıfırla</button></div>
+      <div class="msg sans inf" id="fLkKMsg"></div>
+      <table class="t cmp" id="fLkKH"></table>
+    </div>
+    <div class="col" style="gap:9px">
+<pre class="code xs"><script type="text/x-c">int FetchAndAdd(int *ptr) {   // atomik
+    int old = *ptr; *ptr = old + 1; return old;
+}
+void lock(lock_t *lock) {
+    int myturn = FetchAndAdd(&lock->ticket);
+    while (lock->turn != myturn) ;   // spin
+}
+void unlock(lock_t *lock) { FetchAndAdd(&lock->turn); }</script></pre>
+      <div class="row" style="gap:10px;align-items:flex-end">
+        <div class="vbox big" id="fLkKTk"><small>ticket</small><b id="fLkKTkv">0</b></div>
+        <div class="vbox big" id="fLkKTu"><small>turn</small><b id="fLkKTuv">0</b></div>
+        <div class="col" style="gap:3px;flex:1"><span class="hint">bekleyen (FIFO)</span><div class="fLq" id="fLkKQ"></div></div>
+      </div>
+      <div class="warn small"><b>unlock'ta FetchAndAdd:</b> doğru, ama atomik olması zorunlu değil: turn'ü yalnız sahibi yazar (OSTEP: <code>turn = turn + 1</code>).</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>ticket − turn = içerideki + bekleyen · ticket == turn → lock boş · adil ama bekleyen yine spin eder</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · SORU 1 -->
+<section class="slide qs fq" id="fLkS1" data-title="12 · Soru 1: ticket lock izi">
+  <div class="hd"><p class="eyebrow">12 · Soru 1 / 3 · Lock'lar <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:19px">Aşağıdaki ticket lock'ta başta ticket = turn = 0. FetchAndAdd atomiktir: eski değeri döndürür, değeri 1 artırır. Olay sırası: <b>T1 lock · T2 lock · T3 lock · T1 unlock · T2 unlock · T1 lock · T3 unlock</b>. Her olaydan sonra myturn, ticket, turn ve içerideki thread? Sonda kim içeride?</p>
+  <div class="qgrid" style="grid-template-columns:460px 1fr">
+<pre class="code xs"><script type="text/x-c">typedef struct { int ticket; int turn; } lock_t;
+void init(lock_t *lock) {
+    lock->ticket = 0; lock->turn = 0;
+}
+int FetchAndAdd(int *ptr) {
+    int old = *ptr; *ptr = old + 1; return old;
+}
+void lock(lock_t *lock) {
+    int myturn = FetchAndAdd(&lock->ticket);
+    while (lock->turn != myturn) ;   // spin
+}
+void unlock(lock_t *lock) { FetchAndAdd(&lock->turn); }</script></pre>
+    <div class="col" style="gap:8px">
+      <table class="t cmp">
+        <tr><th>olay</th><th lang="en">myturn</th><th lang="en">ticket</th><th lang="en">turn</th><th>içeride · bekleyen</th></tr>
+        <tr class="frag" data-o="1"><td>T1 lock</td><td class="m">T1 = 0</td><td class="m">1</td><td class="m">0</td><td>T1 (0 == 0)</td></tr>
+        <tr class="frag" data-o="2"><td>T2 lock</td><td class="m">T2 = 1</td><td class="m">2</td><td class="m">0</td><td>T1 · T2 spin</td></tr>
+        <tr class="frag" data-o="3"><td>T3 lock</td><td class="m">T3 = 2</td><td class="m">3</td><td class="m">0</td><td>T1 · T2, T3 spin</td></tr>
+        <tr class="frag" data-o="4"><td>T1 unlock</td><td class="m">–</td><td class="m">3</td><td class="m">1</td><td><b>T2</b> · T3</td></tr>
+        <tr class="frag" data-o="5"><td>T2 unlock</td><td class="m">–</td><td class="m">3</td><td class="m">2</td><td><b>T3</b></td></tr>
+        <tr class="frag" data-o="6"><td>T1 lock</td><td class="m">T1 = 3</td><td class="m">4</td><td class="m">2</td><td>T3 · T1 spin</td></tr>
+        <tr class="frag hit" data-o="7"><td>T3 unlock</td><td class="m">–</td><td class="m">4</td><td class="m">3</td><td><b>T1</b></td></tr>
+      </table>
+      <div class="sol small frag" data-o="8"><span class="lbl">Sonuç</span><b>T1 içeride, ticket 4, turn 3.</b> Doğrulama: ticket − turn = 1 = içerideki 1 + bekleyen 0 ✓. T1 yeniden istediğinde T3'ün önüne geçemedi (FIFO).</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · SORU 2 -->
+<section class="slide qs fq" id="fLkS2" data-title="12 · Soru 2: flag mı TAS mı?">
+  <div class="hd"><p class="eyebrow">12 · Soru 2 / 3 · Lock'lar <span class="pill w">İz</span></p></div>
+  <p class="qtext" style="font-size:19px">Tek CPU, preemptive zamanlayıcı, flag başta 0; iki lock'ta da <code>unlock: flag = 0;</code>. TestAndSet atomiktir: eski değeri döndürür, yeniyi yazar. Sıra: <b>T1 lock()'a girer, döngü koşulunu bir kez değerlendirir → interrupt → T2 lock()'u çağırır, ilerleyebildiği kadar ilerler → interrupt → T1 devam eder.</b> Her iki lock için: T2 kritik bölgeye girebilir mi, T1 devam edince ne olur, flag'in son değeri?</p>
+  <div class="qgrid" style="grid-template-columns:400px 1fr">
+    <div class="col" style="gap:8px">
+<pre class="code sm"><script type="text/x-c">// L1
+void lock() {
+    while (flag == 1) ;
+    flag = 1;
+}</script></pre>
+<pre class="code sm"><script type="text/x-c">// L2
+void lock() {
+    while (TestAndSet(&flag, 1) == 1) ;
+}</script></pre>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag"><span class="lbl">L1 · T2</span>T1 koşulda flag'i 0 gördü ama henüz yazmadı → T2 de <b>0 görür</b>, flag = 1 yazar, <b>girer</b>.</div>
+      <div class="sol small frag"><span class="lbl">L1 · T1 devam</span>T1 döngüden zaten çıkmıştı; eski okumaya güvenip flag = 1 yazar, <b>o da girer</b> → <b>ikisi içeride, flag 1</b>. Mutual exclusion bozuldu.</div>
+      <div class="sol small frag"><span class="lbl">L2 · T2</span>T1'in tek koşul değerlendirmesi TAS'tı: 0 döndü ve flag'i 1 yaptı → T1 lock'u <b>zaten almış</b>. T2'nin TAS'ı <b>1</b> döner, T2 <b>giremez</b>, spin eder (dilimi bitene kadar).</div>
+      <div class="sol small frag"><span class="lbl">L2 · T1 devam</span>T1 kritik bölgeye girer; <b>yalnız T1 içeride, flag 1</b>.</div>
+      <div class="warn small frag"><b>Tuzak:</b> TAS'ta "bakmak" ile "almak" aynı komuttur; L1'de iki ayrı komut, arasına interrupt girer.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · SORU 3 -->
+<section class="slide qs fq" id="fLkS3" data-title="12 · Soru 3: adil ama spin eden lock">
+  <div class="hd"><p class="eyebrow">12 · Soru 3 / 3 · Lock'lar <span class="pill w">Test</span></p></div>
+  <p class="qtext">Aşağıdaki lock'lardan hangisi kritik bölgeye girişte <b>adalet (FIFO) garanti eder</b> ama bekleyen thread'ler <b>CPU harcamaya devam eder</b>?</p>
+  <div class="qgrid" style="grid-template-columns:460px 1fr">
+    <div class="pan"><ul class="pl">
+      <li>a) Interrupt'ları kapatarak kurulan lock</li>
+      <li>b) Test-and-set ile spin lock</li>
+      <li>c) Compare-and-swap ile spin lock</li>
+      <li>d) Fetch-and-add ile ticket lock</li>
+      <li>e) park / unpark kuyruklu lock</li>
+    </ul></div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag"><span class="lbl">Cevap · d</span>Numara geliş sırasıyla verilir, turn sırayla ilerler → herkes sonunda girer (FIFO). Ama bekleyen <code>while (turn != myturn) ;</code> ile <b>spin</b> eder.</div>
+      <div class="sol small frag"><span class="lbl">Diğerleri</span>a, b, c adalet garanti etmez (b ve c'de bekleyen sonsuza dek spin edebilir). e adildir ama bekleyen <b>uyur</b>; spin yalnız guard için, birkaç komut.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · D / Y -->
+<section class="slide" id="fLkDy" data-title="12 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">12 · Lock'lar · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fLkDyBox">
+    <div class="dyr" data-a="Y"><p>1 · Interrupt'ları kapatarak kurulan lock, çok işlemcili sistemde de mutual exclusion sağlar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Interrupt yalnız o CPU'da kapanır; başka CPU'daki thread kritik bölgeye girer.</div></div>
+    <div class="dyr" data-a="D"><p>2 · TestAndSet, ptr'deki eski değeri döndürür ve aynı atomik işlemde yeni değeri yazar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">0 dönerse lock boştu ve artık senin; 1 dönerse doluydu, 1 üzerine 1 yazıldı.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Test-and-set spin lock'ta bekleyen her thread'in eninde sonunda gireceği garanti edilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Adalet yok: kimin önce TAS yapacağını zamanlama belirler, şanssız thread sonsuza dek spin edebilir. Garantiyi ticket lock verir.</div></div>
+    <div class="dyr" data-a="D"><p>4 · Compare-and-swap, ptr'deki değer beklenen değere eşit değilse belleğe yazmaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Koşullu yazar; her durumda gerçek (eski) değeri döndürür. TAS ise koşulsuz yazar.</div></div>
+    <div class="dyr" data-a="D"><p>5 · Store-conditional, aynı adrese load-linked'den beri başka bir store yapıldıysa başarısız olur ve belleği değiştirmez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">0 döner; thread baştan LL ile dener. Bu yüzden iki thread 0 görse bile yalnız biri girer.</div></div>
+  </div>
+</section>
+<!-- 13 · LOCK'LAR (2) · YIELD -->
+<section class="slide" id="fLoYield" data-sec="13 · Lock'lar (2): OS desteği" data-title="Çok spin: yield ile CPU'yu bırak">
+  <div class="hd"><p class="eyebrow">13 · Lock'lar (OS) <span class="src">Hafta 12 · s.21–22</span></p><h2>Spin yerine yield: CPU'yu bırak, ama context switch maliyeti ve starvation sürer</h2></div>
+  <div class="split" style="grid-template-columns:1fr 560px">
+    <div class="col" style="gap:11px">
+      <p class="lead">Spin'e yakalanan thread <b>tüm zaman dilimini</b> yalnız bir değeri kontrol ederek harcar. Donanım doğruluğu sağlar; spin'den kaçmak için <b>OS desteği</b> gerekir.</p>
+<pre class="code sm"><script type="text/x-c">void lock() {
+    while (TestAndSet(&flag, 1) == 1)
+        yield();   // CPU'yu bırak: running -> ready
+}</script></pre>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>yield: running → ready · tek CPU'da 2 thread için iyi · çok thread'de context switch yağmuru + starvation sürer</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>ready ↔ running ↔ blocked geçişleri. <button class="btn ghost sm" data-goto="states">vize: süreç durumları →</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th></th><th lang="en">spin</th><th lang="en">yield</th><th lang="en">park</th></tr>
+        <tr><td>bekleyenin durumu</td><td>running kalır</td><td>running → <b>ready</b></td><td>→ <b>blocked</b></td></tr>
+        <tr><td>bekleme maliyeti</td><td>dilim boyu CPU</td><td>context switch</td><td>yok (uyur)</td></tr>
+        <tr><td>starvation</td><td>var</td><td>var</td><td>yok (kuyruk)</td></tr>
+      </table>
+      <ol class="steps">
+        <li class="frag" data-o="1"><b>100 thread, tek CPU:</b> lock sahibi kritik bölgedeyken kesildi. <span class="pill i">Ek bilgi</span></li>
+        <li class="frag" data-o="2"><b>Spin:</b> kalan 99 thread birer tam dilim harcar → <b>99 dilim</b> boşa.</li>
+        <li class="frag" data-o="3"><b>Yield:</b> her biri koşar, hemen yield eder → sahibi koşmadan önce <b>99 context switch</b>. Daha iyi, ama yine pahalı.</li>
+      </ol>
+      <div class="warn small"><b>yield ≠ uyumak:</b> yield thread'i ready'ye koyar, zamanlayıcı onu hemen tekrar seçebilir. Uyutup kuyrukta tutmak park'ın işi.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · LOCK'LAR (2) · PARK / UNPARK -->
+<section class="slide" id="fLoPark" data-title="Kuyruklu lock: park ve unpark">
+  <div class="hd"><p class="eyebrow">13 · Lock'lar (OS) <span class="src">Hafta 12 · s.23–26</span></p><h2>Dolu lock'ta kuyruğa gir ve uyu; unlock sıradakini uyandırıp lock'u ona devreder</h2></div>
+  <div class="split" style="grid-template-columns:1fr 560px">
+    <div class="col" style="gap:9px">
+      <table class="t cmp"><tr><td class="m" style="white-space:nowrap">flag</td><td>lock alındı mı (0 / 1)</td></tr><tr><td class="m" style="white-space:nowrap">guard</td><td>kuyruğu ve flag'i koruyan kısa spin lock</td></tr><tr><td class="m" style="white-space:nowrap">q</td><td>bekleyen thread kuyruğu</td></tr><tr><td class="m" style="white-space:nowrap">park()</td><td>çağıranı uyut (Solaris)</td></tr><tr><td class="m" style="white-space:nowrap">unpark(tid)</td><td>belirli thread'i uyandır</td></tr></table>
+      <div class="mq" style="min-height:0"><code>unpark'ta neden flag = 0 yapılmıyor?</code><span class="tap">tıkla</span><div class="ans">Lock doğrudan uyanan thread'e <b>devredilir</b>; flag 1 kalır. 0 yapılsa üçüncü bir thread araya girip lock'u kapabilirdi.</div></div>
+      <div class="mq" style="min-height:0"><code>Spin tamamen gitti mi?</code><span class="tap">tıkla</span><div class="ans">Hayır: guard için kısa spin kaldı, ama kritik bölge boyunca değil, yalnız birkaç komutluk kuyruk işlemi boyunca.</div></div>
+      <div class="mq" style="min-height:0"><code>guard neden park()'tan önce bırakılıyor?</code><span class="tap">tıkla</span><div class="ans"><b>Zorunlu:</b> guard'ı tutarak uyusa, unlock eden thread guard'ı alamaz, kimse onu uyandıramaz.</div></div>
+      <div class="warn small"><b>Kaynak notu:</b> s.25 başlığında "Yield" geçer, kodda yield yok. Kuyruk FIFO → starvation yok.</div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code xs"><script type="text/x-c">void lock(lock_t *m) {
+    while (TestAndSet(&m->guard, 1) == 1) ;  // guard: kısa spin
+    if (m->flag == 0) {
+        m->flag = 1;                 // lock alındı
+        m->guard = 0;
+    } else {
+        queue_add(m->q, gettid());   // kuyruğa gir
+        m->guard = 0;
+        park();                      // uyu; uyanınca lock senin
+    }
+}</script></pre>
+<pre class="code xs"><script type="text/x-c">void unlock(lock_t *m) {
+    while (TestAndSet(&m->guard, 1) == 1) ;
+    if (queue_empty(m->q))
+        m->flag = 0;                 // bekleyen yok: bırak
+    else
+        unpark(queue_remove(m->q));  // flag 1 kalır: devret
+    m->guard = 0;
+}</script></pre>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>dolu → kuyruğa gir + park · unlock → kuyruk boşsa flag = 0, değilse sıradakini unpark et (lock ona geçer)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · LOCK'LAR (2) · SETPARK -->
+<section class="slide" id="fLoSetpark" data-title="Wakeup/waiting race ve setpark">
+  <div class="hd"><p class="eyebrow">13 · Lock'lar (OS) <span class="src">Hafta 12 · s.27</span></p><h2>guard = 0 ile park() arasında unlock gelirse uyandırma kaybolur: setpark çözer</h2></div>
+  <div class="split" style="grid-template-columns:1fr 440px">
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th>#</th><th>A (lock'u tutuyor)</th><th>B</th><th>flag · kuyruk</th></tr>
+        <tr class="frag" data-o="1"><td class="m">1</td><td></td><td>lock(): flag 1 → <code>queue_add(B)</code>, <code>guard = 0</code> · <i>park'tan önce interrupt</i></td><td class="m">1 · [B]</td></tr>
+        <tr class="frag" data-o="2"><td class="m">2</td><td>unlock(): kuyruk dolu → <code>unpark(B)</code>; B henüz uyumuyor → <b>etkisiz</b></td><td></td><td class="m">1 · [ ]</td></tr>
+        <tr class="frag fLoBad" data-o="3"><td class="m">3</td><td></td><td><code>park()</code> → uyur; uyandıracak kimse yok</td><td class="m">1 · [ ]</td></tr>
+      </table>
+      <div class="sol small frag" data-o="3"><span class="lbl">Sonuç</span><b>B sonsuza kadar uyur</b>; flag 1 kaldığı (lock B'ye devredildiği) için lock da kimseye açılmaz.</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>Bu da bir race condition: sonuç unpark ile park'ın sırasına bağlı (wakeup/waiting race).</div>
+    </div>
+    <div class="col" style="gap:9px">
+<pre class="code sm" id="fLoSpCode"><script type="text/x-c">queue_add(m->q, gettid());
+setpark();      // "uyumak üzereyim"
+m->guard = 0;
+park();         // araya unpark girdiyse hemen döner</script></pre>
+      <div class="card"><h3>setpark()</h3><p>Thread park etmek üzere olduğunu bildirir. Bundan sonra gelen unpark hatırlanır: sonraki <code>park()</code> uyumadan <b>hemen döner</b>.</p></div>
+      <div class="note small"><span class="lbl">Alternatif</span>guard'ı çekirdeğe ver: park, guard'ı atomik olarak bırakıp uyur. cond_wait'in lock'u atomik bırakıp uyumasıyla aynı fikir. <span class="pill i">Ek bilgi</span> <button class="btn ghost sm" data-goto="fTaCond">cond_wait →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · LOCK'LAR (2) · FUTEX -->
+<section class="slide" id="fLoFutex" data-title="Futex: wait değeri kontrol eder">
+  <div class="hd"><p class="eyebrow">13 · Lock'lar (OS) <span class="src">Hafta 12 · s.28–30</span></p><h2>Futex: bir int'te bit 31 kilit, alt 31 bit bekleyen sayısı; çekişme yoksa syscall yok</h2></div>
+  <div class="col" style="gap:10px">
+    <div>
+      <div class="fPs"><i class="v" style="flex:5">bit 31 · kilit</i><i class="g" style="flex:31">bit 30 … 0 · bekleyen (waiter) sayısı</i></div>
+      <div class="fPx"><span style="flex:5">31</span><span style="flex:31">30 … 0</span></div>
+    </div>
+    <div class="split" style="grid-template-columns:1fr 440px">
+<pre class="code xs"><script type="text/x-c">void mutex_lock(int *mutex) {
+    if (atomic_bit_test_set(mutex, 31) == 0) return;   // hızlı yol
+    atomic_increment(mutex);                    // bekleyen + 1
+    while (1) {
+        if (atomic_bit_test_set(mutex, 31) == 0) {
+            atomic_decrement(mutex); return;    // aldı, bekleyen - 1
+        }
+        int v = *mutex;
+        if (v >= 0) continue;     // arada bırakıldı: uyuma, tekrar dene
+        futex_wait(mutex, v);     // *mutex hâlâ v ise uyu
+    }
+}
+void mutex_unlock(int *mutex) {
+    if (atomic_add_zero(mutex, 0x80000000)) return;  // bekleyen yok
+    futex_wake(mutex);
+}</script></pre>
+      <div class="col" style="gap:9px">
+        <table class="t cmp"><tr><td class="m" style="white-space:nowrap">futex_wait(adr, beklenen)</td><td>*adr hâlâ beklenen ise uyu, değilse hemen dön</td></tr><tr><td class="m" style="white-space:nowrap">futex_wake(adr)</td><td>kuyrukta bekleyen bir thread'i uyandır</td></tr></table>
+        <div class="tip small"><span class="lbl">Daha da kısası</span>bit 31 = 1 → int negatif → "negatif = kilitli" · unlock: +0x80000000 → 0 ise kimse yok</div>
+        <div class="mq" style="min-height:0"><code>futex_wait neden beklenen değeri alıyor?</code><span class="tap">tıkla</span><div class="ans">Kontrol ve uyuma çekirdekte <b>atomik</b>: değere bakıp uyuyana kadar lock bırakıldıysa uyumaz. Wakeup/waiting race setpark'sız çözülür. park koşulsuz uyutur, futex_wait değeri kontrol eder.</div></div>
+        <div class="note small"><span class="lbl">Kaynak</span>Linux glibc nptl, lowlevellock.h. Kod s.29 → s.30'a bölünmüş; tek fonksiyon.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · LOCK'LAR (2) · FUTEX İZİ -->
+<section class="slide" id="fLoFutexIz" data-title="Futex izi: 0x80000000">
+  <div class="hd"><p class="eyebrow">13 · Lock'lar (OS) <span class="src">Hafta 12 · s.29–30</span></p><h2>unlock 0x80000000 ekler: sonuç 0 ise kimse beklemiyor, değilse futex_wake</h2></div>
+  <div class="split" style="grid-template-columns:1fr 360px">
+    <table class="t cmp" id="fLoIzT">
+      <tr><th>olay</th><th lang="en">mutex (hex)</th><th>açıklama</th></tr>
+      <tr><td>başta</td><td class="m">0x00000000</td><td>boş, bekleyen 0</td></tr>
+      <tr class="frag" data-o="1"><td>T1 lock: bts(31) → 0</td><td class="m">0x80000000</td><td>T1 aldı (fast path, syscall yok)</td></tr>
+      <tr class="frag" data-o="2"><td>T2 lock: bts → 1, increment</td><td class="m">0x80000001</td><td>kilitli, 1 bekleyen</td></tr>
+      <tr class="frag" data-o="3"><td>T2: bts → 1, v &lt; 0 → futex_wait(mutex, v)</td><td class="m">0x80000001</td><td>T2 uyur</td></tr>
+      <tr class="frag" data-o="4"><td>T1 unlock: + 0x80000000</td><td class="m">0x00000001</td><td>0x1_00000001 → 32 bit: 1 ≠ 0 → <b>futex_wake</b></td></tr>
+      <tr class="frag" data-o="5"><td>T2 uyanır: bts → 0</td><td class="m">0x80000001</td><td>T2 aldı</td></tr>
+      <tr class="frag" data-o="6"><td>T2: decrement</td><td class="m">0x80000000</td><td>kilitli, 0 bekleyen</td></tr>
+      <tr class="frag hit" data-o="7"><td>T2 unlock: + 0x80000000</td><td class="m">0x00000000</td><td>sonuç 0 → wake yok, dön</td></tr>
+    </table>
+    <div class="col" style="gap:9px">
+      <div class="g2" style="gap:8px">
+        <div class="stat"><b>0</b><span>T1 lock: syscall yok (fast path)</span></div>
+        <div class="stat"><b>0</b><span>T2 unlock: sonuç 0 → wake yok</span></div>
+      </div>
+      <table class="t cmp"><tr><td class="m" style="white-space:nowrap">0x80000000 + 0x80000000</td><td>0x1_00000000 → 0</td></tr><tr><td class="m" style="white-space:nowrap">0x80000001 + 0x80000000</td><td>0x1_00000001 → 1</td></tr></table>
+      <div class="warn small"><b>0x80000000 eklemek bit 31'i temizler:</b> taşan bit atılır, alt bitlere dokunmaz → kalan = bekleyen sayısı.</div>
+      <div class="warn small"><b>v ≥ 0 → continue:</b> okuduğunda lock bırakılmışsa (bit 31 = 0) uyumak hata olur; tekrar dene.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · LOCK'LAR (2) · TWO-PHASE VE ÖZET -->
+<section class="slide" id="fLoOzet" data-title="Two-phase lock ve özet">
+  <div class="hd"><p class="eyebrow">13 · Lock'lar (OS) <span class="src">Hafta 12 · s.31–32</span></p><h2>Two-phase: önce kısa spin, alamazsan uyu; donanım doğruluk, OS verimlilik sağlar</h2></div>
+  <div class="split" style="grid-template-columns:1fr 400px">
+    <table class="t cmp" id="fLoOzT">
+      <tr><th>yöntem</th><th>destek</th><th>doğru</th><th>adil</th><th lang="en">spin</th></tr>
+      <tr><td>interrupt kapatma</td><td>—</td><td>yalnız tek CPU</td><td>✗</td><td>—</td></tr>
+      <tr><td>test-and-set spin</td><td>donanım</td><td>✓</td><td>✗</td><td>✓</td></tr>
+      <tr><td>CAS / LL/SC spin</td><td>donanım</td><td>✓</td><td>✗</td><td>✓</td></tr>
+      <tr><td>ticket lock</td><td>donanım (FAA)</td><td>✓</td><td>✓ FIFO</td><td>✓</td></tr>
+      <tr><td>yield</td><td>OS</td><td>✓</td><td>✗</td><td>✗ ama switch</td></tr>
+      <tr><td>park / unpark + setpark</td><td>OS</td><td>✓</td><td>✓</td><td>yalnız guard</td></tr>
+      <tr><td>futex</td><td>OS</td><td>✓</td><td>—</td><td>✗</td></tr>
+      <tr><td>two-phase</td><td>OS</td><td>✓</td><td>—</td><td>kısa</td></tr>
+    </table>
+    <div class="col" style="gap:8px">
+      <div class="g2" style="gap:8px">
+        <div class="card"><h3>1. faz</h3><p>Bir süre spin: lock yakında bırakılır umudu.</p></div>
+        <div class="card"><h3>2. faz</h3><p>Alamazsan uyu; lock serbest kalınca uyandırıl.</p></div>
+      </div>
+      <div class="note small"><span class="lbl">Bağlantı</span>futex lock'u bir tür two-phase: tek tur bts denemesi, sonra uyku. <span class="pill i">Ek bilgi</span></div>
+      <div class="chips"><span class="chip">TAS · x86 xchg</span><span class="chip">CAS · SPARC, x86 cmpxchg</span><span class="chip">LL/SC · MIPS</span><span class="chip">park/unpark/setpark · Solaris</span><span class="chip">futex · Linux</span></div>
+      <div class="warn small"><b>Kaynak notu:</b> s.32 özetinde fetch-and-add yok ama s.19–20'de var: donanım listesine ekle.</div>
+      <div class="warn small"><b>Two-phase lock (OS) ≠ two-phase locking (veritabanı 2PL):</b> aynı ad, farklı kavram. <span class="pill i">Ek bilgi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · SORU 1 -->
+<section class="slide qs fq" id="fLoS1" data-title="13 · Soru 1: futex izi">
+  <div class="hd"><p class="eyebrow">13 · Soru 1 / 3 · Lock'lar (OS) <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:17.5px">Linux nptl futex lock'u; mutex 32-bit int, başta 0. Bit 31 = kilit, alt bitler = bekleyen sayısı. <code>atomic_bit_test_set</code> bitin eski değerini döndürür ve biti 1 yapar; <code>atomic_add_zero</code> ekleme sonucu 0 ise doğru döner (taşan bit atılır). Sıra: <b>T1 lock · T2 lock (uyur) · T3 lock (uyur) · T1 unlock (T2 uyanır, lock'u alır) · T2 unlock (T3 uyanır, alır) · T3 unlock</b>. Her olaydan sonra mutex (hex)? Hangi unlock'lar futex_wake çağırır?</p>
+  <div class="qgrid" style="grid-template-columns:500px 1fr">
+<pre class="code xs"><script type="text/x-c">void mutex_lock(int *mutex) {
+    int v;
+    if (atomic_bit_test_set(mutex, 31) == 0) return;
+    atomic_increment(mutex);
+    while (1) {
+        if (atomic_bit_test_set(mutex, 31) == 0) {
+            atomic_decrement(mutex); return;
+        }
+        v = *mutex;
+        if (v >= 0) continue;
+        futex_wait(mutex, v);   // *mutex hâlâ v ise uyu
+    }
+}
+void mutex_unlock(int *mutex) {
+    if (atomic_add_zero(mutex, 0x80000000)) return;
+    futex_wake(mutex);          // bir bekleyeni uyandır
+}</script></pre>
+    <div class="col" style="gap:7px">
+      <table class="t cmp">
+        <tr><th>olay</th><th lang="en">mutex</th><th lang="en">wake?</th></tr>
+        <tr class="frag" data-o="1"><td>T1 lock: bts → 0</td><td class="m">0x80000000</td><td></td></tr>
+        <tr class="frag" data-o="2"><td>T2: bts → 1, inc, uyur</td><td class="m">0x80000001</td><td></td></tr>
+        <tr class="frag" data-o="3"><td>T3: bts → 1, inc, uyur</td><td class="m">0x80000002</td><td></td></tr>
+        <tr class="frag" data-o="4"><td>T1 unlock: 0x1_00000002</td><td class="m">0x00000002</td><td><b>wake</b> (≠ 0)</td></tr>
+        <tr class="frag" data-o="5"><td>T2: bts → 0, dec</td><td class="m">0x80000001</td><td></td></tr>
+        <tr class="frag" data-o="6"><td>T2 unlock</td><td class="m">0x00000001</td><td><b>wake</b> (≠ 0)</td></tr>
+        <tr class="frag" data-o="7"><td>T3: bts → 0, dec</td><td class="m">0x80000000</td><td></td></tr>
+        <tr class="frag hit" data-o="8"><td>T3 unlock</td><td class="m">0x00000000</td><td>yok (= 0)</td></tr>
+      </table>
+      <div class="sol small frag" data-o="9"><span class="lbl">Sonuç</span>T1 ve T2'nin unlock'u <b>futex_wake</b> çağırır, T3'ünki çağırmaz. Doğrulama: alt bitler her an bekleyen sayısı (2 → 1 → 0) ✓.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · SORU 2 -->
+<section class="slide qs fq" id="fLoS2" data-title="13 · Soru 2: kayıp uyandırma">
+  <div class="hd"><p class="eyebrow">13 · Soru 2 / 3 · Lock'lar (OS) <span class="pill w">İz</span></p></div>
+  <p class="qtext" style="font-size:17.5px">Kuyruklu lock aşağıda. <code>park()</code> çağıranı uyutur; <code>unpark(t)</code> t uyuyorsa uyandırır, uyumuyorsa etkisizdir. A lock'u tutuyor. Sıra: <b>B lock() → kuyruğa eklenir, guard = 0 → (park çağırmadan interrupt) → A unlock() tamamlanır → B park() çağırır.</b> a) B'ye ne olur, flag kaç? b) Bir satır ekleyerek düzelt; düzeltmeyle aynı sıra nasıl sonuçlanır?</p>
+  <div class="qgrid" style="grid-template-columns:520px 1fr">
+<pre class="code xs"><script type="text/x-c">void lock(lock_t *m) {
+    while (TestAndSet(&m->guard, 1) == 1) ;
+    if (m->flag == 0) {
+        m->flag = 1; m->guard = 0;
+    } else {
+        queue_add(m->q, gettid());
+        m->guard = 0;
+        park();
+    }
+}
+void unlock(lock_t *m) {
+    while (TestAndSet(&m->guard, 1) == 1) ;
+    if (queue_empty(m->q)) m->flag = 0;
+    else unpark(queue_remove(m->q));
+    m->guard = 0;
+}</script></pre>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag"><span class="lbl">a · A unlock</span>Kuyruk boş değil → <code>unpark(B)</code>; B henüz uyumuyor → <b>etkisiz</b>. flag <b>1</b> kalır (lock B'ye devredildi sayılır).</div>
+      <div class="sol small frag"><span class="lbl">a · B park</span>B uyur ve onu uyandıracak kimse kalmaz → <b>sonsuza kadar uyur</b>; flag 1 olduğu için lock da kimseye açılmaz (wakeup/waiting race).</div>
+      <div class="sol small frag"><span class="lbl">b · Düzeltme</span><code>queue_add</code>'den sonra, <code>m->guard = 0</code>'dan önce <code>setpark();</code> → A'nın unpark'ı "erken uyandırma" olarak kaydedilir.</div>
+      <div class="sol small frag"><span class="lbl">b · Sonuç</span>B'nin <code>park()</code>'ı <b>hemen döner</b>; B lock'u tutar, flag 1.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · SORU 3 -->
+<section class="slide qs fq" id="fLoS3" data-title="13 · Soru 3: futex_wait">
+  <div class="hd"><p class="eyebrow">13 · Soru 3 / 3 · Lock'lar (OS) <span class="pill w">Test</span></p></div>
+  <p class="qtext">Linux'ta <code>futex_wait(address, expected)</code> çağrısında <code>*address ≠ expected</code> ise ne olur?</p>
+  <div class="qgrid" style="grid-template-columns:480px 1fr">
+    <div class="pan"><ul class="pl">
+      <li>a) Thread uyur, futex_wake'i bekler</li>
+      <li>b) Çağrı hemen döner (thread uyumaz)</li>
+      <li>c) Çekirdek *address'e expected yazar</li>
+      <li>d) Süreç hata ile sonlandırılır</li>
+      <li>e) Thread spin eder</li>
+    </ul></div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag"><span class="lbl">Cevap · b</span>Değer değişmişse (ör. lock arada bırakıldıysa) uyumak hata olur; çağrı hemen döner, thread tekrar dener.</div>
+      <div class="sol small frag"><span class="lbl">Neden</span>Kontrol ile uyuma çekirdekte <b>atomik</b>: "baktım kilitli, uyuyorum" arasındaki yarış (wakeup/waiting race) setpark'sız çözülür. a koşulsuz uyuyan park'ın davranışıdır.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · D / Y -->
+<section class="slide" id="fLoDy" data-title="13 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">13 · Lock'lar (OS) · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fLoDyBox">
+    <div class="dyr" data-a="Y"><p>1 · yield çağıran thread blocked durumuna geçer ve ancak unpark ile tekrar çalışabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">yield → <b>ready</b>; zamanlayıcı onu hemen tekrar seçebilir. blocked'a park geçirir.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Kuyruklu park/unpark lock'unda unlock, bekleyen bir thread'i uyandırırken flag'i 0'a çekmez; lock doğrudan uyanan thread'e geçer.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">flag 0 yapılsa üçüncü bir thread araya girip lock'u kapabilirdi.</div></div>
+    <div class="dyr" data-a="D"><p>3 · setpark, bir thread'in park etmek üzere olduğunu bildirir; araya unpark girerse sonraki park hemen döner.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">guard = 0 ile park() arasındaki kayıp uyandırma (wakeup/waiting race) böyle çözülür.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Linux nptl futex lock'unda, hiç çekişme yokken lock alıp bırakmak çekirdeğe sistem çağrısı gerektirir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Fast path: bts ve atomic_add_zero kullanıcı kipinde atomik komutlardır; syscall yalnız bekleyen varsa (futex_wait / futex_wake).</div></div>
+    <div class="dyr" data-a="D"><p>5 · Two-phase lock, lock'u hemen alamazsa önce bir süre spin eder, yine alamazsa çağıranı uyutur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Kısa beklemede context switch'ten, uzun beklemede spin israfından kaçar.</div></div>
+  </div>
+</section>
 <section class="slide" id="fDikkat" data-sec="Final · Tekrar" data-title="Final · Dikkat: en sık karıştırılanlar">
   <div class="hd"><p class="eyebrow">Final · Tekrar</p><h2>Dikkat: finalde en sık karıştırılanlar</h2></div>
   <div class="wg2">
@@ -4585,6 +5710,20 @@ else RaiseException(TLB_MISS);   // donanım tabloya gitmez</script></pre>
   </div>
 </section>
 
+<!-- FİNAL · TEKRAR · DİKKAT (3): EŞZAMANLILIK -->
+<section class="slide" id="fDikkat3" data-title="Final · Dikkat (3): eşzamanlılık">
+  <div class="hd"><p class="eyebrow">Final · Tekrar</p><h2>Dikkat (3): eşzamanlılıkta en sık karıştırılanlar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>Thread switch ≠ süreç switch</b>Register'lar (PC, SP, eax) TCB'ye kaydedilir; adres alanı, page table ve TLB değişmez. Süreç switch'te değişir → flush ya da ASID.</div>
+    <div class="warn"><b>Register thread'e özel, bellek ortak</b>Race izinde interrupt eax'i kaydeder, counter'ı değil. Kaynak s.12'deki "restore T1 → counter 50" hatalı, doğrusu 51; sonuç 52 değil 51.</div>
+    <div class="warn"><b>Critical section ≠ race condition</b>Kritik bölge bir kod parçası; race condition zamanlamaya bağlı hatalı sonuç. Mutual exclusion "en fazla bir thread" der, sıra garanti etmez.</div>
+    <div class="warn"><b>join sırayı belirlemez</b>t0.c'de begin hep ilk, end hep son; A ile B iki sırada → 2 çıktı. join(T1) önce diye A önce çıkmaz (Trace 3).</div>
+    <div class="warn"><b>Thread'den stack adresi döndürme</b>Dönünce çerçeve geri alınır (dangling) → malloc. Tek değer <code>(void *) 100</code> ile gider, ama 64-bit'te <code>int m</code> için join 8 B yazar (UB) → long long / intptr_t.</div>
+    <div class="warn"><b>cond_wait: bırak, uyu, geri al; while, if değil</b>Lock'u atomik bırakıp uyur, dönmeden önce geri alır. signal "en az bir" thread uyandırır (kaynak doğru); hepsi için broadcast.</div>
+    <div class="warn"><b>TestAndSet eskiyi döndürür</b>0 dönen girer, 1 dönen spin eder. Flag lock'ta test ve set ayrı → ikisi birden içeride. Tek CPU'da spin lock için preemptive zamanlayıcı zorunlu.</div>
+    <div class="warn"><b>Spin lock doğru ama adil değil</b>Ticket lock adil (FIFO) ama yine spin eder; park/unpark kuyruğu hem adil hem bekleyeni uyutur.</div>
+  </div>
+</section>
 <!-- FİNAL · TEKRAR · D / Y -->
 <section class="slide" id="fDy" data-title="Final · Doğru mu, yanlış mı?">
   <div class="hd"><p class="eyebrow">Final · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
@@ -4910,6 +6049,10 @@ else RaiseException(TLB_MISS);   // donanım tabloya gitmez</script></pre>
     </div>
   </div>
 </section>
+
+
+
+<!-- parça: assets0.html -->
 
 
 <!-- SON -->
@@ -7105,6 +8248,180 @@ const mcNf = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
   $('fTlPre').addEventListener('click', e => { const b = e.target.closest('[data-ref]'); if (!b) return; stop(); R.value = b.dataset.ref; sim(); draw(); });
   onLeave('fTlbLru', stop);
   sim(); draw();
+})();
+
+
+/* ================= final tezgâhları ================= */
+(function(){
+  if (!$('fCcTrSeg')) return;
+  const MSG = [
+    'Trace 1: main iki thread\'i oluşturup T1\'i bekler, sonra T2\'yi bekler. Çıktı: begin A B end.',
+    'Trace 2: T1 oluşturulur oluşturulmaz koşar; join\'ler hemen döner çünkü thread\'ler zaten bitmiştir. Çıktı: begin A B end.',
+    'Trace 3: önce T2 koşar. join(T1) önce çağrılmış olsa da B önce çıkar. Çıktı: begin B A end.'
+  ];
+  seg('fCcTrSeg', v => {
+    for (let i = 0; i < 3; i++) $('fCcTr' + i).classList.toggle('on', i == v);
+    setMsg('fCcTrMsg', 'inf', MSG[v]);
+  });
+  setSeg('fCcTrSeg', 0);
+  setMsg('fCcTrMsg', 'inf', MSG[0]);
+  hl('fCcLockCode', [1]);
+})();
+(function(){
+  if (!$('fTaTekCode')) return;
+  const M = [[], [1], [2], [5, 6]];
+  onStep('fTaTek', k => hl('fTaTekCode', M[Math.min(k, 3)]));
+  hl('fTaJoinBad', [3], 'bad');
+})();
+/* ---------- 12 · Lock'lar: flag / test-and-set tezgâhı ---------- */
+(function(){
+  if (!$('fLkTez')) return;
+  const STEPS = {
+    flag: ['test: while (flag == 1)', 'set: flag = 1', 'kritik bölge → unlock: flag = 0'],
+    tas:  ['TAS(&flag, 1) → eski', 'kritik bölge → unlock: flag = 0']
+  };
+  let mode = 'flag', flag = 0, th;
+  function reset(){
+    flag = 0;
+    th = [0, 1].map(() => ({pc: 0, saw: null, spin: false}));
+    draw(); setMsg('fLkTMsg', 'inf', mode === 'flag'
+      ? 'Flag lock: test ve set <b>ayrı</b> adımlar. Thread düğmeleriyle sırayı sen seç ya da kötü sırayı oynat.'
+      : 'Test-and-set: oku + yaz <b>tek atomik adım</b>. Aynı kötü sırayı dene.');
+  }
+  const CS = mode => mode === 'flag' ? 2 : 1;
+  const inside = t => th[t].pc === CS(mode);
+  const done = t => th[t].pc > CS(mode);
+  function draw(){
+    const L = STEPS[mode], cs = CS(mode);
+    [0, 1].forEach(t => {
+      const s = th[t];
+      $('fLkTI' + t).innerHTML = L.map((x, i) => {
+        let c = i < s.pc ? 'done' : (i === s.pc ? (s.spin ? 'fLkSpin' : 'cur') : '');
+        return '<li class="' + c + '">' + esc(x) + '</li>';
+      }).join('');
+      $('fLkTL' + t).textContent = mode === 'flag' ? 'test gördü' : 'TAS döndü';
+      $('fLkTR' + t).textContent = s.saw === null ? '–' : s.saw;
+      $('fLkTS' + t).disabled = done(t);
+      const B = $('fLkTB' + t), two = inside(0) && inside(1);
+      B.classList.toggle('fLkTwo', two && inside(t));
+      B.classList.toggle('fLkIn', !two && inside(t));
+      B.classList.toggle('fLkSp', s.spin);
+    });
+    $('fLkTFv').textContent = flag;
+    const ins = [0, 1].filter(inside).map(t => 'T' + (t + 1));
+    $('fLkTCv').textContent = ins.length ? ins.join(' + ') : '–';
+    $('fLkTC').classList.toggle('fLkErr', ins.length > 1);
+    $('fLkTC').classList.toggle('fLkOk', ins.length === 1);
+  }
+  function step(t){
+    const s = th[t], T = 'T' + (t + 1), O = 'T' + (2 - t);
+    if (done(t)) return;
+    let cls = 'inf', m = '';
+    if (mode === 'flag') {
+      if (s.pc === 0) {
+        s.saw = flag;
+        if (flag === 1) { s.spin = true; m = T + ' flag\'i <b>1</b> gördü → döngüde kalır (spin).'; }
+        else { s.spin = false; s.pc = 1; cls = 'wr'; m = T + ' flag\'i <b>0</b> gördü, döngüden çıktı; ama henüz 1 yazmadı. Araya girilirse tehlike.'; }
+      } else if (s.pc === 1) {
+        const was = flag; flag = 1; s.pc = 2;
+        m = T + ' <b>flag = 1</b> yazdı, kritik bölgeye girdi' + (was === 1 ? ' (flag zaten 1\'di; eski okumaya güvendi).' : '.');
+        cls = 'ok';
+      } else {
+        flag = 0; s.pc = 3;
+        m = T + ' unlock: <b>flag = 0</b> → bekleyen thread\'in sonraki testi 0 görür, döngüden çıkar.';
+      }
+    } else {
+      if (s.pc === 0) {
+        const old = flag; flag = 1; s.saw = old;
+        if (old === 1) { s.spin = true; m = 'TAS <b>1</b> döndürdü: flag zaten 1, ' + T + ' spin ediyor (1 üzerine 1 yazdı, hiçbir şey değişmedi).'; }
+        else { s.spin = false; s.pc = 1; cls = 'ok'; m = 'TAS <b>0</b> döndürdü ve aynı komutta flag = 1 yaptı → ' + T + ' lock\'u aldı, kritik bölgede.'; }
+      } else {
+        flag = 0; s.pc = 2;
+        m = T + ' unlock: <b>flag = 0</b> → bekleyen thread\'in sonraki TAS\'ı 0 döner, girer.';
+      }
+    }
+    if (inside(0) && inside(1)) {
+      cls = 'err';
+      m = '<b>İkisi de kritik bölgede!</b> ' + T + ' flag\'i 0 gördükten sonra ' + O + ' araya girip set etti; ' + T + ' eski okumaya güvenip 1 yazdı. Test ve set ayrı komut.';
+    }
+    setMsg('fLkTMsg', cls, m);
+    draw();
+  }
+  const stop = () => tStop('fLkT');
+  function play(seq){
+    stop(); reset(); let i = 0;
+    tStart('fLkT', () => { if (i >= seq.length) { stop(); return; } step(seq[i++]); }, 700);
+  }
+  $('fLkTS0').onclick = () => { stop(); step(0); };
+  $('fLkTS1').onclick = () => { stop(); step(1); };
+  $('fLkTRst').onclick = () => { stop(); reset(); };
+  $('fLkTBad').onclick = () => play(mode === 'flag' ? [0, 1, 1, 0] : [0, 1, 1, 0, 1]);
+  seg('fLkTMode', v => { stop(); mode = v; reset(); });
+  onLeave('fLkTez', stop);
+  reset();
+})();
+
+/* ---------- 12 · Lock'lar: ticket lock tezgâhı ---------- */
+(function(){
+  if (!$('fLkTicket')) return;
+  const N = ['A', 'B', 'C'], COL = {A: 'var(--blue)', B: 'var(--violet)', C: 'var(--teal)'};
+  let ticket, turn, my, st, hist;
+  function reset(){
+    ticket = 0; turn = 0; hist = [];
+    my = {A: null, B: null, C: null}; st = {A: 'out', B: 'out', C: 'out'};
+    setMsg('fLkKMsg', 'inf', 'ticket = turn = 0, lock boş. Bir thread için <b>lock</b> de.');
+    draw();
+  }
+  const inName = () => N.find(n => st[n] === 'in');
+  const waiting = () => N.filter(n => st[n] === 'spin').sort((a, b) => my[a] - my[b]);
+  function log(ev, m){ hist.push({ev, m, ticket, turn, inn: inName() || '–', w: waiting().map(n => n + ' ' + my[n]).join(', ') || '–'}); }
+  function lock(n){
+    if (my[n] !== null) return;
+    const old = ticket; my[n] = ticket; ticket++;
+    const w0 = waiting();
+    if (turn === my[n]) { st[n] = 'in'; setMsg('fLkKMsg', 'ok', n + ' numara <b>' + my[n] + '</b> aldı (ticket ' + old + ' → ' + ticket + '); turn ' + turn + ' == ' + my[n] + ' → <b>' + n + ' girdi</b>.'); }
+    else {
+      st[n] = 'spin';
+      let m = n + ' numara <b>' + my[n] + '</b> aldı (ticket ' + old + ' → ' + ticket + '); turn ' + turn + ' ≠ ' + my[n] + ' → <b>spin</b>.';
+      if (w0.length && hist.some(h => h.ev === n + ' unlock')) m = n + ' tekrar istedi: numara <b>' + my[n] + '</b>; ' + w0.map(x => x + ' (' + my[x] + ')').join(', ') + ' önce girecek. TAS lock\'ta ' + n + ' araya girebilirdi.';
+      setMsg('fLkKMsg', 'wr', m);
+    }
+    log(n + ' lock', my[n]); draw();
+  }
+  function unlock(n){
+    if (st[n] !== 'in') return;
+    const t0 = turn; turn++; my[n] = null; st[n] = 'out';
+    const nx = N.find(x => st[x] === 'spin' && my[x] === turn);
+    if (nx) { st[nx] = 'in'; setMsg('fLkKMsg', 'ok', n + ' unlock: turn ' + t0 + ' → ' + turn + ' → <b>' + nx + ' girdi</b> (myturn ' + turn + ').'); }
+    else setMsg('fLkKMsg', 'inf', n + ' unlock: turn ' + t0 + ' → ' + turn + '; ticket == turn → <b>lock boş</b>, bekleyen yok.');
+    log(n + ' unlock', null); draw();
+  }
+  function draw(){
+    N.forEach(n => {
+      $('fLkKM' + n).textContent = 'myturn ' + (my[n] === null ? '–' : my[n]);
+      $('fLkKS' + n).innerHTML = st[n] === 'in' ? '<b style="color:var(--green)">içeride</b>' : st[n] === 'spin' ? '<b style="color:var(--amber)">bekliyor: spin</b>' : 'dışarıda';
+      $('fLkKR' + n).className = 'fLkKT' + (st[n] === 'in' ? ' in' : st[n] === 'spin' ? ' spin' : '');
+      $('fLkKL' + n).disabled = my[n] !== null;
+      $('fLkKU' + n).disabled = st[n] !== 'in';
+    });
+    $('fLkKTkv').textContent = ticket; $('fLkKTuv').textContent = turn;
+    $('fLkKQ').innerHTML = waiting().map(n => '<span style="background:' + COL[n] + '">' + n + '·' + my[n] + '</span>').join('');
+    const rows = hist.slice(-8);
+    $('fLkKH').innerHTML = '<tr><th>olay</th><th lang="en">myturn</th><th lang="en">ticket</th><th lang="en">turn</th><th>içeride</th><th>bekleyen</th></tr>' +
+      rows.map((h, i) => '<tr' + (i === rows.length - 1 ? ' class="hit"' : '') + '><td>' + h.ev + '</td><td class="m">' + (h.m === null ? '–' : h.m) + '</td><td class="m">' + h.ticket + '</td><td class="m">' + h.turn + '</td><td><b>' + h.inn + '</b></td><td class="m">' + h.w + '</td></tr>').join('');
+  }
+  N.forEach(n => { $('fLkKL' + n).onclick = () => { stop(); lock(n); }; $('fLkKU' + n).onclick = () => { stop(); unlock(n); }; });
+  const stop = () => tStop('fLkK');
+  const SEQ = [['A', 1], ['B', 1], ['C', 1], ['A', 0], ['A', 1], ['B', 0], ['C', 0], ['A', 0]];
+  $('fLkKPlay').onclick = () => { stop(); reset(); let i = 0; tStart('fLkK', () => { if (i >= SEQ.length) { stop(); return; } const [n, l] = SEQ[i++]; l ? lock(n) : unlock(n); }, 800); };
+  $('fLkKRst').onclick = () => { stop(); reset(); };
+  onLeave('fLkTicket', stop);
+  reset();
+})();
+/* ---------- 13 · Lock'lar (OS): setpark satırı vurgusu ---------- */
+(function(){
+  if (!$('fLoSpCode')) return;
+  hl('fLoSpCode', 1);
 })();
 
 /* ================= gezinme ================= */
