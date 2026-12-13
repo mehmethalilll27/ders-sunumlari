@@ -3778,7 +3778,7 @@ where d.DoktorID = 1;</pre>
     <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">05</span><h3 style="font-size:16px">LAB6: OkulDB'de view ve CTE</h3><p style="font-size:13px">view'den insert → NULL · CHECK OPTION (Msg 550) · indeks: Msg 1939 · isnull · CTE + JOIN</p></div>
     <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fSpNe"><span class="num">06</span><h3 style="font-size:16px">Stored Procedure</h3><p style="font-size:13px">exec · GO'suz create → Msg 217 · parametre sırası · alter (= → &lt;=) · encryption · OUTPUT · or 1=1</p></div>
     <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fTrgNe"><span class="num">07</span><h3 style="font-size:16px">Trigger</h3><p style="font-size:13px">inserted / deleted · audit · INSTEAD OF + THROW · Msg 544 / 121 · DDL → 3609 · LOGON · Agent Job</p></div>
-    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Final · Tekrar + Sorular</h3><p style="font-size:13px">48 tuzak (Dikkat) + doğru / yanlış · 12 soru: iz sürme, hata mesajı, test</p></div>
+    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Final · Tekrar + Sorular</h3><p style="font-size:13px">48 tuzak (Dikkat) + doğru / yanlış · 12 soru · <b>Çıkmış 2022-23 final</b> · Quiz-2</p></div>
   </div>
   <div class="note"><span class="lbl">Bağlantı</span>Final konuları vizedeki şu slaytların üstüne kurulu. Tıkla, vize slaytına git:
     <div class="row" style="gap:6px;margin-top:6px">
@@ -6359,6 +6359,564 @@ alter table TblMusteriler add constraint
 
 
 
+
+
+<!-- parça: 92-cikmis-final-2022.html -->
+<!-- ÇIKMIŞ 2022-23 FİNAL -->
+<section class="slide cover final" id="fc22" data-sec="Çıkmış 2022-23 final" data-title="2022-23 final: sınavın yapısı">
+  <div class="cover-text">
+    <p class="eyebrow">Çıkmış · 2022-2023 Güz yarıyılı final sınavı</p>
+    <h1>Bir finalin tamamı, sınavdaki sırayla.</h1>
+    <p class="lead">16 soru, 80 dakika. Puanın yaklaşık üçte biri (30/100) tek soruda: <b>16. soru</b> (kütüphane için 3NF tasarım) 30 puan.</p>
+    <p class="soft">Test soruları ikişer puan, SQL soruları (11–15) onar puan. Önce soruyu kendin çöz, sonra <kbd>→</kbd> ile cevabı ve gerekçeyi aç. 7 test sorusu (1, 5, 6, 7, 8, 9, 10) “yanlış / değildir” diye soruyor: doğru şıkkı değil <b>yanlış olanı</b> ara. 11–15 aynı “sarf malzeme” veritabanını kullanıyor; şema bir kez, ayrı slaytta, ama her soru slaytında ilgili tablolar yine gösterilir. Sorular sınav kâğıdının fotoğrafından okundu.</p>
+  </div>
+  <div class="cover-tbl" aria-hidden="true">
+    <div class="q"><b>SELECT</b> soru, tur, puan<br><b>FROM</b> final_2022<br><b>ORDER BY</b> puan <b>DESC</b></div>
+    <table>
+      <tr><th>soru</th><th>tür</th><th>puan</th></tr>
+      <tr class="h"><td>16</td><td>3NF tasarım</td><td>30</td></tr>
+      <tr><td>11–15</td><td>SQL yaz · 5 × 10</td><td>50</td></tr>
+      <tr><td>1–10</td><td>test · 10 × 2</td><td>20</td></tr>
+      <tr class="x"><td>toplam</td><td></td><td>100</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="slide qs" data-sec="Çıkmış 2022-23 final · Test 1–10" data-title="T1 · SQL komut türü olmayan">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Test · Soru 1 / 10 · SQL komut türleri <span class="src">2022-23 Güz final</span></p></div>
+  <p class="qtext">1. Aşağıdakilerden hangisi SQL komut türlerinden <u>değildir</u>?</p>
+  <div class="mcq"><div class="opt"><b>A</b><span>Data Definition Language</span></div><div class="opt"><b>B</b><span>Data Manipulation Language</span></div><div class="opt ok"><b>C</b><span>Data Update Language</span></div><div class="opt"><b>D</b><span>Data Control Language</span></div></div>
+  <div class="g2 frag" style="grid-template-columns:1fr 1fr;align-items:start;gap:18px">
+    <table class="t"><tr><th>Kol</th><th>Ne yapar</th><th>Komutlar</th></tr><tr><td>DDL · Definition</td><td>yapıyı tanımlar</td><td>create, alter, drop, truncate</td></tr><tr><td>DML · Manipulation</td><td>veriyi değiştirir</td><td>insert, <b>update</b>, delete</td></tr><tr><td>DCL · Control</td><td>yetki verir / alır</td><td>grant, deny, revoke</td></tr><tr class="okr"><td><b>Data Update L.</b></td><td><b>böyle bir kol yok</b></td><td><b>—</b></td></tr></table>
+    <div class="col"><div class="sol"><span class="lbl">Neden</span>UPDATE bir <b>komut</b>, kol değil; DML’in içinde. “Data Update Language” gerçek kolların adına benzetilerek uydurulmuş. <button class="btn ghost back" data-goto="tree">↩ komut ağacı</button></div><div class="tip"><span class="lbl">Ek bilgi</span><b>TCL</b> (Transaction Control: commit, rollback, save) de sık anılan bir kol; derste DDL, DML, DCL, DQL görüldü. Hangisini sayarsan say, “Update” yok.</div></div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="T2 · 0-100 arası int: hangi kısıt">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Test · Soru 2 / 10 · CHECK constraint <span class="src">2022-23 Güz final</span></p></div>
+  <p class="qtext">2. Veri tabanında tamsayı (int) türünde tanımlanmış bir alana sadece 0-100 arasındaki tam sayıların kaydedilmesi istenirse aşağıdakilerden hangisini kullanmak gerekir?</p>
+  <div class="mcq"><div class="opt"><b>A</b><span>Primary Key Constraint</span></div><div class="opt"><b>B</b><span>Unique Constraint</span></div><div class="opt"><b>C</b><span>Default Constraint</span></div><div class="opt ok"><b>D</b><span>Check Constraint</span></div></div>
+  <div class="g2 frag" style="grid-template-columns:1fr 1fr;align-items:start;gap:18px">
+    <table class="t"><tr><th>Kısıt</th><th>Ne sağlar</th></tr><tr><td>Primary key</td><td>tekrarsız ve NULL olmayan kimlik</td></tr><tr><td>Unique</td><td>tekrarsız değer (bir NULL olabilir)</td></tr><tr><td>Default</td><td>değer verilmezse hazır değer</td></tr><tr class="okr"><td><b>Check</b></td><td><b>değer bir koşulu sağlamalı</b></td></tr></table>
+    <div class="col"><div class="sol"><span class="lbl">Neden</span>“Yalnız 0–100 arası” bir <b>değer sınırı</b>; sınırı koşul olarak yazdıran kısıt CHECK. <button class="btn ghost back" data-goto="fCkOrnek">↩ CHECK: between</button></div><pre class="code sql sm">alter table T
+add constraint ck_puan
+check (Puan between 0 and 100);</pre></div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="T3 · Boş alana varsayılan değer">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Test · Soru 3 / 10 · DEFAULT constraint <span class="src">2022-23 Güz final</span></p></div>
+  <p class="qtext">3. Veri tabanında boş bırakılan bir alana varsayılan değer atamak için aşağıdakilerden hangisini kullanmak gerekir?</p>
+  <div class="mcq"><div class="opt"><b>A</b><span>Primary Key Constraint</span></div><div class="opt"><b>B</b><span>Unique Constraint</span></div><div class="opt ok"><b>C</b><span>Default Constraint</span></div><div class="opt"><b>D</b><span>Check Constraint</span></div></div>
+  <div class="g2 frag" style="grid-template-columns:1fr 1fr;align-items:start;gap:18px">
+    <table class="t"><tr><th>Kısıt</th><th>“boş bırakılan alan” için</th></tr><tr><td>Primary key</td><td>boş bırakılamaz, değer atamaz</td></tr><tr><td>Unique</td><td>yalnız tekrarı engeller</td></tr><tr class="okr"><td><b>Default</b></td><td><b>değer verilmezse hazır değeri yazar</b></td></tr><tr><td>Check</td><td>değeri doğrular, kendisi değer yazmaz</td></tr></table>
+    <div class="col"><div class="sol"><span class="lbl">Neden</span>“Varsayılan” = default. INSERT’te o kolon hiç yazılmazsa hazır değer girer. <button class="btn ghost back" data-goto="fDefault">↩ DEFAULT constraint</button></div><div class="warn"><span class="lbl">Dikkat</span>Default yalnız kolon INSERT’te <b>yazılmadığında</b> (ya da <code>default</code> sözcüğü verildiğinde) çalışır; kolona açıkça <code>NULL</code> yazarsan NULL girer.</div></div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="T4 · Müşteri silinince alışverişleri de">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Test · Soru 4 / 10 · FK silme kuralı <span class="src">2022-23 Güz final</span></p></div>
+  <p class="qtext">4. Bir veri tabanında, müşteri ve müşteriler tarafından yapılan alışveriş bilgileri bire-çok ilişki oluşturularak tutulmaktadır. Veri tabanından bir müşteri silindiğinde, o müşteriye ait alışveriş kayıtlarının da silinmesi isteniyorsa hangi ayarın yapılması gerekmektedir?</p>
+  <div class="mcq"><div class="opt ok"><b>A</b><span>Delete Rule - Cascade</span></div><div class="opt"><b>B</b><span>Delete Rule - Set Default</span></div><div class="opt"><b>C</b><span>Delete Rule - Set Null</span></div><div class="opt"><b>D</b><span>Delete Rule - No Action</span></div></div>
+  <div class="g2 frag" style="grid-template-columns:1fr 1fr;align-items:start;gap:18px">
+    <table class="t"><tr><th>Delete rule</th><th>Müşteri silinince alışveriş kayıtları</th></tr><tr class="okr"><td><b>Cascade</b></td><td><b>onlar da silinir</b></td></tr><tr><td>Set Default</td><td>FK sütunu DEFAULT değerine döner</td></tr><tr><td>Set Null</td><td>FK sütunu NULL olur, kayıt kalır</td></tr><tr><td>No Action</td><td>silme reddedilir (Msg 547)</td></tr></table>
+    <div class="col"><div class="sol"><span class="lbl">Neden</span>“Alışveriş kayıtları da silinsin” = child satırlar parent’la birlikte gitsin → <b>CASCADE</b>. <button class="btn ghost back" data-goto="fEylemler">↩ dört referans eylemi</button></div><pre class="code sql sm">foreign key (MusteriID)
+references Musteri(MusteriID)
+on delete cascade</pre></div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="T5 · VIEW ile ilgili yanlış bilgi">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Test · Soru 5 / 10 · View <span class="src">2022-23 Güz final</span></p></div>
+  <p class="qtext">5. Aşağıdakilerden hangisi VIEW ile ilgili <u>yanlış</u> bir bilgidir?</p>
+  <div class="mcq"><div class="opt"><b>A</b><span>Sorguyu kayıt altına alan sanal bir tablodur</span></div><div class="opt"><b>B</b><span>Veritabanı yapısına ait karmaşıklığı azaltır</span></div><div class="opt ok"><b>C</b><span>İlişkisel tablolarda veri ekleme, çekme, güncelleme ve silme işlemleri için kullanılabilir</span></div><div class="opt"><b>D</b><span>Veri güvenliği sağlar</span></div></div>
+  <div class="g2 frag" style="grid-template-columns:1fr 1fr;align-items:start;gap:18px">
+    <table class="t"><tr><th>Şık</th><th>Durum</th></tr><tr><td>A · saklanan sorgu</td><td>doğru: view = kayıtlı SELECT</td></tr><tr><td>B · karmaşıklık</td><td>doğru: JOIN’i bir kez yaz, ad ile çağır</td></tr><tr class="okr"><td><b>C · ekle/çek/güncelle/sil</b></td><td><b>hocanın cevabı: yanlış</b></td></tr><tr><td>D · güvenlik</td><td>doğru: sütun/satır gizler</td></tr></table>
+    <div class="col"><div class="sol"><span class="lbl">Neden</span>View temelde <b>sorgu / okuma</b> aracı; A, B ve D açıkça doğru, geriye C kalıyor. <button class="btn ghost back" data-goto="fViewNe">↩ View: saklanan SELECT</button></div><div class="warn"><span class="lbl">Updatable view nüansı</span>MSSQL’de view üzerinden değişiklik <b>tek temel tabloyu</b> etkiliyorsa INSERT / UPDATE <b>mümkün</b> (JOIN’li view’de de; DELETE JOIN’li view’de olmaz). Engeller: GROUP BY / aggregate, DISTINCT, hesaplı kolon, birden çok tabloyu etkileyen değişiklik. C’yi mutlak yanlış saymak teknik olarak tartışılır ama sınavda beklenen cevap C. <button class="btn ghost back" data-goto="fViewYaz">↩ hangi view’e yazılır?</button></div></div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="T6 · SP ile ilgili yanlış bilgi">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Test · Soru 6 / 10 · Stored procedure <span class="src">2022-23 Güz final</span></p></div>
+  <p class="qtext">6. Aşağıdakilerden hangisi STORED PROCEDURE ile ilgili <u>yanlış</u> bir bilgidir?</p>
+  <div class="mcq"><div class="opt"><b>A</b><span>Sık kullanılan sorguları kolayca yapmamızı sağlar</span></div><div class="opt ok"><b>B</b><span>Parametre almazlar</span></div><div class="opt"><b>C</b><span>Şifrelenebilirler</span></div><div class="opt"><b>D</b><span>Kodun bakım maliyetini azaltır</span></div></div>
+  <div class="g2 frag" style="grid-template-columns:1fr 1fr;align-items:start;gap:18px">
+    <table class="t"><tr><th>Şık</th><th>Durum</th></tr><tr><td>A · sık sorgular</td><td>doğru: bir kez yaz, exec ile çağır</td></tr><tr class="okr"><td><b>B · parametre almaz</b></td><td><b>yanlış: input ve output parametre alır</b></td></tr><tr><td>C · şifrelenebilir</td><td>doğru: <code>with encryption</code></td></tr><tr><td>D · bakım</td><td>doğru: kod tek yerde</td></tr></table>
+    <div class="col"><div class="sol"><span class="lbl">Neden</span>SP’nin en önemli özelliklerinden biri <b>parametre</b> almasıdır: <code>@yas int</code> gibi input, <code>output</code> ile çıkış. <button class="btn ghost back" data-goto="fSpParam">↩ input parametre</button> <button class="btn ghost back" data-goto="fSpEnc">↩ with encryption</button></div><pre class="code sql sm">create procedure spYasAra @yas int
+with encryption
+as select * from Kisi where Yas &gt; @yas;</pre></div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="T7 · Yanlış fonksiyon tanımı (LENGTH)">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Test · Soru 7 / 10 · MSSQL fonksiyonları <span class="src">2022-23 Güz final</span></p></div>
+  <p class="qtext">7. MSSQL için aşağıdaki fonksiyon-görev tanımlamalarından hangisi doğru <u>değildir</u>?</p>
+  <div class="mcq"><div class="opt"><b>A</b><span>ASCII: Kendisine parametre olarak gelen karakterin ascii kod karşılığını döndürür</span></div><div class="opt"><b>B</b><span>CHAR: Kendisine parametre olarak verilen karakter kodunu ascii karakterine döndürür</span></div><div class="opt ok"><b>C</b><span>LENGTH: Kendisine parametre olarak verilen metinsel ifadenin karakter uzunluğunu döndürür</span></div><div class="opt"><b>D</b><span>LTRIM: Kendisine parametre olarak verilen metinsel ifadenin solundaki boşlukları temizler</span></div></div>
+  <div class="g2 frag" style="grid-template-columns:1fr 1fr;align-items:start;gap:18px">
+    <table class="t"><tr><th>Fonksiyon</th><th>Örnek</th><th>Durum</th></tr><tr><td><code>ASCII</code></td><td><code>ascii('A')</code> → 65</td><td>doğru</td></tr><tr><td><code>CHAR</code></td><td><code>char(65)</code> → A</td><td>doğru</td></tr><tr class="okr"><td><b><code>LENGTH</code></b></td><td><b>MSSQL’de yok</b></td><td><b>yanlış</b></td></tr><tr><td><code>LTRIM</code></td><td><code>ltrim('  ab')</code> → ab</td><td>doğru</td></tr></table>
+    <div class="col"><div class="sol"><span class="lbl">Neden</span>MSSQL’de uzunluk fonksiyonu <b><code>LEN</code></b>. <code>LENGTH</code> MySQL / Oracle / PostgreSQL’de var, MSSQL’de yok. <button class="btn ghost back" data-goto="fCkOrnek">↩ len kullanımı</button></div><div class="tip"><span class="lbl">Daha da kısası</span>LEN = uzunluk · ASCII = harf → kod · CHAR = kod → harf · LTRIM = soldaki boşluk, RTRIM = sağdaki.</div></div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="T8 · Yanlış kod-sonuç çifti (adım adım)">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Test · Soru 8 / 10 · metin fonksiyonları <span class="src">2022-23 Güz final</span></p></div>
+  <p class="qtext">8. Aşağıdaki MSSQL kod-sonuç çiftlerinden hangisi doğru <u>değildir</u>?</p>
+  <div class="mcq">
+    <div class="opt ok"><b>A</b><span><code>select left('NECMETTİN ERBAKAN ÜNİVERSİTESİ', 9)</code> → ERBAKAN ÜNİVERSİTESİ</span></div>
+    <div class="opt"><b>B</b><span><code>select CHARINDEX('@', 'alikaya@gmail.com')</code> → 8</span></div>
+    <div class="opt"><b>C</b><span><code>select len(ltrim('   Merhaba'))</code> → 7</span></div>
+    <div class="opt"><b>D</b><span><code>select SUBSTRING('NECMETTİN', 4, 3)</code> → MET</span></div>
+  </div>
+  <table class="t" style="font-size:14.5px"><tr><th>Şık</th><th>Adım adım hesap</th><th>Gerçek sonuç</th><th>Doğru mu?</th></tr>
+    <tr class="frag"><td><b>A</b></td><td><code>left(metin, 9)</code> ilk 9 karakteri alır: N-E-C-M-E-T-T-İ-N = tam 9 harf, 10. karakter boşluk.</td><td><code>NECMETTİN</code></td><td><b>Yanlış</b> (yazılan “ERBAKAN ÜNİVERSİTESİ”)</td></tr>
+    <tr class="frag"><td><b>B</b></td><td>alikaya@gmail.com: a(1) l(2) i(3) k(4) a(5) y(6) a(7) <b>@(8)</b>. charindex 1’den sayar.</td><td><code>8</code></td><td>Doğru</td></tr>
+    <tr class="frag"><td><b>C</b></td><td>ltrim baştaki boşlukları siler → <code>Merhaba</code>: M-e-r-h-a-b-a = 7 harf; len 7.</td><td><code>7</code></td><td>Doğru</td></tr>
+    <tr class="frag"><td><b>D</b></td><td>N(1) E(2) C(3) <b>M(4)</b> E(5) T(6): 4. karakterden başla, 3 karakter al.</td><td><code>MET</code></td><td>Doğru</td></tr>
+  </table>
+  <div class="warn frag" style="font-size:14.5px"><span class="lbl">Dikkat</span><code>left</code> baştan, <code>right</code> sondan alır; <code>substring(metin, başlangıç, uzunluk)</code> başlangıcı <b>1’den</b> sayar (0’dan değil). <code>charindex</code> bulamazsa 0 döner. ERBAKAN ÜNİVERSİTESİ’ni almak için <code>left</code> değil <code>substring('NECMETTİN ERBAKAN ÜNİVERSİTESİ', 11, 20)</code> gerekirdi.</div>
+</section>
+
+<section class="slide qs" data-title="T9 · MSSQL’de olmayan trigger türü">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Test · Soru 9 / 10 · Trigger türleri <span class="src">2022-23 Güz final</span></p></div>
+  <p class="qtext">9. Aşağıdakilerden hangisi MSSQL’de yer alan TRIGGER (tetikleyici) türlerinden <u>değildir</u>?</p>
+  <div class="mcq"><div class="opt"><b>A</b><span>DML Trigger</span></div><div class="opt ok"><b>B</b><span>Before Trigger</span></div><div class="opt"><b>C</b><span>DDL Trigger</span></div><div class="opt"><b>D</b><span>Logon Trigger</span></div></div>
+  <div class="g2 frag" style="grid-template-columns:1fr 1fr;align-items:start;gap:18px">
+    <table class="t"><tr><th>Tür</th><th>Neye tepki verir</th></tr><tr><td>DML trigger</td><td>insert / update / delete (<code>for</code>/<code>after</code> ve <code>instead of</code>)</td></tr><tr><td>DDL trigger</td><td>create / alter / drop</td></tr><tr><td>Logon trigger</td><td>oturum açma</td></tr><tr class="okr"><td><b>Before trigger</b></td><td><b>MSSQL’de yok</b></td></tr></table>
+    <div class="col"><div class="sol"><span class="lbl">Neden</span>MSSQL’de “önce çalışan” trigger yok; zamanlama <code>for / after</code> (olaydan sonra) ve <code>instead of</code> (olayın yerine). <button class="btn ghost back" data-goto="fTrgTur">↩ FOR mu INSTEAD OF mu?</button> <button class="btn ghost back" data-goto="fTrgOzet">↩ üç tür</button></div><div class="tip"><span class="lbl">Ek bilgi</span>BEFORE trigger Oracle, MySQL, PostgreSQL gibi sistemlerde bulunur; MSSQL’de <code>instead of</code> ona en yakın davranış.</div></div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="T10 · Trigger için doğru olmayan">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Test · Soru 10 / 10 · Trigger özellikleri <span class="src">2022-23 Güz final</span></p></div>
+  <p class="qtext">10. Aşağıdakilerden hangisi TRIGGER (tetikleyici) için doğru <u>değildir</u>?</p>
+  <div class="mcq"><div class="opt"><b>A</b><span>Özel bir stored procedure türüdür</span></div><div class="opt"><b>B</b><span>Bir tabloda ekleme, güncelleme veya silme işlemlerinden biri gerçekleştiğinde otomatik olarak çalışır</span></div><div class="opt ok"><b>C</b><span>Kullanıcı tarafından elle kodlanarak çalıştırılabilir</span></div><div class="opt"><b>D</b><span>Tablolarda veya veritabanında mevcut olmayan ek bilgiyi türetmek için de kullanılabilir</span></div></div>
+  <div class="g2 frag" style="grid-template-columns:1fr 1fr;align-items:start;gap:18px">
+    <table class="t"><tr><th>Şık</th><th>Durum</th></tr><tr><td>A · özel SP</td><td>doğru: olayla çalışan özel SP</td></tr><tr><td>B · otomatik</td><td>doğru: insert/update/delete tetikler</td></tr><tr class="okr"><td><b>C · elle çalıştırılır</b></td><td><b>yanlış: <code>exec</code> ile çağrılamaz</b></td></tr><tr><td>D · ek bilgi</td><td>doğru: audit, log, türetilen kayıt</td></tr></table>
+    <div class="col"><div class="sol"><span class="lbl">Neden</span>SP’yi <code>exec</code> ile biz çağırırız; trigger’ı <b>olay çağırır</b>. Elle çalıştırma yolu yok. <button class="btn ghost back" data-goto="fTrgNe">↩ Trigger: olayla çalışan SP</button></div><div class="warn"><span class="lbl">SP ≠ trigger</span>İkisi de bir T-SQL bloğu; fark <b>kim çalıştırır</b>: SP’yi çağıran kişi, trigger’ı tablodaki olay.</div></div>
+  </div>
+</section>
+
+<section class="slide qs" id="fc22Sema" data-sec="Çıkmış 2022-23 final · SQL 11–15" data-title="Sarf malzeme veritabanı (11–15)">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · SQL · Sarf malzeme veritabanı <span class="src">2022-23 Güz final</span></p></div>
+  <div class="qside w2" style="grid-template-columns:1fr 560px">
+    <div class="col" style="gap:12px">
+      <p class="qtext" style="font-size:18.5px">11–15. sorular aşağıda verilen <b>SARF MALZEME</b> veritabanına göre cevaplanır. Her soru slaytında ilgili tablolar yine gösterilir.</p>
+      <div class="tw"><span class="tn">MUSTERI <em>· sınavdaki tablo</em></span><table class="dt xs"><thead><tr><th class="num">MUSTERI_NO</th><th>AD</th><th>SOYAD</th><th>TELEFON</th><th>ADRES</th></tr></thead><tbody><tr><td class="num">100</td><td>Ahmet</td><td>Akça</td><td>0554 545 45 45</td><td>KARAMAN</td></tr><tr><td class="num">101</td><td>Mehmet</td><td>Kara</td><td>0555 555 55 55</td><td>ANKARA</td></tr><tr><td class="num">102</td><td>Ayşe</td><td>Dağlı</td><td>0505 505 50 50</td><td>KONYA</td></tr></tbody></table></div>
+      <div class="tw"><span class="tn">URUN <em>· sınavdaki tablo</em></span><table class="dt xs"><thead><tr><th class="num">U_ID</th><th>AD</th><th class="num">BIRIM_FIYAT</th><th class="num">STOK</th></tr></thead><tbody><tr><td class="num">10</td><td>Toner</td><td class="num">120</td><td class="num">400</td></tr><tr><td class="num">11</td><td>Kağıt</td><td class="num">40</td><td class="num">1000</td></tr><tr><td class="num">12</td><td>Kalem</td><td class="num">10</td><td class="num">500</td></tr></tbody></table></div>
+      <div class="warn" style="font-size:14.5px"><span class="lbl">Dikkat</span>Anahtar eşleşmeleri adlarıyla uyuşmaz: <code>SIPARIS.MUSTERI_KODU</code> → <code>MUSTERI.MUSTERI_NO</code>, <code>SIPARIS.URUN_KODU</code> → <code>URUN.U_ID</code>. <code>AD</code> hem MUSTERI’de hem URUN’de var.</div>
+    </div>
+    <div class="col" style="gap:12px">
+      <div class="tw"><span class="tn">SIPARIS <em>· tutar = MIKTAR × BIRIM_FIYAT</em></span><table class="dt xs"><thead><tr><th class="num">SIPARIS_ID</th><th class="num">MUSTERI_KODU</th><th class="num">URUN_KODU</th><th class="num">MIKTAR</th><th class="num">ODEME_TURU</th><th class="num frag" data-o="1">TUTAR</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">101</td><td class="num">10</td><td class="num">20</td><td class="num">1</td><td class="num frag" data-o="1">2400</td></tr><tr><td class="num">2</td><td class="num">100</td><td class="num">11</td><td class="num">50</td><td class="num">2</td><td class="num frag" data-o="1">2000</td></tr><tr><td class="num">3</td><td class="num">102</td><td class="num">10</td><td class="num">30</td><td class="num">3</td><td class="num frag" data-o="1">3600</td></tr><tr><td class="num">4</td><td class="num">102</td><td class="num">12</td><td class="num">10</td><td class="num">2</td><td class="num frag" data-o="1">100</td></tr><tr><td class="num">5</td><td class="num">100</td><td class="num">10</td><td class="num">40</td><td class="num">3</td><td class="num frag" data-o="1">4800</td></tr><tr><td class="num">6</td><td class="num">101</td><td class="num">12</td><td class="num">60</td><td class="num">1</td><td class="num frag" data-o="1">600</td></tr><tr><td class="num">7</td><td class="num">100</td><td class="num">10</td><td class="num">10</td><td class="num">2</td><td class="num frag" data-o="1">1200</td></tr><tr><td class="num">8</td><td class="num">102</td><td class="num">11</td><td class="num">20</td><td class="num">3</td><td class="num frag" data-o="1">800</td></tr></tbody></table></div>
+      <div class="sol frag" data-o="1"><span class="lbl">Satır tutarları</span>2400 + 2000 + 3600 + 100 + 4800 + 600 + 1200 + 800 = <b>15500</b>. Bu toplam 12. sorunun cevabı; 15. soruda da kontrol için kullanılacak.</div>
+      <p class="cap">ODEME_TURU: 1 = PEŞİN · 2 = KREDİ KARTI · 3 = ÇEK</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="S11 · TEDARIKCI tablosunu oluştur">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · SQL · Soru 11 · CREATE TABLE · 10 puan <span class="src">2022-23 Güz final</span></p></div>
+  <div class="qside w2" style="grid-template-columns:1fr 430px">
+    <div class="col">
+      <p class="qtext" style="font-size:19px">11. Veritabanına T_ID (int, primary key), AD (varchar), VERGI_NO (int, boş bırakılamaz), TEDARIK_EDILEN_URUN_KODU (int), ADRES (varchar, varsayılan “KONYA”) sütunlarını içeren TEDARIKCI tablosunu ekleyen MSSQL kodunu yazınız.</p>
+      <pre class="code sql sm frag">create table TEDARIKCI (
+  T_ID int primary key,
+  AD varchar(50),
+  VERGI_NO int not null,
+  TEDARIK_EDILEN_URUN_KODU int,
+  ADRES varchar(100) default 'KONYA'
+);</pre>
+      <div class="sol frag with"><span class="lbl">Neden</span>Her ifade bir kısıt: <i>primary key</i> → <code>primary key</code>, <i>boş bırakılamaz</i> → <code>not null</code>, <i>varsayılan</i> → <code>default</code>. Kısıtlar kolonun yanına yazılır. <button class="btn ghost back" data-goto="ddl-create">↩ CREATE TABLE</button></div>
+      <div class="warn frag with"><span class="lbl">Dikkat</span><code>varchar</code> uzunluksuz yazılırsa <b>varchar(1)</b> olur; “KONYA” sığmaz: hata CREATE anında değil, uzun değer INSERT edilince gelir (Msg 8152; SQL Server 2019+ Msg 2628). Uzunluğu yaz. Metin sabiti tek tırnakla.</div>
+    </div>
+    <div class="col" style="gap:12px">
+      <div class="stb"><b>TEDARIKCI</b><ul><li class="pk"><span>T_ID</span><em>INT</em><i class="p">PK</i></li><li><span>AD</span><em>VARCHAR(50)</em></li><li><span>VERGI_NO</span><em>INT · NOT NULL</em></li><li><span>TEDARIK_EDILEN_URUN_KODU</span><em>INT</em></li><li><span>ADRES</span><em>DEFAULT 'KONYA'</em></li></ul></div>
+      <div class="tip frag" style="font-size:14.5px"><span class="pill i">Ek bilgi</span> Soruda istenmiyor ama <code>TEDARIK_EDILEN_URUN_KODU</code> aslında URUN’ü gösterir; iyi pratik olarak FK eklenebilir (eklemek hata değil):<pre class="code sql sm" style="margin-top:6px;font-size:12.5px">TEDARIK_EDILEN_URUN_KODU int
+  references URUN(U_ID),</pre></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="S12 · Siparişlerin toplam tutarı">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · SQL · Soru 12 · JOIN + SUM · 10 puan <span class="src">2022-23 Güz final</span></p></div>
+  <div class="qside w2">
+    <div class="col">
+      <p class="qtext">12. SIPARIS tablosundaki siparişlerin toplam tutarını getiren MSSQL kodunu yazınız.</p>
+      <pre class="code sql sm frag">select sum(S.MIKTAR * U.BIRIM_FIYAT) as TOPLAM_TUTAR
+from SIPARIS S
+inner join URUN U on S.URUN_KODU = U.U_ID;</pre>
+      <div class="sol frag with"><span class="lbl">Neden</span>Tutar için miktar (SIPARIS) ile birim fiyat (URUN) gerekir → <b>JOIN</b>. Önce satır tutarı <code>MIKTAR*BIRIM_FIYAT</code>, sonra hepsinin <code>sum</code>’ı. <button class="btn ghost back" data-goto="agg">↩ toplam fonksiyonları</button></div>
+      <div class="warn frag with"><span class="lbl">Dikkat</span><code>sum(MIKTAR) * sum(BIRIM_FIYAT)</code> yanlış: önce çarp, sonra topla. Ürün bazında kontrol: Toner 100 × 120 = 12000, Kağıt 70 × 40 = 2800, Kalem 70 × 10 = 700 → <b>15500</b>.</div>
+    </div>
+    <div class="col" style="gap:10px"><div class="tw"><span class="tn">URUN <em>· sınavdaki tablo</em></span><table class="dt xs"><thead><tr><th class="num">U_ID</th><th>AD</th><th class="num">BIRIM_FIYAT</th><th class="num">STOK</th></tr></thead><tbody><tr><td class="num">10</td><td>Toner</td><td class="num">120</td><td class="num">400</td></tr><tr><td class="num">11</td><td>Kağıt</td><td class="num">40</td><td class="num">1000</td></tr><tr><td class="num">12</td><td>Kalem</td><td class="num">10</td><td class="num">500</td></tr></tbody></table></div><div class="tw"><span class="tn">SIPARIS <em>· sınavdaki tablo</em></span><table class="dt xs"><thead><tr><th class="num">SIPARIS_ID</th><th class="num">MUSTERI_KODU</th><th class="num">URUN_KODU</th><th class="num">MIKTAR</th><th class="num">ODEME_TURU</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">101</td><td class="num">10</td><td class="num">20</td><td class="num">1</td></tr><tr><td class="num">2</td><td class="num">100</td><td class="num">11</td><td class="num">50</td><td class="num">2</td></tr><tr><td class="num">3</td><td class="num">102</td><td class="num">10</td><td class="num">30</td><td class="num">3</td></tr><tr><td class="num">4</td><td class="num">102</td><td class="num">12</td><td class="num">10</td><td class="num">2</td></tr><tr><td class="num">5</td><td class="num">100</td><td class="num">10</td><td class="num">40</td><td class="num">3</td></tr><tr><td class="num">6</td><td class="num">101</td><td class="num">12</td><td class="num">60</td><td class="num">1</td></tr><tr><td class="num">7</td><td class="num">100</td><td class="num">10</td><td class="num">10</td><td class="num">2</td></tr><tr><td class="num">8</td><td class="num">102</td><td class="num">11</td><td class="num">20</td><td class="num">3</td></tr></tbody></table></div><div class="tw frag"><span class="tn">Sonuç <em>· 1 satır</em></span><table class="dt xs"><thead><tr><th class="num">TOPLAM_TUTAR</th></tr></thead><tbody><tr><td class="num">15500</td></tr></tbody></table></div></div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="S13 · Ayşe Dağlı’nın toplam tutarı">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · SQL · Soru 13 · 3 tablolu JOIN + GROUP BY · 10 puan <span class="src">2022-23 Güz final</span></p></div>
+  <div class="qside w2">
+    <div class="col">
+      <p class="qtext" style="font-size:19px">13. “Ayşe Dağlı” isimli müşterinin adını, soyadını, telefonunu ve verdiği siparişlerin toplam fiyatını getiren MSSQL kodunu yazınız.</p>
+      <pre class="code sql sm frag">select M.AD, M.SOYAD, M.TELEFON,
+       sum(S.MIKTAR * U.BIRIM_FIYAT) as TOPLAM
+from MUSTERI M
+join SIPARIS S on M.MUSTERI_NO = S.MUSTERI_KODU
+join URUN U    on S.URUN_KODU = U.U_ID
+where M.AD = N'Ayşe' and M.SOYAD = N'Dağlı'
+group by M.AD, M.SOYAD, M.TELEFON;</pre>
+      <div class="sol frag with"><span class="lbl">Neden</span>3 tablo → 2 <code>on</code>. Önce <code>where</code> tek müşteriyi süzer (siparişler 3, 4, 8), sonra <code>group by</code> + <code>sum</code>: 3600 + 100 + 800 = <b>4500</b>. <button class="btn ghost back" data-goto="join3">↩ 3 tablolu JOIN</button></div>
+      <div class="warn frag with"><span class="lbl">Dikkat</span>Aggregate ile birlikte seçilen <b>tüm sade kolonlar</b> <code>group by</code>’a girer; yoksa Msg 8120. <button class="btn ghost back" data-goto="grp">↩ GROUP BY</button></div>
+      <div class="note frag with" style="font-size:14px"><span class="lbl">N öneki</span>Türkçe karakterli nvarchar sabit <code>N'…'</code> yazılır; Latin1 collation’da öneksiz eşleşmeyebilir (iyi pratik).</div>
+    </div>
+    <div class="col" style="gap:5px"><div class="tw"><span class="tn">MUSTERI <em>· sınavdaki tablo</em></span><table class="dt xs"><thead><tr><th class="num">MUSTERI_NO</th><th>AD</th><th>SOYAD</th><th>TELEFON</th><th>ADRES</th></tr></thead><tbody><tr class="x"><td class="num">100</td><td>Ahmet</td><td>Akça</td><td>0554 545 45 45</td><td>KARAMAN</td></tr><tr class="x"><td class="num">101</td><td>Mehmet</td><td>Kara</td><td>0555 555 55 55</td><td>ANKARA</td></tr><tr class="u"><td class="num">102</td><td>Ayşe</td><td>Dağlı</td><td>0505 505 50 50</td><td>KONYA</td></tr></tbody></table></div><div class="tw"><span class="tn">URUN <em>· sınavdaki tablo</em></span><table class="dt xs"><thead><tr><th class="num">U_ID</th><th>AD</th><th class="num">BIRIM_FIYAT</th><th class="num">STOK</th></tr></thead><tbody><tr><td class="num">10</td><td>Toner</td><td class="num">120</td><td class="num">400</td></tr><tr><td class="num">11</td><td>Kağıt</td><td class="num">40</td><td class="num">1000</td></tr><tr><td class="num">12</td><td>Kalem</td><td class="num">10</td><td class="num">500</td></tr></tbody></table></div><div class="tw"><span class="tn">SIPARIS <em>· sınavdaki tablo</em></span><table class="dt xs"><thead><tr><th class="num">SIPARIS_ID</th><th class="num">MUSTERI_KODU</th><th class="num">URUN_KODU</th><th class="num">MIKTAR</th><th class="num">ODEME_TURU</th></tr></thead><tbody><tr class="x"><td class="num">1</td><td class="num">101</td><td class="num">10</td><td class="num">20</td><td class="num">1</td></tr><tr class="x"><td class="num">2</td><td class="num">100</td><td class="num">11</td><td class="num">50</td><td class="num">2</td></tr><tr class="u"><td class="num">3</td><td class="num">102</td><td class="num">10</td><td class="num">30</td><td class="num">3</td></tr><tr class="u"><td class="num">4</td><td class="num">102</td><td class="num">12</td><td class="num">10</td><td class="num">2</td></tr><tr class="x"><td class="num">5</td><td class="num">100</td><td class="num">10</td><td class="num">40</td><td class="num">3</td></tr><tr class="x"><td class="num">6</td><td class="num">101</td><td class="num">12</td><td class="num">60</td><td class="num">1</td></tr><tr class="x"><td class="num">7</td><td class="num">100</td><td class="num">10</td><td class="num">10</td><td class="num">2</td></tr><tr class="u"><td class="num">8</td><td class="num">102</td><td class="num">11</td><td class="num">20</td><td class="num">3</td></tr></tbody></table></div><div class="tw frag"><span class="tn">Sonuç <em>· 1 satır</em></span><table class="dt xs"><thead><tr><th>AD</th><th>SOYAD</th><th>TELEFON</th><th class="num">TOPLAM</th></tr></thead><tbody><tr><td>Ayşe</td><td>Dağlı</td><td>0505 505 50 50</td><td class="num">4500</td></tr></tbody></table></div></div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="S14 · SIPARIS_BILGILERI view (1/2)">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · SQL · Soru 14 · CREATE VIEW · 10 puan · 1 / 2 <span class="src">2022-23 Güz final</span></p></div>
+  <div class="qside w2">
+    <div class="col">
+      <p class="qtext" style="font-size:19px">14. SIPARIS_BILGILERI adında sanal bir tablo oluşturunuz ve bu tabloya müşteri adı, soyadı, ürün adı, ürün birim fiyatı ve sipariş verilen ürün miktarı ve her siparişin fiyat tutarı bilgilerini getiren MSSQL kodunu yazınız.</p>
+      <pre class="code sql sm frag">create view SIPARIS_BILGILERI as
+select M.AD, M.SOYAD,
+       U.AD as URUN_ADI, U.BIRIM_FIYAT,
+       S.MIKTAR,
+       S.MIKTAR * U.BIRIM_FIYAT as TUTAR
+from SIPARIS S
+join MUSTERI M on S.MUSTERI_KODU = M.MUSTERI_NO
+join URUN U    on S.URUN_KODU = U.U_ID;</pre>
+      <div class="sol frag with"><span class="lbl">Neden</span>“Sanal tablo” = <b>view</b> = saklanan SELECT. İçine yazılan sorgu, üç tabloyu birleştirip istenen 6 sütunu verir. <button class="btn ghost back" data-goto="fViewNe">↩ View: saklanan SELECT</button></div>
+    </div>
+    <div class="col" style="gap:8px"><div class="tw"><span class="tn">MUSTERI <em>· sınavdaki tablo</em></span><table class="dt xs"><thead><tr><th class="num">MUSTERI_NO</th><th>AD</th><th>SOYAD</th><th>TELEFON</th><th>ADRES</th></tr></thead><tbody><tr><td class="num">100</td><td>Ahmet</td><td>Akça</td><td>0554 545 45 45</td><td>KARAMAN</td></tr><tr><td class="num">101</td><td>Mehmet</td><td>Kara</td><td>0555 555 55 55</td><td>ANKARA</td></tr><tr><td class="num">102</td><td>Ayşe</td><td>Dağlı</td><td>0505 505 50 50</td><td>KONYA</td></tr></tbody></table></div><div class="tw"><span class="tn">URUN <em>· sınavdaki tablo</em></span><table class="dt xs"><thead><tr><th class="num">U_ID</th><th>AD</th><th class="num">BIRIM_FIYAT</th><th class="num">STOK</th></tr></thead><tbody><tr><td class="num">10</td><td>Toner</td><td class="num">120</td><td class="num">400</td></tr><tr><td class="num">11</td><td>Kağıt</td><td class="num">40</td><td class="num">1000</td></tr><tr><td class="num">12</td><td>Kalem</td><td class="num">10</td><td class="num">500</td></tr></tbody></table></div><div class="tw"><span class="tn">SIPARIS <em>· sınavdaki tablo</em></span><table class="dt xs"><thead><tr><th class="num">SIPARIS_ID</th><th class="num">MUSTERI_KODU</th><th class="num">URUN_KODU</th><th class="num">MIKTAR</th><th class="num">ODEME_TURU</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">101</td><td class="num">10</td><td class="num">20</td><td class="num">1</td></tr><tr><td class="num">2</td><td class="num">100</td><td class="num">11</td><td class="num">50</td><td class="num">2</td></tr><tr><td class="num">3</td><td class="num">102</td><td class="num">10</td><td class="num">30</td><td class="num">3</td></tr><tr><td class="num">4</td><td class="num">102</td><td class="num">12</td><td class="num">10</td><td class="num">2</td></tr><tr><td class="num">5</td><td class="num">100</td><td class="num">10</td><td class="num">40</td><td class="num">3</td></tr><tr><td class="num">6</td><td class="num">101</td><td class="num">12</td><td class="num">60</td><td class="num">1</td></tr><tr><td class="num">7</td><td class="num">100</td><td class="num">10</td><td class="num">10</td><td class="num">2</td></tr><tr><td class="num">8</td><td class="num">102</td><td class="num">11</td><td class="num">20</td><td class="num">3</td></tr></tbody></table></div></div>
+  </div>
+  <div class="warn frag" style="font-size:14.5px"><span class="lbl">Tuzaklar</span>(1) <code>M.AD</code> ve <code>U.AD</code> aynı adlı iki kolon: view’de alias’sız olmaz, biri <code>URUN_ADI</code> olmalı. (2) Hesaplı kolona (<code>TUTAR</code>) ad vermek zorunlu. (3) View içinde <code>order by</code> yazılamaz (<code>top</code> olmadan). Sonuç bir sonraki slaytta.</div>
+</section>
+
+<section class="slide qs" data-title="S14 · SIPARIS_BILGILERI sonucu (2/2)">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · SQL · Soru 14 · CREATE VIEW · 2 / 2 <span class="src">2022-23 Güz final</span></p></div>
+  <div class="qside w2" style="grid-template-columns:1fr 330px">
+    <div class="col" style="gap:10px">
+      <p class="qtext" style="font-size:18.5px">14 (devam). <code>create view SIPARIS_BILGILERI</code> ile oluşan sanal tabloyu <code>select * from SIPARIS_BILGILERI</code> ile okuyunca SIPARIS’in 8 satırı, her biri müşteri ve ürün adıyla gelir. TUTAR = MIKTAR × BIRIM_FIYAT.</p>
+      <div class="tw"><span class="tn">select * from SIPARIS_BILGILERI <em>· 8 satır</em></span><table class="dt xs"><thead><tr><th>AD</th><th>SOYAD</th><th>URUN_ADI</th><th class="num">BIRIM_FIYAT</th><th class="num">MIKTAR</th><th class="num">TUTAR</th><th class="frag" data-o="1">Hesap</th></tr></thead><tbody><tr><td>Mehmet</td><td>Kara</td><td>Toner</td><td class="num">120</td><td class="num">20</td><td class="num">2400</td><td class="frag" data-o="1">20 × 120</td></tr><tr><td>Ahmet</td><td>Akça</td><td>Kağıt</td><td class="num">40</td><td class="num">50</td><td class="num">2000</td><td class="frag" data-o="1">50 × 40</td></tr><tr><td>Ayşe</td><td>Dağlı</td><td>Toner</td><td class="num">120</td><td class="num">30</td><td class="num">3600</td><td class="frag" data-o="1">30 × 120</td></tr><tr><td>Ayşe</td><td>Dağlı</td><td>Kalem</td><td class="num">10</td><td class="num">10</td><td class="num">100</td><td class="frag" data-o="1">10 × 10</td></tr><tr><td>Ahmet</td><td>Akça</td><td>Toner</td><td class="num">120</td><td class="num">40</td><td class="num">4800</td><td class="frag" data-o="1">40 × 120</td></tr><tr><td>Mehmet</td><td>Kara</td><td>Kalem</td><td class="num">10</td><td class="num">60</td><td class="num">600</td><td class="frag" data-o="1">60 × 10</td></tr><tr><td>Ahmet</td><td>Akça</td><td>Toner</td><td class="num">120</td><td class="num">10</td><td class="num">1200</td><td class="frag" data-o="1">10 × 120</td></tr><tr><td>Ayşe</td><td>Dağlı</td><td>Kağıt</td><td class="num">40</td><td class="num">20</td><td class="num">800</td><td class="frag" data-o="1">20 × 40</td></tr></tbody></table></div>
+    </div>
+    <div class="col" style="gap:12px">
+      <div class="sol frag"><span class="lbl">Kontrol</span>TUTAR sütunu toplamı: 2400 + 2000 + 3600 + 100 + 4800 + 600 + 1200 + 800 = <b>15500</b>, 12. sorunun cevabı. View, 12. sorudaki toplamı <code>select sum(TUTAR) from SIPARIS_BILGILERI</code> ile de verir.</div>
+      <div class="tip frag"><span class="lbl">Neden alias?</span>View sütun adları benzersiz olmalı; <code>AD</code> iki kez gelseydi Msg 4506 (“Column names in each view must be unique”).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="S15 · Ödeme türüne göre toplam (1/2)">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · SQL · Soru 15 · CASE + GROUP BY · 10 puan · 1 / 2 <span class="src">2022-23 Güz final</span></p></div>
+  <div class="qside w2">
+    <div class="col">
+      <p class="qtext" style="font-size:18.5px">15. SIPARIS tablosundaki ODEME_TURU alanı 1 ise “PEŞİN”, 2 ise “KREDİ KARTI”, 3 ise “ÇEK” olarak ödeme yapılmıştır. Buna göre PEŞİN, KREDİ KARTI ve ÇEK olarak ödemesi yapılan sipariş tutarlarının toplamını yazdıran MSSQL kodunu yazınız.</p>
+      <pre class="code sql sm frag">-- (a) her ödeme türü bir satır
+select case S.ODEME_TURU
+         when 1 then N'PEŞİN'
+         when 2 then N'KREDİ KARTI'
+         when 3 then N'ÇEK' end as ODEME,
+       sum(S.MIKTAR * U.BIRIM_FIYAT) as TOPLAM
+from SIPARIS S join URUN U on S.URUN_KODU = U.U_ID
+group by S.ODEME_TURU;</pre>
+      <div class="sol frag with"><span class="lbl">Neden</span><code>case</code> kodu metne çevirir, <code>group by ODEME_TURU</code> her tür için bir grup açar, <code>sum</code> tutarları toplar. 1 → 2400 + 600, 2 → 2000 + 100 + 1200, 3 → 3600 + 4800 + 800.</div>
+      <div class="warn frag with" style="font-size:14px"><span class="lbl">Dikkat</span><code>case</code>, gruplanan <code>ODEME_TURU</code>’nun fonksiyonu olduğu için select’te olabilir. <b>N öneki:</b> Türkçe karakterli nvarchar sabit <code>N'…'</code> yazılır; Latin1 collation’da öneksiz eşleşmeyebilir (iyi pratik).</div>
+    </div>
+    <div class="col" style="gap:8px"><div class="tw"><span class="tn">URUN <em>· sınavdaki tablo</em></span><table class="dt xs"><thead><tr><th class="num">U_ID</th><th>AD</th><th class="num">BIRIM_FIYAT</th><th class="num">STOK</th></tr></thead><tbody><tr><td class="num">10</td><td>Toner</td><td class="num">120</td><td class="num">400</td></tr><tr><td class="num">11</td><td>Kağıt</td><td class="num">40</td><td class="num">1000</td></tr><tr><td class="num">12</td><td>Kalem</td><td class="num">10</td><td class="num">500</td></tr></tbody></table></div><div class="tw"><span class="tn">SIPARIS <em>· sınavdaki tablo</em></span><table class="dt xs"><thead><tr><th class="num">SIPARIS_ID</th><th class="num">MUSTERI_KODU</th><th class="num">URUN_KODU</th><th class="num">MIKTAR</th><th class="num">ODEME_TURU</th></tr></thead><tbody><tr class="gr9"><td class="num">1</td><td class="num">101</td><td class="num">10</td><td class="num">20</td><td class="num">1</td></tr><tr class="gr10"><td class="num">2</td><td class="num">100</td><td class="num">11</td><td class="num">50</td><td class="num">2</td></tr><tr class="gr11"><td class="num">3</td><td class="num">102</td><td class="num">10</td><td class="num">30</td><td class="num">3</td></tr><tr class="gr10"><td class="num">4</td><td class="num">102</td><td class="num">12</td><td class="num">10</td><td class="num">2</td></tr><tr class="gr11"><td class="num">5</td><td class="num">100</td><td class="num">10</td><td class="num">40</td><td class="num">3</td></tr><tr class="gr9"><td class="num">6</td><td class="num">101</td><td class="num">12</td><td class="num">60</td><td class="num">1</td></tr><tr class="gr10"><td class="num">7</td><td class="num">100</td><td class="num">10</td><td class="num">10</td><td class="num">2</td></tr><tr class="gr11"><td class="num">8</td><td class="num">102</td><td class="num">11</td><td class="num">20</td><td class="num">3</td></tr></tbody></table></div><div class="tw frag"><span class="tn">Sonuç (a) <em>· 3 satır</em></span><table class="dt xs"><thead><tr><th>ODEME</th><th class="num">TOPLAM</th></tr></thead><tbody><tr class="gr9"><td>PEŞİN</td><td class="num">3000</td></tr><tr class="gr10"><td>KREDİ KARTI</td><td class="num">3300</td></tr><tr class="gr11"><td>ÇEK</td><td class="num">9200</td></tr></tbody></table></div></div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="S15 · Ödeme türüne göre toplam (2/2)">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · SQL · Soru 15 · koşullu toplam · 2 / 2 <span class="src">2022-23 Güz final</span></p></div>
+  <div class="qside w2" style="grid-template-columns:1fr 350px">
+    <div class="col">
+      <p class="qtext" style="font-size:18.5px">15 (devam). Aynı soru: ODEME_TURU 1 = PEŞİN, 2 = KREDİ KARTI, 3 = ÇEK; üç ödeme türünün tutar toplamları tek satırda, yan yana <b>yazdırılsın</b>.</p>
+      <pre class="code sql sm frag">-- (b) tek satır, üç sütun
+select
+ sum(case when ODEME_TURU=1 then MIKTAR*BIRIM_FIYAT else 0 end) as PESIN,
+ sum(case when ODEME_TURU=2 then MIKTAR*BIRIM_FIYAT else 0 end) as KREDI_KARTI,
+ sum(case when ODEME_TURU=3 then MIKTAR*BIRIM_FIYAT else 0 end) as CEK
+from SIPARIS S join URUN U on S.URUN_KODU = U.U_ID;</pre>
+      <div class="sol frag with"><span class="lbl">Neden</span>Her <code>sum(case …)</code> yalnız kendi türünün tutarını toplar, diğerleri 0 katar. <code>group by</code> yok: hepsi tek grup.</div>
+      <div class="tip frag with"><span class="pill i">Ek bilgi</span> “Yazdıran” denildiği için <code>print</code> da düşünülebilir: toplamları değişkenlere atayıp <code>print</code> ile yazarsın. Daha uzun, sonucu tablo olarak vermez; (a) ya da (b) yeter.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="tw"><span class="tn">SIPARIS <em>· renk = ödeme türü · tutar = MIKTAR × BIRIM_FIYAT</em></span><table class="dt xs"><thead><tr><th class="num">SIPARIS_ID</th><th class="num">ODEME_TURU</th><th class="num">TUTAR</th></tr></thead><tbody><tr class="gr9"><td class="num">1</td><td class="num">1</td><td class="num">2400</td></tr><tr class="gr10"><td class="num">2</td><td class="num">2</td><td class="num">2000</td></tr><tr class="gr11"><td class="num">3</td><td class="num">3</td><td class="num">3600</td></tr><tr class="gr10"><td class="num">4</td><td class="num">2</td><td class="num">100</td></tr><tr class="gr11"><td class="num">5</td><td class="num">3</td><td class="num">4800</td></tr><tr class="gr9"><td class="num">6</td><td class="num">1</td><td class="num">600</td></tr><tr class="gr10"><td class="num">7</td><td class="num">2</td><td class="num">1200</td></tr><tr class="gr11"><td class="num">8</td><td class="num">3</td><td class="num">800</td></tr></tbody></table></div>
+      <div class="tw frag"><span class="tn">Sonuç (b) <em>· 1 satır</em></span><table class="dt xs"><thead><tr><th class="num">PESIN</th><th class="num">KREDI_KARTI</th><th class="num">CEK</th></tr></thead><tbody><tr><td class="num">3000</td><td class="num">3300</td><td class="num">9200</td></tr></tbody></table></div>
+      <div class="sol frag"><span class="lbl">Kontrol</span>3000 + 3300 + 9200 = <b>15500</b> = 12. sorunun toplamı.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" data-sec="Çıkmış 2022-23 final · Kütüphane (16)" data-title="S16 · Kütüphane: metni çözümle">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Soru 16 · 30 puan: metni çözümle <span class="src">2022-23 Güz final</span></p></div>
+  <div class="card" style="padding:11px 16px;display:flex;flex-direction:column;gap:5px">
+    <p style="font-size:16px">16. Bir kütüphane için veritabanı tasarımı yapılacaktır. Veritabanında:</p>
+    <ul class="pl sm">
+      <li><b>Kitapların</b> adı, ISBN numarası, yazarı, kategorisi, yayın tarihi, sayfa sayısı, yayınevi</li>
+      <li><b>Üyelerin</b> ad, soyad, tckn, adres, mail, cep telefonu, mail, cinsiyet</li>
+      <li><b>Yazarların</b> ad, soyad, ülke, doğum tarihi, özgeçmiş · <b>Yayınevlerinin</b> ad, adres, mail, telefon</li>
+      <li><b>Emanet</b> alınan kitabın, emanet alındığı ve teslim edilmesi gereken tarih bilgileri</li>
+    </ul>
+    <p style="font-size:15px">bilgileri tutulacaktır. Bu veritabanını <b>3NF</b> kurallarına uygun olarak tasarlayınız. Alanların veri tiplerini ve varsa ilişkilerini belirtiniz. Tablo veya alan olarak uygun gördüğünüz eklemeler yapılabilir.</p>
+  </div>
+  <table class="t frag" style="font-size:14.5px">
+    <tr><th>Metinde</th><th>Ne demek</th><th>Tasarımda</th></tr>
+    <tr><td><b>kitabın yazarı</b></td><td>bir kitabın birden çok yazarı olabilir, bir yazar çok kitap yazar (N:M)</td><td>ara tablo <code>KITAP_YAZAR</code></td></tr>
+    <tr><td><b>kategori</b>, <b>yayınevi</b></td><td>her kitabın bir kategorisi ve bir yayınevi var, bir yayınevinin çok kitabı (1:N)</td><td>ayrı tablolar, KITAP’ta FK</td></tr>
+    <tr><td><b>emanet</b></td><td>üye kitabı alır; “kim aldı” soruda yazmıyor ama şart</td><td><code>EMANET</code> tablosu, UyeID ve KitapID FK</td></tr>
+    <tr><td><b>teslim edilmesi gereken tarih</b></td><td>teslim edildiği tarih de gerekir</td><td>3 tarih: emanet, gereken, <code>TeslimTarihi</code> (NULL = henüz dönmedi)</td></tr>
+    <tr><td><b>tckn</b>, <b>ISBN</b></td><td>her üyede / kitapta farklı</td><td><code>char(11)</code> / <code>char(13)</code> + <code>unique</code>; PK kısa bir ID</td></tr>
+  </table>
+</section>
+
+<section class="slide qs" data-title="S16 · Kütüphane: 3NF tablolar">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Soru 16 · 3NF tablolar, tipler, ilişkiler <span class="src">2022-23 Güz final</span></p></div>
+  <div class="frag" data-o="1" style="display:grid;grid-template-columns:repeat(4,1fr);gap:11px;align-items:start">
+    <div class="col" style="gap:10px"><div class="stb"><b>YAYINEVI</b><ul><li class="pk"><span>YayineviID</span><em>INT</em><i class="p">PK</i></li><li><span>Ad</span><em>NVARCHAR(100)</em></li><li><span>Adres</span><em>NVARCHAR(200)</em></li><li><span>Mail</span><em>VARCHAR(100)</em></li><li><span>Telefon</span><em>VARCHAR(15)</em></li></ul></div><div class="stb"><b>KATEGORI</b><ul><li class="pk"><span>KategoriID</span><em>INT</em><i class="p">PK</i></li><li><span>Ad</span><em>NVARCHAR(50)</em></li></ul></div></div>
+    <div class="stb"><b>KITAP</b><ul><li class="pk"><span>KitapID</span><em>INT</em><i class="p">PK</i></li><li><span>ISBN</span><em>CHAR(13) · UQ</em></li><li><span>Ad</span><em>NVARCHAR(150)</em></li><li><span>KategoriID</span><em>INT</em><i class="f">FK</i></li><li><span>YayineviID</span><em>INT</em><i class="f">FK</i></li><li><span>YayinTarihi</span><em>DATE</em></li><li><span>SayfaSayisi</span><em>INT · CHECK &gt; 0</em></li></ul></div>
+    <div class="col" style="gap:10px"><div class="stb"><b>YAZAR</b><ul><li class="pk"><span>YazarID</span><em>INT</em><i class="p">PK</i></li><li><span>Ad</span><em>NVARCHAR(50)</em></li><li><span>Soyad</span><em>NVARCHAR(50)</em></li><li><span>Ulke</span><em>NVARCHAR(50)</em></li><li><span>DogumTarihi</span><em>DATE</em></li><li><span>Ozgecmis</span><em>NVARCHAR(MAX)</em></li></ul></div><div class="stb"><b>KITAP_YAZAR</b><ul><li class="pk"><span>KitapID</span><em>INT</em><i class="p">PK</i><i class="f">FK</i></li><li class="pk"><span>YazarID</span><em>INT</em><i class="p">PK</i><i class="f">FK</i></li></ul></div></div>
+    <div class="col" style="gap:10px"><div class="stb"><b>UYE</b><ul><li class="pk"><span>UyeID</span><em>INT</em><i class="p">PK</i></li><li><span>TCKN</span><em>CHAR(11) · UQ</em></li><li><span>Ad</span><em>NVARCHAR(50)</em></li><li><span>Soyad</span><em>NVARCHAR(50)</em></li><li><span>Adres</span><em>NVARCHAR(200)</em></li><li><span>Mail</span><em>VARCHAR(100)</em></li><li><span>CepTel</span><em>VARCHAR(15)</em></li><li><span>Cinsiyet</span><em>CHAR(1) · E/K</em></li></ul></div><div class="stb"><b>EMANET</b><ul><li class="pk"><span>EmanetID</span><em>INT</em><i class="p">PK</i></li><li><span>UyeID</span><em>INT</em><i class="f">FK</i></li><li><span>KitapID</span><em>INT</em><i class="f">FK</i></li><li><span>EmanetTarihi</span><em>DATE</em></li><li><span>TeslimEdilmesiGereken</span><em>DATE</em></li><li><span>TeslimTarihi</span><em>DATE · NULL</em></li></ul></div></div>
+  </div>
+  <p class="sch-r frag" data-o="2" style="font-size:13.5px">Yayınevi 1 ─ n Kitap · Kategori 1 ─ n Kitap · Kitap m ─ n Yazar → <b>KITAP_YAZAR</b> · Üye 1 ─ n Emanet · Kitap 1 ─ n Emanet · <span style="color:var(--muted)">UQ: unique</span></p>
+  <div class="warn frag" data-o="2" style="font-size:14.5px"><span class="lbl">Tek doğru yok</span>Bu gerekçeli bir <b>model çözüm</b>; tablolar ve adlar farklı olabilir, 3NF kuralları ve ilişkiler tutarlıysa kabul edilir. Soruda “mail” üyede iki kez yazılmış: tek kolon yeter. <span class="pill i">Ek bilgi</span> Aynı kitaptan birden çok kopya olacaksa <code>NUSHA(NushaID, KitapID, RafNo)</code> açılır, EMANET kopyaya bağlanır.</div>
+</section>
+
+<section class="slide qs" data-title="S16 · Kütüphane: ilişkiler ve 3NF kontrolü">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Soru 16 · ilişkiler ve 3NF kontrolü <span class="src">2022-23 Güz final</span></p></div>
+  <div class="g2" style="grid-template-columns:1fr 1fr;gap:18px;align-items:start">
+    <table class="t" style="font-size:14.5px"><tr><th>İlişki</th><th>Tür</th><th>Nasıl kurulur</th></tr>
+      <tr class="frag"><td>Yayınevi – Kitap</td><td>1 : N</td><td>KITAP.YayineviID FK</td></tr>
+      <tr class="frag"><td>Kategori – Kitap</td><td>1 : N</td><td>KITAP.KategoriID FK</td></tr>
+      <tr class="frag"><td>Kitap – Yazar</td><td>N : M</td><td>ara tablo KITAP_YAZAR (PK = KitapID + YazarID)</td></tr>
+      <tr class="frag"><td>Üye – Emanet</td><td>1 : N</td><td>EMANET.UyeID FK</td></tr>
+      <tr class="frag"><td>Kitap – Emanet</td><td>1 : N</td><td>EMANET.KitapID FK</td></tr>
+    </table>
+    <div class="col" style="gap:10px">
+      <div class="tip frag" style="font-size:14.5px"><span class="lbl">1NF</span>Her hücrede tek değer, tekrar eden grup yok. Kitabın çok yazarı tek hücreye yazılmaz, KITAP_YAZAR’da satır satır tutulur.</div>
+      <div class="tip frag" style="font-size:14.5px"><span class="lbl">2NF</span>Bileşik anahtarlı tek tablo KITAP_YAZAR: anahtar dışı kolonu yok, kısmi bağımlılık imkânsız. Diğer tabloların PK’sı tek kolon.</div>
+      <div class="tip frag" style="font-size:14.5px"><span class="lbl">3NF</span>Anahtar dışı kolonlar birbirine bağlı değil. Yayınevi adresini KITAP’ta tutsaydın <code>KitapID → YayineviID → Adres</code> geçişli bağımlılık olurdu; bu yüzden ayrı tablo.</div>
+      <div class="warn frag" style="font-size:14.5px"><span class="lbl">Notlar</span>Kategoriyi ayrı tabloya almasan da 3NF bozulmaz ama metin tekrar eder; ayrı tablo <b>iyi pratik</b>. Teslim tarihi hesaplanabilir (EmanetTarihi + 15 gün gibi) ama soru istediği için saklanır. <button class="btn ghost back" data-goto="nf">↩ Normal formlar</button> <button class="btn ghost back" data-goto="er1">↩ ER → tablo</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="S16 · Kütüphane: CREATE TABLE">
+  <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Soru 16 · CREATE TABLE örnekleri <span class="src">2022-23 Güz final</span></p></div>
+  <div class="g2" style="gap:18px;align-items:start">
+    <div class="col" style="gap:12px">
+<pre class="code sql sm frag">create table KITAP (
+  KitapID int identity(1,1) primary key,
+  ISBN char(13) not null unique,
+  Ad nvarchar(150) not null,
+  KategoriID int foreign key references KATEGORI(KategoriID),
+  YayineviID int foreign key references YAYINEVI(YayineviID),
+  YayinTarihi date,
+  SayfaSayisi int check (SayfaSayisi &gt; 0)
+);</pre>
+<pre class="code sql sm frag with">-- N:M ara tablosu: iki FK birlikte PK
+create table KITAP_YAZAR (
+  KitapID int foreign key references KITAP(KitapID),
+  YazarID int foreign key references YAZAR(YazarID),
+  primary key (KitapID, YazarID)
+);</pre>
+    </div>
+    <div class="col" style="gap:12px">
+<pre class="code sql sm frag with">create table EMANET (
+  EmanetID int identity(1,1) primary key,
+  UyeID int not null foreign key references UYE(UyeID),
+  KitapID int not null foreign key references KITAP(KitapID),
+  EmanetTarihi date not null,
+  TeslimEdilmesiGereken date not null,
+  TeslimTarihi date null   -- dönmediyse NULL
+);</pre>
+      <div class="sol frag with" style="font-size:14.5px"><span class="lbl">Sıra</span>FK’nin gösterdiği tablo <b>önce</b> kurulur: YAYINEVI, KATEGORI, YAZAR, UYE → KITAP → KITAP_YAZAR, EMANET. Tersi Msg 1767. Diğer tabloların kodu aynı kalıp (PK + <code>unique</code> TCKN).</div>
+      <div class="tip frag with" style="font-size:14.5px"><span class="lbl">Tipler</span>Türkçe metin → <code>nvarchar</code>; ISBN ve TCKN hane sabit, hesap yapılmaz → <code>char</code>; telefon <code>varchar(15)</code>; tarihler <code>date</code>. <button class="btn ghost back" data-goto="ddl-create">↩ CREATE TABLE</button></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- parça: 93-quiz2.html -->
+<!-- QUIZ-2 (2025-26) -->
+<section class="slide qs" id="fq2" data-sec="Çıkmış · Quiz-2 (2025-26)" data-title="Quiz-2: emlak satışı, senaryo ve veri">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · Uygulama · 100 puan · 60 dk · 1 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="qside w2" style="grid-template-columns:1fr 560px">
+    <div class="col" style="gap:10px">
+      <p class="qtext" style="font-size:18.5px">EmlakDB’de <b>Kisiler</b> ve <b>Emlak</b> tabloları var. Satış, <code>up_EmlakSatisYap</code> stored procedure’üyle yapılacak; her çalıştırma (red, hata, kabul) <b>SatisLog</b> tablosuna yazılacak. T-SQL, TRY-CATCH, STORED PROCEDURE ve TRANSACTION (COMMIT / ROLLBACK) kullan.</p>
+      <table class="t" style="font-size:14.5px"><tr><th>Durum</th><th>Koşul</th><th>Sonuç</th></tr>
+        <tr class="frag"><td><b>Red</b></td><td>teklif, mevcut fiyattan <b>%5 ve daha fazla</b> düşük</td><td>satış yok, log: Reddet</td></tr>
+        <tr class="frag"><td><b>Hata</b></td><td>alıcı Kisiler’de yok · satıcı = alıcı</td><td>log: Hata</td></tr>
+        <tr class="frag"><td><b>Kabul</b></td><td>teklif %5’ten <b>daha az</b> düşük</td><td>Emlak.SahibID + Fiyat güncellenir, log: Kabul</td></tr>
+      </table>
+      <div class="note frag" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Aynı EmlakDB, vizedeki Quiz-1’in veritabanı <button class="btn ghost back" data-goto="qz">↩ Quiz-1: EmlakDB</button> · SP, THROW ve ROLLBACK konuları <button class="btn ghost back" data-goto="fSpNe">↩ Stored procedure</button> <button class="btn ghost back" data-goto="fTrgInst">↩ THROW</button></div>
+    </div>
+    <div class="col" style="gap:8px"><div class="tw"><span class="tn">Kisiler <em>· Telefon, Email de var</em></span><table class="dt xs"><thead><tr><th class="num">KisiID</th><th>Ad</th><th>Soyad</th><th>Adres</th></tr></thead><tbody><tr><td class="num">1</td><td>Ahmet</td><td>Yılmaz</td><td>Istanbul, Kadıköy</td></tr><tr><td class="num">2</td><td>Mehmet</td><td>Demir</td><td>Ankara, Çankaya</td></tr><tr><td class="num">3</td><td>Ayse</td><td>Kara</td><td>Izmir, Bornova</td></tr><tr><td class="num">4</td><td>Fatma</td><td>Çelik</td><td>Bursa, Nilüfer</td></tr><tr><td class="num">5</td><td>Ali</td><td>Aydın</td><td>Antalya, Muratpasa</td></tr></tbody></table></div><div class="tw"><span class="tn">Emlak <em>· 15 satır</em></span><table class="dt xs"><thead><tr><th class="num">EmlakID</th><th class="num">TurID</th><th class="num">SahibID</th><th>Baslik</th><th class="num">Fiyat</th></tr></thead><tbody><tr class="u"><td class="num">1</td><td class="num">1</td><td class="num">1</td><td>Merkezde Satılık Arsa</td><td class="num">1250000</td></tr><tr><td class="num">2</td><td class="num">1</td><td class="num">2</td><td>Köse Basında Arsa</td><td class="num">980000</td></tr><tr><td class="num">3</td><td class="num">1</td><td class="num">3</td><td>Deniz Manzaralı Arsa</td><td class="num">2250000</td></tr><tr><td class="num">4</td><td class="num">1</td><td class="num">4</td><td>Sanayi Arsası</td><td class="num">3200000</td></tr><tr><td class="num">5</td><td class="num">1</td><td class="num">5</td><td>Konut Imarlı Arsa</td><td class="num">1100000</td></tr><tr class="u"><td class="num">6</td><td class="num">2</td><td class="num">1</td><td>Sulu Tarla</td><td class="num">750000</td></tr><tr><td class="num">7</td><td class="num">2</td><td class="num">2</td><td>Verimli Tarla</td><td class="num">680000</td></tr><tr><td class="num">8</td><td class="num">2</td><td class="num">3</td><td>Zeytinlik Tarla</td><td class="num">950000</td></tr><tr><td class="num">9</td><td class="num">2</td><td class="num">4</td><td>Bag Tarlası</td><td class="num">870000</td></tr><tr><td class="num">10</td><td class="num">2</td><td class="num">5</td><td>Yol Kenarı Tarla</td><td class="num">1200000</td></tr><tr><td class="num">11</td><td class="num">3</td><td class="num">1</td><td>3+1 Daire</td><td class="num">3500000</td></tr><tr><td class="num">12</td><td class="num">3</td><td class="num">2</td><td>2+1 Yeni Daire</td><td class="num">2700000</td></tr><tr><td class="num">13</td><td class="num">3</td><td class="num">3</td><td>4+1 Dubleks</td><td class="num">4500000</td></tr><tr><td class="num">14</td><td class="num">3</td><td class="num">4</td><td>1+1 Stüdyo Daire</td><td class="num">1750000</td></tr><tr><td class="num">15</td><td class="num">3</td><td class="num">5</td><td>5+1 Lüks Daire</td><td class="num">7200000</td></tr></tbody></table></div></div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: kontrol sırası ve parametre sırası">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · senaryo → kontrol sırası · 2 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="g2" style="grid-template-columns:1fr 1fr;gap:18px;align-items:start">
+    <div class="col" style="gap:10px">
+      <p class="qtext" style="font-size:18.5px">Örnek log hangi sırayla kontrol edildiğini gösteriyor: hangi sütunun NULL kaldığı, o anda neyin henüz okunmadığını söyler.</p>
+      <table class="t" style="font-size:14.5px"><tr><th>#</th><th>Kontrol</th><th>Logdan kanıt</th></tr>
+        <tr class="frag"><td>1</td><td>Emlak var mı? → yoksa Hata</td><td>“Emlak bulunamadı”: SaticiID <b>NULL</b>, EskiFiyat NULL</td></tr>
+        <tr class="frag"><td>2</td><td>Alıcı Kisiler’de var mı? → yoksa Hata</td><td>“Alıcı bulunamadı”: SaticiID <b>NULL</b> (satıcı henüz okunmadı)</td></tr>
+        <tr class="frag"><td>3</td><td>Satıcıyı oku; satıcı = alıcı mı? → Hata</td><td>“aynı kişi”: SaticiID <b>1</b> dolu, EskiFiyat NULL</td></tr>
+        <tr class="frag"><td>4</td><td>Fiyat: teklif ≤ fiyat × 0.95 → Reddet, değilse Kabul</td><td>Reddet satırında EskiFiyat ve YeniFiyat dolu</td></tr>
+      </table>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="warn frag"><span class="lbl">Parametre sırası</span>Metin “alıcıID, emlakID, fiyatTeklifi” diyor ama örnek çağrı <code>exec up_EmlakSatisYap 1, 4, 950000 -- 1 EmlakID, 4 AliciID</code>: sıra <b>EmlakID, AliciID, FiyatTeklifi</b>. İmzayı çağrılarla uyumlu yaz: <code>(@EmlakID, @AliciID, @FiyatTeklifi)</code>. Adlı çağrı sıradan bağımsızdır:
+<pre class="code sql sm" style="margin-top:6px;font-size:12.5px">exec up_EmlakSatisYap
+     @EmlakID = 1, @AliciID = 4,
+     @FiyatTeklifi = 950000;</pre></div>
+      <div class="warn frag"><span class="lbl">Metinde olmayan kural</span>“Emlak bulunamadı” hatası metinde yazmıyor ama örnekte (EmlakID 25) var: bu kontrol de eklenir.</div>
+      <div class="sol frag"><span class="lbl">%5 sınırı</span>“%5 ve daha fazla düşük” → red koşulu <code>&lt;=</code>: <code>@FiyatTeklifi &lt;= @Fiyat * 0.95</code>. 1250000 × 0.95 = <b>1187500</b>: 950000 red, 1200000 (%4 düşük) kabul. Teklif fiyattan yüksekse de kabul.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: SatisLog tablosu">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · SatisLog · 3 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="qside w2" style="grid-template-columns:1fr 430px">
+    <div class="col" style="gap:10px">
+      <p class="qtext" style="font-size:18.5px">SatisLog tablosunu sen oluşturacaksın: her çalıştırmada EmlakID, satıcı, alıcı, eski ve yeni fiyat, tarih, durum (Reddet / Hata / Kabul) ve açıklama tutulur.</p>
+      <pre class="code sql sm frag">create table SatisLog (
+  LogID int identity(1,1) primary key,
+  EmlakID int, SaticiID int null, AliciID int,
+  EskiFiyat decimal(18,2) null,
+  YeniFiyat decimal(18,2) null,
+  IslemTarihi datetime default getdate(),
+  Durum nvarchar(10),
+  Aciklama nvarchar(200)
+);
+go</pre>
+      <div class="sol frag"><span class="lbl">Neden</span>Hata satırlarında satıcı ve fiyatlar henüz bilinmez (ya da hiç okunmaz) → <code>SaticiID</code>, <code>EskiFiyat</code>, <code>YeniFiyat</code> <b>NULL alabilir</b>. Tarih <code>default getdate()</code> ile kendiliğinden dolar. <button class="btn ghost back" data-goto="fCheck">↩ kısıtlar</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="stb"><b>SatisLog</b><ul><li class="pk"><span>LogID</span><em>INT · IDENTITY</em><i class="p">PK</i></li><li><span>EmlakID</span><em>INT</em></li><li><span>SaticiID</span><em>INT · NULL</em></li><li><span>AliciID</span><em>INT</em></li><li><span>EskiFiyat</span><em>DECIMAL(18,2) · NULL</em></li><li><span>YeniFiyat</span><em>DECIMAL(18,2) · NULL</em></li><li><span>IslemTarihi</span><em>DEFAULT GETDATE()</em></li><li><span>Durum</span><em>NVARCHAR(10)</em></li><li><span>Aciklama</span><em>NVARCHAR(200)</em></li></ul></div>
+      <div class="warn frag" style="font-size:14.5px"><span class="lbl">Dikkat</span><code>go</code> şart: <code>create procedure</code> batch’te ilk komut olmalı. SatisLog önce kurulmazsa SP, ilk çalışmada Msg 208 verir. <button class="btn ghost back" data-goto="fSpGo">↩ GO ve CREATE PROCEDURE</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: SP kodu (1/3) kontroller">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · model çözüm: SP, kontroller · 4 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="g2" style="grid-template-columns:1fr 1.15fr;gap:16px;align-items:start">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm frag">create procedure up_EmlakSatisYap
+  @EmlakID int, @AliciID int,
+  @FiyatTeklifi decimal(18,2)
+as
+begin
+  set nocount on;
+  declare @SaticiID int,
+          @Fiyat decimal(18,2);
+  begin try
+    begin tran;</pre>
+      <div class="sol frag" style="font-size:14.5px"><span class="lbl">Neden</span>İmza çağrılarla uyumlu (EmlakID, AliciID, Teklif). <code>begin tran</code> TRY’ın içinde: bir şey patlarsa CATCH geri alır. <button class="btn ghost back" data-goto="fSpParam">↩ input parametre</button></div>
+      <div class="warn frag" style="font-size:14.5px"><span class="lbl">Dikkat</span><code>throw</code>’dan önceki deyim <code>;</code> ile bitmeli; hata no ≥ 50000. <code>raiserror(…, 16, 1)</code> de olur <span class="pill i">Ek bilgi</span></div>
+    </div>
+    <div class="col" style="gap:10px">
+<pre class="code sql sm frag">    if not exists (select 1 from Emlak
+                   where EmlakID = @EmlakID)
+      throw 50001, N'Emlak bulunamadı.', 1;
+    if not exists (select 1 from Kisiler
+                   where KisiID = @AliciID)
+      throw 50002, N'Alıcı bulunamadı.', 1;
+    select @SaticiID = SahibID, @Fiyat = Fiyat
+      from Emlak where EmlakID = @EmlakID;
+    if @SaticiID = @AliciID
+      throw 50003,
+        N'Alıcı ve satıcı aynı kişi olamaz!', 1;</pre>
+    </div>
+  </div>
+  <p class="cap">Tablolar: Emlak(EmlakID, SahibID, Fiyat, …), Kisiler(KisiID, Ad, Soyad, …), SatisLog(LogID, EmlakID, SaticiID, AliciID, EskiFiyat, YeniFiyat, IslemTarihi, Durum, Aciklama).</p>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: SP kodu (2/3) red ve kabul">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · model çözüm: red ve kabul · 5 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="g2" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm frag">    if @FiyatTeklifi &lt;= @Fiyat * 0.95
+    begin
+      rollback;              -- log'dan ÖNCE
+      insert into SatisLog(EmlakID, SaticiID,
+        AliciID, EskiFiyat, YeniFiyat, Durum, Aciklama)
+      values (@EmlakID, @SaticiID, @AliciID, @Fiyat,
+        @FiyatTeklifi, 'Reddet',
+        N'Teklif, fiyattan %5''ten fazla düşük');
+      return;
+    end</pre>
+      <div class="warn frag" style="font-size:14.5px"><span class="lbl">Üç tuzak</span>(1) <code>&lt;=</code>: tam %5 düşük de red. (2) Metin içindeki tek tırnak <b>iki kez</b> yazılır: <code>%5''ten</code>. (3) <code>return</code> unutulursa red satırından sonra kabul kodu da çalışır.</div>
+    </div>
+    <div class="col" style="gap:10px">
+<pre class="code sql sm frag">    update Emlak
+       set SahibID = @AliciID, Fiyat = @FiyatTeklifi
+     where EmlakID = @EmlakID;
+    insert into SatisLog(EmlakID, SaticiID,
+      AliciID, EskiFiyat, YeniFiyat, Durum, Aciklama)
+    values (@EmlakID, @SaticiID, @AliciID, @Fiyat,
+      @FiyatTeklifi, 'Kabul',
+      N'Satış başarıyla gerçekleşti');
+    commit;
+  end try</pre>
+      <div class="sol frag" style="font-size:14.5px"><span class="lbl">Neden</span>Red de <b>log yazar</b> ama satış yapılmaz: önce <code>rollback</code> (transaction biter), sonra log. Kabul’de update ve log aynı transaction’da, sonda <code>commit</code>. <button class="btn ghost back" data-goto="fTrgDrop">↩ ROLLBACK örneği</button></div>
+    </div>
+  </div>
+  <p class="cap">Tablolar: Emlak(EmlakID, SahibID, Fiyat, …), Kisiler(KisiID, Ad, Soyad, …), SatisLog(LogID, EmlakID, SaticiID, AliciID, EskiFiyat, YeniFiyat, IslemTarihi, Durum, Aciklama).</p>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: SP kodu (3/3) CATCH">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · model çözüm: CATCH · 6 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="g2" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm frag">  begin catch
+    if @@trancount &gt; 0 rollback;
+    insert into SatisLog(EmlakID, SaticiID,
+      AliciID, Durum, Aciklama)
+    values (@EmlakID, @SaticiID, @AliciID,
+      'Hata', error_message());
+  end catch
+end</pre>
+      <div class="sol frag" style="font-size:14.5px"><span class="lbl">Neden</span>Üç <code>throw</code> da CATCH’e düşer. <code>error_message()</code> fırlatılan metni (“Emlak bulunamadı.” …) loga yazar. EskiFiyat / YeniFiyat verilmediği için NULL kalır.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="warn frag"><span class="lbl">En önemli tuzak: log ROLLBACK’ten sonra</span>Transaction içinde yazılan log satırı <code>rollback</code> ile <b>silinir</b>. Önce <code>if @@trancount &gt; 0 rollback;</code>, <b>sonra</b> <code>insert into SatisLog</code>. Sıra ters olursa Hata logları hiç görünmez.</div>
+      <div class="warn frag"><span class="lbl">@@TRANCOUNT neden?</span>Hata transaction açılmadan önce olursa <code>rollback</code> “no corresponding BEGIN TRANSACTION” hatası verir; koşul bunu önler. Red dalında rollback zaten yapılıp <code>return</code> ile çıkıldığı için CATCH’e hiç girilmez.</div>
+      <div class="tip frag"><span class="lbl">Daha da kısası</span>kontrol → throw → CATCH: rollback, sonra log · red: rollback, log, return · kabul: update, log, commit.</div>
+    </div>
+  </div>
+  <p class="cap">Tablolar: Emlak(EmlakID, SahibID, Fiyat, …), Kisiler(KisiID, Ad, Soyad, …), SatisLog(LogID, EmlakID, SaticiID, AliciID, EskiFiyat, YeniFiyat, IslemTarihi, Durum, Aciklama).</p>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: 5 çağrının izi">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · 5 çağrının izi · 7 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <p class="qtext" style="font-size:18.5px">Başlangıçta Emlak 1: SahibID 1, Fiyat 1250000 (red eşiği 1250000 × 0.95 = <b>1187500</b>), Emlak 6: SahibID 1. Beş çağrı sırayla çalışır: <code>exec up_EmlakSatisYap EmlakID, AliciID, Teklif</code>. Log satırı: (EmlakID, SaticiID, AliciID, EskiFiyat, YeniFiyat, Durum, Aciklama).</p>
+  <table class="t" style="font-size:13.5px"><tr><th>Çağrı</th><th>Kontrol adımları</th><th>Sonuç</th><th>SatisLog satırı</th><th>Emlak</th></tr>
+    <tr class="frag"><td><code>1, 4, 950000</code></td><td>emlak 1 var · alıcı 4 var · satıcı 1 ≠ 4 · 950000 ≤ 1187500</td><td><b>Reddet</b>: rollback, log, return</td><td><code>(1, <b>1</b>, 4, 1250000, 950000, Reddet)</code></td><td>değişmez</td></tr>
+    <tr class="frag"><td><code>25, 4, 1000000</code></td><td>emlak 25 yok → throw 50001</td><td><b>Hata</b> (CATCH)</td><td><code>(25, NULL, 4, NULL, NULL, Hata, Emlak bulunamadı.)</code></td><td>değişmez</td></tr>
+    <tr class="frag"><td><code>1, 20, 1200000</code></td><td>emlak var · alıcı 20 yok → throw 50002</td><td><b>Hata</b></td><td><code>(1, NULL, 20, NULL, NULL, Hata, Alıcı bulunamadı.)</code></td><td>değişmez</td></tr>
+    <tr class="frag"><td><code>6, 1, 1200000</code></td><td>emlak 6, sahibi 1 = alıcı 1 → throw 50003</td><td><b>Hata</b></td><td><code>(6, 1, 1, NULL, NULL, Hata, Alıcı ve satıcı aynı kişi olamaz!)</code></td><td>değişmez</td></tr>
+    <tr class="frag"><td><code>1, 3, 1200000</code></td><td>hepsi geçer · 1200000 &gt; 1187500 (%4 düşük)</td><td><b>Kabul</b>: update, log, commit</td><td><code>(1, 1, 3, 1250000, 1200000, Kabul)</code></td><td>Emlak 1: SahibID 1 → <b>3</b>, Fiyat 1250000 → <b>1200000</b></td></tr>
+  </table>
+  <div class="sol frag" style="font-size:14.5px"><span class="lbl">Kontrol</span>Beş satır sınav kâğıdındaki SatisLog tablosuyla aynı. 2. ve 3. satırda SaticiID NULL: satıcı henüz okunmadan hata fırladı. 1. çağrı rollback ettiği için Emlak 1 değişmedi; bu yüzden 5. çağrıda eski fiyat hâlâ 1250000.</div>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: tuzaklar">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · tuzaklar · 8 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="wg2">
+    <div class="warn frag"><b>Log, ROLLBACK’ten sonra:</b> transaction içindeki INSERT rollback’le silinir. CATCH’te önce <code>rollback</code>, sonra log.</div>
+    <div class="warn frag"><b>%5 sınırı:</b> “%5 ve daha fazla düşük” = red → <code>&lt;= @Fiyat * 0.95</code>. <code>&lt;</code> yazarsan tam %5 düşük teklif kabul olur.</div>
+    <div class="warn frag"><b>Parametre sırası:</b> metin “alıcıID, emlakID”, örnek çağrı “EmlakID, AliciID”. Çağrılara uy ya da adlı parametreyle çağır.</div>
+    <div class="warn frag"><b>Tek tırnak kaçışı:</b> <code>N'… %5''ten …'</code>. Tek tırnak yazılırsa metin erken biter, Msg 105.</div>
+    <div class="warn frag"><b>THROW öncesi <code>;</code>:</b> önceki deyim noktalı virgülle bitmezse Msg 102 (THROW’dan önce <code>;</code>). Hata no ≥ 50000.</div>
+    <div class="warn frag"><b>RETURN unutmak:</b> red dalında <code>return</code> yoksa kod aşağı akar, kabul update’i de çalışır; teklif düşük olduğu hâlde sahip değişir.</div>
+    <div class="warn frag"><b>Kontrol sırası:</b> alıcıyı kontrol etmeden satıcıyı okuyup karşılaştırırsan örnek logla (SaticiID NULL) uyuşmaz.</div>
+    <div class="warn frag"><b>Emlak kontrolü:</b> metinde yok ama örnek çağrı 25 var; eklemezsen SELECT NULL döner ve hata mesajı yanlış çıkar.</div>
+  </div>
+</section>
 
 <!-- SON -->
 <section class="slide cover" data-title="Son">
