@@ -3778,7 +3778,7 @@ where d.DoktorID = 1;</pre>
     <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">05</span><h3 style="font-size:16px">LAB6: OkulDB'de view ve CTE</h3><p style="font-size:13px">view'den insert → NULL · CHECK OPTION (Msg 550) · indeks: Msg 1939 · isnull · CTE + JOIN</p></div>
     <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fSpNe"><span class="num">06</span><h3 style="font-size:16px">Stored Procedure</h3><p style="font-size:13px">exec · GO'suz create → Msg 217 · parametre sırası · alter (= → &lt;=) · encryption · OUTPUT · or 1=1</p></div>
     <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fTrgNe"><span class="num">07</span><h3 style="font-size:16px">Trigger</h3><p style="font-size:13px">inserted / deleted · audit · INSTEAD OF + THROW · Msg 544 / 121 · DDL → 3609 · LOGON · Agent Job</p></div>
-    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Çıkmış sınavlar</h3><p style="font-size:13px"><b>2022-23 final</b> (test, SQL, 3NF tasarım) · <b>Quiz-2</b> 2025-26 (SP, TRY-CATCH, transaction)</p></div>
+    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Çıkmış sınavlar</h3><p style="font-size:13px"><b>Quiz-2</b> 2025-26 (SP, TRY-CATCH, transaction) · <b>2022-23 final</b> (test, SQL, 3NF tasarım)</p></div>
   </div>
   <div class="note"><span class="lbl">Bağlantı</span>Final konuları vizedeki şu slaytların üstüne kurulu. Tıkla, vize slaytına git:
     <div class="row" style="gap:6px;margin-top:6px">
@@ -6020,7 +6020,190 @@ ALTER TABLE TblDeneme ADD Fiyat FLOAT</pre>
   <div class="tip" style="font-size:15.5px;margin-top:12px"><span class="lbl">Daha da kısası</span>exec yok · DELETE → deleted · UPDATE → deleted eski, inserted yeni · başarısız ALTER eskiyi bozmaz · saat değil olay</div>
 </section>
 
-<!-- FİNAL TEKRAR · DİKKAT 1 -->
+<!-- parça: 93-quiz2.html -->
+<!-- QUIZ-2 (2025-26) -->
+<section class="slide qs" id="fq2" data-sec="Çıkmış · Quiz-2 (2025-26)" data-title="Quiz-2: emlak satışı, senaryo ve veri">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · Uygulama · 100 puan · 60 dk · 1 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="qside w2" style="grid-template-columns:1fr 560px">
+    <div class="col" style="gap:10px">
+      <p class="qtext" style="font-size:18.5px">EmlakDB’de <b>Kisiler</b> ve <b>Emlak</b> tabloları var. Satış, <code>up_EmlakSatisYap</code> stored procedure’üyle yapılacak; her çalıştırma (red, hata, kabul) <b>SatisLog</b> tablosuna yazılacak. T-SQL, TRY-CATCH, STORED PROCEDURE ve TRANSACTION (COMMIT / ROLLBACK) kullan.</p>
+      <table class="t" style="font-size:14.5px"><tr><th>Durum</th><th>Koşul</th><th>Sonuç</th></tr>
+        <tr class="frag"><td><b>Red</b></td><td>teklif, mevcut fiyattan <b>%5 ve daha fazla</b> düşük</td><td>satış yok, log: Reddet</td></tr>
+        <tr class="frag"><td><b>Hata</b></td><td>alıcı Kisiler’de yok · satıcı = alıcı</td><td>log: Hata</td></tr>
+        <tr class="frag"><td><b>Kabul</b></td><td>teklif %5’ten <b>daha az</b> düşük</td><td>Emlak.SahibID + Fiyat güncellenir, log: Kabul</td></tr>
+      </table>
+      <div class="note frag" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Aynı EmlakDB, vizedeki Quiz-1’in veritabanı <button class="btn ghost back" data-goto="qz">↩ Quiz-1: EmlakDB</button> · SP, THROW ve ROLLBACK konuları <button class="btn ghost back" data-goto="fSpNe">↩ Stored procedure</button> <button class="btn ghost back" data-goto="fTrgInst">↩ THROW</button></div>
+    </div>
+    <div class="col" style="gap:8px"><div class="tw"><span class="tn">Kisiler <em>· Telefon, Email de var</em></span><table class="dt xs"><thead><tr><th class="num">KisiID</th><th>Ad</th><th>Soyad</th><th>Adres</th></tr></thead><tbody><tr><td class="num">1</td><td>Ahmet</td><td>Yılmaz</td><td>Istanbul, Kadıköy</td></tr><tr><td class="num">2</td><td>Mehmet</td><td>Demir</td><td>Ankara, Çankaya</td></tr><tr><td class="num">3</td><td>Ayse</td><td>Kara</td><td>Izmir, Bornova</td></tr><tr><td class="num">4</td><td>Fatma</td><td>Çelik</td><td>Bursa, Nilüfer</td></tr><tr><td class="num">5</td><td>Ali</td><td>Aydın</td><td>Antalya, Muratpasa</td></tr></tbody></table></div><div class="tw"><span class="tn">Emlak <em>· 15 satır</em></span><table class="dt xs"><thead><tr><th class="num">EmlakID</th><th class="num">TurID</th><th class="num">SahibID</th><th>Baslik</th><th class="num">Fiyat</th></tr></thead><tbody><tr class="u"><td class="num">1</td><td class="num">1</td><td class="num">1</td><td>Merkezde Satılık Arsa</td><td class="num">1250000</td></tr><tr><td class="num">2</td><td class="num">1</td><td class="num">2</td><td>Köse Basında Arsa</td><td class="num">980000</td></tr><tr><td class="num">3</td><td class="num">1</td><td class="num">3</td><td>Deniz Manzaralı Arsa</td><td class="num">2250000</td></tr><tr><td class="num">4</td><td class="num">1</td><td class="num">4</td><td>Sanayi Arsası</td><td class="num">3200000</td></tr><tr><td class="num">5</td><td class="num">1</td><td class="num">5</td><td>Konut Imarlı Arsa</td><td class="num">1100000</td></tr><tr class="u"><td class="num">6</td><td class="num">2</td><td class="num">1</td><td>Sulu Tarla</td><td class="num">750000</td></tr><tr><td class="num">7</td><td class="num">2</td><td class="num">2</td><td>Verimli Tarla</td><td class="num">680000</td></tr><tr><td class="num">8</td><td class="num">2</td><td class="num">3</td><td>Zeytinlik Tarla</td><td class="num">950000</td></tr><tr><td class="num">9</td><td class="num">2</td><td class="num">4</td><td>Bag Tarlası</td><td class="num">870000</td></tr><tr><td class="num">10</td><td class="num">2</td><td class="num">5</td><td>Yol Kenarı Tarla</td><td class="num">1200000</td></tr><tr><td class="num">11</td><td class="num">3</td><td class="num">1</td><td>3+1 Daire</td><td class="num">3500000</td></tr><tr><td class="num">12</td><td class="num">3</td><td class="num">2</td><td>2+1 Yeni Daire</td><td class="num">2700000</td></tr><tr><td class="num">13</td><td class="num">3</td><td class="num">3</td><td>4+1 Dubleks</td><td class="num">4500000</td></tr><tr><td class="num">14</td><td class="num">3</td><td class="num">4</td><td>1+1 Stüdyo Daire</td><td class="num">1750000</td></tr><tr><td class="num">15</td><td class="num">3</td><td class="num">5</td><td>5+1 Lüks Daire</td><td class="num">7200000</td></tr></tbody></table></div></div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: kontrol sırası ve parametre sırası">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · senaryo → kontrol sırası · 2 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="g2" style="grid-template-columns:1fr 1fr;gap:18px;align-items:start">
+    <div class="col" style="gap:10px">
+      <p class="qtext" style="font-size:18.5px">Örnek log hangi sırayla kontrol edildiğini gösteriyor: hangi sütunun NULL kaldığı, o anda neyin henüz okunmadığını söyler.</p>
+      <table class="t" style="font-size:14.5px"><tr><th>#</th><th>Kontrol</th><th>Logdan kanıt</th></tr>
+        <tr class="frag"><td>1</td><td>Emlak var mı? → yoksa Hata</td><td>“Emlak bulunamadı”: SaticiID <b>NULL</b>, EskiFiyat NULL</td></tr>
+        <tr class="frag"><td>2</td><td>Alıcı Kisiler’de var mı? → yoksa Hata</td><td>“Alıcı bulunamadı”: SaticiID <b>NULL</b> (satıcı henüz okunmadı)</td></tr>
+        <tr class="frag"><td>3</td><td>Satıcıyı oku; satıcı = alıcı mı? → Hata</td><td>“aynı kişi”: SaticiID <b>1</b> dolu, EskiFiyat NULL</td></tr>
+        <tr class="frag"><td>4</td><td>Fiyat: teklif ≤ fiyat × 0.95 → Reddet, değilse Kabul</td><td>Reddet satırında EskiFiyat ve YeniFiyat dolu</td></tr>
+      </table>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="warn frag"><span class="lbl">Parametre sırası</span>Metin “alıcıID, emlakID, fiyatTeklifi” diyor ama örnek çağrı <code>exec up_EmlakSatisYap 1, 4, 950000 -- 1 EmlakID, 4 AliciID</code>: sıra <b>EmlakID, AliciID, FiyatTeklifi</b>. İmzayı çağrılarla uyumlu yaz: <code>(@EmlakID, @AliciID, @FiyatTeklifi)</code>. Adlı çağrı sıradan bağımsızdır:
+<pre class="code sql sm" style="margin-top:6px;font-size:12.5px">exec up_EmlakSatisYap
+     @EmlakID = 1, @AliciID = 4,
+     @FiyatTeklifi = 950000;</pre></div>
+      <div class="warn frag"><span class="lbl">Metinde olmayan kural</span>“Emlak bulunamadı” hatası metinde yazmıyor ama örnekte (EmlakID 25) var: bu kontrol de eklenir.</div>
+      <div class="sol frag"><span class="lbl">%5 sınırı</span>“%5 ve daha fazla düşük” → red koşulu <code>&lt;=</code>: <code>@FiyatTeklifi &lt;= @Fiyat * 0.95</code>. 1250000 × 0.95 = <b>1187500</b>: 950000 red, 1200000 (%4 düşük) kabul. Teklif fiyattan yüksekse de kabul.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: SatisLog tablosu">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · SatisLog · 3 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="qside w2" style="grid-template-columns:1fr 430px">
+    <div class="col" style="gap:10px">
+      <p class="qtext" style="font-size:18.5px">SatisLog tablosunu sen oluşturacaksın: her çalıştırmada EmlakID, satıcı, alıcı, eski ve yeni fiyat, tarih, durum (Reddet / Hata / Kabul) ve açıklama tutulur.</p>
+      <pre class="code sql sm frag">create table SatisLog (
+  LogID int identity(1,1) primary key,
+  EmlakID int, SaticiID int null, AliciID int,
+  EskiFiyat decimal(18,2) null,
+  YeniFiyat decimal(18,2) null,
+  IslemTarihi datetime default getdate(),
+  Durum nvarchar(10),
+  Aciklama nvarchar(200)
+);
+go</pre>
+      <div class="sol frag"><span class="lbl">Neden</span>Hata satırlarında satıcı ve fiyatlar henüz bilinmez (ya da hiç okunmaz) → <code>SaticiID</code>, <code>EskiFiyat</code>, <code>YeniFiyat</code> <b>NULL alabilir</b>. Tarih <code>default getdate()</code> ile kendiliğinden dolar. <button class="btn ghost back" data-goto="fCheck">↩ kısıtlar</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="stb"><b>SatisLog</b><ul><li class="pk"><span>LogID</span><em>INT · IDENTITY</em><i class="p">PK</i></li><li><span>EmlakID</span><em>INT</em></li><li><span>SaticiID</span><em>INT · NULL</em></li><li><span>AliciID</span><em>INT</em></li><li><span>EskiFiyat</span><em>DECIMAL(18,2) · NULL</em></li><li><span>YeniFiyat</span><em>DECIMAL(18,2) · NULL</em></li><li><span>IslemTarihi</span><em>DEFAULT GETDATE()</em></li><li><span>Durum</span><em>NVARCHAR(10)</em></li><li><span>Aciklama</span><em>NVARCHAR(200)</em></li></ul></div>
+      <div class="warn frag" style="font-size:14.5px"><span class="lbl">Dikkat</span><code>go</code> şart: <code>create procedure</code> batch’te ilk komut olmalı. SatisLog önce kurulmazsa SP, ilk çalışmada Msg 208 verir. <button class="btn ghost back" data-goto="fSpGo">↩ GO ve CREATE PROCEDURE</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: SP kodu (1/3) kontroller">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · model çözüm: SP, kontroller · 4 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="g2" style="grid-template-columns:1fr 1.15fr;gap:16px;align-items:start">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm frag">create procedure up_EmlakSatisYap
+  @EmlakID int, @AliciID int,
+  @FiyatTeklifi decimal(18,2)
+as
+begin
+  set nocount on;
+  declare @SaticiID int,
+          @Fiyat decimal(18,2);
+  begin try
+    begin tran;</pre>
+      <div class="sol frag" style="font-size:14.5px"><span class="lbl">Neden</span>İmza çağrılarla uyumlu (EmlakID, AliciID, Teklif). <code>begin tran</code> TRY’ın içinde: bir şey patlarsa CATCH geri alır. <button class="btn ghost back" data-goto="fSpParam">↩ input parametre</button></div>
+      <div class="warn frag" style="font-size:14.5px"><span class="lbl">Dikkat</span><code>throw</code>’dan önceki deyim <code>;</code> ile bitmeli; hata no ≥ 50000. <code>raiserror(…, 16, 1)</code> de olur <span class="pill i">Ek bilgi</span></div>
+    </div>
+    <div class="col" style="gap:10px">
+<pre class="code sql sm frag">    if not exists (select 1 from Emlak
+                   where EmlakID = @EmlakID)
+      throw 50001, N'Emlak bulunamadı.', 1;
+    if not exists (select 1 from Kisiler
+                   where KisiID = @AliciID)
+      throw 50002, N'Alıcı bulunamadı.', 1;
+    select @SaticiID = SahibID, @Fiyat = Fiyat
+      from Emlak where EmlakID = @EmlakID;
+    if @SaticiID = @AliciID
+      throw 50003,
+        N'Alıcı ve satıcı aynı kişi olamaz!', 1;</pre>
+    </div>
+  </div>
+  <p class="cap">Tablolar: Emlak(EmlakID, SahibID, Fiyat, …), Kisiler(KisiID, Ad, Soyad, …), SatisLog(LogID, EmlakID, SaticiID, AliciID, EskiFiyat, YeniFiyat, IslemTarihi, Durum, Aciklama).</p>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: SP kodu (2/3) red ve kabul">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · model çözüm: red ve kabul · 5 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="g2" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm frag">    if @FiyatTeklifi &lt;= @Fiyat * 0.95
+    begin
+      rollback;              -- log'dan ÖNCE
+      insert into SatisLog(EmlakID, SaticiID,
+        AliciID, EskiFiyat, YeniFiyat, Durum, Aciklama)
+      values (@EmlakID, @SaticiID, @AliciID, @Fiyat,
+        @FiyatTeklifi, 'Reddet',
+        N'Teklif, fiyattan %5''ten fazla düşük');
+      return;
+    end</pre>
+      <div class="warn frag" style="font-size:14.5px"><span class="lbl">Üç tuzak</span>(1) <code>&lt;=</code>: tam %5 düşük de red. (2) Metin içindeki tek tırnak <b>iki kez</b> yazılır: <code>%5''ten</code>. (3) <code>return</code> unutulursa red satırından sonra kabul kodu da çalışır.</div>
+    </div>
+    <div class="col" style="gap:10px">
+<pre class="code sql sm frag">    update Emlak
+       set SahibID = @AliciID, Fiyat = @FiyatTeklifi
+     where EmlakID = @EmlakID;
+    insert into SatisLog(EmlakID, SaticiID,
+      AliciID, EskiFiyat, YeniFiyat, Durum, Aciklama)
+    values (@EmlakID, @SaticiID, @AliciID, @Fiyat,
+      @FiyatTeklifi, 'Kabul',
+      N'Satış başarıyla gerçekleşti');
+    commit;
+  end try</pre>
+      <div class="sol frag" style="font-size:14.5px"><span class="lbl">Neden</span>Red de <b>log yazar</b> ama satış yapılmaz: önce <code>rollback</code> (transaction biter), sonra log. Kabul’de update ve log aynı transaction’da, sonda <code>commit</code>. <button class="btn ghost back" data-goto="fTrgDrop">↩ ROLLBACK örneği</button></div>
+    </div>
+  </div>
+  <p class="cap">Tablolar: Emlak(EmlakID, SahibID, Fiyat, …), Kisiler(KisiID, Ad, Soyad, …), SatisLog(LogID, EmlakID, SaticiID, AliciID, EskiFiyat, YeniFiyat, IslemTarihi, Durum, Aciklama).</p>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: SP kodu (3/3) CATCH">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · model çözüm: CATCH · 6 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="g2" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm frag">  begin catch
+    if @@trancount &gt; 0 rollback;
+    insert into SatisLog(EmlakID, SaticiID,
+      AliciID, Durum, Aciklama)
+    values (@EmlakID, @SaticiID, @AliciID,
+      'Hata', error_message());
+  end catch
+end</pre>
+      <div class="sol frag" style="font-size:14.5px"><span class="lbl">Neden</span>Üç <code>throw</code> da CATCH’e düşer. <code>error_message()</code> fırlatılan metni (“Emlak bulunamadı.” …) loga yazar. EskiFiyat / YeniFiyat verilmediği için NULL kalır.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="warn frag"><span class="lbl">En önemli tuzak: log ROLLBACK’ten sonra</span>Transaction içinde yazılan log satırı <code>rollback</code> ile <b>silinir</b>. Önce <code>if @@trancount &gt; 0 rollback;</code>, <b>sonra</b> <code>insert into SatisLog</code>. Sıra ters olursa Hata logları hiç görünmez.</div>
+      <div class="warn frag"><span class="lbl">@@TRANCOUNT neden?</span>Hata transaction açılmadan önce olursa <code>rollback</code> “no corresponding BEGIN TRANSACTION” hatası verir; koşul bunu önler. Red dalında rollback zaten yapılıp <code>return</code> ile çıkıldığı için CATCH’e hiç girilmez.</div>
+      <div class="tip frag"><span class="lbl">Daha da kısası</span>kontrol → throw → CATCH: rollback, sonra log · red: rollback, log, return · kabul: update, log, commit.</div>
+    </div>
+  </div>
+  <p class="cap">Tablolar: Emlak(EmlakID, SahibID, Fiyat, …), Kisiler(KisiID, Ad, Soyad, …), SatisLog(LogID, EmlakID, SaticiID, AliciID, EskiFiyat, YeniFiyat, IslemTarihi, Durum, Aciklama).</p>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: 5 çağrının izi">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · 5 çağrının izi · 7 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <p class="qtext" style="font-size:18.5px">Başlangıçta Emlak 1: SahibID 1, Fiyat 1250000 (red eşiği 1250000 × 0.95 = <b>1187500</b>), Emlak 6: SahibID 1. Beş çağrı sırayla çalışır: <code>exec up_EmlakSatisYap EmlakID, AliciID, Teklif</code>. Log satırı: (EmlakID, SaticiID, AliciID, EskiFiyat, YeniFiyat, Durum, Aciklama).</p>
+  <table class="t" style="font-size:13.5px"><tr><th>Çağrı</th><th>Kontrol adımları</th><th>Sonuç</th><th>SatisLog satırı</th><th>Emlak</th></tr>
+    <tr class="frag"><td><code>1, 4, 950000</code></td><td>emlak 1 var · alıcı 4 var · satıcı 1 ≠ 4 · 950000 ≤ 1187500</td><td><b>Reddet</b>: rollback, log, return</td><td><code>(1, <b>1</b>, 4, 1250000, 950000, Reddet)</code></td><td>değişmez</td></tr>
+    <tr class="frag"><td><code>25, 4, 1000000</code></td><td>emlak 25 yok → throw 50001</td><td><b>Hata</b> (CATCH)</td><td><code>(25, NULL, 4, NULL, NULL, Hata, Emlak bulunamadı.)</code></td><td>değişmez</td></tr>
+    <tr class="frag"><td><code>1, 20, 1200000</code></td><td>emlak var · alıcı 20 yok → throw 50002</td><td><b>Hata</b></td><td><code>(1, NULL, 20, NULL, NULL, Hata, Alıcı bulunamadı.)</code></td><td>değişmez</td></tr>
+    <tr class="frag"><td><code>6, 1, 1200000</code></td><td>emlak 6, sahibi 1 = alıcı 1 → throw 50003</td><td><b>Hata</b></td><td><code>(6, 1, 1, NULL, NULL, Hata, Alıcı ve satıcı aynı kişi olamaz!)</code></td><td>değişmez</td></tr>
+    <tr class="frag"><td><code>1, 3, 1200000</code></td><td>hepsi geçer · 1200000 &gt; 1187500 (%4 düşük)</td><td><b>Kabul</b>: update, log, commit</td><td><code>(1, 1, 3, 1250000, 1200000, Kabul)</code></td><td>Emlak 1: SahibID 1 → <b>3</b>, Fiyat 1250000 → <b>1200000</b></td></tr>
+  </table>
+  <div class="sol frag" style="font-size:14.5px"><span class="lbl">Kontrol</span>Beş satır sınav kâğıdındaki SatisLog tablosuyla aynı. 2. ve 3. satırda SaticiID NULL: satıcı henüz okunmadan hata fırladı. 1. çağrı rollback ettiği için Emlak 1 değişmedi; bu yüzden 5. çağrıda eski fiyat hâlâ 1250000.</div>
+</section>
+
+<section class="slide qs" data-title="Quiz-2: tuzaklar">
+  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · tuzaklar · 8 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
+  <div class="wg2">
+    <div class="warn frag"><b>Log, ROLLBACK’ten sonra:</b> transaction içindeki INSERT rollback’le silinir. CATCH’te önce <code>rollback</code>, sonra log.</div>
+    <div class="warn frag"><b>%5 sınırı:</b> “%5 ve daha fazla düşük” = red → <code>&lt;= @Fiyat * 0.95</code>. <code>&lt;</code> yazarsan tam %5 düşük teklif kabul olur.</div>
+    <div class="warn frag"><b>Parametre sırası:</b> metin “alıcıID, emlakID”, örnek çağrı “EmlakID, AliciID”. Çağrılara uy ya da adlı parametreyle çağır.</div>
+    <div class="warn frag"><b>Tek tırnak kaçışı:</b> <code>N'… %5''ten …'</code>. Tek tırnak yazılırsa metin erken biter, Msg 105.</div>
+    <div class="warn frag"><b>THROW öncesi <code>;</code>:</b> önceki deyim noktalı virgülle bitmezse Msg 102 (THROW’dan önce <code>;</code>). Hata no ≥ 50000.</div>
+    <div class="warn frag"><b>RETURN unutmak:</b> red dalında <code>return</code> yoksa kod aşağı akar, kabul update’i de çalışır; teklif düşük olduğu hâlde sahip değişir.</div>
+    <div class="warn frag"><b>Kontrol sırası:</b> alıcıyı kontrol etmeden satıcıyı okuyup karşılaştırırsan örnek logla (SaticiID NULL) uyuşmaz.</div>
+    <div class="warn frag"><b>Emlak kontrolü:</b> metinde yok ama örnek çağrı 25 var; eklemezsen SELECT NULL döner ve hata mesajı yanlış çıkar.</div>
+  </div>
+</section>
+
+<!-- SON -->
+
 <!-- ÇIKMIŞ 2022-23 FİNAL -->
 <section class="slide cover final" id="fc22" data-sec="Çıkmış 2022-23 final" data-title="2022-23 final: sınavın yapısı">
   <div class="cover-text">
@@ -6395,189 +6578,6 @@ create table KITAP_YAZAR (
 </section>
 
 
-<!-- parça: 93-quiz2.html -->
-<!-- QUIZ-2 (2025-26) -->
-<section class="slide qs" id="fq2" data-sec="Çıkmış · Quiz-2 (2025-26)" data-title="Quiz-2: emlak satışı, senaryo ve veri">
-  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · Uygulama · 100 puan · 60 dk · 1 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
-  <div class="qside w2" style="grid-template-columns:1fr 560px">
-    <div class="col" style="gap:10px">
-      <p class="qtext" style="font-size:18.5px">EmlakDB’de <b>Kisiler</b> ve <b>Emlak</b> tabloları var. Satış, <code>up_EmlakSatisYap</code> stored procedure’üyle yapılacak; her çalıştırma (red, hata, kabul) <b>SatisLog</b> tablosuna yazılacak. T-SQL, TRY-CATCH, STORED PROCEDURE ve TRANSACTION (COMMIT / ROLLBACK) kullan.</p>
-      <table class="t" style="font-size:14.5px"><tr><th>Durum</th><th>Koşul</th><th>Sonuç</th></tr>
-        <tr class="frag"><td><b>Red</b></td><td>teklif, mevcut fiyattan <b>%5 ve daha fazla</b> düşük</td><td>satış yok, log: Reddet</td></tr>
-        <tr class="frag"><td><b>Hata</b></td><td>alıcı Kisiler’de yok · satıcı = alıcı</td><td>log: Hata</td></tr>
-        <tr class="frag"><td><b>Kabul</b></td><td>teklif %5’ten <b>daha az</b> düşük</td><td>Emlak.SahibID + Fiyat güncellenir, log: Kabul</td></tr>
-      </table>
-      <div class="note frag" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Aynı EmlakDB, vizedeki Quiz-1’in veritabanı <button class="btn ghost back" data-goto="qz">↩ Quiz-1: EmlakDB</button> · SP, THROW ve ROLLBACK konuları <button class="btn ghost back" data-goto="fSpNe">↩ Stored procedure</button> <button class="btn ghost back" data-goto="fTrgInst">↩ THROW</button></div>
-    </div>
-    <div class="col" style="gap:8px"><div class="tw"><span class="tn">Kisiler <em>· Telefon, Email de var</em></span><table class="dt xs"><thead><tr><th class="num">KisiID</th><th>Ad</th><th>Soyad</th><th>Adres</th></tr></thead><tbody><tr><td class="num">1</td><td>Ahmet</td><td>Yılmaz</td><td>Istanbul, Kadıköy</td></tr><tr><td class="num">2</td><td>Mehmet</td><td>Demir</td><td>Ankara, Çankaya</td></tr><tr><td class="num">3</td><td>Ayse</td><td>Kara</td><td>Izmir, Bornova</td></tr><tr><td class="num">4</td><td>Fatma</td><td>Çelik</td><td>Bursa, Nilüfer</td></tr><tr><td class="num">5</td><td>Ali</td><td>Aydın</td><td>Antalya, Muratpasa</td></tr></tbody></table></div><div class="tw"><span class="tn">Emlak <em>· 15 satır</em></span><table class="dt xs"><thead><tr><th class="num">EmlakID</th><th class="num">TurID</th><th class="num">SahibID</th><th>Baslik</th><th class="num">Fiyat</th></tr></thead><tbody><tr class="u"><td class="num">1</td><td class="num">1</td><td class="num">1</td><td>Merkezde Satılık Arsa</td><td class="num">1250000</td></tr><tr><td class="num">2</td><td class="num">1</td><td class="num">2</td><td>Köse Basında Arsa</td><td class="num">980000</td></tr><tr><td class="num">3</td><td class="num">1</td><td class="num">3</td><td>Deniz Manzaralı Arsa</td><td class="num">2250000</td></tr><tr><td class="num">4</td><td class="num">1</td><td class="num">4</td><td>Sanayi Arsası</td><td class="num">3200000</td></tr><tr><td class="num">5</td><td class="num">1</td><td class="num">5</td><td>Konut Imarlı Arsa</td><td class="num">1100000</td></tr><tr class="u"><td class="num">6</td><td class="num">2</td><td class="num">1</td><td>Sulu Tarla</td><td class="num">750000</td></tr><tr><td class="num">7</td><td class="num">2</td><td class="num">2</td><td>Verimli Tarla</td><td class="num">680000</td></tr><tr><td class="num">8</td><td class="num">2</td><td class="num">3</td><td>Zeytinlik Tarla</td><td class="num">950000</td></tr><tr><td class="num">9</td><td class="num">2</td><td class="num">4</td><td>Bag Tarlası</td><td class="num">870000</td></tr><tr><td class="num">10</td><td class="num">2</td><td class="num">5</td><td>Yol Kenarı Tarla</td><td class="num">1200000</td></tr><tr><td class="num">11</td><td class="num">3</td><td class="num">1</td><td>3+1 Daire</td><td class="num">3500000</td></tr><tr><td class="num">12</td><td class="num">3</td><td class="num">2</td><td>2+1 Yeni Daire</td><td class="num">2700000</td></tr><tr><td class="num">13</td><td class="num">3</td><td class="num">3</td><td>4+1 Dubleks</td><td class="num">4500000</td></tr><tr><td class="num">14</td><td class="num">3</td><td class="num">4</td><td>1+1 Stüdyo Daire</td><td class="num">1750000</td></tr><tr><td class="num">15</td><td class="num">3</td><td class="num">5</td><td>5+1 Lüks Daire</td><td class="num">7200000</td></tr></tbody></table></div></div>
-  </div>
-</section>
-
-<section class="slide qs" data-title="Quiz-2: kontrol sırası ve parametre sırası">
-  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · senaryo → kontrol sırası · 2 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
-  <div class="g2" style="grid-template-columns:1fr 1fr;gap:18px;align-items:start">
-    <div class="col" style="gap:10px">
-      <p class="qtext" style="font-size:18.5px">Örnek log hangi sırayla kontrol edildiğini gösteriyor: hangi sütunun NULL kaldığı, o anda neyin henüz okunmadığını söyler.</p>
-      <table class="t" style="font-size:14.5px"><tr><th>#</th><th>Kontrol</th><th>Logdan kanıt</th></tr>
-        <tr class="frag"><td>1</td><td>Emlak var mı? → yoksa Hata</td><td>“Emlak bulunamadı”: SaticiID <b>NULL</b>, EskiFiyat NULL</td></tr>
-        <tr class="frag"><td>2</td><td>Alıcı Kisiler’de var mı? → yoksa Hata</td><td>“Alıcı bulunamadı”: SaticiID <b>NULL</b> (satıcı henüz okunmadı)</td></tr>
-        <tr class="frag"><td>3</td><td>Satıcıyı oku; satıcı = alıcı mı? → Hata</td><td>“aynı kişi”: SaticiID <b>1</b> dolu, EskiFiyat NULL</td></tr>
-        <tr class="frag"><td>4</td><td>Fiyat: teklif ≤ fiyat × 0.95 → Reddet, değilse Kabul</td><td>Reddet satırında EskiFiyat ve YeniFiyat dolu</td></tr>
-      </table>
-    </div>
-    <div class="col" style="gap:10px">
-      <div class="warn frag"><span class="lbl">Parametre sırası</span>Metin “alıcıID, emlakID, fiyatTeklifi” diyor ama örnek çağrı <code>exec up_EmlakSatisYap 1, 4, 950000 -- 1 EmlakID, 4 AliciID</code>: sıra <b>EmlakID, AliciID, FiyatTeklifi</b>. İmzayı çağrılarla uyumlu yaz: <code>(@EmlakID, @AliciID, @FiyatTeklifi)</code>. Adlı çağrı sıradan bağımsızdır:
-<pre class="code sql sm" style="margin-top:6px;font-size:12.5px">exec up_EmlakSatisYap
-     @EmlakID = 1, @AliciID = 4,
-     @FiyatTeklifi = 950000;</pre></div>
-      <div class="warn frag"><span class="lbl">Metinde olmayan kural</span>“Emlak bulunamadı” hatası metinde yazmıyor ama örnekte (EmlakID 25) var: bu kontrol de eklenir.</div>
-      <div class="sol frag"><span class="lbl">%5 sınırı</span>“%5 ve daha fazla düşük” → red koşulu <code>&lt;=</code>: <code>@FiyatTeklifi &lt;= @Fiyat * 0.95</code>. 1250000 × 0.95 = <b>1187500</b>: 950000 red, 1200000 (%4 düşük) kabul. Teklif fiyattan yüksekse de kabul.</div>
-    </div>
-  </div>
-</section>
-
-<section class="slide qs" data-title="Quiz-2: SatisLog tablosu">
-  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · SatisLog · 3 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
-  <div class="qside w2" style="grid-template-columns:1fr 430px">
-    <div class="col" style="gap:10px">
-      <p class="qtext" style="font-size:18.5px">SatisLog tablosunu sen oluşturacaksın: her çalıştırmada EmlakID, satıcı, alıcı, eski ve yeni fiyat, tarih, durum (Reddet / Hata / Kabul) ve açıklama tutulur.</p>
-      <pre class="code sql sm frag">create table SatisLog (
-  LogID int identity(1,1) primary key,
-  EmlakID int, SaticiID int null, AliciID int,
-  EskiFiyat decimal(18,2) null,
-  YeniFiyat decimal(18,2) null,
-  IslemTarihi datetime default getdate(),
-  Durum nvarchar(10),
-  Aciklama nvarchar(200)
-);
-go</pre>
-      <div class="sol frag"><span class="lbl">Neden</span>Hata satırlarında satıcı ve fiyatlar henüz bilinmez (ya da hiç okunmaz) → <code>SaticiID</code>, <code>EskiFiyat</code>, <code>YeniFiyat</code> <b>NULL alabilir</b>. Tarih <code>default getdate()</code> ile kendiliğinden dolar. <button class="btn ghost back" data-goto="fCheck">↩ kısıtlar</button></div>
-    </div>
-    <div class="col" style="gap:10px">
-      <div class="stb"><b>SatisLog</b><ul><li class="pk"><span>LogID</span><em>INT · IDENTITY</em><i class="p">PK</i></li><li><span>EmlakID</span><em>INT</em></li><li><span>SaticiID</span><em>INT · NULL</em></li><li><span>AliciID</span><em>INT</em></li><li><span>EskiFiyat</span><em>DECIMAL(18,2) · NULL</em></li><li><span>YeniFiyat</span><em>DECIMAL(18,2) · NULL</em></li><li><span>IslemTarihi</span><em>DEFAULT GETDATE()</em></li><li><span>Durum</span><em>NVARCHAR(10)</em></li><li><span>Aciklama</span><em>NVARCHAR(200)</em></li></ul></div>
-      <div class="warn frag" style="font-size:14.5px"><span class="lbl">Dikkat</span><code>go</code> şart: <code>create procedure</code> batch’te ilk komut olmalı. SatisLog önce kurulmazsa SP, ilk çalışmada Msg 208 verir. <button class="btn ghost back" data-goto="fSpGo">↩ GO ve CREATE PROCEDURE</button></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide qs" data-title="Quiz-2: SP kodu (1/3) kontroller">
-  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · model çözüm: SP, kontroller · 4 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
-  <div class="g2" style="grid-template-columns:1fr 1.15fr;gap:16px;align-items:start">
-    <div class="col" style="gap:10px">
-<pre class="code sql sm frag">create procedure up_EmlakSatisYap
-  @EmlakID int, @AliciID int,
-  @FiyatTeklifi decimal(18,2)
-as
-begin
-  set nocount on;
-  declare @SaticiID int,
-          @Fiyat decimal(18,2);
-  begin try
-    begin tran;</pre>
-      <div class="sol frag" style="font-size:14.5px"><span class="lbl">Neden</span>İmza çağrılarla uyumlu (EmlakID, AliciID, Teklif). <code>begin tran</code> TRY’ın içinde: bir şey patlarsa CATCH geri alır. <button class="btn ghost back" data-goto="fSpParam">↩ input parametre</button></div>
-      <div class="warn frag" style="font-size:14.5px"><span class="lbl">Dikkat</span><code>throw</code>’dan önceki deyim <code>;</code> ile bitmeli; hata no ≥ 50000. <code>raiserror(…, 16, 1)</code> de olur <span class="pill i">Ek bilgi</span></div>
-    </div>
-    <div class="col" style="gap:10px">
-<pre class="code sql sm frag">    if not exists (select 1 from Emlak
-                   where EmlakID = @EmlakID)
-      throw 50001, N'Emlak bulunamadı.', 1;
-    if not exists (select 1 from Kisiler
-                   where KisiID = @AliciID)
-      throw 50002, N'Alıcı bulunamadı.', 1;
-    select @SaticiID = SahibID, @Fiyat = Fiyat
-      from Emlak where EmlakID = @EmlakID;
-    if @SaticiID = @AliciID
-      throw 50003,
-        N'Alıcı ve satıcı aynı kişi olamaz!', 1;</pre>
-    </div>
-  </div>
-  <p class="cap">Tablolar: Emlak(EmlakID, SahibID, Fiyat, …), Kisiler(KisiID, Ad, Soyad, …), SatisLog(LogID, EmlakID, SaticiID, AliciID, EskiFiyat, YeniFiyat, IslemTarihi, Durum, Aciklama).</p>
-</section>
-
-<section class="slide qs" data-title="Quiz-2: SP kodu (2/3) red ve kabul">
-  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · model çözüm: red ve kabul · 5 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
-  <div class="g2" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start">
-    <div class="col" style="gap:10px">
-<pre class="code sql sm frag">    if @FiyatTeklifi &lt;= @Fiyat * 0.95
-    begin
-      rollback;              -- log'dan ÖNCE
-      insert into SatisLog(EmlakID, SaticiID,
-        AliciID, EskiFiyat, YeniFiyat, Durum, Aciklama)
-      values (@EmlakID, @SaticiID, @AliciID, @Fiyat,
-        @FiyatTeklifi, 'Reddet',
-        N'Teklif, fiyattan %5''ten fazla düşük');
-      return;
-    end</pre>
-      <div class="warn frag" style="font-size:14.5px"><span class="lbl">Üç tuzak</span>(1) <code>&lt;=</code>: tam %5 düşük de red. (2) Metin içindeki tek tırnak <b>iki kez</b> yazılır: <code>%5''ten</code>. (3) <code>return</code> unutulursa red satırından sonra kabul kodu da çalışır.</div>
-    </div>
-    <div class="col" style="gap:10px">
-<pre class="code sql sm frag">    update Emlak
-       set SahibID = @AliciID, Fiyat = @FiyatTeklifi
-     where EmlakID = @EmlakID;
-    insert into SatisLog(EmlakID, SaticiID,
-      AliciID, EskiFiyat, YeniFiyat, Durum, Aciklama)
-    values (@EmlakID, @SaticiID, @AliciID, @Fiyat,
-      @FiyatTeklifi, 'Kabul',
-      N'Satış başarıyla gerçekleşti');
-    commit;
-  end try</pre>
-      <div class="sol frag" style="font-size:14.5px"><span class="lbl">Neden</span>Red de <b>log yazar</b> ama satış yapılmaz: önce <code>rollback</code> (transaction biter), sonra log. Kabul’de update ve log aynı transaction’da, sonda <code>commit</code>. <button class="btn ghost back" data-goto="fTrgDrop">↩ ROLLBACK örneği</button></div>
-    </div>
-  </div>
-  <p class="cap">Tablolar: Emlak(EmlakID, SahibID, Fiyat, …), Kisiler(KisiID, Ad, Soyad, …), SatisLog(LogID, EmlakID, SaticiID, AliciID, EskiFiyat, YeniFiyat, IslemTarihi, Durum, Aciklama).</p>
-</section>
-
-<section class="slide qs" data-title="Quiz-2: SP kodu (3/3) CATCH">
-  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · model çözüm: CATCH · 6 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
-  <div class="g2" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start">
-    <div class="col" style="gap:10px">
-<pre class="code sql sm frag">  begin catch
-    if @@trancount &gt; 0 rollback;
-    insert into SatisLog(EmlakID, SaticiID,
-      AliciID, Durum, Aciklama)
-    values (@EmlakID, @SaticiID, @AliciID,
-      'Hata', error_message());
-  end catch
-end</pre>
-      <div class="sol frag" style="font-size:14.5px"><span class="lbl">Neden</span>Üç <code>throw</code> da CATCH’e düşer. <code>error_message()</code> fırlatılan metni (“Emlak bulunamadı.” …) loga yazar. EskiFiyat / YeniFiyat verilmediği için NULL kalır.</div>
-    </div>
-    <div class="col" style="gap:10px">
-      <div class="warn frag"><span class="lbl">En önemli tuzak: log ROLLBACK’ten sonra</span>Transaction içinde yazılan log satırı <code>rollback</code> ile <b>silinir</b>. Önce <code>if @@trancount &gt; 0 rollback;</code>, <b>sonra</b> <code>insert into SatisLog</code>. Sıra ters olursa Hata logları hiç görünmez.</div>
-      <div class="warn frag"><span class="lbl">@@TRANCOUNT neden?</span>Hata transaction açılmadan önce olursa <code>rollback</code> “no corresponding BEGIN TRANSACTION” hatası verir; koşul bunu önler. Red dalında rollback zaten yapılıp <code>return</code> ile çıkıldığı için CATCH’e hiç girilmez.</div>
-      <div class="tip frag"><span class="lbl">Daha da kısası</span>kontrol → throw → CATCH: rollback, sonra log · red: rollback, log, return · kabul: update, log, commit.</div>
-    </div>
-  </div>
-  <p class="cap">Tablolar: Emlak(EmlakID, SahibID, Fiyat, …), Kisiler(KisiID, Ad, Soyad, …), SatisLog(LogID, EmlakID, SaticiID, AliciID, EskiFiyat, YeniFiyat, IslemTarihi, Durum, Aciklama).</p>
-</section>
-
-<section class="slide qs" data-title="Quiz-2: 5 çağrının izi">
-  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · 5 çağrının izi · 7 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
-  <p class="qtext" style="font-size:18.5px">Başlangıçta Emlak 1: SahibID 1, Fiyat 1250000 (red eşiği 1250000 × 0.95 = <b>1187500</b>), Emlak 6: SahibID 1. Beş çağrı sırayla çalışır: <code>exec up_EmlakSatisYap EmlakID, AliciID, Teklif</code>. Log satırı: (EmlakID, SaticiID, AliciID, EskiFiyat, YeniFiyat, Durum, Aciklama).</p>
-  <table class="t" style="font-size:13.5px"><tr><th>Çağrı</th><th>Kontrol adımları</th><th>Sonuç</th><th>SatisLog satırı</th><th>Emlak</th></tr>
-    <tr class="frag"><td><code>1, 4, 950000</code></td><td>emlak 1 var · alıcı 4 var · satıcı 1 ≠ 4 · 950000 ≤ 1187500</td><td><b>Reddet</b>: rollback, log, return</td><td><code>(1, <b>1</b>, 4, 1250000, 950000, Reddet)</code></td><td>değişmez</td></tr>
-    <tr class="frag"><td><code>25, 4, 1000000</code></td><td>emlak 25 yok → throw 50001</td><td><b>Hata</b> (CATCH)</td><td><code>(25, NULL, 4, NULL, NULL, Hata, Emlak bulunamadı.)</code></td><td>değişmez</td></tr>
-    <tr class="frag"><td><code>1, 20, 1200000</code></td><td>emlak var · alıcı 20 yok → throw 50002</td><td><b>Hata</b></td><td><code>(1, NULL, 20, NULL, NULL, Hata, Alıcı bulunamadı.)</code></td><td>değişmez</td></tr>
-    <tr class="frag"><td><code>6, 1, 1200000</code></td><td>emlak 6, sahibi 1 = alıcı 1 → throw 50003</td><td><b>Hata</b></td><td><code>(6, 1, 1, NULL, NULL, Hata, Alıcı ve satıcı aynı kişi olamaz!)</code></td><td>değişmez</td></tr>
-    <tr class="frag"><td><code>1, 3, 1200000</code></td><td>hepsi geçer · 1200000 &gt; 1187500 (%4 düşük)</td><td><b>Kabul</b>: update, log, commit</td><td><code>(1, 1, 3, 1250000, 1200000, Kabul)</code></td><td>Emlak 1: SahibID 1 → <b>3</b>, Fiyat 1250000 → <b>1200000</b></td></tr>
-  </table>
-  <div class="sol frag" style="font-size:14.5px"><span class="lbl">Kontrol</span>Beş satır sınav kâğıdındaki SatisLog tablosuyla aynı. 2. ve 3. satırda SaticiID NULL: satıcı henüz okunmadan hata fırladı. 1. çağrı rollback ettiği için Emlak 1 değişmedi; bu yüzden 5. çağrıda eski fiyat hâlâ 1250000.</div>
-</section>
-
-<section class="slide qs" data-title="Quiz-2: tuzaklar">
-  <div class="hd"><p class="eyebrow">Çıkmış · Quiz-2 (2025-26) · tuzaklar · 8 / 8 <span class="src">Quiz-2 · 30 Ara 2025</span></p></div>
-  <div class="wg2">
-    <div class="warn frag"><b>Log, ROLLBACK’ten sonra:</b> transaction içindeki INSERT rollback’le silinir. CATCH’te önce <code>rollback</code>, sonra log.</div>
-    <div class="warn frag"><b>%5 sınırı:</b> “%5 ve daha fazla düşük” = red → <code>&lt;= @Fiyat * 0.95</code>. <code>&lt;</code> yazarsan tam %5 düşük teklif kabul olur.</div>
-    <div class="warn frag"><b>Parametre sırası:</b> metin “alıcıID, emlakID”, örnek çağrı “EmlakID, AliciID”. Çağrılara uy ya da adlı parametreyle çağır.</div>
-    <div class="warn frag"><b>Tek tırnak kaçışı:</b> <code>N'… %5''ten …'</code>. Tek tırnak yazılırsa metin erken biter, Msg 105.</div>
-    <div class="warn frag"><b>THROW öncesi <code>;</code>:</b> önceki deyim noktalı virgülle bitmezse Msg 102 (THROW’dan önce <code>;</code>). Hata no ≥ 50000.</div>
-    <div class="warn frag"><b>RETURN unutmak:</b> red dalında <code>return</code> yoksa kod aşağı akar, kabul update’i de çalışır; teklif düşük olduğu hâlde sahip değişir.</div>
-    <div class="warn frag"><b>Kontrol sırası:</b> alıcıyı kontrol etmeden satıcıyı okuyup karşılaştırırsan örnek logla (SaticiID NULL) uyuşmaz.</div>
-    <div class="warn frag"><b>Emlak kontrolü:</b> metinde yok ama örnek çağrı 25 var; eklemezsen SELECT NULL döner ve hata mesajı yanlış çıkar.</div>
-  </div>
-</section>
-
-<!-- SON -->
 <section class="slide cover" data-title="Son">
   <div class="cover-text">
     <p class="eyebrow">Son</p>
