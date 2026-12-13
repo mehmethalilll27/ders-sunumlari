@@ -7435,6 +7435,276 @@ print(g);</pre>
   </div>
 </section>
 
+
+<!-- parça: 92-cikmis-final-2022.html -->
+<!-- parça: 92-cikmis-final-2022.html · Çıkmış 2022–2023 final -->
+<section class="slide cover" id="fc22Cover" data-sec="Çıkmış · 2022–2023 final" data-title="Çıkmış final: nasıl çalışır?">
+  <div class="cover-text">
+    <p class="eyebrow">Çıkmış sorular · 2022–2023 Güz · final · 02.01.2023</p>
+    <h1>Gerçek final. Önce çöz, sonra aç.</h1>
+    <p class="lead">Klasik sorularda <kbd>→</kbd> çözümü adım adım açar. Test sorularında şıkka tıkla: doğrusu yeşil, seçtiğin yanlışsa kırmızı olur, altında gerekçe açılır. Gramer sorularının (2, 5, 14) türetmesi kendi slaytında.</p>
+    <div class="g4" style="gap:10px">
+      <div class="ag"><span class="num">Klasik 1 · 15 p</span><h3>Bağlama</h3><p>Statik ve dinamik tip bağlama</p></div>
+      <div class="ag"><span class="num">Klasik 2 · 15 p</span><h3>Dinamik katar</h3><p>Bellek yönetimi, üç yol</p></div>
+      <div class="ag"><span class="num">Klasik 3 · 10 p</span><h3>Kapsam</h3><p>a, b, c: statik ve dinamik</p></div>
+      <div class="ag q"><span class="num">Test · 45 p</span><h3>15 soru × 3 p</h3><p>BNF, değişken, bağlama, bellek</p></div>
+    </div>
+    <div class="note small"><span class="lbl">Kağıt kontrolü</span>Fotoğraftaki işaretler her yerde doğru değil: <b>11</b> (b yerine a), <b>12</b> (b ve c birden işaretli, doğrusu b), <b>14</b> (b yerine d) ve <b>3. klasiğin el yazısı</b> cevabı düzeltildi. Tablo test sorularından sonra.</div>
+  </div>
+</section>
+
+<!-- KLASİK 1a -->
+<section class="slide qs" id="fc22K1a" data-title="Klasik 1 · Bağlama ve zamanları (15 p)">
+  <div class="hd"><p class="eyebrow">Çıkmış final · klasik 1 / 3 · 15 puan · 1/2</p></div>
+  <p class="qtext" style="font-size:20px">Bağlama (binding) kavramını açıklayınız. Statik ve dinamik tip bağlamayı örnekler ile açıklayarak avantaj ve dezavantajlarını yazınız.</p>
+  <div class="split" style="grid-template-columns:1fr 520px;gap:20px">
+    <div class="col" style="gap:8px">
+      <div class="sol frag"><span class="lbl">Bağlama (binding)</span>Bir <b>varlık</b> ile bir <b>özellik</b> arasındaki ilişkidir: değişken ↔ tip, değişken ↔ adres, işlem ↔ sembol (<code>+</code> ↔ toplama). Özelliğin ne zaman bağlandığı, dilin davranışını belirler.</div>
+      <div class="sol frag"><span class="lbl">Bağlama zamanları</span>Dil tasarımı → dil gerçekleştirimi (derleyici tasarımı) → derleme → yükleme → bağlama (link) → <b>çalışma</b> (run time).</div>
+      <div class="sol frag"><span class="lbl">Statik bağlama</span>Çalışmadan <b>önce</b> olur ve çalışma boyunca <b>değişmez</b>. Üç yol: açık tanımlama (<code>int x;</code>), örtülü (Fortran I–N kuralı, Perl <code>$ @ %</code>), tip çıkarımı (C# <code>var</code>, ML).</div>
+      <div class="sol frag"><span class="lbl">Dinamik tip bağlama</span>Tip <b>atamayla</b> çalışma anında bağlanır ve değişebilir (JavaScript, Python).</div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sm frag"><span class="c">// statik: C, tip değişmez</span>
+<span class="k">int</span> x;
+x = <span class="n">5</span>;          <span class="c">// tamam</span>
+x = <span class="r">"on"</span>;       <span class="c">// DERLEME HATASI</span></pre>
+<pre class="code sm frag"><span class="c">// dinamik: JavaScript / Python</span>
+list = [<span class="n">2</span>, <span class="n">4.33</span>];   <span class="c">// dizi</span>
+list = <span class="n">17.3</span>;      <span class="c">// artık sayı</span></pre>
+      <div class="note small frag"><span class="lbl">Bağlantı</span>Ayrıntı: M → 07 Bağlama ve bağlama zamanları, 08 Tip bağlama.</div>
+    </div>
+  </div>
+</section>
+
+<!-- KLASİK 1b -->
+<section class="slide qs" data-title="Klasik 1 · Avantaj ve dezavantaj (15 p)">
+  <div class="hd"><p class="eyebrow">Çıkmış final · klasik 1 / 3 · 15 puan · 2/2</p><h2>Statik: hızlı ve güvenli. Dinamik: esnek ama pahalı</h2></div>
+  <table class="t cmp frag">
+    <tr><th></th><th>Statik tip bağlama</th><th>Dinamik tip bağlama</th></tr>
+    <tr><td><b>Avantaj</b></td><td>Tip hataları <b>derlemede</b> yakalanır · hızlıdır: tip denetimi ve tip bilgisi çalışma zamanında tutulmaz</td><td><b>Esnek</b>: tipten bağımsız (generic) kod yazılır, aynı değişken farklı tipleri taşır</td></tr>
+    <tr><td><b>Dezavantaj</b></td><td>Daha az esnek: her değişkenin tipi baştan sabit</td><td>Hata yakalama <b>zayıf</b> (yanlış tipte atama hata vermez) · <b>maliyetli</b>: çalışma zamanı tip denetimi ve tip tanımlayıcısı gerekir · genelde yorumlayıcı ile gerçekleştirilir</td></tr>
+    <tr><td><b>Örnek</b></td><td class="m">int x; (C), var x = 5; (C#)</td><td class="m">list = [2, 4.33]; list = 17.3;</td></tr>
+  </table>
+  <div class="sol small frag"><span class="lbl">Model cevap (6–8 cümle)</span>Bağlama, bir varlıkla özelliği arasındaki ilişkidir. Statik bağlama çalışmadan önce yapılır ve değişmez; C’de <code>int x;</code> açık tanımlamadır, C# <code>var</code> tip çıkarımıdır. Dinamik bağlamada tip atamayla çalışma anında belirlenir; JavaScript’te <code>list = [2, 4.33]</code> sonra <code>list = 17.3</code> olur. Statik bağlamanın avantajı: hatalar derlemede yakalanır, çalışma zamanı tip denetimi gerekmediği için hızlıdır; dezavantajı esnek olmamasıdır. Dinamik bağlamanın avantajı esneklik; dezavantajı hata yakalamanın zayıf ve çalışmanın yavaş olmasıdır.</div>
+  <div class="warn small frag"><b>Sınavda:</b> yalnız “statik = derlemede” deme: statik olmanın iki şartı vardır, çalışmadan <b>önce</b> ve çalışma boyunca <b>değişmez</b>. Örtülü ve tip çıkarımlı bağlama da statiktir.</div>
+</section>
+
+<!-- KLASİK 2 -->
+<section class="slide qs" id="fc22K2" data-title="Klasik 2 · Dinamik katar belleği (15 p)">
+  <div class="hd"><p class="eyebrow">Çıkmış final · klasik 2 / 3 · 15 puan <span class="src">Sebesta 6.3</span></p></div>
+  <p class="qtext" style="font-size:20px">Uzunlukları dinamik olarak belirlenen karakter katarı (string) veri tipi için bellekte dinamik yer tahsisleri (allocation) ve yer boşaltımları (deallocation) hangi yollarla yapılabilir, açıklayınız. Bu yöntemlerin avantaj ve dezavantajlarını vurgulayınız.</p>
+  <div class="g3" style="gap:12px">
+    <div class="card bt frag"><h3>1 · Bağlı liste</h3><p class="small">Her karakter (ya da küçük parça) ayrı düğümde; katar uzayınca düğüm eklenir.</p><p class="small"><span class="pill ok">+</span> ekleme ve kısalma kolay, büyük kopyalama yok</p><p class="small"><span class="pill no">−</span> her düğümde gösterici: <b>fazla bellek</b>; erişim sıralı, <b>yavaş</b></p></div>
+    <div class="card gt frag"><h3>2 · Gösterici dizisi</h3><p class="small">Her karakter heap’te ayrı hücrede; göstericiler bir dizide tutulur.</p><p class="small"><span class="pill ok">+</span> bağlı listeden <b>hızlı erişim</b> (indeksle)</p><p class="small"><span class="pill no">−</span> yine fazla bellek (karakter başına gösterici)</p></div>
+    <div class="card at frag"><h3>3 · Bitişik (adjacent) bellek</h3><p class="small">Tüm katar ardışık hücrelerde; uzayınca daha büyük alan ayrılır, eski kopyalanır, eskisi serbest bırakılır.</p><p class="small"><span class="pill ok">+</span> <b>hızlı ve az bellek</b> (en çok kullanılan yol)</p><p class="small"><span class="pill no">−</span> ayırma ve kopyalama yavaş olabilir</p></div>
+  </div>
+  <div class="sol small frag"><span class="lbl">Tanımlayıcı (descriptor)</span>Çalışma zamanında tutulur: <b>güncel uzunluk + adres</b>. Dinamik uzunlukta en büyük uzunluk sınırı yoktur; uzunluk değiştikçe tanımlayıcı güncellenir.</div>
+  <div class="note small frag"><span class="lbl">Bağlantı</span>Üç katar tipi (statik, sınırlı dinamik, dinamik) ve tanımlayıcı: M → 16 Katarlar ve sıralı tipler.</div>
+</section>
+
+<!-- KLASİK 3a -->
+<section class="slide qs" id="fc22K3" data-title="Klasik 3 · Kapsam: kod ve çözüm (10 p)">
+  <div class="hd"><p class="eyebrow">Çıkmış final · klasik 3 / 3 · 10 puan · 1/2</p></div>
+  <p class="qtext" style="font-size:19px">Statik kapsam ve dinamik kapsam durumlarına göre <code>a</code>, <code>b</code> ve <code>c</code> değişkenlerinin değerlerini yazınız. Not: fonksiyon çağrılma sırası <code>big() → sub1() → sub2()</code>.</p>
+  <div class="split" style="grid-template-columns:450px 1fr;gap:18px">
+    <div class="col" style="gap:8px">
+<pre class="code" style="font-size:15.5px;line-height:1.5"><span class="k">function</span> big() {
+  <span class="k">var</span> a = <span class="n">3</span>, b = <span class="n">2</span>;
+  <span class="k">function</span> sub1() {
+    <span class="k">var</span> b = <span class="n">5</span>, c = <span class="n">4</span>;
+    sub2();
+  }
+  <span class="k">function</span> sub2() {
+    <span class="k">var</span> a = <span class="n">7</span>;
+    yaz();
+    <span class="k">function</span> yaz() { print(a, b, c); }
+  }
+  sub1();
+  <span class="k">var</span> c = <span class="n">2</span>;
+}</pre>
+      <div class="note small"><span class="lbl">Çağrı zinciri</span>big → sub1 → sub2 → yaz. <b>yaz</b>, sub2’nin <b>içinde yazılmış</b>.</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="sol frag"><span class="lbl">Statik kapsam: a = 7, b = 2, c = 2</span>Arama zinciri yaz → sub2 → big (metinde kim kimi sarıyor). <b>a</b>: yaz ✗ → sub2 ✓ <b>7</b>. <b>b</b>: yaz ✗ → sub2 ✗ → big ✓ <b>2</b> (sub1’in b’si görünmez). <b>c</b>: yaz ✗ → sub2 ✗ → big ✓ big’deki <code>c</code>.</div>
+      <div class="sol frag"><span class="lbl">Dinamik kapsam: a = 7, b = 5, c = 4</span>Arama zinciri çağıranlara gider: yaz ← sub2 ← sub1 ← big. <b>a</b>: yaz ✗ → sub2 ✓ <b>7</b>. <b>b</b>: yaz ✗ → sub2 ✗ → sub1 ✓ <b>5</b>. <b>c</b>: yaz ✗ → sub2 ✗ → sub1 ✓ <b>4</b>.</div>
+      <div class="tip small frag"><span class="lbl">Daha da kısası</span>Statik: <b>yazıldığı yere</b> bak (yaz → sub2 → big) · dinamik: <b>çağrıldığı yola</b> bak (yaz ← sub2 ← sub1 ← big). Her değişken <b>ayrı ayrı</b> aranır.</div>
+      <div class="note small frag"><span class="lbl">Bağlantı</span>M → 11 Kapsam: statik ve dinamik (tezgâh).</div>
+    </div>
+  </div>
+</section>
+
+<!-- KLASİK 3b -->
+<section class="slide qs" data-title="Klasik 3 · Değişken başına arama (10 p)">
+  <div class="hd"><p class="eyebrow">Çıkmış final · klasik 3 / 3 · 10 puan · 2/2</p><h2>Her değişken için hangi tanım bulunur?</h2></div>
+  <table class="t cmp frag">
+    <tr><th>Değişken</th><th>Statik: yaz → sub2 → big</th><th>Dinamik: yaz ← sub2 ← sub1 ← big</th></tr>
+    <tr><td class="m">a</td><td>sub2’de bulunur → <b>7</b></td><td>sub2’de bulunur → <b>7</b></td></tr>
+    <tr><td class="m">b</td><td>big’de bulunur → <b>2</b></td><td>sub1’de bulunur → <b>5</b></td></tr>
+    <tr><td class="m">c</td><td>big’de bulunur → <b>2</b> (kodda <code>var c = 2</code>)</td><td>sub1’de bulunur → <b>4</b></td></tr>
+  </table>
+  <div class="warn small frag"><b>Fotoğraftaki el yazısı cevap:</b> statik için <b>a = 3, c = 4</b> yazılmış, doğrusu <b>a = 7</b> (en yakın kapsam sub2’dir) ve c = 4 sub1’in <b>yereli</b>, statik kapsamda görünmez; doğrusu big’in <code>c</code>’si. Dinamik cevap (7, 5, 4) fotoğrafta doğru.</div>
+  <div class="warn small frag"><b>Ek bilgi:</b> <code>var c</code> big’de <code>sub1()</code> çağrısından <b>sonra</b> yazılmış. Sınav sözde kodunda beklenen cevap kodda yazan değerdir (c = 2). Gerçek JavaScript’te <code>var</code> hoisting nedeniyle c tanımlıdır ama atama henüz yapılmadığından <code>undefined</code> yazar. Tuzağı bilmek artı, ama sınavda kodtaki değeri yaz. <span class="pill i">Ek bilgi</span></div>
+</section>
+
+<!-- TEST 1 -->
+<section class="slide cx" data-title="Test 1 · BNF ile tanımlanamayan">
+  <div class="hd"><p class="eyebrow">Çıkmış final · test 1 · 3 puan</p><h2>BNF’in sınırı: bağlama duyarlı kurallar</h2></div>
+  <div class="mcg">
+    <div class="mc" data-a="2"><p class="mcq"><b>1</b>Aşağıdaki ifadelerden hangisi Backus-Naur Form (BNF) ile tanımlamak için uygun <u>değildir</u>?</p><div class="mco ls"><button>Operatör birleşimi</button><button>Benzer yapıların listeleri</button><button>Değişkenlerin başvurulmadan önce tanımlanması gerektiği</button><button>Farklı yapıların görünme sırası</button><button>Operatör önceliği</button></div><div class="mce">“Başvurmadan önce tanımlama” <b>bağlama duyarlıdır</b> (statik semantik); BNF ile ifade edilemez, özellik gramerleri gerekir. a, b, d, e BNF’in tanımlayabildikleridir. Vize #10 ile aynı soru.</div></div>
+  </div>
+  <div class="g2" style="gap:12px">
+    <div class="card gt frag"><h3>BNF ile tanımlanır</h3><p class="small">Operatör önceliği ve birleşimi (katmanlı nonterminaller, sol / sağ özyineleme) · benzer yapıların listeleri · farklı yapıların görünme sırası.</p></div>
+    <div class="card rt frag"><h3>BNF ile tanımlanamaz</h3><p class="small">Tüm değişkenler kullanılmadan önce bildirilmiş olmalı, tip uyumu gibi <b>statik semantik</b> kuralları → özellik gramerleri (attribute grammars).</p></div>
+  </div>
+  <div class="row"><button class="btn ghost cxAll">Tüm cevapları göster / gizle</button></div>
+</section>
+
+<!-- TEST 2 -->
+<section class="slide cx" data-title="Test 2 · begin … end grameri">
+  <div class="hd"><p class="eyebrow">Çıkmış final · test 2 · 3 puan · gramer</p></div>
+  <div class="split" style="grid-template-columns:1fr 470px;gap:18px">
+    <div class="mcg">
+      <div class="mc" data-a="3"><p class="mcq"><b>2</b>Verilen gramer için aşağıdaki söylenen ifadelerden hangisi <u>yanlıştır</u>?</p><div class="mco ls"><button>A, B ve C dile ait terminal sembollerdir.</button><button>Dil, tekrarlama içermektedir.</button><button>Dilden üretilen tüm cümleler begin … end bloğunun arasında olmalıdır.</button><button>A + B + C cümle formu verilen gramerden türetilebilir.</button><button>&lt;expression&gt; non-terminali, tekrarlayıcı değildir.</button></div><div class="mce"><code>&lt;expression&gt;</code> en çok <b>iki</b> değişken alır (<code>&lt;var&gt; + &lt;var&gt;</code>), özyinelemesi yok → <code>A + B + C</code> türetilemez. a: A, B, C terminal. b: <code>&lt;stmt_list&gt;</code> özyinelemeli. c: tek kural <code>&lt;program&gt;</code> begin … end. e: expression özyinelemeli değil.</div></div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sm">&lt;program&gt;   → begin &lt;stmt_list&gt; end
+&lt;stmt_list&gt; → &lt;stmt&gt; | &lt;stmt&gt; ; &lt;stmt_list&gt;
+&lt;stmt&gt;      → &lt;var&gt; = &lt;expression&gt;
+&lt;var&gt;       → A | B | C
+&lt;expression&gt;→ &lt;var&gt; + &lt;var&gt; | &lt;var&gt; − &lt;var&gt; | &lt;var&gt;</pre>
+      <div class="sol small frag"><span class="lbl">Neden türetilemez?</span><code>&lt;expression&gt; ⇒ &lt;var&gt; + &lt;var&gt; ⇒ A + B</code> en uzun yol. Üçüncü bir <code>+ C</code> eklemek için <code>&lt;expression&gt;</code>’ın kendini çağırması gerekirdi.</div>
+      <div class="note small frag"><span class="lbl">Bağlantı</span>BNF ve türetme: M → 06 (vize) BNF.</div>
+    </div>
+  </div>
+  <div class="row"><button class="btn ghost cxAll">Tüm cevapları göster / gizle</button></div>
+</section>
+
+<!-- TEST 3-4 -->
+<section class="slide cx" data-title="Test 3–4">
+  <div class="hd"><p class="eyebrow">Çıkmış final · test 3–4 · 3’er puan</p><h2>Paradigma kategorileri ve belirsizlik</h2></div>
+  <div class="mcg">
+    <div class="mc" data-a="2"><p class="mcq"><b>3</b>Aşağıdakilerden hangisi programlama dillerinin kategorilerinden biri <u>değildir</u>?</p><div class="mco"><button>Emirsel</button><button>Fonksiyonel</button><button>Pseudocodes</button><button>Nesneye yönelik</button><button>Mantık</button></div><div class="mce">Paradigma kategorileri: emirsel (imperative), fonksiyonel, nesneye yönelik, mantık (logic). <b>Pseudocodes</b> (sözde kodlar) kategori değil; ilk dönem dillerin bir örneğidir.</div></div>
+    <div class="mc" data-a="4"><p class="mcq"><b>4</b>Aşağıdaki ifadelerden hangisi bir gramerin <u>belirsiz</u> olduğunu gösterir?</p><div class="mco ls"><button>Operatör önceliğine sahip olması</button><button>Operatör birleşimi özelliği olması</button><button>Sağdan ve soldan türetme ile aynı cümle formunun elde edilmesi</button><button>Tekrarlama içermesi</button><button>Bir cümle formu için iki veya daha fazla ayrıştırma ağacı içermesi</button></div><div class="mce">Belirsizlik (ambiguity) = aynı cümle için <b>birden fazla ayrıştırma ağacı</b>. c tuzak: her gramerde aynı cümleye hem soldan hem sağdan türetmeyle ulaşılır, bu belirsizliği göstermez. Önceliğin ve birleşimin olması gramerin <b>belirsiz olmadığına</b> işarettir.</div></div>
+  </div>
+  <div class="warn small frag"><b>Belirsizlik ≠ sol / sağ türetme:</b> iki farklı türetme sırası aynı ağacı verebilir. Belirsizlik için <b>iki farklı ağaç</b> gerekir. Vize #3b ile bağlantılı.</div>
+  <div class="row"><button class="btn ghost cxAll">Tüm cevapları göster / gizle</button></div>
+</section>
+
+<!-- TEST 5 -->
+<section class="slide cx" data-title="Test 5 · Sağ özyineli ifade grameri">
+  <div class="hd"><p class="eyebrow">Çıkmış final · test 5 · 3 puan · gramer</p></div>
+  <div class="split" style="grid-template-columns:1fr 450px;gap:18px">
+    <div class="mcg">
+      <div class="mc" data-a="1"><p class="mcq"><b>5</b>Yukarıda verilen gramer için aşağıdakilerden hangisi <u>söylenemez</u>?</p><div class="mco ls"><button>Belirli (unambiguous) bir gramerdir.</button><button>+, *, ( ) ifadeleri için operatör önceliği bulunmaktadır.</button><button>&lt;expr&gt; non-terminali, sağ birleşmeli bir ifadedir.</button><button>A = B + C * A cümle formu verilen gramerden türetilebilir.</button><button>Bu dilden oluşturulan tüm cümle formları = ifadesini içerir.</button></div><div class="mce">+ ve * <b>aynı düzeyde</b> (aynı <code>&lt;expr&gt;</code> kuralında): öncelik yok, b yanlış. a: sağ özyineleme, tek ağaç. c: <code>&lt;id&gt; + &lt;expr&gt;</code> sağa büyür. d: sağda türetmeye bak. e: her cümle <code>&lt;id&gt; = &lt;expr&gt;</code>.</div></div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sm">&lt;assign&gt; → &lt;id&gt; = &lt;expr&gt;
+&lt;id&gt;     → A | B | C
+&lt;expr&gt;   → &lt;id&gt; + &lt;expr&gt; | &lt;id&gt; * &lt;expr&gt;
+          | ( &lt;expr&gt; ) | &lt;id&gt;</pre>
+      <div class="sol small frag"><span class="lbl">d şıkkının türetmesi</span><code>&lt;assign&gt; ⇒ &lt;id&gt; = &lt;expr&gt; ⇒ A = &lt;id&gt; + &lt;expr&gt; ⇒ A = B + &lt;expr&gt; ⇒ A = B + &lt;id&gt; * &lt;expr&gt; ⇒ A = B + C * &lt;expr&gt; ⇒ A = B + C * &lt;id&gt; ⇒ A = B + C * A</code></div>
+      <div class="warn small frag"><b>Öncelik yok:</b> <code>B + C * A</code> burada <code>B + (C * A)</code> çıkar, ama <code>B * C + A</code> da <code>B * (C + A)</code> çıkar. İşleç değil, <b>yazılış sırası</b> belirler. Öncelik için katmanlı nonterminal gerekir (test 14).</div>
+    </div>
+  </div>
+  <div class="row"><button class="btn ghost cxAll">Tüm cevapları göster / gizle</button></div>
+</section>
+
+<!-- TEST 6-8 -->
+<section class="slide cx" data-title="Test 6–8">
+  <div class="hd"><p class="eyebrow">Çıkmış final · test 6–8 · 3’er puan</p><h2>Özellik gramerleri, EBNF ( ), değişkenin özellikleri</h2></div>
+  <div class="mcg">
+    <div class="mc" data-a="0"><p class="mcq"><b>6</b>Bir programın statik anlam kurallarının doğruluğunu açıklamak ve kontrol etmek için kullanılan biçimsel yaklaşıma ne denir?</p><div class="mco"><button>Özellik gramerleri</button><button>İçerikten bağımsız dil</button><button>BNF</button><button>Düzenli ifadeler</button><button>Ayrıştırma ağacı</button></div><div class="mce">Özellik gramerleri (attribute grammars) statik semantiği tanımlar ve denetler. BNF yetmediği için vardır. Vize #7 ile aynı kavram.</div></div>
+    <div class="mc" data-a="0"><p class="mcq"><b>7</b>EBNF gösteriminde hangi sembol, bir liste içinden <b>birinin seçilmesinin zorunlu</b> olduğunu belirtir?</p><div class="mco"><button>( )</button><button>{ }</button><button>[ ]</button><button>" "</button><button>&lt; &gt;</button></div><div class="mce"><code>( )</code> içinde <code>|</code> ile alternatifler: biri seçilmek zorunda. <code>[ ]</code> isteğe bağlı (0 ya da 1), <code>{ }</code> 0 ya da daha çok tekrar.</div></div>
+    <div class="mc" data-a="4"><p class="mcq"><b>8</b>Aşağıdakilerden hangisi değişkenlerin karakterize edildiği özelliklerden biri <u>değildir</u>?</p><div class="mco"><button>Adres</button><button>Tip</button><button>Değer</button><button>Yaşam süresi</button><button>Programlama dili</button></div><div class="mce">Değişkenin altı özelliği: <b>isim, adres, değer, tip, yaşam süresi, kapsam</b>. “Programlama dili” özellik değil.</div></div>
+  </div>
+  <div class="row"><button class="btn ghost cxAll">Tüm cevapları göster / gizle</button></div>
+</section>
+
+<!-- TEST 9-11 -->
+<section class="slide cx" data-title="Test 9–11">
+  <div class="hd"><p class="eyebrow">Çıkmış final · test 9–11 · 3’er puan</p><h2>Yaşam süresi, bağlama zamanı, sembol tablosu</h2></div>
+  <div class="mcg">
+    <div class="mc" data-a="2"><p class="mcq"><b>9</b>Bir değişkenin, belirli bir bellek hücresiyle bağlanması ile bu bağın koparılması arasında geçen sürece ne denir?</p><div class="mco"><button>Bağlama</button><button>Kapsam</button><button>Yaşam süresi</button><button>Bellekleme</button><button>Adresleme</button></div><div class="mce"><b>Yaşam süresi (lifetime)</b>: bellek hücresine bağlanma (allocation) ile koparılma (deallocation) arasındaki süre. Kapsam ise değişkenin <b>görünür</b> olduğu program bölgesidir.</div></div>
+    <div class="mc" data-a="3"><p class="mcq"><b>10</b>Aşağıda verilenlerden hangisi muhtemel bir bağlama (binding) zamanı <u>değildir</u>?</p><div class="mco ls"><button>Çalışma (run) zamanı</button><button>Derleme (compile) zamanı</button><button>Dil uygulanma (implementation) zamanı</button><button>Dil kullanım (usage) zamanı</button><button>Dil tasarım (design) zamanı</button></div><div class="mce">Bağlama zamanları: dil tasarımı, dil gerçekleştirimi, derleme, yükleme, bağlama (link), çalışma. <b>“Dil kullanım zamanı”</b> yok.</div></div>
+    <div class="mc" data-a="0"><p class="mcq"><b>11</b>Derleyici süreci için bir veritabanı görevi görerek kullanıcı tanımlı isimlerin tür ve özelliklerini barındıran aşama hangisidir?</p><div class="mco"><button>Sembol tablosu</button><button>Sözcüksel analizci</button><button>Anlamsal analizci</button><button>Sözdizim analizci</button><button>Kod üreticisi</button></div><div class="mce">Sembol tablosu derleyicinin veritabanıdır; sözcüksel ve sözdizim analizci doldurur, anlamsal analizci ve kod üretici kullanır. <span class="pill no">kağıt yanlış</span>Fotoğraftaki işaret <b>b</b> (sözcüksel analizci), doğrusu <b>a</b>. Tezgâh: M → 02 Sembol tablosu.</div></div>
+  </div>
+  <div class="row"><button class="btn ghost cxAll">Tüm cevapları göster / gizle</button></div>
+</section>
+
+<!-- TEST 12-13 -->
+<section class="slide cx" data-title="Test 12–13">
+  <div class="hd"><p class="eyebrow">Çıkmış final · test 12–13 · 3’er puan</p><h2>Ayrılma nedenleri, açık heap-dinamik değişkenler</h2></div>
+  <div class="mcg two" style="gap:10px 14px">
+    <div class="mc" data-a="1"><p class="mcq"><b>12</b>Sözcüksel analizin sözdizim analizinden ayrılma nedenleri: 1. Basitlik, 2. Verimlilik, 3. Taşınabilirlik, 4. Zorunluluk. Hangi seçenek tam ve doğru verilmiştir?</p><div class="mco"><button>1 ve 3</button><button>1, 2 ve 3</button><button>1, 2 ve 4</button><button>1 ve 4</button><button>2 ve 3</button></div><div class="mce">Üç neden: <b>basitlik, verimlilik, taşınabilirlik</b>. Zorunluluk neden değil (ayırmak bir tasarım tercihi). <span class="pill no">kağıt yanlış</span>Fotoğrafta b ve c birden işaretli; doğrusu <b>b</b>. Vize klasik 2 ile aynı.</div></div>
+    <div class="mc" data-a="2"><p class="mcq"><b>13</b>Açık (explicit) heap-dinamik değişkenler için aşağıdakilerden hangisi <u>yanlıştır</u>?</p><div class="mco ls"><button>Tip bağlaması derleme zamanında, bellek yeri bağlaması çalışma zamanında gerçekleşir.</button><button>Bellek gereksinimi öngörülemez; veriler çalışma zamanında gerek oldukça belleğe atanır.</button><button>Dinamik bellek yönetimi konusunda dezavantaj oluşturur.</button><button>Bağlı listeler ve ağaçlar gibi çalışma zamanında büyüyen / küçülen yapılar için uygundur.</button><button>Programcı yürütme sırasında geçerli açık yönergelerle yer tahsis eder ve serbest bırakır.</button></div><div class="mce">a, b, d, e kesin doğru. c beklenen anahtar. <span class="pill w">belirsiz soru</span>Sebesta depolama yönetiminin karmaşıklığını (sızıntı, sarkan gösterici) dezavantaj sayar; yani c de savunulabilir. Diğer dördü kesin doğru olduğu için <b>c</b> işaretlenir.</div></div>
+  </div>
+  <div class="row"><button class="btn ghost cxAll">Tüm cevapları göster / gizle</button></div>
+</section>
+
+<!-- TEST 14 -->
+<section class="slide cx" data-title="Test 14 · Katmanlı ifade grameri">
+  <div class="hd"><p class="eyebrow">Çıkmış final · test 14 · 3 puan · gramer</p></div>
+  <div class="split" style="grid-template-columns:1fr 480px;gap:18px">
+    <div class="mcg">
+      <div class="mc" data-a="3"><p class="mcq"><b>14</b>Yukarıda verilen gramer için aşağıdakilerden hangisi <u>söylenemez</u>?</p><div class="mco ls"><button>&lt;term&gt; non-terminali, tekrarlama içermez.</button><button>* operatörünün, + operatörüne göre önceliği vardır.</button><button>&lt;expr&gt; non-terminali, sol tekrarlamalıdır.</button><button>Belirsizdir.</button><button>1, 9, 0 ve 5 dilin terminal ifadeleridir.</button></div><div class="mce">Öncelik katmanlı (<code>&lt;expr&gt;</code> &lt; <code>&lt;term&gt;</code> &lt; <code>&lt;factor&gt;</code>) ve + ile * sola büyür → gramer <b>belirsiz değil</b>; d yanlış. a: <code>&lt;term&gt;</code> özyinelemesiz. b: * daha derinde, önce hesaplanır. c: sol özyineleme. e: terminaller. <span class="pill no">kağıt yanlış</span>Fotoğraftaki işaret <b>b</b>, doğrusu <b>d</b>.</div></div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sm">&lt;assign&gt; → &lt;id&gt; = &lt;expr&gt;
+&lt;id&gt;     → 1 | 9 | 0 | 5
+&lt;expr&gt;   → &lt;expr&gt; + &lt;term&gt; | &lt;term&gt;
+&lt;term&gt;   → &lt;factor&gt; * &lt;factor&gt;
+          | &lt;factor&gt; / &lt;factor&gt; | &lt;factor&gt;
+&lt;factor&gt; → ( &lt;expr&gt; ) | &lt;id&gt;</pre>
+      <div class="sol small frag"><span class="lbl">Örnek: 1 = 9 + 5 * 0</span><code>&lt;expr&gt; ⇒ &lt;expr&gt; + &lt;term&gt; ⇒ &lt;term&gt; + &lt;term&gt; ⇒ … 9 + &lt;factor&gt; * &lt;factor&gt; ⇒ 9 + 5 * 0</code>. Tek ağaç: * dipte, + köke yakın.</div>
+      <div class="note small frag"><span class="lbl">Kural</span>Her düzey ayrı nonterminal → öncelik · yalnız sol özyineleme → sol birleşim → tek ağaç. Vize 3c ve 3b ile aynı yapı.</div>
+    </div>
+  </div>
+  <div class="row"><button class="btn ghost cxAll">Tüm cevapları göster / gizle</button></div>
+</section>
+
+<!-- TEST 15 -->
+<section class="slide cx" data-title="Test 15 · Bellek sızıntısı">
+  <div class="hd"><p class="eyebrow">Çıkmış final · test 15 · 3 puan</p><h2>Bellek sızıntısı ≠ sarkan gösterici</h2></div>
+  <div class="mcg">
+    <div class="mc" data-a="4"><p class="mcq"><b>15</b>Bellek sızıntısı (memory leakage) nedir?</p><div class="mco ls"><button>Derleme zamanında bellek yerinin tahsisinin yapılması</button><button>Yığın (stack) bellek yerine heap bellekte yer tahsis edilmesi</button><button>Göstericinin işaret ettiği bellek bölgesinin serbest bırakılması</button><button>Heap bellek yerine yığın (stack) bellekte yer tahsis edilmesi</button><button>Tahsis edilmiş dinamik heap bellek bölgesinin kullanıcı tarafından artık erişilemez duruma gelmesi</button></div><div class="mce">Sızıntı (lost heap-dynamic variable, garbage): heap’te ayrılmış bölgeye artık <b>hiçbir gösterici erişemez</b>. c, serbest bırakıldıktan sonra göstericinin kalmasıdır: <b>sarkan gösterici</b> (dangling pointer), tuzak.</div></div>
+  </div>
+  <div class="g2 frag" style="gap:12px">
+    <div class="card rt"><h3>Bellek sızıntısı <span class="cap">(M → 09)</span></h3><p class="small">Bellek <b>ayrılmış</b>, ama onu gösteren gösterici kalmadı. Bölge işgal edilir, kimse kullanamaz ve serbest bırakamaz.</p><p class="small"><code>p = malloc(4); p = NULL;</code> bölge kayıp</p></div>
+    <div class="card at"><h3>Sarkan gösterici</h3><p class="small">Bellek <b>serbest</b> bırakılmış, ama gösterici hâlâ eski adresi tutuyor ve kullanılıyor.</p><p class="small"><code>free(p); *p = 7;</code> geçersiz erişim</p></div>
+  </div>
+  <div class="row"><button class="btn ghost cxAll">Tüm cevapları göster / gizle</button></div>
+</section>
+
+<!-- KAĞIT KONTROLÜ -->
+<section class="slide" data-title="Kağıttaki işaretlerin kontrolü (final)">
+  <div class="hd"><p class="eyebrow">Çıkmış final · cevap anahtarı kontrolü</p><h2>Fotoğraftaki işaretler her yerde doğru değil</h2></div>
+  <table class="t cmp">
+    <tr><th style="width:56px">Soru</th><th>Konu</th><th style="width:150px">Fotoğraftaki işaret</th><th style="width:90px">Doğru</th><th style="width:120px">Durum</th></tr>
+    <tr class="hit"><td class="m">K3</td><td>Statik kapsam (el yazısı: a = 3, c = 4)</td><td>a = 3, c = 4</td><td><span class="paper ok">7·2·2</span></td><td><span class="pill no">✗ yanlış</span></td></tr>
+    <tr class="hit"><td class="m">11</td><td>Derleyicinin veritabanı: sembol tablosu</td><td><span class="paper pc">b</span></td><td><span class="paper ok">a</span></td><td><span class="pill no">✗ yanlış</span></td></tr>
+    <tr class="hit"><td class="m">12</td><td>Sözcüksel / sözdizim ayrılma nedenleri</td><td><span class="paper bl">b</span> <span class="paper pc">c</span></td><td><span class="paper ok">b</span></td><td><span class="pill no">c ✗</span></td></tr>
+    <tr class="hit"><td class="m">13</td><td>Açık heap-dinamik (yanlış olan)</td><td>c (anahtar)</td><td><span class="paper ok">c</span></td><td><span class="pill w">belirsiz soru</span></td></tr>
+    <tr class="hit"><td class="m">14</td><td>Katmanlı ifade grameri (söylenemez)</td><td><span class="paper bl">b</span></td><td><span class="paper ok">d</span></td><td><span class="pill no">✗ yanlış</span></td></tr>
+  </table>
+  <p class="cap">Listelenmeyen sorularda fotoğraftaki işaret çözümle uyuşuyor ya da okunamıyor. Klasik 1 ve 2’de fotoğrafta cevap yok. 3. klasiğin dinamik cevabı (7, 5, 4) fotoğrafta doğru.</p>
+</section>
+
+<!-- DİKKAT -->
+<section class="slide" data-title="Çıkmış finaldeki tuzaklar">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Çıkmış final · Dikkat</p><h2>2022–2023 finalinde tuzak olanlar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>1 · Belirsizlik ≠ sol / sağ türetme</b>Belirsizlik = bir cümle için iki ayrıştırma ağacı. Aynı cümleye soldan ve sağdan türetmeyle ulaşmak her gramerde olur (test 4).</div>
+    <div class="warn"><b>2 · ( ) ≠ [ ] ≠ { }</b>( ) birini seç, zorunlu · [ ] isteğe bağlı (0 ya da 1) · { } 0 ya da daha çok tekrar (test 7).</div>
+    <div class="warn"><b>3 · Sızıntı ≠ sarkan gösterici</b>Sızıntı: bölge var, gösterici yok. Sarkan: gösterici var, bölge serbest bırakıldı (test 15).</div>
+    <div class="warn"><b>4 · “Dil kullanım zamanı” yok</b>Bağlama zamanları: tasarım, gerçekleştirim, derleme, yükleme, bağlama, çalışma (test 10).</div>
+    <div class="warn"><b>5 · Sembol tablosu ≠ sözcüksel analizci</b>Derleyicinin veritabanı sembol tablosudur; analizciler onu doldurur (test 11).</div>
+    <div class="warn"><b>6 · Statik kapsamda c</b>Statik kapsamda çağıranın yerelleri (sub1’in c’si) görünmez; yazıldığı yere bak (klasik 3).</div>
+    <div class="warn"><b>7 · Öncelik gramerden gelir</b>+ ve * aynı kuralda ise öncelik yok (test 5); katmanlı nonterminal varsa vardır ve belirsiz değildir (test 14).</div>
+    <div class="warn"><b>8 · Bağlama duyarlı kural BNF’te yok</b>“Değişken kullanmadan önce tanımlanmalı” → özellik gramerleri (test 1, 6).</div>
+  </div>
+</section>
+
 <!-- SON -->
 <section class="slide cover" data-title="Son">
   <div class="cover-text">
@@ -7442,7 +7712,7 @@ print(g);</pre>
     <h1>Bitti. Vizede ve finalde başarılar!</h1>
     <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd>. Etkileşimli slaytlar: mutlak adresleme, kriter tablosu, derleme süreci, A × B, yorumlayıcı sayacı, makro, lexeme tezgâhı, Chomsky, türetme ve ağaç motorları, kayan nokta, özellik grameri, M<sub>bin</sub>, durum, en zayıf önkoşul, çağrı yığıtı, aynı çağrı beş yöntem.</p>
     <p class="soft">Klasik 3’ü tezgâhta (M → 06 · Türetme tezgâhı) kendi cümlelerinle tekrar et: leftmost ile rightmost’un aynı ağacı verdiğini gör.</p>
-    <p class="soft">Final konuları menüde Final sekmesinde: Hafta 5 (sözcüksel ve sözdizim analizi), Hafta 6 (isimler, bağlamalar ve kapsamlar), Hafta 7 (veri tipleri) ve Hafta 8 (alt programlar ve parametre geçirme).</p>
+    <p class="soft">Final konuları menüde Final sekmesinde: Hafta 5 (sözcüksel ve sözdizim analizi), Hafta 6 (isimler, bağlamalar ve kapsamlar), Hafta 7 (veri tipleri) ve Hafta 8 (alt programlar ve parametre geçirme). Çıkmış 2022–23 final soruları Final sekmesinin sonunda.</p>
   </div>
 </section>
 
