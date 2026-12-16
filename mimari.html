@@ -487,6 +487,31 @@ tr.frag,span.frag{transform:none}
 .dp-host.boya .e:not(.auto){cursor:pointer}.dp-host.boya .e>:not(text){fill:#f3f4f7;stroke:#9aa1b0}
 .dp-host.boya .e.pk>:not(text){fill:var(--blue-bg);stroke:#1f449f;stroke-width:2.4}.dp-host .e.auto>:not(text){fill:#eef1f6;stroke:#7d8597;stroke-dasharray:4 3}
 .dp-host .e.ok>:not(text){fill:var(--green-bg);stroke:var(--green);stroke-width:3}.dp-host .e.miss>:not(text){fill:#fff;stroke:#c77700;stroke-width:3;stroke-dasharray:6 4}.dp-host .e.extra>:not(text){fill:var(--red-bg);stroke:var(--red);stroke-width:3}
+
+/* ---------- final ekleri ---------- */
+/* 11 · RAM iç yapısı ve decoding (.mz-) */
+.mz-svg{display:block;width:100%;height:auto}
+.mz-svg text{font:500 14px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fffefb;stroke-width:3px;stroke-linejoin:round}
+.mz-svg .mz-k{font-weight:700}.mz-svg .mz-s{font-size:13px}.mz-svg .mz-m{font-family:var(--mono)}
+.mz-svg .mz-r{fill:var(--red)}.mz-svg .mz-y{fill:var(--blue)}.mz-svg .mz-xa{fill:var(--amber)}
+.mz-l,.mz-g{fill:none;stroke:var(--ink);stroke-width:1.6}.mz-g{fill:#fff}.mz-b{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.mz-d{fill:var(--ink)}.mz-d.sm{r:2.5}.mz-x{stroke:var(--red);stroke-width:1.8}.mz-gap{fill:var(--card)}
+.mz-bx{fill:var(--amber-bg);stroke:var(--amber);stroke-width:1.5}.mz-by{fill:var(--blue-bg);stroke:var(--blue);stroke-width:1.5}
+.mz-svg .frag{transform:none}.mz-hl rect{fill:rgba(207,63,44,.07);stroke:var(--red);stroke-width:2.5}
+.mz-hl2 path{fill:none;stroke:var(--red);stroke-width:2.2}.mz-hl2 circle{fill:var(--red)}
+.mz-strip{display:flex;gap:3px}.mz-strip span{flex:1;text-align:center;font:700 17px var(--mono);padding:6px 0;border-radius:6px;border:1px solid var(--line);background:#fff}
+.mz-strip .x,.mz-bits .x{background:var(--amber-bg);border-color:#efd7a8;color:var(--amber)}.mz-strip .y,.mz-bits .y{background:var(--blue-bg);border-color:#c9d6f5;color:var(--blue)}
+.mz-f{display:grid;grid-template-columns:118px 1fr;gap:8px 10px;align-items:center}.mz-f label{font-size:15px;font-weight:700;color:var(--soft)}
+#mzPre{display:flex;flex-direction:column;gap:6px}#mzPre .btn{text-align:left;font-size:14px;padding:6px 10px}
+.mz-top{display:grid;grid-template-columns:1fr 232px;gap:14px;align-items:start}
+.mz-res{width:100%;border-collapse:collapse;font-size:15.5px}.mz-res td{padding:5px 6px;border-top:1px solid var(--line);line-height:1.3}
+.mz-res td:first-child{color:var(--soft);font-weight:700;white-space:nowrap}.mz-res b{font-family:var(--mono)}
+.mz-bits{display:flex;gap:2px}.mz-bits span{flex:1;min-width:0;text-align:center;font:700 15px var(--mono);padding:5px 0;border-radius:4px;border:1px solid var(--line);background:#fff}
+#mzGrid{display:grid;gap:1px}#mzGrid i{display:block;width:6px;height:6px;background:#e6e2d7}
+#mzGrid i.r{background:#f3dcb0}#mzGrid i.c{background:#c9d6f5}#mzGrid i.h{background:var(--red);box-shadow:0 0 0 2px var(--red)}
+#fMemTz .msg{font-size:15px;line-height:1.4;padding:8px 12px;border-radius:10px;background:var(--blue-bg);color:#1f449f}
+#fMemTz .msg.ok{background:var(--green-bg);color:var(--green)}#fMemTz .msg.err{background:var(--red-bg);color:var(--red)}
+.mz-tl{display:grid;grid-template-columns:64px 1fr;gap:6px 10px;font-size:15px}
 </style>
 </head>
 <body>
@@ -625,6 +650,7 @@ tr.frag,span.frag{transform:none}
     <div class="note"><b><span class="star">★</span> Sadece okumada</b><br>Wait state sadece okuma işlemlerinde çıkar.</div>
     <div class="note frag"><b>Soru: Read’de oluyor da write’ta neden olmasın?</b><br>Write’ta bekleme işlemi olmadığı için yaşanmaz. CPU veriyi gönderir ve devam eder.</div>
   </div>
+  <div class="tip frag"><span class="lbl">Final 08</span>Memory.pdf s.4 “each memory access”: wait state yazmada da olabilir; okumada belirgin. <button class="btn ghost back" data-goto="fPrimSec">↪ 08 · Primary/secondary</button></div>
 </section>
 
 <!-- 6 · KOMUT DÖNGÜSÜ -->
@@ -799,7 +825,7 @@ tr.frag,span.frag{transform:none}
 </section>
 
 <!-- 14 · PAGING -->
-<section class="slide" data-title="Paging ve VMM">
+<section class="slide" id="vPage" data-title="Paging ve VMM">
   <div class="hd"><p class="eyebrow">05 · x86 Memory Management</p><h2>Paging (sayfalama) ve VMM</h2></div>
   <div class="split" style="grid-template-columns:1fr 520px">
     <div class="col">
@@ -1182,7 +1208,7 @@ varw <span class="k">word</span> <span class="n">30h</span>, <span class="n">40h
 </section>
 
 <!-- 30 · BOYUTLAR -->
-<section class="slide" data-title="AX ve adres boyutları">
+<section class="slide" id="vAdrSz" data-title="AX ve adres boyutları">
   <div class="hd"><p class="eyebrow">11 · Adresleme ve RAM</p><h2>AX ve adres boyutları</h2></div>
   <div class="g2" style="flex:1">
     <div class="card col" style="gap:14px">
@@ -1259,7 +1285,7 @@ var  <span class="k">word</span> <span class="n">9</span>, <span class="n">20</s
 </section>
 
 <!-- 33 · RAM -->
-<section class="slide" data-title="DRAM interface, SRAM ve DRAM">
+<section class="slide" id="vRam" data-title="DRAM interface, SRAM ve DRAM">
   <div class="hd"><p class="eyebrow">11 · Adresleme ve RAM</p><h2>DRAM interface ve RAM türleri</h2></div>
   <div class="g2" style="grid-template-columns:600px 1fr;gap:40px">
     <div class="col">
@@ -1522,7 +1548,7 @@ d = a + b;
 </section>
 
 <!-- 40 · CACHE -->
-<section class="slide" data-sec="13 · Bellek ve Von Neumann" data-title="Core, cache, RAM">
+<section class="slide" id="vCache" data-sec="13 · Bellek ve Von Neumann" data-title="Core, cache, RAM">
   <div class="hd"><p class="eyebrow">13 · Bellek ve Von Neumann</p><h2>Core, Cache ve RAM</h2></div>
   <svg viewBox="0 0 1000 240" width="1000" height="240" role="img" aria-label="Veri RAM’den cache’e, cache’ten çekirdeğe gelir" style="align-self:center">
     <defs><marker id="m40" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#cf3f2c"/></marker></defs>
@@ -1544,7 +1570,7 @@ d = a + b;
 </section>
 
 <!-- 41 · REFRESH -->
-<section class="slide" data-title="DRAM ve refresh">
+<section class="slide" id="vRefresh" data-title="DRAM ve refresh">
   <div class="hd"><p class="eyebrow">13 · Bellek ve Von Neumann</p><h2>DRAM ve refresh (RAIDER yöntemi)</h2></div>
   <p class="lead">DRAM, elektrikle beslenmesine rağmen <b>verilerini bir süre sonra kaybeder.</b></p>
   <div class="g3">
@@ -1936,7 +1962,7 @@ z++;</pre>
   <div class="cover-text">
     <p class="eyebrow">Bilgisayar Organizasyonu ve Mimarisi · Final hazırlık · Bil. Mim. 03 · 04</p>
     <h1>ISA ilkeleri, tradeoff’lar ve tek çevrim datapath <em>· final</em></h1>
-    <p class="lead">Vizeden sonraki konu: bir ISA’yı oluşturan 10 eleman ve RISC ↔ CISC. <span class="pill no">★ Sınavda · 25P</span> işaretli slaytlar: defterdeki 25 puanlık soru listesi. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir. Bil. Mim. 04: komut işleme döngüsü, single/multi-cycle ve MIPS datapath tezgâhı (komut seç, yolu boya).</p>
+    <p class="lead">Vizeden sonraki konu: bir ISA’yı oluşturan 10 eleman ve RISC ↔ CISC. <span class="pill no">★ Sınavda · 25P</span> işaretli slaytlar: defterdeki 25 puanlık soru listesi. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir. Memory ve Memory Organization: adres hesabı, ROM/RAM türleri, okuma/yazma ve RAM iç yapısı (decoding tezgâhı). Bil. Mim. 04: komut işleme döngüsü, single/multi-cycle ve MIPS datapath tezgâhı (komut seç, yolu boya).</p>
     <div class="kh"><span><kbd>→</kbd>ilerlet</span><span><kbd>M</kbd>konu listesi (← → ile Vize/Final)</span></div>
   </div>
   <div class="cover-mem">
@@ -1950,8 +1976,8 @@ z++;</pre>
 </section>
 
 <!-- F · FİNAL YOL HARİTASI -->
-<section class="slide" id="fYol" data-title="Final yol haritası">
-  <div class="hd"><p class="eyebrow">Final · Yol haritası <span class="src">Bil. Mim. 03 · 04 (s.1–56)</span></p>
+<section class="slide" id="fYol" data-title="Final yol haritası (1/2)">
+  <div class="hd"><p class="eyebrow">Final · Yol haritası <span class="src">Bil. Mim. 03 · 04 (s.1–56) · 1 / 2</span></p>
     <h2>Yedi bölüm: tasarım noktasından tek çevrim datapath’e</h2></div>
   <div class="recap">
     <div class="rc frag"><h3>01 · Tasarım noktası ve komut</h3><p>Design point ve 7 ölçüt · pek çok ISA · tradeoff tanımı · komut = opcode + operands · bit steering</p></div>
@@ -1980,6 +2006,28 @@ z++;</pre>
       <span class="lg e" data-goto="vLevels">11 · Levels</span>
       <span class="lg e" data-goto="vCfDf">13 · Control / Data flow</span>
       <span class="lg e" data-goto="vClk">01 · Clock süresi</span>
+      <span class="lg e" data-goto="vWait">01 · Wait state</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fYol2" data-title="Final yol haritası (2/2)">
+  <div class="hd"><p class="eyebrow">Final · Yol haritası <span class="src">Memory · Memory Organization · 2 / 2</span></p>
+    <h2>Dört bölüm daha: bellek organizasyonu</h2></div>
+  <div class="recap">
+    <div class="rc frag"><h3>08 · Bellek temelleri ve adres hesabı</h3><p>word · 2^k · adres biti · primary/secondary · logical/physical · 30/22/12</p></div>
+    <div class="rc frag with"><h3>09 · ROM ve RAM türleri</h3><p>mask/OTP/EPROM/EEPROM · DRAM ↔ SRAM · PSRAM</p></div>
+    <div class="rc frag with"><h3>10 · Okuma, yazma ve cache</h3><p>blok şema · R/W adımları ★ · 32 bit/16 MB · cache</p></div>
+    <div class="rc frag with"><h3>11 · RAM iç yapısı ve decoding</h3><p>BC · 4×4 · büyük çizim · coincident · multiplexing · tezgâh</p></div>
+  </div>
+  <div class="col frag">
+    <p class="cap">Vizeden bağlanan bellek konuları (tıkla → vize slaytı):</p>
+    <div class="row" style="gap:8px">
+      <span class="lg e" data-goto="vPage">05 · Paging ve VMM</span>
+      <span class="lg e" data-goto="vAdrSz">11 · Adres boyutları</span>
+      <span class="lg e" data-goto="vRam">11 · RAM türleri</span>
+      <span class="lg e" data-goto="vCache">13 · Core, cache, RAM</span>
+      <span class="lg e" data-goto="vRefresh">13 · DRAM ve refresh</span>
       <span class="lg e" data-goto="vWait">01 · Wait state</span>
     </div>
   </div>
@@ -3325,9 +3373,740 @@ else:                  PC ← PC + 4</pre>
   </div>
 </section>
 
+
+<!-- parça: 08-bellek-temelleri.html -->
+<section class="slide" id="fWord" data-sec="08 · Bellek temelleri ve adres hesabı" data-title="Memory ve word">
+  <div class="hd"><p class="eyebrow">08 · Bellek temelleri <span class="src">Memory · s.1</span> <span class="src">defter</span></p>
+    <h2>Bellek word word çalışır: her satır bir word</h2></div>
+  <div class="split">
+    <div class="col">
+      <p class="lead">Bellekten tek tek bit değil, her seferinde bir <b>word</b> okunur ya da yazılır.</p>
+      <div class="g2">
+        <div class="card"><h3>Memory</h3><p>Bilgiyi word'lerle aktaran <b>depolama hücreleri + bağlı devreler</b>.</p></div>
+        <div class="card"><h3>Word</h3><p>Belleğe bir birim olarak girip çıkan bit grubu: sayı, komut kodu ya da karakter.</p></div>
+      </div>
+      <div class="tip"><span class="lbl">Daha da kısası</span>bellek = hücre + devre · transfer birimi word · her satır = 1 word · uzunluk tasarıma bağlı</div>
+      <div class="warn"><b>Defterde "word 8, 10, 12 olabilir" yazıyor → doğrusu:</b> Mem. Org. s.3 "word = byte'ın katı"; sınavda <b>8, 16, 32, 64</b> ver (12 bit PDP-8 tarihsel).</div>
+    </div>
+    <div class="col">
+      <div class="mg" style="grid-template-columns:1fr">
+        <div class="mc vb"><small>adres 0</small><i>1 word</i><b>0110 1001</b></div>
+        <div class="mc vb"><small>adres 1</small><i>1 word</i><b>1100 0011</b></div>
+        <div class="mc vb"><small>adres 2</small><i>1 word</i><b>0000 1111</b></div>
+        <div class="mc vb"><small>adres 3</small><i>1 word</i><b>1010 0101</b></div>
+      </div>
+      <p class="cap">Örnek: 8 bitlik word'lü 4 satırlık bellek.</p>
+      <div class="warn"><b>x86 WORD ≠ bellek word'ü:</b> assembly'deki WORD 16 bit (vize); bellek word'ü bir erişimde taşınan bit sayısıdır.</div>
+    </div>
+  </div>
+  <div class="note"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="vAdrSz">↩ 11 · Adres boyutları</button> <button class="btn ghost back" data-goto="fMem">↩ 02 · Memory organization</button></div>
+</section>
+
+<section class="slide" id="fAdrBit" data-title="2^k word, K/M/G">
+  <div class="hd"><p class="eyebrow">08 · Adres hesabı <span class="src">Memory · s.1–2</span> <span class="src">Mem. Org. · s.3</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>k adres hattı 2^k word seçer; adresler 0 … 2^k − 1</h2></div>
+  <div class="split" style="grid-template-columns:1fr 470px">
+    <div class="col">
+      <div class="regbox">k hat → 2^k word · adres 0 … 2^k − 1</div>
+      <div class="warn"><b>Slaytta (Memory s.1) "number of words = 2^k − 1" yazıyor → doğrusu 2^k word;</b> 2^k − 1 son adresin numarasıdır. Mem. Org. s.3 doğru veriyor.</div>
+      <p class="cap">K = 2^10 · M = 2^20 · G = 2^30 · 64K = 2^6·2^10 = 2^16 · capacity = word sayısı × word byte'ı</p>
+      <ol class="steps">
+        <li class="frag">10 adres biti → 2^10 = <b>1024 word</b> = 1K word</li>
+        <li class="frag">word = 16 bit = 2 byte → 1K × 2 B</li>
+        <li class="frag"><b>2 KB</b> (1K word ≠ 1 KB)</li>
+      </ol>
+    </div>
+    <table class="t t2">
+      <tr><th>Adres (10 bit)</th><th>Ondalık</th><th>İçerik (16 bit)</th></tr>
+      <tr><td class="m">0000000000</td><td class="m">0</td><td class="m">…</td></tr>
+      <tr><td class="m">0000000001</td><td class="m">1</td><td class="m">…</td></tr>
+      <tr><td class="m">0000000010</td><td class="m">2</td><td class="m">…</td></tr>
+      <tr><td class="m">⋮</td><td class="m">⋮</td><td class="m">⋮</td></tr>
+      <tr class="hit"><td class="m">1111111111</td><td class="m">1023</td><td class="m">…</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="slide" id="fAdrHes" data-title="Adres biti hesabı">
+  <div class="hd"><p class="eyebrow">08 · Adres hesabı <span class="src">defter</span> <span class="src">Mem. Org. · s.3</span></p>
+    <h2>Adres biti = log2(adreslenen birim sayısı)</h2></div>
+  <div class="g2">
+    <div class="card"><h3>Defter örneği</h3>
+      <ol class="steps">
+        <li class="frag">1 KB = 1024 satır = 2^10 → <b>10 bit</b></li>
+        <li class="frag">4 MB = 2^2 · 2^20 = 2^22 → <b>22 bit</b></li>
+      </ol></div>
+    <div class="card"><h3>Hesap kalıbı</h3>
+      <ol class="steps">
+        <li class="frag">Kapasiteyi 2'nin kuvvetlerinin çarpımı yaz</li>
+        <li class="frag">Üsleri topla = bit sayısı</li>
+        <li class="frag">Word &gt; 1 byte ve word-adreslenebilirse önce word sayısını bul</li>
+      </ol></div>
+  </div>
+  <div class="g4">
+    <div class="mq ok"><code>1 GB?</code><span class="tap">tıkla</span><p class="ans"><b>✓ 30</b> (2^30)</p></div>
+    <div class="mq ok"><code>4 GB?</code><span class="tap">tıkla</span><p class="ans"><b>✓ 32</b> (2^2·2^30)</p></div>
+    <div class="mq ok"><code>16 GB?</code><span class="tap">tıkla</span><p class="ans"><b>✓ 34</b> (2^4·2^30)</p></div>
+    <div class="mq wr"><code>4 MB, word 4 B, word-adr?</code><span class="tap">tıkla</span><p class="ans"><b>✓ 20</b> (2^22 / 2^2 = 2^20 word)</p></div>
+  </div>
+  <div class="tip"><span class="lbl">Defter</span>Notun doğru; yalnız bu hesap <b>byte-adreslenebilir</b> (ya da word = 1 byte) varsayımıyla geçerli, cevapta varsayımı söyle. <button class="btn ghost sm" data-goto="fMemTz">→ 11 · Tezgâh</button></div>
+</section>
+
+<section class="slide" id="fPrimSec" data-title="Primary ve secondary (1/2)">
+  <div class="hd"><p class="eyebrow">08 · Primary / secondary (1/2) <span class="src">Memory · s.2–3</span></p>
+    <h2>Fark bağlantı biçiminde: doğrudan mı, dolaylı mı?</h2></div>
+  <div class="split" style="grid-template-columns:540px 1fr">
+    <svg viewBox="0 0 540 200" width="540" height="200" font-family="Inter,sans-serif" font-size="15">
+      <defs><marker id="mk8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+      <line x1="30" y1="110" x2="520" y2="110" style="stroke:var(--ink);stroke-width:5"/>
+      <text x="270" y="102" text-anchor="middle" style="fill:var(--soft)" font-size="13">adres / veri / kontrol yolu</text>
+      <rect x="20" y="30" width="110" height="50" rx="8" style="fill:var(--blue-bg);stroke:var(--blue);stroke-width:2"/><text x="75" y="61" text-anchor="middle" font-weight="700">CPU</text>
+      <line x1="75" y1="80" x2="75" y2="110" style="stroke:var(--ink);stroke-width:3"/>
+      <rect x="190" y="30" width="130" height="50" rx="8" style="fill:var(--green-bg);stroke:var(--green);stroke-width:2"/><text x="255" y="61" text-anchor="middle" font-weight="700">Primary</text>
+      <line x1="255" y1="80" x2="255" y2="110" style="stroke:var(--ink);stroke-width:3"/>
+      <rect x="330" y="140" width="110" height="48" rx="8" style="fill:var(--amber-bg);stroke:var(--amber);stroke-width:2"/><text x="385" y="161" text-anchor="middle" font-weight="700" font-size="13">Secondary Mem.</text><text x="385" y="179" text-anchor="middle" font-weight="700" font-size="13">Control</text>
+      <line x1="385" y1="110" x2="385" y2="140" style="stroke:var(--ink);stroke-width:3"/>
+      <rect x="465" y="140" width="68" height="48" rx="8" style="fill:var(--violet-bg);stroke:var(--violet);stroke-width:2"/><text x="499" y="169" text-anchor="middle" font-weight="700" font-size="13">Secondary</text>
+      <line x1="440" y1="164" x2="463" y2="164" style="stroke:var(--ink);stroke-width:3" marker-end="url(#mk8a)"/>
+      <text x="75" y="130" text-anchor="middle" style="fill:var(--green)" font-weight="700" font-size="13">doğrudan</text>
+      <text x="255" y="130" text-anchor="middle" style="fill:var(--green)" font-weight="700" font-size="13">doğrudan</text>
+    </svg>
+    <div class="col">
+      <div class="card"><h3>Primary</h3><p>CPU'ya <b>doğrudan</b> bağlı; CPU yalnız buradaki bilgiye erişir, her şey işlenmeden önce buraya taşınır.</p></div>
+      <div class="card"><h3>Secondary</h3><p>CPU'ya <b>dolaylı</b>: veri önce <b>controller</b> üzerinden primary'ye aktarılır. Ucuz, yoğun, düşük güç, <b>non-volatile</b>.</p></div>
+    </div>
+  </div>
+  <div class="note"><span class="lbl">Bağlantı</span>"Secondary = yavaş" tanım değil sonuçtur; tanım bağlantı biçimidir. <button class="btn ghost back" data-goto="vPage">↩ 05 · Paging ve VMM</button></div>
+</section>
+
+<section class="slide" id="fPrimSec2" data-title="Primary ve secondary (2/2)">
+  <div class="hd"><p class="eyebrow">08 · Primary / secondary (2/2) <span class="src">Memory · s.4</span></p>
+    <h2>Hız ↔ maliyet: primary 10^-8 s, disk 10^-3 s</h2></div>
+  <div class="g2">
+    <div class="col">
+      <div class="regbox">10^-8–10^-7 s ↔ 10^-3 s</div>
+      <p>Primary (semiconductor) onlarca–yüzlerce ns; disk milisaniye: en az <b>10^4 kat</b> fark (10^-3 / 10^-7). Hızlı olduğu için semiconductor bit başına <b>maliyet, boyut ve güç</b> bakımından pahalıdır.</p>
+      <div class="card"><h3>Wait state</h3><p>Bellek CPU'dan yavaşsa erişime ek clock'lar eklenir; CPU veri hazır olana kadar bekler.</p></div>
+    </div>
+    <div class="col">
+      <div class="warn"><b>Vize #5'te "wait state sadece okumada" yazıyor → doğrusu:</b> Memory s.4 "each memory access" der; wait state her erişime eklenebilir. Okumada belirgindir çünkü CPU veriyi bekler; yazmada write buffer varsa CPU devam edebilir <span class="pill i">Ek bilgi</span></div>
+      <div class="note"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="vWait">↩ 01 · Wait state</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fLogPhy" data-title="Logical, virtual, physical">
+  <div class="hd"><p class="eyebrow">08 · Adres türleri <span class="src">defter</span> <span class="pill i">Ek bilgi</span></p>
+    <h2>CPU logical adres üretir, MMU her erişimde physical'a çevirir</h2></div>
+  <div style="display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr 30px 1fr;align-items:center;gap:4px;text-align:center">
+    <div class="card"><h3>Program / CPU</h3></div><div class="arr">→</div>
+    <div class="card"><h3>Logical (= virtual)</h3></div><div class="arr">→</div>
+    <div class="card" style="border-color:var(--red)"><h3>MMU</h3><p class="cap">donanım</p></div><div class="arr">→</div>
+    <div class="card"><h3>Physical</h3></div><div class="arr">→</div>
+    <div class="card"><h3>RAM yongası</h3></div>
+  </div>
+  <p class="cap" style="text-align:center;margin-top:-4px">OS yalnız MMU'nun kullandığı <b>page table</b>'ı kurar/günceller ve page fault'u işler.</p>
+  <div class="warn"><b>Defterde "OS üçünü tanır, mapping yapar" yazıyor → doğrusu:</b> mapping'i her erişimde donanımdaki MMU yapar; OS tabloyu yönetir, page fault'ta devreye girer. Program yalnız logical adresi görür (bu kısım doğru).</div>
+  <div class="note"><span class="lbl">Bağlantı</span>Disk parçasını bellek gibi kullanmak bu mapping'in uygulamasıdır. <button class="btn ghost back" data-goto="vPage">↩ 05 · Paging ve VMM</button></div>
+</section>
+
+<section class="slide" id="fAdrEx" data-title="Örnek: 30 mu, 22 mi, 12 mi? (1/2)">
+  <div class="hd"><p class="eyebrow">08 · Defter örneği (1/2) <span class="src">defter</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Disk, main memory, cache: her birinin adres biti</h2></div>
+  <p class="qtext" style="font-size:21px">Sabit disk 1 GB, main memory 4 MB, cache 4 KB. İşlemcide yer alan adres 12, 22 ya da 30 bit mi?</p>
+  <div class="g3">
+    <div class="card frag"><h3>Disk 1 GB</h3><p>2^30 → <b>30 bit</b> (16 GB olsaydı 34)</p></div>
+    <div class="card frag"><h3>Main 4 MB</h3><p>2^2 · 2^20 = 2^22 → <b>22 bit</b></p></div>
+    <div class="card frag"><h3>Cache 4 KB</h3><p>2^2 · 2^10 = 2^12 → <b>12 bit</b></p></div>
+  </div>
+  <p class="cap frag">Cache ayrı bir adres uzayı değil: işlemcinin main memory adresi (22 bit), cache'te şöyle bölünür (direct mapping):</p>
+  <div class="mg frag" style="grid-template-columns:10fr 12fr">
+    <div class="mc vd" style="height:60px"><b>tag · 10 bit</b></div>
+    <div class="mc vb" style="height:60px"><b>index + offset · 12 bit</b></div>
+  </div>
+  <div class="warn frag"><b>Defterde disk altına "34" yazılmış ama seçenekler 12 / 22 / 30 → doğrusu:</b> 1 GB = 2^30 → 30; 34 ancak 16 GB için.</div>
+</section>
+
+<section class="slide" id="fAdrEx2" data-title="Örnek: 30 mu, 22 mi, 12 mi? (2/2)">
+  <div class="hd"><p class="eyebrow">08 · Defter örneği (2/2) <span class="src">defter</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Cevap: sanal bellek yoksa 22, varsa 30 → 22; 12 asla</h2></div>
+  <div class="sol"><span class="lbl">Sınav cevabı</span>
+    <ul class="pl">
+      <li class="frag"><b>Sanal bellek yok</b> → CPU main memory adresini yollar: <b>22 bit</b> (hocanın cevabı)</li>
+      <li class="frag"><b>Sanal bellek var</b> → CPU program adres uzayı kadar geniş <b>30 bit logical</b> üretir; MMU + OS tablosu <b>22 bit physical</b>'a çevirir</li>
+      <li class="frag"><b>12 asla</b> cevap değil: cache'in yeri seçen kısmı, 22 bitin alt 12'si; üst 10 bit tag</li>
+    </ul></div>
+  <div class="warn frag"><b>Defterde "gönderdiği adrese logical denir" yazıyor → doğrusu:</b> sanal bellek yokken 22 bitlik adres <b>physical</b>'dır (logical = physical). "Logical" ancak sanal bellek varken, mapping'den önceki adresin adıdır.</div>
+  <div class="note frag"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="vCache">↩ 13 · Core, cache, RAM</button> <button class="btn ghost back" data-goto="fLogPhy">↩ Logical / physical</button></div>
+</section>
+
+<section class="slide" id="fMemCls" data-title="Sınıflandırma ve maliyet">
+  <div class="hd"><p class="eyebrow">08 · Sınıflandırma <span class="src">Memory · s.5, 8</span></p>
+    <h2>Dört ölçüt bellekleri RAM ve ROM'a ayırır</h2></div>
+  <div class="g4">
+    <div class="card frag"><h3>Volatility</h3><p>Güç gidince veri kalır mı?</p></div>
+    <div class="card frag"><h3>Read / write</h3><p>Okunup yazılabilir mi?</p></div>
+    <div class="card frag"><h3>Hız</h3><p>Erişim süresi</p></div>
+    <div class="card frag"><h3>Primary / secondary</h3><p>CPU'ya bağlantı biçimi</p></div>
+  </div>
+  <div class="row frag"><span class="chip" style="font-size:22px;padding:10px 22px"><b>RAM</b> volatile · R/W · hızlı</span><span class="chip" style="font-size:22px;padding:10px 22px"><b>ROM</b> non-volatile · (esas) yalnız okunur</span></div>
+  <div class="tip frag"><span class="lbl">Bit başına maliyet</span>iki faktör: <b>transistör sayısı / bit</b> + <b>paket türü</b>. Yonga kapasitesi = silikona sığan transistör sayısı. DRAM 1T1C ↔ SRAM 4–6T: <button class="btn ghost sm" data-goto="fDram">→ 09 · DRAM ↔ SRAM</button></div>
+</section>
+
+<section class="slide qs" id="fQ8a" data-title="08 · Soru 1 · 12 hat, 16 bit word">
+  <div class="hd"><p class="eyebrow">08 · Soru 1 / 3 · Adres hesabı <span class="pill w">★ Sınavda</span></p></div>
+  <p class="qtext">Bir bellek biriminde 12 adres hattı ve 16 bitlik word var. (a) Kaç word saklar? (b) Kapasitesi kaç byte? (c) İlk ve son adres (ondalık ve hex)?</p>
+  <div class="sol frag"><span class="lbl">a</span>2^12 = 4096 word = <b>4K word</b></div>
+  <div class="sol frag"><span class="lbl">b</span>16 bit = 2 byte → 4096 × 2 = 8192 B = <b>8 KB</b> (kontrol: 4096 × 16 = 65 536 bit ÷ 8 = 8192 B ✓)</div>
+  <div class="sol frag"><span class="lbl">c</span>Adresler 0 … 4095 = <b>0x000 … 0xFFF</b> (12 bit = 3 hex hane)</div>
+  <div class="warn frag"><b>"2^12 − 1 = 4095 word" yanlış:</b> 4095 son adrestir, word sayısı 4096.</div>
+</section>
+
+<section class="slide qs" id="fQ8b" data-title="08 · Soru 2 · Disk, main, cache bitleri">
+  <div class="hd"><p class="eyebrow">08 · Soru 2 / 3 · Adres biti <span class="pill w">★ Sınavda</span></p></div>
+  <p class="qtext">Byte-adreslenebilir sistemde 2 GB disk, 8 MB main memory ve 8 KB direct-mapped cache var. Her biri için adres biti kaç? İşlemcinin ürettiği adres (a) sanal bellek yokken (b) varken kaç bit? Cache fiziksel adresi nasıl böler?</p>
+  <div class="sol frag"><span class="lbl">Bitler</span>2 GB = 2^31 → <b>31</b> · 8 MB = 2^3 · 2^20 = 2^23 → <b>23</b> · 8 KB = 2^3 · 2^10 = 2^13 → <b>13</b></div>
+  <div class="sol frag"><span class="lbl">a · sanal bellek yok</span>CPU main memory adresini yollar: <b>23 bit</b> (physical)</div>
+  <div class="sol frag"><span class="lbl">b · sanal bellek var</span><b>31 bit</b> logical → MMU → <b>23 bit</b> physical</div>
+  <div class="sol frag"><span class="lbl">Cache</span>23 bitlik fiziksel adres: alt <b>13 bit</b> index + offset, üst 23 − 13 = <b>10 bit</b> tag</div>
+</section>
+
+<section class="slide qs" id="fQ8c" data-title="08 · Soru 3 · Primary / secondary">
+  <div class="hd"><p class="eyebrow">08 · Soru 3 / 3 · Kavram</p></div>
+  <p class="qtext">CPU sabit diskteki bir veriyi doğrudan işleyebilir mi? Primary ve secondary memory'yi CPU'ya bağlantı biçimine göre tanımlayın.</p>
+  <div class="g2">
+    <div class="mq ok"><code>CPU diskteki veriyi doğrudan işler mi?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✓ Hayır.</b> Secondary dolaylı bağlıdır: veri controller üzerinden önce primary memory'ye taşınır, CPU ancak sonra erişir.</p></div>
+    <div class="mq ok"><code>Primary ve secondary tanımı</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✓</b> Primary: CPU'ya doğrudan bağlı, 10^-8–10^-7 s. Secondary: dolaylı bağlı, 10^-3 s, ucuz, non-volatile.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="fDY8" data-title="08 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">08 · Doğru / Yanlış · Bellek temelleri</p></div>
+  <div class="col">
+    <div class="dyr" data-a="Y"><p>1 · k adres hattı olan bellekte 2^k − 1 word vardır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: 2^k word; 2^k − 1 son adrestir.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Secondary memory'deki veri, CPU işlemeden önce primary memory'ye taşınmalıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: secondary dolaylı bağlıdır.</div></div>
+    <div class="dyr" data-a="D"><p>3 · 4 MB'lık byte-adreslenebilir bellek 22 adres biti ister.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: 2^2 · 2^20 = 2^22.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Logical → physical çevirisini her bellek erişiminde işletim sistemi yazılımı yapar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: çeviriyi MMU donanımı yapar; OS tabloyu yönetir.</div></div>
+    <div class="dyr" data-a="D"><p>5 · Wait state, bellek CPU'dan yavaş olduğunda erişime eklenen bekleme clock'larıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru.</div></div>
+  </div>
+</section>
+
+<!-- parça: 09-rom-ram.html -->
+<section class="slide" id="fRom" data-sec="09 · ROM ve RAM türleri" data-title="ROM">
+  <div class="hd"><p class="eyebrow">09 · ROM <span class="src">Memory · s.6, 15</span> <span class="src">Mem. Org. · s.2</span></p>
+    <h2>ROM okunur ama yazılmaz, güç kesilince veri kalır</h2></div>
+  <div class="g3">
+    <div class="card"><h3>Read only</h3><p>İşlemci okur, yazamaz (EEPROM/flash hariç).</p></div>
+    <div class="card"><h3>Program saklar</h3><p>Genel amaçlı işlemcinin yazılımı: <b>firmware</b>.</p></div>
+    <div class="card"><h3>Non-volatile</h3><p>Güç kesilse de içerik korunur.</p></div>
+  </div>
+  <div class="steps4">
+    <div class="s4 frag"><span class="n">1</span><h3>Güç açılır</h3></div><div class="arr frag with">→</div>
+    <div class="s4 frag"><span class="n">2</span><h3>BIOS / EFI</h3><p>ROM yongasındaki firmware</p></div><div class="arr frag with">→</div>
+    <div class="s4 frag"><span class="n">3</span><h3>Boot loader</h3></div><div class="arr frag with">→</div>
+    <div class="s4 ex frag"><span class="n">4</span><h3>OS</h3></div>
+  </div>
+  <div class="warn"><b>Slaytta (Memory s.6) kırmızıyla "It's a secondary memory" yazıyor, defter de öyle almış → sınavda böyle yaz;</b> ama aynı PDF'in tanımına göre CPU BIOS ROM'unu doğrudan okur → teknik olarak non-volatile <b>primary</b>.</div>
+  <div class="tip"><span class="lbl">Ek</span>ROM bir <b>PLD</b>'dir (Mem. Org. s.2): PLA, PAL, FPGA ailesi. BIOS'un yerini bugün EFI/UEFI alıyor.</div>
+</section>
+
+<section class="slide" id="fRomTur" data-title="ROM türleri">
+  <div class="hd"><p class="eyebrow">09 · ROM türleri <span class="src">Memory · s.6–8</span> <span class="src">defter</span></p>
+    <h2>Mask, OTP, EPROM, EEPROM: kim yazar, nasıl silinir?</h2></div>
+  <table class="t">
+    <tr><th>Tür</th><th>Programlama</th><th>Silme</th><th>Kaç kez</th><th>Not</th></tr>
+    <tr class="frag"><td><b>Mask</b></td><td>Üretimde (fabrika)</td><td>Silinmez</td><td class="m">hiç</td><td>Yonga bozulana kadar kalıcı</td></tr>
+    <tr class="frag"><td><b>OTP</b></td><td>Kullanıcı, lab'da programmer / burner</td><td>Silinmez</td><td class="m">1 kez</td><td>Saklama çok kalıcı</td></tr>
+    <tr class="frag"><td><b>EPROM</b></td><td>Kullanıcı</td><td>UV ışık, 5–30 dk</td><td class="m">binlerce</td><td>~10 yıl saklar; okuma ≫ yazma; gürültü / radyasyondan etkilenir</td></tr>
+    <tr class="frag"><td><b>EEPROM</b></td><td>Elektriksel, yüksek voltaj</td><td>Birkaç saniye</td><td class="m">on binlerce</td><td>EPROM'dan pahalı; işlemci yazabilir</td></tr>
+    <tr class="frag faded"><td><b>Flash</b> <span class="pill i">Ek bilgi</span></td><td>Elektriksel</td><td>Blok blok</td><td class="m">çok</td><td>Blok silinen EEPROM; USB bellek</td></tr>
+  </table>
+  <p class="cap frag">Mask ↔ OTP: ikisi de bir kez yazılır; mask'ı üretici, OTP'yi kullanıcı programlar. EEPROM işlemci tarafından yazılabildiği için "ROM" adı artık yanıltıcı.</p>
+</section>
+
+<section class="slide" id="fRomUyr" data-title="ROM: defter düzeltmeleri">
+  <div class="hd"><p class="eyebrow">09 · ROM türleri (devam) <span class="src">defter</span></p>
+    <h2>Defterde boş ya da karışık kalan ROM satırları</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>Defterde OTP ve EPROM satırı boş → doğrusu:</b> yukarıdaki tablo: OTP bir kez, programmer ile; EPROM UV ile 5–30 dk'da silinir. Mask ROM için de ayrı satır yok.</div>
+    <div class="warn"><b>Defterde "EEPROM = bildiğimiz USB, OS volt yoluyla siler" yazıyor → doğrusu:</b> USB bellek <b>flash</b>'tır (EEPROM'un blok silinen akrabası). Silmeyi OS değil <b>yonganın kendisi</b> yüksek voltajla yapar; OS yalnız komut gönderir.</div>
+  </div>
+  <div class="g2">
+    <div class="card"><h3>EPROM</h3><p>UV · dakikalar · binlerce kez · yonga sökülüp silici cihaza konur.</p></div>
+    <div class="card"><h3>EEPROM</h3><p>Elektrik · saniyeler · on binlerce kez · devre içinde silinir.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="fRam" data-title="RAM ve NVRAM">
+  <div class="hd"><p class="eyebrow">09 · RAM <span class="src">Memory · s.9</span> <span class="src">Mem. Org. · s.2–3</span></p>
+    <h2>RAM çalışma belleğidir: okunur, yazılır, güç gidince kaybolur</h2></div>
+  <div class="split">
+    <div class="col">
+      <ul class="pl">
+        <li class="frag">İşlemcinin <b>geçici</b> veri yazabildiği yer</li>
+        <li class="frag">Genel olarak <b>volatile</b></li>
+        <li class="frag">İki kategori: <b>SRAM</b> (static) ve <b>DRAM</b> (dynamic)</li>
+        <li class="frag"><b>Random access</b> = erişim süresi adresten bağımsız, sabit</li>
+      </ul>
+      <div class="warn"><b>Random ≠ rastgele:</b> herhangi bir adrese aynı sürede erişilir (Mem. Org. s.3). Disk ve teyp bunun tersi.</div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>NVRAM</h3><p><b>Pil yedekli</b> RAM: sistemin geri kalanı kapansa bile RAM beslenmeye devam eder, veri korunur.</p></div>
+      <div class="tip"><span class="lbl">Daha da kısası</span>RAM = çalışma belleği · R/W · volatile (NVRAM hariç) · SRAM + DRAM</div>
+      <div class="note"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="vRam">↩ 11 · RAM türleri</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fDram" data-title="DRAM ↔ SRAM">
+  <div class="hd"><p class="eyebrow">09 · DRAM ↔ SRAM <span class="src">Memory · s.10–11</span> <span class="src">Mem. Org. · s.7</span></p>
+    <h2>DRAM: 1 transistör + kapasitör, SRAM: flip-flop</h2></div>
+  <table class="t t2">
+    <tr><th>Özellik</th><th>DRAM</th><th>SRAM</th></tr>
+    <tr class="frag"><td>Hücre</td><td>1 transistör + 1 kapasitör (1T1C)</td><td>Flip-flop, 4–6 transistör (standart 6T)</td></tr>
+    <tr class="frag"><td>Bit saklama</td><td>Kapasitörde yük (zamanla boşalır)</td><td>Flip-flop durumu</td></tr>
+    <tr class="frag"><td>Refresh</td><td>Şart ("dynamic")</td><td>Yok</td></tr>
+    <tr class="frag"><td>Hız</td><td>Yavaş</td><td>Hızlı</td></tr>
+    <tr class="frag"><td>Yoğunluk / maliyet</td><td>Yoğun, ucuz</td><td>Az yoğun, pahalı</td></tr>
+    <tr class="frag"><td>Adres yolu</td><td>Multiplexed (RAS/CAS)</td><td>Non-multiplexed</td></tr>
+    <tr class="frag"><td>Tipik kullanım</td><td>Main memory</td><td>Cache, mikrodenetleyici RAM'i</td></tr>
+  </table>
+  <div class="note"><span class="lbl">Bağlantı</span>Refresh'in ayrıntısı vizede: <button class="btn ghost back" data-goto="vRefresh">↩ 13 · DRAM ve refresh</button> Güç satırı bir sonraki slaytta.</div>
+</section>
+
+<section class="slide" id="fDram2" data-title="DRAM ↔ SRAM: çelişen slaytlar">
+  <div class="hd"><p class="eyebrow">09 · DRAM ↔ SRAM (devam) <span class="src">Memory · s.10–11</span> <span class="src">Mem. Org. · s.7</span></p>
+    <h2>İki slayt iki ayrı bağlamı anlatıyor: transistör ve güç</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>Transistör sayısı:</b> Memory s.11 "en az 4 ya da 5", Mem. Org. s.7 "neredeyse 6" → standart SRAM hücresi <b>6T</b> (4T dirençli türler de var). Sınavda "4–6, genelde 6" yaz.</div>
+    <div class="warn"><b>Güç (Memory s.10 ↔ Mem. Org. s.7):</b> ilki "DRAM refresh yüzünden çok daha yüksek akım çeker", ikincisi "DRAM saves power" der.</div>
+  </div>
+  <div class="sol"><span class="lbl">Nasıl uzlaşır?</span><ul class="pl">
+    <li class="frag"><b>Büyük kapasitede, bit başına:</b> DRAM daha az yer, maliyet ve güç ister (Mem. Org.)</li>
+    <li class="frag"><b>Erişim yokken bekleme akımı:</b> SRAM çok düşük, DRAM refresh yüzünden yüksek (Memory)</li>
+    <li class="frag"><b>Sınavda:</b> soru hangi slayttan geliyorsa onun cümlesini yaz, gerekirse bağlamı ekle</li></ul></div>
+</section>
+
+<section class="slide" id="fPsram" data-title="SRAM nerede · PSRAM">
+  <div class="hd"><p class="eyebrow">09 · SRAM kullanımı ve PSRAM <span class="src">Memory · s.12</span> <span class="src">defter</span></p>
+    <h2>PSRAM: içi DRAM, dışı SRAM gibi görünür</h2></div>
+  <div class="g2">
+    <div class="col">
+      <div class="card"><h3>SRAM nerede?</h3><ul class="pl"><li>çok hızlı işlemciler için <b>cache</b></li><li>düşük güç gereken taşınabilir cihazda <b>main memory</b></li><li>mikrodenetleyiciye <b>genişleme</b> belleği</li></ul></div>
+      <div class="warn"><b>Defterde "sram genelde … yetişemedim" → doğrusu:</b> yukarıdaki üç kullanım. "Mikrodenetleyicilerin neredeyse tamamında MM olarak" notu doğru (dahili RAM = SRAM).</div>
+    </div>
+    <div class="col">
+      <div style="border:3px solid var(--blue);border-radius:14px;padding:12px;background:var(--blue-bg)">
+        <p class="cap"><b>SRAM arayüzü</b> (dışarıdan görünen)</p>
+        <div class="row" style="flex-wrap:nowrap"><div class="card" style="flex:1"><h3>DRAM hücreleri</h3><p class="cap">1T1C</p></div><div class="card" style="flex:1"><h3>Refresh denetleyicisi</h3><p class="cap">dahili</p></div></div>
+      </div>
+      <div class="mq ok"><code>Neden "pseudo"?</code><span class="tap">tıkla</span><p class="ans"><b>✓</b> Hücre DRAM (1T1C), yalnız arayüz static. Refresh yüzünden bazen meşgul olup erişimi geciktirebilir.</p></div>
+      <div class="tip"><span class="lbl">Defter</span>"DRAM ile SRAM arası hibrit" yorumu doğru. Ucuz ve yoğun olduğu için gömülü sistemlerde SRAM alternatifi.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fQ9a" data-title="09 · Soru 1 · Hangi ROM?">
+  <div class="hd"><p class="eyebrow">09 · Soru 1 / 3 · Eşleştirme</p></div>
+  <p class="qtext">Aşağıdaki tanımlar hangi ROM türüdür? (Mask, OTP, EPROM, EEPROM)</p>
+  <div class="g4">
+    <div class="mq ok"><code>1 · Fabrikada programlanır, hiç silinmez</code><span class="tap">tıkla</span><p class="ans"><b>✓ Mask ROM</b></p></div>
+    <div class="mq ok"><code>2 · Kullanıcı bir kez yazar, programmer cihazı gerekir</code><span class="tap">tıkla</span><p class="ans"><b>✓ OTP</b></p></div>
+    <div class="mq ok"><code>3 · UV ışıkla 5–30 dakikada silinir</code><span class="tap">tıkla</span><p class="ans"><b>✓ EPROM</b></p></div>
+    <div class="mq ok"><code>4 · Normalden yüksek voltajla birkaç saniyede silinir, işlemci yazabilir</code><span class="tap">tıkla</span><p class="ans"><b>✓ EEPROM</b></p></div>
+  </div>
+</section>
+
+<section class="slide qs" id="fQ9b" data-title="09 · Soru 2 · DRAM ↔ SRAM">
+  <div class="hd"><p class="eyebrow">09 · Soru 2 / 3 · Karşılaştırma <span class="pill w">★ Sınavda</span></p></div>
+  <p class="qtext">DRAM ile SRAM arasında dört fark yazın. Hangisi cache'te, hangisi main memory'de kullanılır, neden?</p>
+  <table class="t t2">
+    <tr><th>Fark</th><th>DRAM</th><th>SRAM</th></tr>
+    <tr class="frag"><td>Hücre</td><td>1T1C</td><td>4–6T flip-flop</td></tr>
+    <tr class="frag"><td>Refresh</td><td>var</td><td>yok</td></tr>
+    <tr class="frag"><td>Hız</td><td>yavaş</td><td>hızlı</td></tr>
+    <tr class="frag"><td>Yoğunluk / maliyet</td><td>yoğun, ucuz</td><td>az yoğun, pahalı</td></tr>
+  </table>
+  <div class="sol frag"><span class="lbl">Kullanım</span><b>Cache = SRAM</b> (hız önemli) · <b>main memory = DRAM</b> (bit başına ucuz ve yoğun, büyük kapasite). Ek fark: DRAM adresi multiplexed, SRAM'inki değil.</div>
+</section>
+
+<section class="slide qs" id="fQ9c" data-title="09 · Soru 3 · ROM secondary mi?">
+  <div class="hd"><p class="eyebrow">09 · Soru 3 / 3 · Yorum</p></div>
+  <p class="qtext">Memory.pdf ROM için "It's a secondary memory" diyor. Aynı PDF'in primary / secondary tanımına (primary = CPU'ya doğrudan bağlı, secondary = dolaylı) göre bu ifadeyi değerlendirin.</p>
+  <div class="sol frag"><span class="lbl">Slayta göre</span>ROM <b>secondary</b>: non-volatile, kalıcı saklama.</div>
+  <div class="sol frag"><span class="lbl">Tanıma göre</span>Tanım <b>bağlantı biçimidir</b>: CPU BIOS ROM'unu adres yolundan <b>doğrudan</b> okur → teknik olarak <b>non-volatile primary</b>.</div>
+  <div class="tip frag"><span class="lbl">Sınavda</span>İkisini birlikte yaz: "slayta göre secondary, ama CPU doğrudan okuduğu için teknik olarak primary sayılır."</div>
+</section>
+
+<section class="slide" id="fDY9" data-title="09 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">09 · Doğru / Yanlış · ROM ve RAM</p></div>
+  <div class="col">
+    <div class="dyr" data-a="Y"><p>1 · EEPROM ultraviyole ışıkla silinir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: UV silme EPROM'dur; EEPROM elektriksel silinir.</div></div>
+    <div class="dyr" data-a="D"><p>2 · DRAM'de bit kapasitörde saklandığı için refresh gerekir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: kapasitör yükünü kaybeder.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · PSRAM, içinde refresh denetleyicisi bulunan bir SRAM'dir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: hücreleri DRAM'dir; dışarıdan SRAM gibi görünür.</div></div>
+    <div class="dyr" data-a="D"><p>4 · NVRAM pil yedeği sayesinde sistem kapanınca da verisini korur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · OTP ROM'u üretici fabrikada programlar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: fabrikada programlanan mask ROM'dur; OTP'yi kullanıcı programmer ile bir kez yazar.</div></div>
+  </div>
+</section>
+
+<!-- parça: 10-okuma-yazma.html -->
+<section class="slide" id="fRwBlk" data-sec="10 · Okuma, yazma ve cache" data-title="Bellek blok şeması">
+  <div class="hd"><p class="eyebrow">10 · Okuma ve yazma <span class="src">Memory · s.12–14</span> <span class="src">Mem. Org. · s.3</span></p>
+    <h2>Adres hattı word sayısını, veri hattı word uzunluğunu belirler</h2></div>
+  <div class="split" style="grid-template-columns:560px 1fr">
+    <svg viewBox="0 0 560 290" width="560" height="290" font-family="Inter,sans-serif" font-size="15">
+      <defs><marker id="mk10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+      <rect x="190" y="75" width="220" height="140" rx="12" style="fill:var(--card);stroke:var(--ink);stroke-width:3"/>
+      <text x="300" y="130" text-anchor="middle" font-weight="800" font-size="19">Memory unit</text>
+      <text x="300" y="158" text-anchor="middle" style="fill:var(--soft)">2^k words</text>
+      <text x="300" y="180" text-anchor="middle" style="fill:var(--soft)">n bits per word</text>
+      <line x1="40" y1="105" x2="188" y2="105" style="stroke:var(--ink);stroke-width:3" marker-end="url(#mk10a)"/>
+      <text x="40" y="95" font-weight="700" style="fill:var(--blue)">k address lines</text>
+      <line x1="40" y1="155" x2="188" y2="155" style="stroke:var(--ink);stroke-width:3" marker-end="url(#mk10a)"/>
+      <text x="40" y="145" font-weight="700" style="fill:var(--green)">Read</text>
+      <line x1="40" y1="195" x2="188" y2="195" style="stroke:var(--ink);stroke-width:3" marker-end="url(#mk10a)"/>
+      <text x="40" y="185" font-weight="700" style="fill:var(--red)">Write</text>
+      <line x1="300" y1="22" x2="300" y2="73" style="stroke:var(--ink);stroke-width:3" marker-end="url(#mk10a)"/>
+      <text x="312" y="45" font-weight="700">n data input lines</text>
+      <line x1="300" y1="217" x2="300" y2="268" style="stroke:var(--ink);stroke-width:3" marker-end="url(#mk10a)"/>
+      <text x="312" y="248" font-weight="700">n data output lines</text>
+    </svg>
+    <div class="col">
+      <div class="card"><h3>Address bus</h3><p>Yongadaki konumu seçer. DRAM'de <b>multiplexed</b>, SRAM'de değil.</p></div>
+      <div class="card"><h3>Data bus</h3><p>Yongaya ve yongadan veri taşır; ayrı ya da ortak pin. Yön <b>CS + R/W + OE</b> ile denetlenir.</p></div>
+      <div class="tip"><span class="lbl">Daha da kısası</span>write = data in · read = data out · adres hattı ↔ word sayısı · veri hattı ↔ word uzunluğu</div>
+      <div class="note"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="vRam">↩ 11 · DRAM interface</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fRwStep" data-title="Write ve read adımları">
+  <div class="hd"><p class="eyebrow">10 · Okuma ve yazma <span class="src">Memory · s.14–15</span> <span class="pill no">★ Sınavda · 4–5 cümle</span></p>
+    <h2>Write: adres → veri → write · Read: adres → read</h2></div>
+  <div class="g2">
+    <div class="card"><h3>Write</h3>
+      <ol class="steps">
+        <li class="frag">Word'ün ikili <b>adresi adres hatlarına</b></li>
+        <li class="frag">Saklanacak <b>veri giriş hatlarına</b></li>
+        <li class="frag"><b>Write</b> aktif → veri saklanır, <b>eski içerik silinir</b></li>
+      </ol></div>
+    <div class="card"><h3>Read</h3>
+      <ol class="steps">
+        <li class="frag">Word'ün <b>adresi adres hatlarına</b></li>
+        <li class="frag"><b>Read</b> aktif → seçili word <b>veri çıkış hatlarına</b> gelir; <b>içerik değişmez</b></li>
+      </ol></div>
+  </div>
+  <div class="wg2">
+    <div class="warn frag"><b>Defterde read'de "adres yüklenir, data yoluyla gelir" yazıyor → doğrusu:</b> eksik adım <b>read sinyalinin aktif edilmesi</b>; "içerik değişmez" de eklenmeli.</div>
+    <div class="warn frag"><b>Defterde write'ta "adres → kontrol → veri" yazıyor → doğrusu:</b> slaytın sırası <b>adres → veri → write</b> (write en son, veri hatları kararlıyken).</div>
+  </div>
+</section>
+
+<section class="slide" id="fRwEx" data-title="Örnek: 32 bit, 16 MB (1/2)">
+  <div class="hd"><p class="eyebrow">10 · Defter örneği (1/2) <span class="src">defter</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>16 MB, word = 4 byte: kaç word, kaç hat?</h2></div>
+  <p class="qtext" style="font-size:21px">32 bitlik işlemcide 16 MB bellek var, word = 4 byte (double word). Her okuma ve yazma işlemini açıklayın.</p>
+  <div class="g2" style="grid-template-columns:1.2fr 1fr">
+    <ol class="steps">
+      <li class="frag">16 MB = 2^4 · 2^20 = <b>2^24 byte</b></li>
+      <li class="frag">word = 4 B = 2^2 → 2^24 / 2^2 = <b>2^22 word</b> (4M word)</li>
+      <li class="frag">Word-adreslenebilir: <b>22 adres hattı</b> · byte-adreslenebilir: <b>24</b> (alt 2 bit A1A0 = 00)</li>
+      <li class="frag">1 erişim = 1 word = 32 bit → <b>32 veri hattı</b></li>
+      <li class="frag">Bellek <b>2^22 × 32</b>, iç decoder <b>22 × 2^22</b></li>
+    </ol>
+    <div class="col">
+      <div class="warn"><b>32 bit işlemci ≠ 32 adres hattı:</b> adres hattı bellek boyutundan, veri hattı word'ten hesaplanır.</div>
+      <div class="mq ok"><code>Byte = word ne zaman?</code><span class="tap">tıkla</span><p class="ans"><b>✓</b> Yalnız word 8 bit ise. Defterdeki yarım satır ("2 word… byte = word… data bus 1 word yani 8 bit") bunu kastediyor; sayılar okunmuyor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fRwEx2" data-title="Örnek: 32 bit, 16 MB (2/2)">
+  <div class="hd"><p class="eyebrow">10 · Defter örneği (2/2) <span class="src">defter</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Bu sayılarla okuma 4, yazma 3 cümle</h2></div>
+  <div class="g2">
+    <div class="sol frag"><span class="lbl">Okuma</span><ul class="pl">
+      <li>CPU word'ün <b>22 bitlik adresini</b> adres yoluna koyar (byte adreslemede A1A0 = 00 olan 24 bit).</li>
+      <li><b>Read</b> sinyalini aktif eder.</li>
+      <li><b>22 × 2^22 decoder</b> o satırı seçer.</li>
+      <li>Seçilen word'ün <b>32 biti</b> veri çıkış hatlarından CPU'ya gelir; içerik değişmez.</li></ul></div>
+    <div class="sol frag"><span class="lbl">Yazma</span><ul class="pl">
+      <li>CPU <b>22 bitlik adresi</b> adres yoluna, <b>32 bitlik veriyi</b> veri yoluna koyar.</li>
+      <li><b>Write</b> sinyalini aktif eder.</li>
+      <li>Bellek <b>4 byte'ı</b> seçilen word'e tek seferde yazar, eski 4 byte silinir.</li></ul></div>
+  </div>
+  <div class="tip frag"><span class="lbl">Kontrol</span>2^22 × 4 B = 4 194 304 × 4 = 16 777 216 B = 16 MB ✓ · 2^24 = 16 777 216 ✓ · son word adresi 2^22 − 1 = 4 194 303 (byte adreslemede 0xFFFFFC)</div>
+  <div class="note frag"><span class="lbl">Bağlantı</span>Adres 4'ün katı değilse (hizasız dword) iki erişim gerekir: <button class="btn ghost back" data-goto="fAlign">↩ 03 · Hizalama</button></div>
+</section>
+
+<section class="slide" id="fCache" data-title="Cache">
+  <div class="hd"><p class="eyebrow">10 · Cache <span class="src">Memory · s.16</span> <span class="src">defter</span></p>
+    <h2>Cache: işlemciye yakın, küçük, hızlı SRAM kopyası</h2></div>
+  <svg viewBox="0 0 760 90" width="760" height="90" font-family="Inter,sans-serif" font-size="15">
+    <defs><marker id="mk10b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+    <rect x="10" y="15" width="150" height="60" rx="10" style="fill:var(--blue-bg);stroke:var(--blue);stroke-width:2"/><text x="85" y="51" text-anchor="middle" font-weight="700">CPU</text>
+    <rect x="300" y="15" width="170" height="60" rx="10" style="fill:var(--amber-bg);stroke:var(--amber);stroke-width:2"/><text x="385" y="40" text-anchor="middle" font-weight="700">Cache (SRAM)</text><text x="385" y="60" text-anchor="middle" font-size="13" style="fill:var(--soft)">~1 clock</text>
+    <rect x="600" y="15" width="150" height="60" rx="10" style="fill:var(--green-bg);stroke:var(--green);stroke-width:2"/><text x="675" y="40" text-anchor="middle" font-weight="700">Main (DRAM)</text><text x="675" y="60" text-anchor="middle" font-size="13" style="fill:var(--soft)">birkaç clock</text>
+    <line x1="162" y1="45" x2="298" y2="45" style="stroke:var(--ink);stroke-width:3" marker-start="url(#mk10b)" marker-end="url(#mk10b)"/>
+    <line x1="472" y1="45" x2="598" y2="45" style="stroke:var(--ink);stroke-width:3" marker-start="url(#mk10b)" marker-end="url(#mk10b)"/>
+  </svg>
+  <div class="g2">
+    <div class="col">
+      <div class="card"><h3>Tanım</h3><p>Sık kullanılan <b>main memory konumlarının kopyalarını</b> saklayan daha küçük, daha hızlı bellek. SRAM olduğu için pahalı ama hızlı.</p></div>
+      <div class="warn"><b>Slaytta "can be slow as one clock" yazıyor → doğrusu:</b> anlam bir clock kadar <b>kısa</b> (as fast as).</div>
+    </div>
+    <div class="col">
+      <div class="warn"><b>Defterde "cache'te genelde sadece okuma yapılır" yazıyor → yanlış/eksik:</b> cache'e de yazılır: <b>write-through</b> (main'e hemen) ya da <b>write-back</b> (satır çıkarılırken); miss'te satır doldurulur. Erişimlerin çoğu okuma, instruction cache yalnız okunur <span class="pill i">Ek bilgi</span></div>
+      <div class="note"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="vCache">↩ 13 · Core, cache, RAM</button> <button class="btn ghost back" data-goto="fAdrEx">↩ 08 · 30/22/12</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fQ10a" data-title="10 · Soru 1 · Okuma ve yazma">
+  <div class="hd"><p class="eyebrow">10 · Soru 1 / 3 · Açık uçlu <span class="pill no">★ Sınavda</span></p></div>
+  <p class="qtext">Bellekte okuma ve yazma işlemlerinin nasıl yapıldığını 4–5 cümleyle açıklayın.</p>
+  <div class="sol frag"><span class="lbl">Yazma</span>Word'ün ikili <b>adresi adres hatlarına</b> konur. Saklanacak <b>veri giriş hatlarına</b> konur. <b>Write</b> aktif edilince bellek veriyi seçilen adrese yazar, eski içerik silinir.</div>
+  <div class="sol frag"><span class="lbl">Okuma</span>Adres adres hatlarına konur ve <b>read</b> sinyali aktif edilir. Bellek seçilen word'ü <b>veri çıkış hatlarına</b> koyar; okuma yıkıcı değildir, <b>içerik değişmez</b>.</div>
+</section>
+
+<section class="slide qs" id="fQ10b" data-title="10 · Soru 2 · 64 bit, 64 MB">
+  <div class="hd"><p class="eyebrow">10 · Soru 2 / 3 · Hesap <span class="pill w">★ Sınavda</span></p></div>
+  <p class="qtext">64 bitlik işlemcide 64 MB bellek var, word = 8 byte. (a) Kaç word? (b) Word-adreslenebilir ve byte-adreslenebilir durumda kaç adres hattı? (c) Kaç veri hattı? (d) Bir okumayı bu sayılarla anlatın.</p>
+  <div class="sol frag"><span class="lbl">a</span>64 MB = 2^6 · 2^20 = 2^26 B · word = 8 B = 2^3 → 2^26 / 2^3 = <b>2^23 word</b> (8M)</div>
+  <div class="sol frag"><span class="lbl">b</span>Word-adreslenebilir <b>23 hat</b> · byte-adreslenebilir <b>26 hat</b> (alt 3 bit 000)</div>
+  <div class="sol frag"><span class="lbl">c</span>1 word = 8 B = 64 bit → <b>64 veri hattı</b> (kontrol: 2^23 × 8 B = 64 MB ✓)</div>
+  <div class="sol frag"><span class="lbl">d</span>23 bitlik adres adres yoluna → read aktif → 23 × 2^23 decoder satırı seçer → 64 bit (8 byte) veri yoluna gelir, içerik değişmez.</div>
+</section>
+
+<section class="slide qs" id="fQ10c" data-title="10 · Soru 3 · Cache doğru mu?">
+  <div class="hd"><p class="eyebrow">10 · Soru 3 / 3 · Düzeltme</p></div>
+  <p class="qtext">Defterde "Cache bellekte genelde sadece okuma işlemi gerçekleşir" yazıyor. Doğru mu? Cache neden main memory'den hızlıdır?</p>
+  <div class="g2">
+    <div class="mq wr"><code>Doğru mu?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>Kısmen.</b> Erişimlerin çoğu okumadır ama cache'e de yazılır: write-through / write-back ve miss'te satır doldurma. Instruction cache yalnız okunur.</p></div>
+    <div class="mq ok"><code>Neden daha hızlı?</code><span class="tap">cevap için tıkla</span><p class="ans"><b>✓</b> SRAM'dir ve işlemciye yakındır: erişim ~1 clock, main memory birkaç clock.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="fDY10" data-title="10 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">10 · Doğru / Yanlış · Okuma, yazma, cache</p></div>
+  <div class="col">
+    <div class="dyr" data-a="Y"><p>1 · Okuma işleminden sonra okunan word'ün içeriği silinir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: okuma yıkıcı değildir, içerik değişmez.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Yazma için adres, veri ve write sinyali birlikte gerekir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Adres hattı sayısı word uzunluğuna bağlıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: word sayısına bağlıdır; veri hattı word uzunluğuna.</div></div>
+    <div class="dyr" data-a="D"><p>4 · Cache SRAM'den yapılır ve main memory verisinin kopyalarını tutar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · SRAM'de adres yolu multiplexed'dir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: DRAM multiplexed, SRAM değil.</div></div>
+  </div>
+</section>
+
+<!-- parça: 11-ram-decoding.html -->
+<section class="slide" id="fBc" data-sec="11 · RAM'in iç yapısı ve decoding" data-title="1 bit RAM hücresi (BC)">
+  <div class="hd"><p class="eyebrow">11 · RAM'in iç yapısı <span class="src">Mem. Org. · s.2, 4</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>1 bit RAM hücresi (BC): SR latch + 3 AND kapısı</h2></div>
+  <p class="cap" style="margin-top:-8px">Mem. Org. 7.1: işlemci = ALU + CU; işleyeceği bilgi bellekte durur. Belleğin en küçük parçası 1 bit saklayan <b>binary cell (BC)</b>.</p>
+  <div class="split" style="grid-template-columns:1fr 450px;gap:26px">
+    <div class="col" style="gap:12px">
+      <div class="card" style="padding:10px 12px"><svg class="mz-svg" viewBox="0 0 610 300" role="img" aria-label="1 bitlik binary cell mantık şeması"><defs><marker id="mk11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1c2230"/></marker></defs><path class="mz-l" d="M20 55 H210"/><circle class="mz-d" cx="90" cy="55" r="3.5"/><path class="mz-l" d="M90 55 V155 H118"/><path class="mz-g" d="M118 145 L140 155 L118 165 z"/><circle class="mz-g" cx="144" cy="155" r="4"/><path class="mz-l" d="M148 155 H210"/><path class="mz-l" d="M20 240 H440 V120 H470"/><path class="mz-l" d="M180 240 V70 H210"/><path class="mz-l" d="M180 170 H210"/><circle class="mz-d" cx="180" cy="240" r="3.5"/><circle class="mz-d" cx="180" cy="170" r="3.5"/><path class="mz-l" d="M20 275 H455 V135 H470"/><circle class="mz-d" cx="60" cy="275" r="3.5"/><path class="mz-l" d="M60 275 V205 H98"/><path class="mz-g" d="M98 195 L120 205 L98 215 z"/><circle class="mz-g" cx="124" cy="205" r="4"/><path class="mz-l" d="M128 205 H195 V85 H210"/><path class="mz-l" d="M195 185 H210"/><circle class="mz-d" cx="195" cy="185" r="3.5"/><path class="mz-g" d="M210 45 h25 a25 25 0 0 1 0 50 h-25 z"/><path class="mz-g" d="M210 145 h25 a25 25 0 0 1 0 50 h-25 z"/><path class="mz-l" d="M260 70 H320"/><path class="mz-l" d="M260 170 H320"/><rect class="mz-b" x="320" y="40" width="80" height="160" rx="4"/><text x="330" y="75" class="mz-k">S</text><text x="330" y="175" class="mz-k">R</text><text x="390" y="75" class="mz-k" text-anchor="end">Q</text><text x="360" y="122" class="mz-k" text-anchor="middle">SR</text><text x="360" y="142" class="mz-s" text-anchor="middle">latch</text><path class="mz-l" d="M400 70 H430 V105 H470"/><path class="mz-g" d="M470 95 h25 a25 25 0 0 1 0 50 h-25 z"/><path class="mz-l" d="M520 120 H598" marker-end="url(#mk11a)"/><text x="536" y="110" class="mz-k">Output</text><text x="18" y="45" class="mz-k">Input</text><text x="18" y="231" class="mz-k">Select</text><text x="18" y="266" class="mz-k">Read/Write</text><text x="18" y="294" class="mz-s">1 = read · 0 = write</text><text x="272" y="62" class="mz-s">S</text><text x="272" y="162" class="mz-s">R</text><text x="545" y="172" class="mz-s" text-anchor="middle">(b) blok</text><rect class="mz-b" x="515" y="180" width="60" height="44" rx="4"/><text x="545" y="208" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M484 202 H515" marker-end="url(#mk11a)"/><text x="479" y="207" class="mz-s" text-anchor="end">I</text><path class="mz-l" d="M575 202 H604" marker-end="url(#mk11a)"/><path class="mz-l" d="M530 256 V224" marker-end="url(#mk11a)"/><path class="mz-l" d="M560 256 V224" marker-end="url(#mk11a)"/><text x="524" y="272" class="mz-s" text-anchor="middle">sel</text><text x="566" y="272" class="mz-s" text-anchor="middle">R/W</text></svg></div>
+      <div class="note" style="font-size:15.5px"><span class="lbl">Register ↔ RAM</span>Register işlemcinin <b>içinde</b>, clock'la <b>senkron</b>, daha <b>hızlı</b>, sayısı ISA'yla sabit (<b>genişlemez</b>). RAM dışarıda, yavaş, kapasitesi büyütülebilir. <button class="btn ghost back" data-goto="fRegs">↩ 02 · Register'lar</button></div>
+    </div>
+    <div class="col" style="gap:12px">
+      <table class="t">
+        <tr><th>sel</th><th>read</th><th>işlem</th><th>S R</th><th lang="en">output</th></tr>
+        <tr class="frag"><td class="m">0</td><td class="m">X</td><td>hiçbir şey değişmez</td><td class="m">0 0</td><td class="m">0</td></tr>
+        <tr class="frag"><td class="m">1</td><td class="m">0</td><td><b>yazma:</b> Q ← I</td><td class="m">I I'</td><td class="m">0</td></tr>
+        <tr class="frag"><td class="m">1</td><td class="m">1</td><td><b>okuma:</b> içerik aynı</td><td class="m">0 0</td><td class="m">Q</td></tr>
+      </table>
+      <div class="regbox frag" style="font-size:19px;line-height:1.6">S = sel · read' · I<br>R = sel · read' · I'<br>output = sel · read · Q</div>
+      <div class="tip frag" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>sel = 0 → hiçbir şey · yazarken output = 0 · S = R = 1 hiç oluşmaz (I ve I' aynı anda 1 olamaz).</div>
+      <div class="warn frag" style="font-size:15.5px"><b>Kapılarla kurulmaz:</b> bu çizim yalnız <b>mantık şeması</b>; RAM yongası tek parça (doğrudan) üretilir.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fRam44" data-title="4 × 4 RAM">
+  <div class="hd"><p class="eyebrow">11 · RAM'in iç yapısı · 4 × 4 örneği <span class="src">Mem. Org. · s.5</span></p>
+    <h2>4 × 4 RAM: decoder satırı seçer, sütun OR'u çıkışı verir</h2></div>
+  <div class="split" style="grid-template-columns:1fr 360px;gap:24px">
+    <div class="card" style="padding:8px 12px"><svg class="mz-svg" viewBox="0 0 700 520" role="img" aria-label="4 × 4 RAM şeması" style="max-height:490px"><defs><marker id="mk11b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1c2230"/></marker></defs><path class="mz-l" d="M10 70 H624"/><text x="10" y="62" class="mz-k">Read/Write</text><text x="437" y="20" class="mz-k" text-anchor="middle">Input data</text><path class="mz-l" d="M266 30 V380"/><text x="266" y="44" class="mz-s mz-m" text-anchor="end" dx="-4">I3</text><path class="mz-l" d="M294 70 V380"/><circle class="mz-d" cx="294" cy="70" r="3.5"/><path class="mz-l" d="M328 152 V430"/><path class="mz-g" d="M312 430 Q328 440.1 344 430 Q344 453.8 328 466 Q312 453.8 312 430 Z"/><path class="mz-l" d="M328 466 V492" marker-end="url(#mk11b)"/><text x="334" y="488" class="mz-s mz-m">O3</text><path class="mz-l" d="M376 30 V380"/><text x="376" y="44" class="mz-s mz-m" text-anchor="end" dx="-4">I2</text><path class="mz-l" d="M404 70 V380"/><circle class="mz-d" cx="404" cy="70" r="3.5"/><path class="mz-l" d="M438 152 V430"/><path class="mz-g" d="M422 430 Q438 440.1 454 430 Q454 453.8 438 466 Q422 453.8 422 430 Z"/><path class="mz-l" d="M438 466 V492" marker-end="url(#mk11b)"/><text x="444" y="488" class="mz-s mz-m">O2</text><path class="mz-l" d="M486 30 V380"/><text x="486" y="44" class="mz-s mz-m" text-anchor="end" dx="-4">I1</text><path class="mz-l" d="M514 70 V380"/><circle class="mz-d" cx="514" cy="70" r="3.5"/><path class="mz-l" d="M548 152 V430"/><path class="mz-g" d="M532 430 Q548 440.1 564 430 Q564 453.8 548 466 Q532 453.8 532 430 Z"/><path class="mz-l" d="M548 466 V492" marker-end="url(#mk11b)"/><text x="554" y="488" class="mz-s mz-m">O1</text><path class="mz-l" d="M596 30 V380"/><text x="596" y="44" class="mz-s mz-m" text-anchor="end" dx="-4">I0</text><path class="mz-l" d="M624 70 V380"/><path class="mz-l" d="M658 152 V430"/><path class="mz-g" d="M642 430 Q658 440.1 674 430 Q674 453.8 658 466 Q642 453.8 642 430 Z"/><path class="mz-l" d="M658 466 V492" marker-end="url(#mk11b)"/><text x="664" y="488" class="mz-s mz-m">O0</text><text x="453" y="514" class="mz-k" text-anchor="middle">Output data</text><path class="mz-l" d="M160 140 H580"/><text x="168" y="132" class="mz-s">Word 0</text><text x="150" y="145" class="mz-s mz-m" text-anchor="end">0</text><path class="mz-l" d="M160 220 H580"/><text x="168" y="212" class="mz-s">Word 1</text><text x="150" y="225" class="mz-s mz-m" text-anchor="end">1</text><path class="mz-l" d="M160 300 H580"/><text x="168" y="292" class="mz-s">Word 2</text><text x="150" y="305" class="mz-s mz-m" text-anchor="end">2</text><path class="mz-l" d="M160 380 H580"/><text x="168" y="372" class="mz-s">Word 3</text><text x="150" y="385" class="mz-s mz-m" text-anchor="end">3</text><rect class="mz-b" x="60" y="100" width="100" height="310" rx="6"/><text x="110" y="240" class="mz-k" text-anchor="middle">2 × 4</text><text x="110" y="260" class="mz-s" text-anchor="middle">decoder</text><path class="mz-l" d="M10 230 H60"/><path class="mz-l" d="M10 290 H60"/><text x="12" y="222" class="mz-s mz-m">A1</text><text x="12" y="282" class="mz-s mz-m">A0</text><text x="10" y="196" class="mz-s">Adres</text><path class="mz-l" d="M110 446 V412" marker-end="url(#mk11b)"/><text x="110" y="400" class="mz-s mz-m" text-anchor="middle">EN</text><text x="14" y="466" class="mz-s">Memory enable</text><rect class="mz-b" x="250" y="117" width="60" height="46" rx="4"/><text x="280" y="145" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M310 152 H328"/><path class="mz-x" d="M324 148L332 156M332 148L324 156"/><rect class="mz-b" x="360" y="117" width="60" height="46" rx="4"/><text x="390" y="145" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M420 152 H438"/><path class="mz-x" d="M434 148L442 156M442 148L434 156"/><rect class="mz-b" x="470" y="117" width="60" height="46" rx="4"/><text x="500" y="145" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M530 152 H548"/><path class="mz-x" d="M544 148L552 156M552 148L544 156"/><rect class="mz-b" x="580" y="117" width="60" height="46" rx="4"/><text x="610" y="145" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M640 152 H658"/><path class="mz-x" d="M654 148L662 156M662 148L654 156"/><rect class="mz-b" x="250" y="197" width="60" height="46" rx="4"/><text x="280" y="225" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M310 232 H328"/><path class="mz-x" d="M324 228L332 236M332 228L324 236"/><rect class="mz-b" x="360" y="197" width="60" height="46" rx="4"/><text x="390" y="225" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M420 232 H438"/><path class="mz-x" d="M434 228L442 236M442 228L434 236"/><rect class="mz-b" x="470" y="197" width="60" height="46" rx="4"/><text x="500" y="225" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M530 232 H548"/><path class="mz-x" d="M544 228L552 236M552 228L544 236"/><rect class="mz-b" x="580" y="197" width="60" height="46" rx="4"/><text x="610" y="225" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M640 232 H658"/><path class="mz-x" d="M654 228L662 236M662 228L654 236"/><rect class="mz-b" x="250" y="277" width="60" height="46" rx="4"/><text x="280" y="305" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M310 312 H328"/><path class="mz-x" d="M324 308L332 316M332 308L324 316"/><rect class="mz-b" x="360" y="277" width="60" height="46" rx="4"/><text x="390" y="305" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M420 312 H438"/><path class="mz-x" d="M434 308L442 316M442 308L434 316"/><rect class="mz-b" x="470" y="277" width="60" height="46" rx="4"/><text x="500" y="305" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M530 312 H548"/><path class="mz-x" d="M544 308L552 316M552 308L544 316"/><rect class="mz-b" x="580" y="277" width="60" height="46" rx="4"/><text x="610" y="305" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M640 312 H658"/><path class="mz-x" d="M654 308L662 316M662 308L654 316"/><rect class="mz-b" x="250" y="357" width="60" height="46" rx="4"/><text x="280" y="385" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M310 392 H328"/><path class="mz-x" d="M324 388L332 396M332 388L324 396"/><rect class="mz-b" x="360" y="357" width="60" height="46" rx="4"/><text x="390" y="385" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M420 392 H438"/><path class="mz-x" d="M434 388L442 396M442 388L434 396"/><rect class="mz-b" x="470" y="357" width="60" height="46" rx="4"/><text x="500" y="385" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M530 392 H548"/><path class="mz-x" d="M544 388L552 396M552 388L544 396"/><rect class="mz-b" x="580" y="357" width="60" height="46" rx="4"/><text x="610" y="385" class="mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M640 392 H658"/><path class="mz-x" d="M654 388L662 396M662 388L654 396"/><g class="frag mz-hl"><rect x="166" y="266" width="510" height="68" rx="10"/><text x="36" y="222" class="mz-s mz-m mz-r">= 1</text><text x="36" y="282" class="mz-s mz-m mz-r">= 0</text><text x="672" y="330" class="mz-s mz-r" text-anchor="end">adres 10 → Word 2 seçili</text></g></svg></div>
+    <div class="col" style="gap:10px">
+      <p style="font-size:16px">2 adres biti → <b>2 × 4 decoder</b> → Word 0–3. Satırda 4 BC (word = 4 bit). Input data sütunlardan, Read/Write tüm BC'lere ortak.</p>
+      <div class="mini frag"><h3>Neden OR yeter?</h3><p>Aynı anda yalnız bir satır seçili; seçilmeyen BC'nin çıkışı 0 → OR seçili word'ün bitlerini geçirir.</p></div>
+      <div class="mini frag"><h3>EN = Memory enable</h3><p>EN = 0 → decoder hiçbir word'ü seçmez: ne okuma ne yazma.</p></div>
+      <div class="mini frag"><h3>Array logic sembolü</h3><p>Sütun çizgisindeki <b style="color:var(--red)">×</b> işaretleri = 4 girişli OR'un kısa çizimi.</p></div>
+      <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>k × 2<sup>k</sup> decoder → satır (word) · sütun = bit · R/W ortak · sütun OR → çıkış</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fMemDraw" data-title="Büyük bellek çizimi (1/2) · 1 KB">
+  <div class="hd"><p class="eyebrow">11 · RAM'in iç yapısı · Defterdeki çizim <span class="src">defter · Mem. Org. · s.5</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>1 KB bellek: 10 × 1024 decoder, her satırda 8 BC</h2></div>
+  <div class="split" style="grid-template-columns:1fr 390px;gap:22px">
+    <div class="card" style="padding:8px 12px"><svg class="mz-svg" viewBox="0 0 700 375" role="img" aria-label="1 KB bellek, 10 × 1024 decoder"><defs><marker id="mk11d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1c2230"/></marker></defs><path class="mz-l" d="M8 52 H562"/><text x="8" y="44" class="mz-k">Read/Write</text><text x="380" y="18" class="mz-k" text-anchor="middle">Input data · 8 hat</text><path class="mz-l" d="M210 26 V268"/><path class="mz-l" d="M226 52 V268"/><circle class="mz-d sm" cx="226" cy="52" r="3.5"/><path class="mz-l" d="M242 109 V298"/><path class="mz-g" d="M233 298 Q242 304.7 251 298 Q251 313.8 242 322 Q233 313.8 233 298 Z"/><path class="mz-l" d="M242 322 V345" marker-end="url(#mk11d)"/><path class="mz-l" d="M258 26 V268"/><path class="mz-l" d="M274 52 V268"/><circle class="mz-d sm" cx="274" cy="52" r="3.5"/><path class="mz-l" d="M290 109 V298"/><path class="mz-g" d="M281 298 Q290 304.7 299 298 Q299 313.8 290 322 Q281 313.8 281 298 Z"/><path class="mz-l" d="M290 322 V345" marker-end="url(#mk11d)"/><path class="mz-l" d="M306 26 V268"/><path class="mz-l" d="M322 52 V268"/><circle class="mz-d sm" cx="322" cy="52" r="3.5"/><path class="mz-l" d="M338 109 V298"/><path class="mz-g" d="M329 298 Q338 304.7 347 298 Q347 313.8 338 322 Q329 313.8 329 298 Z"/><path class="mz-l" d="M338 322 V345" marker-end="url(#mk11d)"/><path class="mz-l" d="M354 26 V268"/><path class="mz-l" d="M370 52 V268"/><circle class="mz-d sm" cx="370" cy="52" r="3.5"/><path class="mz-l" d="M386 109 V298"/><path class="mz-g" d="M377 298 Q386 304.7 395 298 Q395 313.8 386 322 Q377 313.8 377 298 Z"/><path class="mz-l" d="M386 322 V345" marker-end="url(#mk11d)"/><path class="mz-l" d="M402 26 V268"/><path class="mz-l" d="M418 52 V268"/><circle class="mz-d sm" cx="418" cy="52" r="3.5"/><path class="mz-l" d="M434 109 V298"/><path class="mz-g" d="M425 298 Q434 304.7 443 298 Q443 313.8 434 322 Q425 313.8 425 298 Z"/><path class="mz-l" d="M434 322 V345" marker-end="url(#mk11d)"/><path class="mz-l" d="M450 26 V268"/><path class="mz-l" d="M466 52 V268"/><circle class="mz-d sm" cx="466" cy="52" r="3.5"/><path class="mz-l" d="M482 109 V298"/><path class="mz-g" d="M473 298 Q482 304.7 491 298 Q491 313.8 482 322 Q473 313.8 473 298 Z"/><path class="mz-l" d="M482 322 V345" marker-end="url(#mk11d)"/><path class="mz-l" d="M498 26 V268"/><path class="mz-l" d="M514 52 V268"/><circle class="mz-d sm" cx="514" cy="52" r="3.5"/><path class="mz-l" d="M530 109 V298"/><path class="mz-g" d="M521 298 Q530 304.7 539 298 Q539 313.8 530 322 Q521 313.8 521 298 Z"/><path class="mz-l" d="M530 322 V345" marker-end="url(#mk11d)"/><path class="mz-l" d="M546 26 V268"/><path class="mz-l" d="M562 52 V268"/><path class="mz-l" d="M578 109 V298"/><path class="mz-g" d="M569 298 Q578 304.7 587 298 Q587 313.8 578 322 Q569 313.8 569 298 Z"/><path class="mz-l" d="M578 322 V345" marker-end="url(#mk11d)"/><text x="390" y="367" class="mz-k" text-anchor="middle">Output data · 8 hat (sütun başına OR)</text><rect class="mz-b" x="70" y="70" width="90" height="228" rx="6"/><text x="115" y="180" class="mz-k mz-m" text-anchor="middle">10 × 1024</text><text x="115" y="200" class="mz-s" text-anchor="middle">decoder</text><path class="mz-l" d="M8 184 H70" marker-end="url(#mk11d)"/><path class="mz-l" d="M31 192L41 176"/><text x="43" y="176" class="mz-s mz-m">10</text><text x="8" y="206" class="mz-s">adres</text><path class="mz-l" d="M115 334 V298" marker-end="url(#mk11d)"/><text x="124" y="328" class="mz-s mz-m">EN</text><text x="588" y="74" class="mz-s">adres</text><path class="mz-l" d="M160 100 H536"/><text x="152" y="105" class="mz-s mz-m" text-anchor="end">0</text><text x="588" y="105" class="mz-s mz-m">0</text><rect class="mz-b" x="200" y="83" width="36" height="34" rx="3"/><text x="218" y="104" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M236 109 H242"/><rect class="mz-b" x="248" y="83" width="36" height="34" rx="3"/><text x="266" y="104" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M284 109 H290"/><rect class="mz-b" x="296" y="83" width="36" height="34" rx="3"/><text x="314" y="104" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M332 109 H338"/><rect class="mz-b" x="344" y="83" width="36" height="34" rx="3"/><text x="362" y="104" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M380 109 H386"/><rect class="mz-b" x="392" y="83" width="36" height="34" rx="3"/><text x="410" y="104" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M428 109 H434"/><rect class="mz-b" x="440" y="83" width="36" height="34" rx="3"/><text x="458" y="104" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M476 109 H482"/><rect class="mz-b" x="488" y="83" width="36" height="34" rx="3"/><text x="506" y="104" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M524 109 H530"/><rect class="mz-b" x="536" y="83" width="36" height="34" rx="3"/><text x="554" y="104" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M572 109 H578"/><path class="mz-l" d="M160 158 H536"/><text x="152" y="163" class="mz-s mz-m" text-anchor="end">1</text><text x="588" y="163" class="mz-s mz-m">1</text><rect class="mz-b" x="200" y="141" width="36" height="34" rx="3"/><text x="218" y="162" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M236 167 H242"/><rect class="mz-b" x="248" y="141" width="36" height="34" rx="3"/><text x="266" y="162" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M284 167 H290"/><rect class="mz-b" x="296" y="141" width="36" height="34" rx="3"/><text x="314" y="162" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M332 167 H338"/><rect class="mz-b" x="344" y="141" width="36" height="34" rx="3"/><text x="362" y="162" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M380 167 H386"/><rect class="mz-b" x="392" y="141" width="36" height="34" rx="3"/><text x="410" y="162" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M428 167 H434"/><rect class="mz-b" x="440" y="141" width="36" height="34" rx="3"/><text x="458" y="162" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M476 167 H482"/><rect class="mz-b" x="488" y="141" width="36" height="34" rx="3"/><text x="506" y="162" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M524 167 H530"/><rect class="mz-b" x="536" y="141" width="36" height="34" rx="3"/><text x="554" y="162" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M572 167 H578"/><rect class="mz-gap" x="204" y="198" width="34" height="26"/><text x="218" y="218" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="252" y="198" width="34" height="26"/><text x="266" y="218" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="300" y="198" width="34" height="26"/><text x="314" y="218" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="348" y="198" width="34" height="26"/><text x="362" y="218" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="396" y="198" width="34" height="26"/><text x="410" y="218" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="444" y="198" width="34" height="26"/><text x="458" y="218" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="492" y="198" width="34" height="26"/><text x="506" y="218" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="540" y="198" width="34" height="26"/><text x="554" y="218" class="mz-k" text-anchor="middle">⋮</text><text x="588" y="218" class="mz-k">⋮</text><path class="mz-l" d="M160 268 H536"/><text x="152" y="273" class="mz-s mz-m" text-anchor="end">1023</text><text x="588" y="273" class="mz-s mz-m">1023</text><rect class="mz-b" x="200" y="251" width="36" height="34" rx="3"/><text x="218" y="272" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M236 277 H242"/><rect class="mz-b" x="248" y="251" width="36" height="34" rx="3"/><text x="266" y="272" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M284 277 H290"/><rect class="mz-b" x="296" y="251" width="36" height="34" rx="3"/><text x="314" y="272" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M332 277 H338"/><rect class="mz-b" x="344" y="251" width="36" height="34" rx="3"/><text x="362" y="272" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M380 277 H386"/><rect class="mz-b" x="392" y="251" width="36" height="34" rx="3"/><text x="410" y="272" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M428 277 H434"/><rect class="mz-b" x="440" y="251" width="36" height="34" rx="3"/><text x="458" y="272" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M476 277 H482"/><rect class="mz-b" x="488" y="251" width="36" height="34" rx="3"/><text x="506" y="272" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M524 277 H530"/><rect class="mz-b" x="536" y="251" width="36" height="34" rx="3"/><text x="554" y="272" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M572 277 H578"/></svg></div>
+    <div class="col" style="gap:10px">
+      <ol class="steps">
+        <li class="frag">1 KB = 2<sup>10</sup> byte, word = 1 byte → <b>2<sup>10</sup> = 1024 satır</b></li>
+        <li class="frag">Adres bit sayısı <b>N = 10</b> → decoder <b>N × 2<sup>N</sup> = 10 × 1024</b></li>
+        <li class="frag">Her satır bir word = <b>8 BC</b>; üstten 8 input, alttan 8 output hattı</li>
+        <li class="frag">Toplam 1024 × 8 = <b>8192 BC</b>; R/W hepsine ortak</li>
+      </ol>
+      <div class="warn frag" style="font-size:15.5px"><b>Defterde "2<sup>10</sup> = A.B.S = N" yazıyor</b> → doğrusu: <b>satır sayısı = 2<sup>N</sup> = 2<sup>10</sup> = 1024</b>, A.B.S (adres bit sayısı) <b>= N = 10</b>. 2<sup>10</sup> bit sayısı değil, satır sayısı.</div>
+      <div class="note" style="font-size:15.5px"><span class="lbl">Bağlantı</span>Adres biti hesabı. <button class="btn ghost back" data-goto="fAdrHes">↩ 08 · Adres biti</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fMemDraw2" data-title="Büyük bellek çizimi (2/2) · 4 GB">
+  <div class="hd"><p class="eyebrow">11 · RAM'in iç yapısı · Defterdeki çizim <span class="src">defter</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>4 GB sorulursa: ilk satır, ⋮, son satır ve açıklama</h2></div>
+  <div class="split" style="grid-template-columns:1fr 410px;gap:22px">
+    <div class="col" style="gap:10px">
+      <div class="card" style="padding:8px 12px"><svg class="mz-svg" viewBox="0 0 700 355" role="img" aria-label="4 GB bellek, 32 × 2 üzeri 32 decoder"><defs><marker id="mk11e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1c2230"/></marker></defs><path class="mz-l" d="M8 52 H562"/><text x="8" y="44" class="mz-k">Read/Write</text><text x="380" y="18" class="mz-k" text-anchor="middle">Input data · 8 hat</text><path class="mz-l" d="M210 26 V250"/><path class="mz-l" d="M226 52 V250"/><circle class="mz-d sm" cx="226" cy="52" r="3.5"/><path class="mz-l" d="M242 119 V280"/><path class="mz-g" d="M233 280 Q242 286.7 251 280 Q251 295.8 242 304 Q233 295.8 233 280 Z"/><path class="mz-l" d="M242 304 V325" marker-end="url(#mk11e)"/><path class="mz-l" d="M258 26 V250"/><path class="mz-l" d="M274 52 V250"/><circle class="mz-d sm" cx="274" cy="52" r="3.5"/><path class="mz-l" d="M290 119 V280"/><path class="mz-g" d="M281 280 Q290 286.7 299 280 Q299 295.8 290 304 Q281 295.8 281 280 Z"/><path class="mz-l" d="M290 304 V325" marker-end="url(#mk11e)"/><path class="mz-l" d="M306 26 V250"/><path class="mz-l" d="M322 52 V250"/><circle class="mz-d sm" cx="322" cy="52" r="3.5"/><path class="mz-l" d="M338 119 V280"/><path class="mz-g" d="M329 280 Q338 286.7 347 280 Q347 295.8 338 304 Q329 295.8 329 280 Z"/><path class="mz-l" d="M338 304 V325" marker-end="url(#mk11e)"/><path class="mz-l" d="M354 26 V250"/><path class="mz-l" d="M370 52 V250"/><circle class="mz-d sm" cx="370" cy="52" r="3.5"/><path class="mz-l" d="M386 119 V280"/><path class="mz-g" d="M377 280 Q386 286.7 395 280 Q395 295.8 386 304 Q377 295.8 377 280 Z"/><path class="mz-l" d="M386 304 V325" marker-end="url(#mk11e)"/><path class="mz-l" d="M402 26 V250"/><path class="mz-l" d="M418 52 V250"/><circle class="mz-d sm" cx="418" cy="52" r="3.5"/><path class="mz-l" d="M434 119 V280"/><path class="mz-g" d="M425 280 Q434 286.7 443 280 Q443 295.8 434 304 Q425 295.8 425 280 Z"/><path class="mz-l" d="M434 304 V325" marker-end="url(#mk11e)"/><path class="mz-l" d="M450 26 V250"/><path class="mz-l" d="M466 52 V250"/><circle class="mz-d sm" cx="466" cy="52" r="3.5"/><path class="mz-l" d="M482 119 V280"/><path class="mz-g" d="M473 280 Q482 286.7 491 280 Q491 295.8 482 304 Q473 295.8 473 280 Z"/><path class="mz-l" d="M482 304 V325" marker-end="url(#mk11e)"/><path class="mz-l" d="M498 26 V250"/><path class="mz-l" d="M514 52 V250"/><circle class="mz-d sm" cx="514" cy="52" r="3.5"/><path class="mz-l" d="M530 119 V280"/><path class="mz-g" d="M521 280 Q530 286.7 539 280 Q539 295.8 530 304 Q521 295.8 521 280 Z"/><path class="mz-l" d="M530 304 V325" marker-end="url(#mk11e)"/><path class="mz-l" d="M546 26 V250"/><path class="mz-l" d="M562 52 V250"/><path class="mz-l" d="M578 119 V280"/><path class="mz-g" d="M569 280 Q578 286.7 587 280 Q587 295.8 578 304 Q569 295.8 569 280 Z"/><path class="mz-l" d="M578 304 V325" marker-end="url(#mk11e)"/><text x="390" y="347" class="mz-k" text-anchor="middle">Output data · 8 hat (sütun başına OR)</text><rect class="mz-b" x="70" y="80" width="90" height="200" rx="6"/><text x="115" y="176" class="mz-k" text-anchor="middle">32 × 2³²</text><text x="115" y="196" class="mz-s" text-anchor="middle">decoder</text><path class="mz-l" d="M8 180 H70" marker-end="url(#mk11e)"/><path class="mz-l" d="M31 188L41 172"/><text x="43" y="172" class="mz-s mz-m">32</text><text x="8" y="202" class="mz-s">adres</text><path class="mz-l" d="M115 316 V280" marker-end="url(#mk11e)"/><text x="124" y="310" class="mz-s mz-m">EN</text><text x="588" y="84" class="mz-s">adres</text><path class="mz-l" d="M160 110 H536"/><text x="152" y="115" class="mz-s mz-m" text-anchor="end">0</text><text x="588" y="115" class="mz-s mz-m">0</text><rect class="mz-b" x="200" y="93" width="36" height="34" rx="3"/><text x="218" y="114" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M236 119 H242"/><rect class="mz-b" x="248" y="93" width="36" height="34" rx="3"/><text x="266" y="114" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M284 119 H290"/><rect class="mz-b" x="296" y="93" width="36" height="34" rx="3"/><text x="314" y="114" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M332 119 H338"/><rect class="mz-b" x="344" y="93" width="36" height="34" rx="3"/><text x="362" y="114" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M380 119 H386"/><rect class="mz-b" x="392" y="93" width="36" height="34" rx="3"/><text x="410" y="114" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M428 119 H434"/><rect class="mz-b" x="440" y="93" width="36" height="34" rx="3"/><text x="458" y="114" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M476 119 H482"/><rect class="mz-b" x="488" y="93" width="36" height="34" rx="3"/><text x="506" y="114" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M524 119 H530"/><rect class="mz-b" x="536" y="93" width="36" height="34" rx="3"/><text x="554" y="114" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M572 119 H578"/><rect class="mz-gap" x="204" y="166" width="34" height="26"/><text x="218" y="186" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="252" y="166" width="34" height="26"/><text x="266" y="186" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="300" y="166" width="34" height="26"/><text x="314" y="186" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="348" y="166" width="34" height="26"/><text x="362" y="186" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="396" y="166" width="34" height="26"/><text x="410" y="186" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="444" y="166" width="34" height="26"/><text x="458" y="186" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="492" y="166" width="34" height="26"/><text x="506" y="186" class="mz-k" text-anchor="middle">⋮</text><rect class="mz-gap" x="540" y="166" width="34" height="26"/><text x="554" y="186" class="mz-k" text-anchor="middle">⋮</text><text x="588" y="186" class="mz-k">⋮</text><path class="mz-l" d="M160 250 H536"/><text x="152" y="255" class="mz-s" text-anchor="end">2³²−1</text><text x="588" y="255" class="mz-s">2³² − 1</text><rect class="mz-b" x="200" y="233" width="36" height="34" rx="3"/><text x="218" y="254" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M236 259 H242"/><rect class="mz-b" x="248" y="233" width="36" height="34" rx="3"/><text x="266" y="254" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M284 259 H290"/><rect class="mz-b" x="296" y="233" width="36" height="34" rx="3"/><text x="314" y="254" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M332 259 H338"/><rect class="mz-b" x="344" y="233" width="36" height="34" rx="3"/><text x="362" y="254" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M380 259 H386"/><rect class="mz-b" x="392" y="233" width="36" height="34" rx="3"/><text x="410" y="254" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M428 259 H434"/><rect class="mz-b" x="440" y="233" width="36" height="34" rx="3"/><text x="458" y="254" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M476 259 H482"/><rect class="mz-b" x="488" y="233" width="36" height="34" rx="3"/><text x="506" y="254" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M524 259 H530"/><rect class="mz-b" x="536" y="233" width="36" height="34" rx="3"/><text x="554" y="254" class="mz-s mz-k" text-anchor="middle">BC</text><path class="mz-l" d="M572 259 H578"/><text x="588" y="272" class="mz-s">= 4 294 967 295</text></svg></div>
+      <div class="sol frag" style="font-size:15.5px"><span class="lbl">Çizimin altına açıklama</span>4 GB = 2<sup>32</sup> byte, word = 1 byte → 2<sup>32</sup> satır. 32 adres biti 32 × 2<sup>32</sup> decoder'a girer, decoder tek satırı seçer. Her satır 8 BC; aradaki 2<sup>32</sup> − 2 satır aynı yapıda, ⋮ ile gösterildi.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <ul class="pl">
+        <li style="font-size:15.5px">Decoder kutusu: N giriş, 2<sup>N</sup> çıkış, <b>EN</b></li>
+        <li style="font-size:15.5px"><b>İlk ve son satır</b> + arada <b>⋮</b> (adres 0 … 2<sup>32</sup> − 1)</li>
+        <li style="font-size:15.5px">Satırda n BC · R/W ortak · sütun başına OR</li>
+        <li style="font-size:15.5px">Altına <b>açıklama cümlesi</b></li>
+      </ul>
+      <div class="warn" style="font-size:15px"><b>Word 4 B, word-adr. ise:</b> 2<sup>30</sup> satır × 32 BC → <b>30 × 2<sup>30</sup></b> decoder.</div>
+      <div class="tip frag" style="font-size:15px;padding:10px 12px"><span class="lbl">Daha akıllı çizim</span>Coincident: iki <b>16 × 65 536</b> decoder, 2<sup>32</sup> AND → 131 072 AND.
+        <div style="margin-top:6px"><svg class="mz-svg" viewBox="0 0 400 200" role="img" aria-label="4 GB için coincident decoding krokisi"><defs><pattern id="mk11p" patternUnits="userSpaceOnUse" width="14" height="14" x="70" y="46"><circle cx="7" cy="7" r="1.6" fill="#9aa1b0"/></pattern></defs><rect class="mz-b" x="70" y="4" width="326" height="34" rx="5"/><text x="233" y="26" class="mz-s mz-k" text-anchor="middle">Y · 16 × 65 536 decoder (alt 16 bit)</text><rect class="mz-b" x="20" y="46" width="40" height="150" rx="5"/><text class="mz-s mz-k" text-anchor="middle" transform="translate(45 121) rotate(-90)">X · 16 × 65 536</text><text class="mz-s" text-anchor="middle" transform="translate(14 121) rotate(-90)">üst 16 bit</text><rect x="70" y="46" width="326" height="150" fill="url(#mk11p)" stroke="#1c2230" stroke-width="1.4"/><rect x="134" y="94" width="198" height="54" rx="6" fill="#fffefb" stroke="#e3dfd4"/><text x="233" y="116" class="mz-s mz-k" text-anchor="middle">65 536 × 65 536 matris</text><text x="233" y="137" class="mz-s" text-anchor="middle">= 2³² word</text></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fCoin" data-title="Coincident decoding">
+  <div class="hd"><p class="eyebrow">11 · <span lang="en">Coincident decoding</span> <span class="src">Mem. Org. · s.6</span> <span class="pill w">★ Sınavda</span></p>
+    <h2>Coincident decoding: adresi X (satır) ve Y (sütun) diye böl</h2></div>
+  <div class="split" style="grid-template-columns:1fr 470px;gap:26px">
+    <div class="col" style="gap:10px">
+      <ul class="pl">
+        <li>Her BC'ye <b>iki select</b>: biri satır (X), biri sütun (Y) decoder'ından → hücreler <b>matris</b>; şekilde her nokta bir word.</li>
+        <li><b>X = üst k/2 bit (MSB)</b> → satır · <b>Y = alt k/2 bit (LSB)</b> → sütun.</li>
+        <li>k &gt; 2 için 2<sup>k</sup> &gt; 2<sup>1 + k/2</sup> → donanım azalır.</li>
+      </ul>
+      <div class="regbox" style="font-size:16px;line-height:1.6">Düz: k × 2<sup>k</sup> → <b>2<sup>k</sup> AND</b> (k girişli)<br>Coincident: 2 × [(k/2) × 2<sup>k/2</sup>] → <b>2 · 2<sup>k/2</sup> AND</b> (k/2 girişli)</div>
+      <table class="t">
+        <tr><th>k</th><th>Düz AND</th><th>Coincident AND</th></tr>
+        <tr class="frag"><td class="m">10</td><td class="m">1 024</td><td class="m">2 · 32 = <b>64</b></td></tr>
+        <tr class="frag"><td class="m">16</td><td class="m">65 536</td><td class="m">2 · 256 = <b>512</b></td></tr>
+        <tr class="frag"><td class="m">32</td><td class="m">4 294 967 296</td><td class="m">2 · 65 536 = <b>131 072</b></td></tr>
+      </table>
+      <div class="tip" style="font-size:15.5px"><span class="lbl">Sonraki soru</span>Donanım azaldı; pin sayısı da azalır mı? → address multiplexing</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <p class="cap">Hocanın örneği: 1024 × n bellek, word <b>404</b> = <span class="mono">0110010100</span></p>
+      <div class="frag"><div class="mz-strip"><span class="x">0</span><span class="x">1</span><span class="x">1</span><span class="x">0</span><span class="x">0</span><span class="y">1</span><span class="y">0</span><span class="y">1</span><span class="y">0</span><span class="y">0</span></div></div>
+      <div style="width:350px;align-self:center"><svg class="mz-svg" viewBox="0 0 380 345" role="img" aria-label="1024 word için coincident decoding, word 404"><defs><pattern id="mk11q" patternUnits="userSpaceOnUse" width="8" height="8" x="106" y="76"><circle cx="4" cy="4" r="1.4" fill="#9aa1b0"/></pattern></defs><rect class="mz-b" x="106" y="30" width="256" height="30" rx="4"/><text x="234" y="50" class="mz-s mz-k" text-anchor="middle">Y · 5 × 32 decoder</text><text x="234" y="20" class="mz-s mz-m mz-y" text-anchor="middle">Y = 1 0 1 0 0 (alt 5 bit)</text><rect class="mz-b" x="50" y="76" width="30" height="256" rx="4"/><text class="mz-s mz-k" text-anchor="middle" transform="translate(70 204) rotate(-90)">X · 5 × 32 decoder</text><text class="mz-s mz-m mz-xa" text-anchor="middle" transform="translate(34 204) rotate(-90)">X = 0 1 1 0 0 (üst 5 bit)</text><rect x="106" y="76" width="256" height="256" fill="url(#mk11q)"/><text x="110" y="344" class="mz-s mz-m" text-anchor="middle">0</text><text x="358" y="344" class="mz-s mz-m" text-anchor="middle">31</text><g class="frag mz-hl2"><path d="M80 176 H270 M270 60 V176"/><circle cx="270" cy="176" r="6"/><text x="86" y="170" class="mz-s mz-r">satır 12</text><text x="276" y="74" class="mz-s mz-r">sütun 20</text><text x="280" y="196" class="mz-s mz-r mz-k">word 404</text></g></svg></div>
+      <div class="sol frag" style="font-size:16px;padding:8px 14px"><span class="lbl">Kontrol</span>X = 01100 = 12, Y = 10100 = 20 → 12 · 32 + 20 = 384 + 20 = <b>404 ✓</b> · iki 5 × 32 decoder</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fAdrMux" data-title="Address multiplexing (RAS/CAS)">
+  <div class="hd"><p class="eyebrow">11 · <span lang="en">Address multiplexing</span> <span class="src">Mem. Org. · s.7</span></p>
+    <h2>Address multiplexing: 8 pin, iki çevrim, 64K hücre</h2></div>
+  <div class="split" style="grid-template-columns:1fr 440px;gap:24px">
+    <div class="card" style="padding:8px 12px"><svg class="mz-svg" viewBox="0 0 640 420" role="img" aria-label="64K DRAM için address multiplexing"><defs><marker id="mk11c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1c2230"/></marker></defs><rect class="mz-b" x="250" y="60" width="230" height="200" rx="6"/><text x="365" y="146" class="mz-k mz-m" text-anchor="middle">256 × 256</text><text x="365" y="168" class="mz-s" text-anchor="middle">memory cell array</text><text x="365" y="190" class="mz-s" text-anchor="middle">= 65 536 = 64K hücre</text><rect class="mz-b" x="185" y="60" width="40" height="200" rx="5"/><text class="mz-s mz-k" text-anchor="middle" transform="translate(210 160) rotate(-90)">8 × 256 decoder</text><path class="mz-l" d="M225 160 H250" marker-end="url(#mk11c)"/><rect class="mz-b" x="64" y="132" width="94" height="56" rx="5"/><text x="111" y="156" class="mz-s mz-k" text-anchor="middle">row register</text><text x="111" y="176" class="mz-s" text-anchor="middle">8 bit</text><path class="mz-l" d="M158 160 H185" marker-end="url(#mk11c)"/><path class="mz-l" d="M166 168L176 152"/><text x="178" y="152" class="mz-s mz-m">8</text><path class="mz-l" d="M111 96 V132" marker-end="url(#mk11c)"/><text x="111" y="88" class="mz-k mz-m" text-anchor="middle">RAS</text><rect class="mz-b" x="250" y="284" width="230" height="36" rx="5"/><text x="365" y="307" class="mz-s mz-k" text-anchor="middle">8 × 256 decoder</text><path class="mz-l" d="M365 284 V260" marker-end="url(#mk11c)"/><rect class="mz-b" x="316" y="350" width="98" height="56" rx="5"/><text x="365" y="374" class="mz-s mz-k" text-anchor="middle">column register</text><text x="365" y="394" class="mz-s" text-anchor="middle">8 bit</text><path class="mz-l" d="M365 350 V320" marker-end="url(#mk11c)"/><path class="mz-l" d="M360 344L370 328"/><text x="372" y="328" class="mz-s mz-m">8</text><path class="mz-l" d="M470 378 H414" marker-end="url(#mk11c)"/><text x="478" y="383" class="mz-k mz-m">CAS</text><path class="mz-l" d="M8 300 H111"/><path class="mz-l" d="M111 300 V188" marker-end="url(#mk11c)"/><circle class="mz-d" cx="111" cy="300" r="3.5"/><path class="mz-l" d="M111 300 V378 H316" marker-end="url(#mk11c)"/><path class="mz-l" d="M45 308L55 292"/><text x="57" y="292" class="mz-s mz-m">8</text><text x="8" y="286" class="mz-s mz-k">8 adres pini</text><text x="8" y="324" class="mz-s">(16 bit adres,</text><text x="8" y="342" class="mz-s">iki çevrimde)</text><path class="mz-l" d="M365 16 V60" marker-end="url(#mk11c)"/><text x="374" y="28" class="mz-s">Read/Write</text><path class="mz-l" d="M566 120 H480" marker-end="url(#mk11c)"/><text x="572" y="125" class="mz-s">Data in</text><path class="mz-l" d="M480 190 H566" marker-end="url(#mk11c)"/><text x="572" y="195" class="mz-s">Data out</text></svg></div>
+    <div class="col" style="gap:10px">
+      <div class="card" style="padding:8px 10px"><svg class="mz-svg" viewBox="0 0 440 150" role="img" aria-label="RAS ve CAS zaman çizgisi"><text x="4" y="35" class="mz-s mz-k">Pinler</text><text x="4" y="86" class="mz-s mz-k mz-m">RAS</text><text x="4" y="131" class="mz-s mz-k mz-m">CAS</text><polygon class="mz-bx" points="100,30 108,16 242,16 250,30 242,44 108,44"/><polygon class="mz-by" points="250,30 258,16 392,16 400,30 392,44 258,44"/><text x="175" y="35" class="mz-s mz-k" text-anchor="middle">X: üst 8 bit</text><text x="325" y="35" class="mz-s mz-k" text-anchor="middle">Y: alt 8 bit</text><path class="mz-l" d="M70 68 H130 V96 H430"/><path class="mz-l" d="M70 113 H280 V141 H430"/><text x="136" y="64" class="mz-s mz-r">① RAS↓ → row reg.</text><text x="286" y="109" class="mz-s mz-r">② CAS↓ → column reg.</text></svg></div>
+      <ol class="steps">
+        <li class="frag"><b>1. çevrim:</b> pinlerde üst 8 bit, RAS (row address strobe) → row register → satır decoder'ı</li>
+        <li class="frag"><b>2. çevrim:</b> <b>aynı pinlerde</b> alt 8 bit, CAS (column a. s.) → column register → sütun decoder'ı</li>
+      </ol>
+      <div class="sol frag" style="font-size:15.5px"><span class="lbl">Sonuç</span>16 bit adres, 8 pin: 256 × 256 = 65 536 = 64K. <b>DRAM'de hep</b> (1T1C, yoğun); SRAM ≈ 6T, non-multiplexed. Kazanç: yer, maliyet, güç.</div>
+      <div class="note" style="font-size:15px"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="fRwBlk">↩ 10 · Address bus</button> <button class="btn ghost back" data-goto="fDram">↩ 09 · DRAM ↔ SRAM</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fMemTz" data-title="Tezgâh · bellek hesabı">
+  <div class="hd"><p class="eyebrow">11 · Tezgâh <span class="src">defter · Mem. Org. · s.3–7</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Kapasiteden k, decoder, X/Y ve pin sayısı</h2></div>
+  <div class="split" style="grid-template-columns:360px 1fr;gap:20px">
+    <div class="card col" style="padding:14px 16px;gap:10px">
+      <div class="mz-f">
+        <label for="mzCap">Kapasite</label>
+        <div class="row" style="gap:6px;flex-wrap:nowrap"><input id="mzCap" class="numin" value="1" style="width:96px" inputmode="numeric" autocomplete="off"><select id="mzUnit" class="sel"><option>B</option><option selected>KB</option><option>MB</option><option>GB</option></select></div>
+        <label for="mzWord">Word</label>
+        <select id="mzWord" class="sel"><option value="0">1 byte</option><option value="1">2 byte</option><option value="2">4 byte</option><option value="3">8 byte</option></select>
+        <label for="mzMode">Adresleme</label>
+        <select id="mzMode" class="sel"><option value="b">byte-adr.</option><option value="w">word-adr.</option></select>
+        <label for="mzAddr">Adres (ondalık)</label>
+        <input id="mzAddr" class="numin" value="404" style="width:190px" inputmode="numeric" autocomplete="off">
+      </div>
+      <p class="cap">Hazır örnekler:</p>
+      <div id="mzPre">
+        <button class="btn ghost sel-on" data-cap="1" data-unit="KB" data-word="0" data-mode="b" data-addr="404">1 KB · 1 B · adres 404</button>
+        <button class="btn ghost" data-cap="2" data-unit="KB" data-word="1" data-mode="w" data-addr="1023">Mem. Org. s.3: 2 KB · 2 B · word-adr.</button>
+        <button class="btn ghost" data-cap="16" data-unit="MB" data-word="2" data-mode="w" data-addr="1000000">Defter: 16 MB · 4 B · word-adr.</button>
+        <button class="btn ghost" data-cap="4" data-unit="GB" data-word="0" data-mode="b" data-addr="4294967295">Defter: 4 GB · 1 B</button>
+        <button class="btn ghost" data-cap="128" data-unit="KB" data-word="1" data-mode="w" data-addr="40000">Soru: 128 KB · 2 B · word-adr.</button>
+      </div>
+    </div>
+    <div class="card col" style="padding:12px 16px;gap:10px">
+      <div class="mz-top">
+        <table class="mz-res" id="mzOut"></table>
+        <div class="col" style="gap:4px;align-items:center"><div id="mzGrid"></div><p class="cap" id="mzGc" style="text-align:center"></p></div>
+      </div>
+      <div class="mz-bits" id="mzBits"></div>
+      <div class="sol" id="mzSol" style="font-size:16px;padding:8px 14px"></div>
+      <div class="msg" id="mzMsg"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fQ11a" data-title="11 · Soru 1 · Coincident X/Y">
+  <div class="hd"><p class="eyebrow">11 · Soru 1 / 3 · <span lang="en">Coincident</span> X/Y</p></div>
+  <p class="qtext">1024 × n bellekte coincident decoding kullanılıyor. Word 700'ün X ve Y adreslerini bulun; hangi decoder'lar kullanılır?</p>
+  <div class="sol frag"><span class="lbl">1 · Bölme</span>1024 = 2<sup>10</sup> → k = 10 → X = üst 5 bit (satır), Y = alt 5 bit (sütun) → <b>iki 5 × 32 decoder</b>.</div>
+  <div class="sol frag"><span class="lbl">2 · İkili</span>700 = 512 + 128 + 32 + 16 + 8 + 4 → <span class="mono"><b>1010111100</b></span>
+    <div style="margin-top:8px;max-width:560px"><div class="mz-strip"><span class="x">1</span><span class="x">0</span><span class="x">1</span><span class="x">0</span><span class="x">1</span><span class="y">1</span><span class="y">1</span><span class="y">1</span><span class="y">0</span><span class="y">0</span></div></div></div>
+  <div class="sol frag"><span class="lbl">3 · Sonuç</span>X = 10101 = <b>21</b> (satır), Y = 11100 = <b>28</b> (sütun).</div>
+  <div class="sol frag"><span class="lbl">Kontrol</span>21 · 32 + 28 = 672 + 28 = 700 ✓ · ikinci yol: 700 ÷ 32 = 21, kalan 28 ✓ <button class="btn ghost back" data-goto="fMemTz">→ tezgâhta dene</button></div>
+</section>
+
+<section class="slide qs" id="fQ11b" data-title="11 · Soru 2 · Decoder ve pin">
+  <div class="hd"><p class="eyebrow">11 · Soru 2 / 3 · Decoder ve pin</p></div>
+  <p class="qtext">128 KB'lık bellek, word = 2 byte, word-adreslenebilir. (a) k kaçtır? (b) Düz decoder boyutu ve AND kapısı sayısı? (c) Coincident decoding'de decoder'lar ve AND sayısı? (d) Address multiplexing'de kaç adres pini gerekir?</p>
+  <div class="sol"><span class="lbl">Çözüm</span>
+    <table class="t t2">
+      <tr class="frag"><td><b>(a) k</b></td><td>128 KB = 2<sup>7</sup> · 2<sup>10</sup> = 2<sup>17</sup> B; word-adr. → 2<sup>17</sup> / 2<sup>1</sup> = 2<sup>16</sup> word → <b>k = 16</b> <span class="soft">(ikinci yol: 128K / 2 = 64K = 65 536 = 2<sup>16</sup> ✓)</span></td></tr>
+      <tr class="frag"><td><b>(b) Düz</b></td><td><b>16 × 65 536</b> decoder → <b>65 536 AND</b> (16 girişli)</td></tr>
+      <tr class="frag"><td><b>(c) Coincident</b></td><td>X = 8, Y = 8 → iki <b>8 × 256</b> decoder → 2 · 256 = <b>512 AND</b> (8 girişli); 65 536 / 512 = 128 kat az</td></tr>
+      <tr class="frag"><td><b>(d) Multiplexing</b></td><td>16 / 2 = <b>8 pin</b>, iki çevrim: RAS ile X (üst 8), CAS ile Y (alt 8)</td></tr>
+    </table></div>
+</section>
+
+<section class="slide qs" id="fQ11c" data-title="11 · Soru 3 · BC izi">
+  <div class="hd"><p class="eyebrow">11 · Soru 3 / 3 · BC izi</p></div>
+  <p class="qtext">Bir BC'de başlangıçta Q = 1. Sırasıyla (1) sel = 1, read = 0, I = 0 (2) sel = 1, read = 1 (3) sel = 0 uygulanıyor. Her adımda S, R, Q ve output kaçtır?</p>
+  <div class="sol"><span class="lbl">Çözüm · S = sel·read'·I, R = sel·read'·I', output = sel·read·Q</span>
+    <table class="t t2">
+      <tr><th>Adım</th><th>S</th><th>R</th><th>Q</th><th lang="en">output</th><th>Ne oldu?</th></tr>
+      <tr class="frag"><td>(1) 1, 0, I = 0</td><td class="m">1·1·0 = 0</td><td class="m">1·1·1 = 1</td><td class="m"><b>0</b></td><td class="m">1·0·0 = 0</td><td>yazma: reset, Q ← I = 0</td></tr>
+      <tr class="frag"><td>(2) 1, 1</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">1·1·0 = <b>0</b></td><td>okuma: output = Q, içerik aynı</td></tr>
+      <tr class="frag"><td>(3) sel = 0</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m"><b>0</b></td><td>seçili değil, değişmez</td></tr>
+    </table></div>
+  <div class="warn frag"><b>Kontrol (tablodan):</b> yazmada output hep 0, okumada output = son yazılan değer (0), sel = 0'da çıkış 0 → üç adım tabloyla aynı.</div>
+</section>
+
+<section class="slide" id="fDY11" data-title="11 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">11 · Doğru / Yanlış · RAM'in iç yapısı ve <span lang="en">decoding</span></p></div>
+  <div class="col">
+    <div class="dyr" data-a="Y"><p>1 · BC'de yazma sırasında output = Q'dur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: output = sel·read·Q; yazmada read = 0 → output 0.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · Coincident decoding'de X, adresin alt yarısıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: X = üst yarı (MSB), satırı seçer; Y alt yarı, sütun.</div></div>
+    <div class="dyr" data-a="D"><p>3 · k = 10 için coincident decoding 64 AND kapısı ister.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: 2 · 2<sup>5</sup> = 64 (düz decoder 1024).</div></div>
+    <div class="dyr" data-a="D"><p>4 · Address multiplexing adres pinlerini yarıya indirir ama adres iki çevrimde verilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: k/2 pin; önce RAS ile satır, sonra CAS ile sütun.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · 4 × 4 RAM'de decoder EN = 0 iken okuma yapılabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: EN = 0 → hiçbir word seçilmez, ne okuma ne yazma.</div></div>
+  </div>
+</section>
+
 <!-- parça: 90-dikkat.html -->
-<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/4)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 4</p><h2>Defter ve slayt: kontrol edilecek noktalar</h2></div>
+<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/6)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 6</p><h2>Defter ve slayt: kontrol edilecek noktalar</h2></div>
   <div class="wg2">
     <div class="warn"><b>1 · Hedef operand</b>Defterde "RISC add ax,bx,cx ⇒ cx = ax + bx" yazıyor → doğrusu (ARM/MIPS): ilk operand hedef, <code>add r1,r2,r3</code> → r1 = r2 + r3. Hedefi sona yazan yazım (Alpha, AT&amp;T) istisna.</div>
     <div class="warn"><b>2 · Kod boyu</b>Defterde "code size → CISC'te fazla" yazıyor → doğrusu: CISC kodu daha <b>küçük</b> (dense/compact encoding); büyük olan RISC kodu.</div>
@@ -3338,8 +4117,8 @@ else:                  PC ← PC + 4</pre>
   </div>
 </section>
 
-<section class="slide" id="fRev2" data-title="Dikkat (2/4)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 4</p><h2>Terimler, yönler ve numaralar</h2></div>
+<section class="slide" id="fRev2" data-title="Dikkat (2/6)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 6</p><h2>Terimler, yönler ve numaralar</h2></div>
   <div class="wg2">
     <div class="warn"><b>7 · x86 "memory/memory"</b>x86 2-adresli memory makinesi ama iki operand birden bellek olamaz: <code>mov [100],[200]</code> ✗ (vize MOV kuralı).</div>
     <div class="warn"><b>8 · Compiler kimin tarafında?</b>Slayt: compiler/programmer ↔ microarchitect; çok veri türü compiler'ı rahatlatır. "Az veri türü → compiler sever" RISC'in optimizasyon argümanı, slaytın eşleşmesi değil.</div>
@@ -3352,8 +4131,8 @@ else:                  PC ← PC + 4</pre>
 
 <!-- parça: 91-dikkat-04.html -->
 <!-- parça: 91-dikkat-04.html (Final · Tekrar devamı; data-sec yok) -->
-<section class="slide" id="fRev3" data-title="Dikkat (3/4)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 3 / 4</p><h2>Datapath: yönler, X'ler, kullanılmayan yollar</h2></div>
+<section class="slide" id="fRev3" data-title="Dikkat (3/6)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 3 / 6</p><h2>Datapath: yönler, X'ler, kullanılmayan yollar</h2></div>
   <div class="wg2">
     <div class="warn"><b>13 · RegDst yönü</b>1 → rd (R-type), 0 → rt (ADDI, LW). Slayttaki "RegDest = isItype" ancak mux girişleri ters çizilirse tutar; sınavda s.45 kuralı: RegDst = !isItype.</div>
     <div class="warn"><b>14 · "I-type → Read data 2 yok"</b>Yalnız ADDI ve LW için doğru. SW (saklanacak değer → data memory) ve BEQ (karşılaştırma) Read data 2'yi <b>kullanır</b>.</div>
@@ -3364,8 +4143,8 @@ else:                  PC ← PC + 4</pre>
   </div>
 </section>
 
-<section class="slide" id="fRev4" data-title="Dikkat (4/4)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 4 / 4</p><h2>Kontrol, ALU control, zamanlama</h2></div>
+<section class="slide" id="fRev4" data-title="Dikkat (4/6)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 4 / 6</p><h2>Kontrol, ALU control, zamanlama</h2></div>
   <div class="wg2">
     <div class="warn"><b>19 · Hedef adresler</b>BEQ → PC+4 + sext(imm) × 4 (PC'ye değil); J → {PC+4[31:28], imm26, 00}. Slaytta s.36'da PC[31:28] yazıyor, doğrusu PC+4[31:28].</div>
     <div class="warn"><b>20 · ALUOp ≠ ALU operation</b>ALUOp 2 bit (Control → ALU control): LW/SW/ADDI 00, BEQ 01, R 10. ALU operation 4 bit: add 0010, sub 0110, AND 0000, OR 0001, slt 0111. s.21–40'taki "3 bit" eski baskı.</div>
@@ -3376,12 +4155,37 @@ else:                  PC ← PC + 4</pre>
   </div>
 </section>
 
+<!-- parça: 92-dikkat-05.html (Final · Tekrar devamı; data-sec yok) -->
+<section class="slide" id="fRev5" data-title="Dikkat (5/6)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 5 / 6</p><h2>Bellek: adres, terim, ROM</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>25 · 2^k, 2^k − 1 değil</b>Memory s.1 "number of words = 2^k − 1" yanlış; k hat → 2^k word, adresler 0 … 2^k − 1 (Mem. Org. s.3 doğru).</div>
+    <div class="warn"><b>26 · Adres biti neyi sayar?</b>log2(adreslenen birim): byte-adr'de byte, word-adr'de word sayısı. 16 MB / 4 B word → 24 ya da 22. "32 bit işlemci → 32 adres hattı" otomatik değil; veri hattı = word uzunluğu.</div>
+    <div class="warn"><b>27 · 30 / 22 / 12</b>1 GB disk = 30 bit (defterdeki 34 ancak 16 GB için). Sanal bellek yok → CPU 22 (physical); var → 30 (logical) → MMU → 22. Cache ayrı adres uzayı değil: 22 bitin alt 12'si yer, üst 10'u tag.</div>
+    <div class="warn"><b>28 · Mapping'i kim yapar?</b>CPU logical (= virtual) üretir; çeviriyi her erişimde <b>MMU</b> (donanım) yapar, OS tabloyu kurar ve page fault'u işler. "OS mapping yapar" eksik.</div>
+    <div class="warn"><b>29 · ROM primary mi?</b>Slayt "secondary" diyor (sınavda yaz), ama CPU BIOS ROM'unu doğrudan okur → teknik olarak non-volatile primary. Mask = fabrikada, OTP = kullanıcı bir kez.</div>
+    <div class="warn"><b>30 · EPROM ↔ EEPROM ↔ USB</b>EPROM UV, 5–30 dk, binlerce kez; EEPROM yüksek voltaj, saniyeler, on binlerce, işlemci yazabilir. USB = flash = blok silinen EEPROM; silmeyi OS değil yonga yapar.</div>
+  </div>
+</section>
+
+<section class="slide" id="fRev6" data-title="Dikkat (6/6)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 6 / 6</p><h2>RAM, okuma/yazma, decoding</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>31 · Transistör sayıları</b>DRAM 1 transistör + 1 kapasitör; SRAM flip-flop: Memory s.11 "4 ya da 5", Mem. Org. s.7 "≈ 6" → standart 6T. PSRAM = içi DRAM, dışı SRAM.</div>
+    <div class="warn"><b>32 · DRAM güç çelişkisi</b>Memory s.10: refresh → DRAM yüksek akım, SRAM beklemede çok az; Mem. Org. s.7: "DRAM saves power". Bit başına/büyük kapasite ↔ bekleme akımı; hangi slayttan sorulursa onun cümlesi.</div>
+    <div class="warn"><b>33 · Wait state yalnız okumada mı?</b>Vize #5 notu "sadece okumada"; Memory s.4 "each memory access". Doğrusu: her erişimde olabilir, okumada belirgin (CPU veriyi bekler).</div>
+    <div class="warn"><b>34 · Cache'e yazılır</b>"Sadece okuma" yanlış: write-through / write-back, miss'te satır doldurma; okuma çoğunlukta, instruction cache salt okunur. "slow as one clock" = bir clock kadar <b>kısa</b>.</div>
+    <div class="warn"><b>35 · Read/write sırası</b>Write: adres → veri → write (en son). Read: adres → <b>read sinyali</b> → çıkış; içerik değişmez. BC'de yazarken output = 0.</div>
+    <div class="warn"><b>36 · Coincident ve multiplexing</b>X = üst k/2 (satır), Y = alt k/2 (sütun); 2^k AND → 2·2^(k/2) AND (k &gt; 2). Multiplexing: k/2 pin, iki çevrim (RAS sonra CAS), DRAM'de hep. Defterdeki "2^10 = A.B.S" → A.B.S = 10, 2^10 = satır sayısı.</div>
+  </div>
+</section>
+
 <!-- SON -->
 <section class="slide cover" data-title="Son">
   <div class="cover-text">
     <p class="eyebrow">Son</p>
     <h1>Bitti. Vizede ve finalde başarılar!</h1>
-    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd> ile konu listesini aç. Etkileşimli slaytlar: register parçaları, label + offset, little endian, MOV kartları, büyük örnek, 2’ye tümleyen ve bayrak simülatörü. Finalde stack makinesi tezgâhında postfix ifadelerini adım adım izleyebilirsin. Finalde MIPS datapath tezgâhında komut seçip yolu izleyebilir ve boyama provası yapabilirsin.</p>
+    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd> ile konu listesini aç. Etkileşimli slaytlar: register parçaları, label + offset, little endian, MOV kartları, büyük örnek, 2’ye tümleyen ve bayrak simülatörü. Finalde stack makinesi tezgâhında postfix ifadelerini adım adım izleyebilirsin. Finalde MIPS datapath tezgâhında komut seçip yolu izleyebilir ve boyama provası yapabilirsin; bellek hesap tezgâhında (adres biti, decoder, coincident X/Y) kapasiteden adres hattı sayısını çıkarabilirsin.</p>
   </div>
 </section>
 
@@ -4084,6 +4888,105 @@ else:                  PC ← PC + 4</pre>
   each('#fJmp .mq, #fCtlTab .mq, #fAluCtl .mq, #fHwMp .mq', function(c){
     c.addEventListener('click', function(e){ if (e.target.closest('[data-goto]')) return; c.classList.toggle('open'); });
   });
+
+
+/* ================= final tezgâhları ================= */
+(function(){
+  if(!$('fAdrHes')) return;
+  each('#fAdrHes .mq, #fQ8c .mq', function(c){
+    c.addEventListener('click', function(e){ if (e.target.closest('[data-goto]')) return; c.classList.toggle('open'); });
+  });
+})();
+(function(){
+  if(!$('fPsram')) return;
+  each('#fPsram .mq, #fQ9a .mq', function(c){
+    c.addEventListener('click', function(e){ if (e.target.closest('[data-goto]')) return; c.classList.toggle('open'); });
+  });
+})();
+(function(){
+  if(!$('fRwEx')) return;
+  each('#fRwEx .mq, #fQ10c .mq', function(c){
+    c.addEventListener('click', function(e){ if (e.target.closest('[data-goto]')) return; c.classList.toggle('open'); });
+  });
+})();
+/* 11 · bellek hesap tezgâhı (fMemTz, mz) */
+(function(){
+  if (!$('fMemTz')) return;
+  var UN = { B: 0, KB: 10, MB: 20, GB: 30 };
+  var cap = $('mzCap'), unit = $('mzUnit'), word = $('mzWord'), mode = $('mzMode'), adr = $('mzAddr');
+  var out = $('mzOut'), grid = $('mzGrid'), gc = $('mzGc'), bits = $('mzBits'), sol = $('mzSol'), msg = $('mzMsg');
+  var B1 = BigInt(1);
+  function lg2(s){ s = String(s).trim(); if (!/^\d+$/.test(s)) return -1; var n = Number(s), e = 0; if (n < 1) return -1;
+    while (n > 1) { if (n % 2) return -1; n /= 2; e++; } return e; }
+  function grp(v){ return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function P(e){ return '2<sup>' + e + '</sup>'; }
+  function V(e){ return grp(B1 << BigInt(e)); }
+  function PV(e){ return e <= 16 ? V(e) : P(e); }
+  function say(cls, html){ msg.className = 'msg' + (cls ? ' ' + cls : ''); msg.innerHTML = html; }
+  function clear(){ out.innerHTML = ''; grid.innerHTML = ''; gc.textContent = ''; bits.innerHTML = ''; sol.innerHTML = '—'; }
+  function render(){
+    var e = lg2(cap.value), w = +word.value, wm = mode.value === 'w';
+    if (e < 0) { clear(); say('err', "Kapasite 2'nin kuvveti olmalı (1, 2, 4 … 512, 1024)."); return; }
+    var c = e + UN[unit.value];
+    if (c < w) { clear(); say('err', "Kapasite bir word'den küçük olamaz."); return; }
+    var k = wm ? c - w : c, n = 8 << w;
+    if (k < 2) { clear(); say('err', 'En az 4 adreslenen birim gir (k ≥ 2).'); return; }
+    var X = Math.ceil(k / 2), Y = Math.floor(k / 2);
+    var last = (B1 << BigInt(k)) - B1, hd = Math.ceil(k / 4);
+    var flat = Math.pow(2, k), coin = Math.pow(2, X) + Math.pow(2, Y), ratio = flat / coin;
+    var rows = [
+      ['Adres biti k', '<b>' + k + '</b> <span class="soft">(' + P(k) + (wm ? ' word' : ' byte') + ' adreslenir)</span>'],
+      ['Word sayısı', P(c - w) + ' = <b>' + V(c - w) + '</b>'],
+      ['Veri hattı n', '<b>' + n + '</b> <span class="soft">(word = ' + (1 << w) + ' B)</span>'],
+      ['Adres aralığı', '<b>0 … ' + grp(last) + '</b><br><span class="soft mono">0x' + '0'.repeat(hd) + ' … 0x' + last.toString(16).toUpperCase() + '</span>'],
+      ['Düz decoder', '<b>' + k + ' × ' + PV(k) + '</b> → ' + PV(k) + ' AND (' + k + ' girişli)'],
+      ['Coincident', '<b>' + X + ' × ' + PV(X) + '</b> + <b>' + Y + ' × ' + PV(Y) + '</b> → <b>' + grp(coin) + ' AND</b>'],
+      ['Multiplexing', '<b>' + X + ' pin</b>, 2 çevrim (RAS, CAS)']
+    ];
+    out.innerHTML = rows.map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('');
+    var notes = [], bad = false, a = null, s = adr.value.trim();
+    if (/^\d+$/.test(s)) { a = BigInt(s); if (a > last) a = null; }
+    if (a === null) { bad = true; notes.push('Adres için 0 … ' + grp(last) + ' (2<sup>' + k + '</sup> − 1) arası bir tam sayı gir.'); }
+    if (!wm && w > 0) {
+      var t = 'Byte-adreslenebilir, word = ' + (1 << w) + ' B: word adresleri ' + ['', "2'nin", "4'ün", "8'in"][w] + " katı, alt " + w + ' bit 0.';
+      if (a !== null && a % BigInt(1 << w) !== BigInt(0)) t += ' Bu adres bir word başı değil (hizasız).';
+      notes.push(t);
+    }
+    if (k % 2) notes.push('k tek: X = ⌈k/2⌉ = ' + X + ', Y = ⌊k/2⌋ = ' + Y + ' (slayt k/2 varsayar).');
+    bits.innerHTML = ''; grid.innerHTML = '';
+    var xv = -1, yv = -1;
+    if (a !== null) {
+      var b = a.toString(2).padStart(k, '0');
+      bits.innerHTML = b.split('').map(function(ch, i){ return '<span class="' + (i < X ? 'x' : 'y') + '">' + ch + '</span>'; }).join('');
+      var ym = (B1 << BigInt(Y)) - B1, xb = a >> BigInt(Y), yb = a & ym;
+      xv = Number(xb); yv = Number(yb);
+      sol.innerHTML = 'X = <span class="mono">' + b.slice(0, X) + '</span> = <b>' + grp(xb) + '</b> (satır) · Y = <span class="mono">' + b.slice(X) +
+        '</span> = <b>' + grp(yb) + '</b> (sütun) → ' + grp(xb) + ' · ' + PV(Y) + ' + ' + grp(yb) + ' = <b>' + grp(xb * (B1 << BigInt(Y)) + yb) + ' ✓</b>';
+    } else sol.innerHTML = 'X/Y için geçerli bir adres gir.';
+    if (X <= 5) {
+      var R = 1 << X, C = 1 << Y, h = '';
+      grid.style.gridTemplateColumns = 'repeat(' + C + ', 6px)';
+      for (var i = 0; i < R; i++) for (var j = 0; j < C; j++)
+        h += '<i' + (i === xv && j === yv ? ' class="h"' : i === xv ? ' class="r"' : j === yv ? ' class="c"' : '') + '></i>';
+      grid.innerHTML = h;
+      gc.innerHTML = 'matris ' + R + ' × ' + C + (xv >= 0 ? ' · satır ' + xv + ', sütun ' + yv : '');
+    } else gc.innerHTML = 'matris ' + P(X) + ' × ' + P(Y) + ':<br>çizilemeyecek kadar büyük (yalnız ≤ 32 × 32 çizilir)';
+    if (bad) say('err', notes.join(' '));
+    else if (notes.length) say('', notes.join(' '));
+    else say('ok', 'k = ' + k + ' → düz ' + PV(k) + ' AND yerine ' + grp(coin) + ' AND (' + (ratio % 1 ? '≈ ' : '') + grp(Math.round(ratio)) + ' kat az).');
+  }
+  function unsel(){ each('#mzPre .btn', function(x){ x.classList.remove('sel-on'); }); }
+  [cap, adr].forEach(function(el){ el.addEventListener('input', function(){ unsel(); render(); }); });
+  [unit, word, mode].forEach(function(el){ el.addEventListener('change', function(){ unsel(); render(); }); });
+  each('#mzPre .btn', function(bt){
+    bt.addEventListener('click', function(){
+      cap.value = bt.dataset.cap; unit.value = bt.dataset.unit; word.value = bt.dataset.word;
+      mode.value = bt.dataset.mode; adr.value = bt.dataset.addr;
+      unsel(); bt.classList.add('sel-on'); render();
+    });
+  });
+  render();
+})();
 
 /* ---------- gezinme ---------- */
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
