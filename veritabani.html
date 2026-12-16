@@ -458,6 +458,14 @@ table.nt.lg{border-radius:0;padding:0}
 /* final sorular · mesajdaki boşluk (çizgi görünür, cevap frag ile gelir) */
 .fBl{display:inline-block;min-width:96px;border-bottom:2px dashed var(--amber);text-align:center;color:var(--red)}
 .fQmsg{white-space:normal;line-height:1.7}
+
+/* ---------- final ekleri ---------- */
+.ixArr{font:700 22px var(--mono);color:var(--muted);align-self:center}
+#fIxDur .btn{font-size:12.5px;padding:5px 9px}
+#fIxSor .btn{font-size:12px;padding:5px 9px}
+#fIxNcT th.inc{font-style:italic;color:var(--muted)}
+.ixPl .pill{font-size:13px;padding:3px 10px}
+.ixPl .cap{font-size:14px}
 </style>
 </head>
 <body>
@@ -3769,16 +3777,17 @@ where d.DoktorID = 1;</pre>
 
 <!-- FİNAL YOL HARİTASI -->
 <section class="slide" id="fYol" data-title="Final yol haritası">
-  <div class="hd"><p class="eyebrow">Final yol haritası <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span> <span class="src">SQLQuery8</span> <span class="src">LAB6</span> <span class="src">SQLQuery9</span> <span class="src">Ders ekranı 8 Ara</span></p><h2>Final: 7 bölüm + tekrar + sorular</h2></div>
-  <div class="g4" style="gap:10px">
-    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">01</span><h3 style="font-size:16px">Kısıtlar: CHECK, UNIQUE</h3><p style="font-size:13px">6 tür · CHECK: önce veriyi düzelt · constraint adı · lookup + FK · DEFAULT · UNIQUE, tek NULL</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">02</span><h3 style="font-size:16px">FK referans eylemleri</h3><p style="font-size:13px">NO ACTION · CASCADE · SET NULL · SET DEFAULT · drop + add · tezgâh</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">03</span><h3 style="font-size:16px">View: saklanan SELECT</h3><p style="font-size:13px">sütun / satır güvenliği · view'e yazma · Msg 4406 · indeksli view</p></div>
+  <div class="hd"><p class="eyebrow">Final yol haritası <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span> <span class="src">SQLQuery8</span> <span class="src">LAB6</span> <span class="src">SQLQuery9</span> <span class="src">Ders ekranı 8 Ara</span></p><h2>Final: 8 bölüm + çıkmış sınavlar</h2></div>
+  <div class="g3" style="gap:6px 10px">
+    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">01</span><h3 style="font-size:16px">Kısıtlar: CHECK, UNIQUE</h3><p style="font-size:13px">6 tür · CHECK: önce veri · DEFAULT · UNIQUE</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">02</span><h3 style="font-size:16px">FK referans eylemleri</h3><p style="font-size:13px">NO ACTION · CASCADE · SET NULL · drop + add</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">03</span><h3 style="font-size:16px">View: saklanan SELECT</h3><p style="font-size:13px">güvenlik · view'e yazma · Msg 4406</p></div>
     <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">04</span><h3 style="font-size:16px">CTE (WITH)</h3><p style="font-size:13px">tek sorguluk ad · ; kuralı · kapsam · view farkı</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">05</span><h3 style="font-size:16px">LAB6: OkulDB'de view ve CTE</h3><p style="font-size:13px">view'den insert → NULL · CHECK OPTION (Msg 550) · indeks: Msg 1939 · isnull · CTE + JOIN</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fSpNe"><span class="num">06</span><h3 style="font-size:16px">Stored Procedure</h3><p style="font-size:13px">exec · GO'suz create → Msg 217 · parametre sırası · alter (= → &lt;=) · encryption · OUTPUT · or 1=1</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fTrgNe"><span class="num">07</span><h3 style="font-size:16px">Trigger</h3><p style="font-size:13px">inserted / deleted · audit · INSTEAD OF + THROW · Msg 544 / 121 · DDL → 3609 · LOGON · Agent Job</p></div>
-    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Çıkmış sınavlar</h3><p style="font-size:13px"><b>Quiz-2</b> 2025-26 (SP, TRY-CATCH, transaction) · <b>2022-23 final</b> (test, SQL, 3NF tasarım)</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">05</span><h3 style="font-size:16px">LAB6: OkulDB'de view ve CTE</h3><p style="font-size:13px">view insert → NULL · CHECK OPTION 550 · Msg 1939</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fSpNe"><span class="num">06</span><h3 style="font-size:16px">Stored Procedure</h3><p style="font-size:13px">exec · GO'suz → Msg 217 · parametre sırası · OUTPUT</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fTrgNe"><span class="num">07</span><h3 style="font-size:16px">Trigger</h3><p style="font-size:13px">inserted / deleted · INSTEAD OF · DDL → 3609</p></div>
+    <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fIxNe"><span class="num">08</span><h3 style="font-size:16px">İndeksler</h3><p style="font-size:13px">clustered (1) · NC + Key Lookup · Scan / Seek</p></div>
+    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Çıkmış sınavlar</h3><p style="font-size:13px"><b>Quiz-2</b> 2025-26 · <b>2022-23 final</b></p></div>
   </div>
   <div class="note"><span class="lbl">Bağlantı</span>Final konuları vizedeki şu slaytların üstüne kurulu. Tıkla, vize slaytına git:
     <div class="row" style="gap:6px;margin-top:6px">
@@ -3797,7 +3806,7 @@ where d.DoktorID = 1;</pre>
     <span class="lg w">Dikkat: tuzak</span>
     <span class="lg e">Vizeden bağlantı</span>
   </div>
-  <div class="tip"><span class="lbl">Daha da kısası</span>kısıt = ihlal eden komut iptal · FK eylemi = parent değişince child'a ne olur · view = saklanan SELECT · CTE = tek sorguluk with · check option = view'den kaçış yok · SP: exec + GO · trigger = olay → SP</div>
+  <div class="tip"><span class="lbl">Daha da kısası</span>kısıt = ihlal eden komut iptal · FK eylemi = parent değişince child'a ne olur · view = saklanan SELECT · CTE = tek sorguluk with · check option = view'den kaçış yok · SP: exec + GO · trigger = olay → SP · index = sıralı arama</div>
 </section>
 
 <!-- parça: 01-kisitlar.html -->
@@ -4033,7 +4042,7 @@ insert into siniflar values (13,'Ali Ata',NULL)</pre>
       <div class="dyr" data-a="Y"><p>1 · UNIQUE kolona SQL Server’da 2 NULL girer.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: NULL’lar eşit sayılır, ikinci NULL Msg 2627.</div></div>
       <div class="dyr" data-a="Y"><p>2 · UNIQUE ihlali Msg 547 verir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: UNIQUE / PK → 2627; CHECK / FK → 547.</div></div>
       <div class="dyr" data-a="Y"><p>3 · Bir tabloda birden çok PK olabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: PK tektir (birden çok kolonlu olabilir); UNIQUE birden çok olur. İkisi de FK hedefi olabilir.</div></div>
-      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Vizede çıkmış: “tekrarsız ama NULL alabilen” → Unique. <button class="btn ghost back" data-goto="cikmis">↩ Çıkmış · T2</button></div>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Vizede çıkmış: “tekrarsız ama NULL alabilen” → Unique. <button class="btn ghost back" data-goto="cikmis">↩ Çıkmış · T2</button> <button class="btn ghost back" data-goto="fIxUq">↪ 08 · UNIQUE kısıtı = unique NC index</button></div>
     </div>
   </div>
   <div class="tip"><span class="lbl">Daha da kısası</span>UNIQUE = tekrar yok · ihlal Msg 2627 · SQL Server’da NULL da tekrar sayılır → yalnız 1 NULL</div>
@@ -4452,7 +4461,7 @@ from dbo.TblUrunler group by urun_kategori_id;
     <div class="col" style="gap:10px">
       <div class="g2" style="gap:12px">
         <div class="card frag" style="padding:11px 14px"><h3 style="font-size:17px">OLTP → normal view</h3><p style="font-size:14.5px">Sık INSERT / UPDATE / DELETE (banka, sipariş). Her yazmada view indeksi de güncellenir → yük.</p></div>
-        <div class="card frag" style="padding:11px 14px"><h3 style="font-size:17px">OLAP / DW → indeksli</h3><p style="font-size:14.5px">Okuma ağırlıklı rapor. JOIN, GROUP BY, SUM her seferinde yeniden hesaplanmaz.</p><button class="btn ghost back" data-goto="fLabIdx" style="margin-top:6px">↪ 05 · LAB6: Msg 1939 zinciri</button></div>
+        <div class="card frag" style="padding:11px 14px"><h3 style="font-size:17px">OLAP / DW → indeksli</h3><p style="font-size:14.5px">Okuma ağırlıklı rapor. JOIN, GROUP BY, SUM her seferinde yeniden hesaplanmaz.</p><button class="btn ghost back" data-goto="fLabIdx" style="margin-top:6px">↪ 05 · LAB6: Msg 1939 zinciri</button> <button class="btn ghost back" data-goto="fIxClu" style="margin-top:6px">↪ 08 · Clustered index nedir</button></div>
       </div>
       <div class="warn" style="font-size:15px"><b>Defterdeki eşleme ters:</b> “OLTP → indeksli, OLAP → indekssiz” yazıyor. Doğrusu: <b>OLAP / Data Warehouse → indeksli view</b>, <b>OLTP → normal view</b>.</div>
       <div class="mq no"><code>create view … with schemabinding as
@@ -6020,6 +6029,534 @@ ALTER TABLE TblDeneme ADD Fiyat FLOAT</pre>
   <div class="tip" style="font-size:15.5px;margin-top:12px"><span class="lbl">Daha da kısası</span>exec yok · DELETE → deleted · UPDATE → deleted eski, inserted yeni · başarısız ALTER eskiyi bozmaz · saat değil olay</div>
 </section>
 
+<!-- parça: 08-indeks.html -->
+<!-- 08 · İndeksler (F-K01–F-K13) -->
+<section class="slide" id="fIxNe" data-sec="08 · İndeksler" data-title="İndeks: taramadan bul">
+  <div class="hd"><p class="eyebrow">08 · İndeksler <span class="src">Ders notu 15 Ara</span></p>
+    <h2>İndeks: aranan satıra tabloyu baştan sona taramadan ulaşmak için sıralı yapı</h2></div>
+  <div class="g2" style="grid-template-columns:470px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:9px">
+      <p style="font-size:16px;line-height:1.45">İndeks, anahtar kolona göre <b>sıralı</b> tutulan ayrı bir yapıdır (SQL Server'da <b>B-tree</b>). İndeks yoksa SQL Server satırları baştan sona okur: <b>Table Scan</b>. İndeks hem tabloya hem view'e tanımlanır.</p>
+      <div class="card" style="padding:10px 14px"><p style="font-size:15px"><b>İndeks yok</b> → Table Scan: 5 satırın 5'i okunur</p><p class="frag" style="font-size:15px;margin-top:5px"><b>İndeks var</b> → Seek: aranan aralığa inilir</p></div>
+      <p class="cap"><span class="pill i">Ek bilgi</span> clustered = sözlük, sayfalar sıralı · nonclustered = kitabın sonundaki dizin</p>
+      <div class="warn" style="font-size:14.5px"><b>Bedava değil:</b> her indeks ayrı yer tutar, her INSERT / UPDATE / DELETE'te güncellenir → okuma hızlanır, yazma yavaşlar.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t cmp" style="font-size:14px"><tr><th>tür</th><th>veri nerede</th><th>tabloda kaç</th><th>derste</th></tr>
+        <tr class="frag"><td><b>Clustered</b></td><td>tablonun kendisi, anahtar sırasında</td><td class="m">1</td><td class="m">PK id, mmas</td></tr>
+        <tr class="frag"><td><b>Nonclustered</b></td><td>ayrı yapı: anahtar + clustered key</td><td>çok (≤ 999 <span class="pill i">Ek bilgi</span>)</td><td class="m">IX_tblPersonel_mmas</td></tr>
+        <tr class="frag"><td><b>Unique</b></td><td>clustered / NC'ye “tekrar yok” kuralı (kısıt ya da index)</td><td>—</td><td class="m">PK, uq_tblYonetici_tckn</td></tr></table>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>View'e de indeks: indeksli view = UNIQUE CLUSTERED. <button class="btn ghost back" data-goto="fViewIdx">↩ 03 · İndeksli view</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>indeks = sıralı arama yapısı · yoksa Table Scan · clustered 1 · NC çok · unique = tekrar yok · okuma hızlanır, yazma yavaşlar</div>
+</section>
+
+<section class="slide" id="fIxClu" data-title="Clustered: PK'nin varsayılan indeksi">
+  <div class="hd"><p class="eyebrow">08 · İndeksler <span class="src">Ders notu 15 Ara</span></p>
+    <h2>Clustered index tablonun kendisidir: veri anahtar sırasında, tabloda bir tane; PK varsayılan olarak onu açar</h2></div>
+  <div class="g2" style="grid-template-columns:540px 1fr;gap:20px;align-items:start">
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:13px">CREATE TABLE tblPersonel (
+<span class="hl">  id INT PRIMARY KEY,</span>
+  ad VARCHAR(30), soyad VARCHAR(30),
+  dogum_tarihi date, mmas FLOAT )
+<span class="hl">EXEC sp_helpindex tblPersonel</span></pre>
+      <div class="col frag" style="gap:4px">
+        <table class="dt xs" lang="en"><thead><tr><th>index_name</th><th>index_description</th><th>index_keys</th></tr></thead><tbody>
+          <tr><td style="font-family:var(--mono)">PK__tblPerso__3213E83F12E47525</td><td style="white-space:normal;line-height:1.3">clustered, unique, primary key located on PRIMARY</td><td style="font-family:var(--mono)">id</td></tr></tbody></table>
+        <p class="cap">ad sistem verir; sondaki hex her kurulumda farklı · kendi adını ver: <code>CONSTRAINT pk_tblPersonel PRIMARY KEY (id)</code> (iyi pratik)</p>
+      </div>
+      <div class="warn" style="font-size:14px"><b>Defterde</b> “clustered tanımlanmamışsa PK alanı indeks sayılır” yazıyor → doğrusu: PK bir <b>kısıttır</b>; SQL Server onu uygulamak için tabloda clustered yoksa UNIQUE CLUSTERED, varsa UNIQUE NONCLUSTERED index <b>oluşturur</b>.</div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:12.5px">INSERT INTO tblPersonel VALUES (3,'ali',…), (4,'ayşe',…),
+  (1,'veli',…), (5,'fatma',…), (2,'dursun',…)
+SELECT * FROM tblPersonel</pre>
+      <div class="col frag" style="gap:4px">
+        <table class="dt xs"><thead><tr><th class="num">id</th><th>ad</th><th>soyad</th><th>dogum_tarihi</th><th class="num">mmas</th></tr></thead><tbody>
+          <tr><td class="num">1</td><td>veli</td><td>dağlı</td><td>1986-01-01</td><td class="num">73000</td></tr>
+          <tr><td class="num">2</td><td>dursun</td><td>özay</td><td>1988-01-01</td><td class="num">42000</td></tr>
+          <tr><td class="num">3</td><td>ali</td><td>kaya</td><td>1986-01-01</td><td class="num">59000</td></tr>
+          <tr><td class="num">4</td><td>ayşe</td><td>turan</td><td>1991-01-01</td><td class="num">43000</td></tr>
+          <tr><td class="num">5</td><td>fatma</td><td>alan</td><td>1979-01-01</td><td class="num">63000</td></tr></tbody></table>
+        <p class="cap">'1986' → 1986-01-01: 4 haneli metin yıl sayılır <span class="pill i">Ek bilgi</span></p>
+      </div>
+      <div class="warn" style="font-size:14px"><b>Defterde</b> “tablo sıralı gelir çünkü clustered index var” → görünen sıra clustered scan sırası; <b>ORDER BY yoksa sıra garanti değil</b> (büyük tabloda, paralel planda değişebilir). Sıra gerekiyorsa ORDER BY <b>zorunlu</b>.</div>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span>tabloda <b>1</b> <span class="pill i">Ek bilgi</span> · genelde PK · ek kopya yok <button class="btn ghost back" data-goto="fk">↩ 15 · PK ve FK</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:14px"><span class="lbl">Daha da kısası</span>PRIMARY KEY → clustered yoksa UNIQUE CLUSTERED, varsa UNIQUE NONCLUSTERED · sp_helpindex = ad · tür · anahtar · clustered yok = heap</div>
+</section>
+
+<section class="slide" id="fIxPkDrop" data-title="PK indeksi: DROP INDEX değil DROP CONSTRAINT">
+  <div class="hd"><p class="eyebrow">08 · İndeksler <span class="src">Ders notu 15 Ara</span></p>
+    <h2>PK'nin indeksi DROP INDEX ile silinmez (Msg 3723): kısıt silinir, indeks onunla gider, tablo heap olur</h2></div>
+  <div class="g2" style="grid-template-columns:570px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:8px">
+      <ol class="steps" style="gap:8px">
+        <li class="frag" style="font-size:14.5px"><pre class="code sql sm" style="font-size:12px;padding:7px 14px">DROP INDEX IF EXISTS PK__tblPerso__3213E83F12E47525</pre><div class="msg err" lang="en" style="font-size:12.5px;margin-top:4px;min-height:0;padding:6px 12px">Msg 159 · Must specify the table name and index name for the DROP INDEX statement. <span class="pill i">Ek bilgi</span></div></li>
+        <li class="frag" style="font-size:14.5px"><pre class="code sql sm" style="font-size:12px;padding:7px 14px">DROP INDEX IF EXISTS PK__tblPerso__3213E83F12E47525 ON tblPersonel</pre><div class="msg err" lang="en" style="font-size:12.5px;margin-top:4px;min-height:0;padding:6px 12px">Msg 3723 · An explicit DROP INDEX is not allowed on index 'tblPersonel.PK__tblPerso__3213E83F12E47525'. It is being used for PRIMARY KEY constraint enforcement.</div></li>
+        <li class="frag" style="font-size:14.5px"><pre class="code sql sm" style="font-size:12px;padding:7px 14px"><span class="hl">ALTER TABLE tblPersonel
+  DROP CONSTRAINT PK__tblPerso__3213E83F12E47525</span></pre><div class="msg ok" lang="en" style="font-size:12.5px;margin-top:4px;min-height:0;padding:6px 12px">Commands completed successfully.</div></li>
+      </ol>
+      <div class="sol frag" style="font-size:14.5px"><span class="lbl">Sonuç</span>kısıt + indeksi gitti → <b>heap</b>; id artık tekrar edebilir.</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <table class="t cmp" style="font-size:14px"><tr><th>indeks nasıl açıldı</th><th>nasıl silinir</th></tr>
+        <tr><td class="m">CREATE INDEX</td><td class="m">DROP INDEX ad ON tablo</td></tr>
+        <tr class="okr"><td>PK / UNIQUE kısıtı</td><td class="m">ALTER TABLE … DROP CONSTRAINT ad</td></tr></table>
+      <p class="cap"><b>IF EXISTS:</b> indeks yoksa hata vermez; IF EXISTS'siz, olmayan indeks → Msg 3701 <span class="pill i">Ek bilgi</span></p>
+      <div class="mq" style="min-height:0"><code>Kısıt gidince SELECT * sırası bozulur mu?</code><span class="tap">tıkla</span><div class="ans">Hemen değil: satırlar sayfalarda yerinde kalır, 1…5 görünmeye devam edebilir (defterdeki gözlem). Ama heap'te sıra yok; garanti hiç yoktu.</div></div>
+      <div class="warn" style="font-size:14px"><b>Defterde</b> <code>drop INDEX IF EXISTS PK__…</code> yazıyor → iki hata: <code>ON tblPersonel</code> eksik (159) ve eksiksiz hâli de PK indeksi olduğu için reddedilir (3723).</div>
+      <div class="warn" style="font-size:14px"><b>Defterde</b> “hatayı almamak için clustered index kaldırılmalı” → doğrusu: <b>PK kısıtı</b> kaldırılmalı (<code>ALTER TABLE tblPersonel DROP CONSTRAINT PK__…</code>).</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>PK indeksi → DROP INDEX yasak (3723) · ALTER TABLE … DROP CONSTRAINT → heap · DROP INDEX'te ON tablo zorunlu</div>
+</section>
+
+<section class="slide" id="fIxMaas" data-title="Clustered PK'ye bağlı değil: mmas, composite">
+  <div class="hd"><p class="eyebrow">08 · İndeksler <span class="src">Ders notu 15 Ara</span></p>
+    <h2>Clustered anahtar PK olmak zorunda değil: maaşa göre, hatta çok kolona göre sıralanabilir; ama tabloda yine tek</h2></div>
+  <div class="g2" style="grid-template-columns:500px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:13px">CREATE CLUSTERED INDEX IX_tblPersonel_maas
+ON tblPersonel (mmas ASC)</pre>
+      <div class="g2 frag" style="grid-template-columns:auto 1fr;gap:12px;align-items:center">
+        <table class="dt xs"><thead><tr><th class="num">mmas</th><th class="num">id</th><th>ad</th></tr></thead><tbody>
+          <tr><td class="num">42000</td><td class="num">2</td><td>dursun</td></tr>
+          <tr><td class="num">43000</td><td class="num">4</td><td>ayşe</td></tr>
+          <tr><td class="num">59000</td><td class="num">3</td><td>ali</td></tr>
+          <tr><td class="num">63000</td><td class="num">5</td><td>fatma</td></tr>
+          <tr><td class="num">73000</td><td class="num">1</td><td>veli</td></tr></tbody></table>
+        <p class="cap">Veri artık maaş sırasında. Unique değil, PK değil; aynı maaş iki kez olsa da hata yok (gizli uniquifier <span class="pill i">Ek bilgi</span>).</p>
+      </div>
+      <div class="warn" style="font-size:14px"><b>Defterde</b> “önceki tanımladığımızı kaldırmalıyız” yazıyor ama komut yok → <code>DROP INDEX IX_tblPersonel_maas ON tblPersonel</code> (PK'nin aksine bu normal indeks, DROP INDEX çalışır).</div>
+      <div class="warn" style="font-size:14px"><b>Tek clustered ≠ tek kolon:</b> “birden fazla alanda clustered” = bir indeks, çok kolon.</div>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:12.5px"><span class="hl">DROP INDEX IX_tblPersonel_maas ON tblPersonel</span>
+CREATE CLUSTERED INDEX IX_tblPersonel_Dtarihi_Maas
+ON tblPersonel (dogum_tarihi DESC, mmas ASC)
+DROP INDEX IX_tblPersonel_Dtarihi_Maas ON tblPersonel</pre>
+      <p class="cap">1. satır defterde yok, tamamlandı; son satır tabloyu yeniden heap yapar (NC bölümüne indekssiz başlamak için).</p>
+      <div class="g2 frag" style="grid-template-columns:auto 1fr;gap:12px;align-items:start">
+        <div class="col" style="gap:4px">
+          <table class="dt xs"><thead><tr><th>dogum_tarihi</th><th>ad</th><th class="num">mmas</th></tr></thead><tbody>
+            <tr><td>1991-01-01</td><td>ayşe</td><td class="num">43000</td></tr>
+            <tr><td>1988-01-01</td><td>dursun</td><td class="num">42000</td></tr>
+            <tr class="hit"><td>1986-01-01</td><td>ali</td><td class="num">59000</td></tr>
+            <tr class="hit"><td>1986-01-01</td><td>veli</td><td class="num">73000</td></tr>
+            <tr><td>1979-01-01</td><td>fatma</td><td class="num">63000</td></tr></tbody></table>
+          <p class="cap">aynı tarihte maaş artan</p>
+        </div>
+        <div class="mq no" style="min-height:0"><code>IX_tblPersonel_maas silinmeden composite clustered kurulur mu?</code><span class="tap">tıkla</span><div class="ans" lang="en"><b>Hayır:</b> Msg 1902 · Cannot create more than one clustered index on table 'tblPersonel'. Drop the existing clustered index 'IX_tblPersonel_maas' before creating another. <span class="pill i">Ek bilgi</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:14.5px"><span class="lbl">Daha da kısası</span>clustered ≠ PK zorunluluğu · composite = 1 indeks, çok kolon · ikinci clustered → önce DROP INDEX … ON · CREATE INDEX'le açılan DROP INDEX'le silinir</div>
+</section>
+
+<section class="slide" id="fIxNc" data-title="Nonclustered: ayrı yapı + Key Lookup">
+  <div class="hd"><p class="eyebrow">08 · İndeksler <span class="src">Ders notu 15 Ara</span></p>
+    <h2>Nonclustered ayrı bir yapıdır: yaprağında anahtar + clustered key durur, eksik kolonlar Key Lookup ile getirilir</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:8px">
+      <div class="row" style="gap:8px;align-items:flex-start;flex-wrap:nowrap">
+        <div class="tw"><span class="tn">NC(mmas) <em>yaprak</em></span>
+          <table class="dt xs"><thead><tr><th class="num">mmas</th><th class="num">id</th></tr></thead><tbody>
+            <tr><td class="num">42000</td><td class="num">2</td></tr>
+            <tr class="hit"><td class="num">43000</td><td class="num">4</td></tr>
+            <tr><td class="num">59000</td><td class="num">3</td></tr>
+            <tr><td class="num">63000</td><td class="num">5</td></tr>
+            <tr><td class="num">73000</td><td class="num">1</td></tr></tbody></table></div>
+        <span class="ixArr">→</span>
+        <div class="tw"><span class="tn">clustered(id) <em>tablonun kendisi</em></span>
+          <table class="dt xs"><thead><tr><th class="num">id</th><th>ad</th><th>soyad</th><th>dogum_tarihi</th><th class="num">mmas</th></tr></thead><tbody>
+            <tr><td class="num">1</td><td>veli</td><td>dağlı</td><td>1986-01-01</td><td class="num">73000</td></tr>
+            <tr><td class="num">2</td><td>dursun</td><td>özay</td><td>1988-01-01</td><td class="num">42000</td></tr>
+            <tr><td class="num">3</td><td>ali</td><td>kaya</td><td>1986-01-01</td><td class="num">59000</td></tr>
+            <tr class="hit"><td class="num">4</td><td>ayşe</td><td>turan</td><td>1991-01-01</td><td class="num">43000</td></tr>
+            <tr><td class="num">5</td><td>fatma</td><td>alan</td><td>1979-01-01</td><td class="num">63000</td></tr></tbody></table></div>
+      </div>
+      <p class="frag" style="font-size:14.5px">① <code>WHERE mmas = 43000</code> → NC'de 43000'e in (seek) → id 4</p>
+      <p class="frag" style="font-size:14.5px">② ad lazım → id 4 ile clustered'a git = <b>Key Lookup</b></p>
+<pre class="code sql sm" style="font-size:12.5px">CREATE INDEX IX_tblPersonel_mmas ON tblPersonel (mmas ASC)
+-- = CREATE NONCLUSTERED INDEX (varsayılan)</pre>
+      <div class="warn" style="font-size:14px"><b>Defterde</b> “lookmark” yazıyor → doğrusu <b>bookmark lookup</b> (eski ad); planda clustered tabloda <b>Key Lookup</b>, heap'te <b>RID Lookup</b>.</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <table class="t cmp" style="font-size:14px"><tr><th></th><th>clustered</th><th>nonclustered</th></tr>
+        <tr class="frag"><td><b>tabloda kaç</b></td><td class="m">1</td><td>çok (≤ 999 <span class="pill i">Ek bilgi</span>)</td></tr>
+        <tr class="frag"><td><b>veri</b></td><td>kendisi</td><td>ayrı kopya (yalnız indeks kolonları)</td></tr>
+        <tr class="frag"><td><b>yaprakta</b></td><td>tüm satır</td><td>anahtar + clustered key (heap'te RID)</td></tr>
+        <tr class="frag"><td><b>eksik kolon</b></td><td>—</td><td>Key Lookup (heap'te RID Lookup)</td></tr></table>
+      <div class="warn" style="font-size:14px"><b>Defterde</b> “çok kayıtta NC tanımlanmamalı, bilgi iki kere saklanır, bellek sorunu” → doğrusu: faydası <b>büyük</b> tabloda artar; maliyet her indeksin ayrı yer tutması ve <b>yazmayı yavaşlatması</b> (yazma ağırlıklı tablo, gereksiz çok indeks); kopyalanan yalnız <b>indeksteki kolonlar</b>. “Az ve gerçekten aranan kolona” = iyi pratik, sayı kuralı yok.</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>NC = ayrı kopya · anahtar + clustered key · eksik kolon → Key Lookup · heap'te RID Lookup · CREATE INDEX = NONCLUSTERED</div>
+</section>
+
+<section class="slide" id="fIxPlan" data-title="Plan operatörleri: Scan, Seek, Lookup">
+  <div class="hd"><p class="eyebrow">08 · İndeksler <span class="src">Ders notu 15 Ara</span> <span class="pill i">Ek bilgi</span></p>
+    <h2>Execution plan sorgunun yolunu gösterir: Scan hepsini okur, Seek aralığa iner, Lookup eksik kolonu getirir</h2></div>
+  <div class="g2" style="grid-template-columns:610px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:8px">
+      <table class="t cmp" style="font-size:14px"><tr><th>operatör</th><th>ne okur</th><th>ne zaman</th></tr>
+        <tr class="frag"><td><b>Table Scan</b></td><td>heap'in tüm satırları</td><td>tabloda clustered yok</td></tr>
+        <tr class="frag"><td><b>Clustered Index Scan</b></td><td>clustered'ın tüm satırları</td><td>clustered var ama WHERE kolonu anahtar değil / tüm satır lazım</td></tr>
+        <tr class="frag"><td><b>Index Seek</b></td><td>NC'de yalnız aralık</td><td>WHERE indeks anahtarında + kolonlar indekste</td></tr>
+        <tr class="frag"><td><b>Index Scan</b></td><td>NC'nin tüm yaprağı</td><td>WHERE yok ama kolonlar NC'de (sıralı okuma)</td></tr>
+        <tr class="frag"><td><b>Key Lookup</b></td><td>eşleşen her satır için clustered'dan 1 satır</td><td>NC'de olmayan kolon istendi</td></tr>
+        <tr class="frag"><td><b>Nested Loops</b></td><td>iki girişi satır satır birleştirir</td><td>Index Scan/Seek + Key Lookup birlikte</td></tr></table>
+      <p class="cap"><span class="pill i">Ek bilgi</span> RID Lookup = heap'te Key Lookup · Sort = sıralı kaynak yoksa ORDER BY için</p>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="card" style="padding:12px 16px"><h3 style="font-size:17px">Covering (kapsayan) indeks</h3><p style="font-size:14.5px">Sorgunun istediği <b>bütün</b> kolonlar indekste → lookup yok.</p>
+        <p style="font-size:14.5px;margin-top:6px"><code>SELECT mmas</code> → NC kapsar<br><code>SELECT id, mmas</code> → NC kapsar (id = clustered key yaprakta)<br><code>SELECT *</code> → kapsamaz → Key Lookup</p></div>
+      <div class="card" style="padding:12px 16px"><h3 style="font-size:17px">Planı aç <span class="pill i">Ek bilgi</span></h3><p style="font-size:14.5px">SSMS: Include Actual Execution Plan (Ctrl+M) → sorgu çalışınca Execution plan sekmesi; okuma sağdan sola.</p></div>
+      <div class="warn" style="font-size:14px"><b>Scan ≠ hata:</b> küçük tabloda ya da çok satır dönen sorguda scan en ucuz yol olabilir; büyük tabloda <b>seçici</b> sorguda scan görmek “uygun indeks yok” işaretidir (hocanın “kötü sorgu” yorumu bu anlamda).</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>Scan = hepsi · Seek = aralık · Key Lookup = eksik kolon · Nested Loops = birleştir · covering → lookup yok</div>
+</section>
+
+<section class="slide" id="fIxAdim" data-title="Derste plan adım adım (1/2)">
+  <div class="hd"><p class="eyebrow">08 · İndeksler · 1/2 <span class="src">Ders notu 15 Ara</span></p>
+    <h2>Aynı aralık sorgusu: heap'te Table Scan, clustered'da Clustered Index Scan; SELECT mmas'a daraltınca Index Seek</h2></div>
+  <div class="g2" style="grid-template-columns:660px 1fr;gap:20px;align-items:start">
+    <div class="col" style="gap:6px">
+      <table class="t cmp" style="font-size:14px"><tr><th>#</th><th>indeks</th><th>sorgu</th><th>plan (derste)</th></tr>
+        <tr class="frag"><td class="m">1</td><td>heap</td><td><code>SELECT * … WHERE</code><br><code>mmas&gt;40000 AND mmas&lt;60000</code></td><td>Table Scan</td></tr>
+        <tr class="frag"><td class="m">2</td><td>clustered(id)</td><td>aynı</td><td>Clustered Index Scan</td></tr>
+        <tr class="frag"><td class="m">3</td><td>clustered(id) + NC(mmas)</td><td>aynı</td><td>Clustered Index Scan</td></tr>
+        <tr class="frag"><td class="m">4</td><td>aynı</td><td><code style="white-space:nowrap">SELECT mmas … aralık</code></td><td>Index Seek (NC) <span class="pill ok">kapsar</span></td></tr>
+        <tr class="frag"><td class="m">5</td><td>aynı</td><td><code style="white-space:nowrap">SELECT mmas … ORDER BY mmas</code></td><td>Index Scan (NC), Sort yok</td></tr>
+        <tr class="frag"><td class="m">6</td><td>aynı</td><td><code style="white-space:nowrap">SELECT * … ORDER BY mmas</code></td><td>Index Scan (NC) + Key Lookup (Clustered) + Nested Loops <span class="pill no">lookup</span></td></tr>
+        <tr class="frag"><td class="m">7</td><td>aynı</td><td><code style="white-space:nowrap">SELECT id, mmas FROM tblPersonel</code></td><td>yalnız Index Scan (NC), lookup yok <span class="pill ok">kapsar</span></td></tr></table>
+      <p class="cap">“aralık” = <code>WHERE mmas&gt;40000 AND mmas&lt;60000</code> (3 satır: 42000, 43000, 59000). Defterdeki “Key loop” = Key Lookup, “scan clustered” = Clustered Index Scan.</p>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="warn" style="font-size:14px"><b>Defterde</b> (5. adım) “önceki sorguda maaşlar önce indexleri alınıp sonra sıralanıyor, bu sorguda tüm maaşlara bakıp sıralıyor” → doğrusu: 4. adımda WHERE aralığı var → <b>Seek</b>, B-tree'de 40000'in üstüne inip yalnız 3 satır okur; 5. adımda WHERE yok → bütün NC okunur (<b>Index Scan</b>) ama indeks zaten mmas sırasında olduğundan <b>Sort yapılmaz</b>.</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:14.5px"><span class="lbl">Daha da kısası</span>SELECT * + dar NC → lookup → küçük tabloda scan · istenen kolonlar NC'de → Seek (WHERE) / Index Scan (WHERE yok) · NC sıralı → ORDER BY'da Sort yok</div>
+</section>
+
+<section class="slide" id="fIxAdim2" data-title="Derste plan: üç neden (2/2)">
+  <div class="hd"><p class="eyebrow">08 · İndeksler · 2/2 <span class="src">Ders notu 15 Ara</span></p>
+    <h2>Derste plan: 3., 6. ve 7. adımın nedeni (2/2)</h2></div>
+  <div class="g2" style="grid-template-columns:470px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:8px">
+      <table class="t cmp" style="font-size:14px"><tr><th>#</th><th>indeks</th><th>sorgu</th><th>plan</th></tr>
+        <tr><td class="m">3</td><td>clustered(id) + NC(mmas)</td><td><code>SELECT * … aralık</code></td><td>Clustered Index Scan</td></tr>
+        <tr><td class="m">6</td><td>aynı</td><td><code>SELECT * … ORDER BY mmas</code></td><td>Index Scan (NC) + Key Lookup + Nested Loops</td></tr>
+        <tr><td class="m">7</td><td>aynı</td><td><code>SELECT id, mmas</code></td><td>Index Scan (NC), lookup yok</td></tr></table>
+      <p class="cap">“aralık” = <code>WHERE mmas&gt;40000 AND mmas&lt;60000</code> · tablo: tblPersonel, 5 satır · NC(mmas) yaprağı = mmas + id</p>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="mq" style="min-height:0"><code>3. adım: NC(mmas) var, neden yine Clustered Index Scan?</code><span class="tap">tıkla</span><div class="ans">SELECT * ad, soyad, dogum ister; NC'de yok → her satıra Key Lookup gerekir. 5 satırda tüm clustered'ı okumak daha ucuz: <b>optimizer kararı</b>, zorunlu değil. Büyük tabloda ve az satır dönen aralıkta Index Seek + Key Lookup + Nested Loops seçilir <span class="pill i">Ek bilgi</span>; seçim tablo boyutuna ve istatistiğe bağlı.</div></div>
+      <div class="mq" style="min-height:0"><code>6. adım neden lookup'lı da 3. değil?</code><span class="tap">tıkla</span><div class="ans">ORDER BY mmas var: NC zaten mmas sırasında → Sort gerekmez; 5 Key Lookup, clustered scan + Sort'tan ucuz bulundu.</div></div>
+      <div class="mq ok" style="min-height:0"><code>7. adım: id NC'de yokken neden lookup yok?</code><span class="tap">tıkla</span><div class="ans">id clustered anahtar → her NC satırında satır bulucu olarak zaten var → NC kapsar.</div></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:14.5px"><span class="lbl">Daha da kısası</span>SELECT * + dar NC → lookup → küçük tabloda scan · NC sıralı → Sort yok · clustered key NC yaprağında → kapsar</div>
+</section>
+
+<section class="slide" id="fIxBench" data-title="Tezgâh: index ve execution plan">
+  <div class="hd"><p class="eyebrow">08 · İndeksler <span class="src">Ders notu 15 Ara</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Tezgâh: indeksi ve sorguyu seç, planı ve okunan satırları gör</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:6px">
+      <div class="tw"><span class="tn" id="fIxTn">tblPersonel</span><div id="fIxTbl"></div></div>
+      <div class="tw" id="fIxNcW"><span class="tn">IX_tblPersonel_mmas <em id="fIxNcE">· NC</em></span><div id="fIxNcT"></div></div>
+      <div class="livesql" id="fIxDef" style="font-size:11.5px;padding:6px 12px;min-height:0"></div>
+    </div>
+    <div class="col" style="gap:7px">
+      <div class="ctl" style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center">
+        <label>durum</label>
+        <div class="row" id="fIxDur" style="gap:5px;flex-wrap:nowrap"><button class="btn ghost tog" data-k="d1">d1 · Heap</button><button class="btn ghost tog" data-k="d2">d2 · Clustered(id)</button><button class="btn ghost tog" data-k="d3">d3 · + NC(mmas)</button><button class="btn ghost tog" data-k="d4">d4 · + INCLUDE</button></div>
+        <label>sorgu</label>
+        <div class="col" id="fIxSor" style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+          <button class="btn ghost mono" data-a="s1">s1 · SELECT * · aralık</button>
+          <button class="btn ghost mono" data-a="s2">s2 · SELECT mmas · aralık</button>
+          <button class="btn ghost mono" data-a="s3">s3 · SELECT mmas · ORDER BY</button>
+          <button class="btn ghost mono" data-a="s4">s4 · SELECT * · ORDER BY</button>
+          <button class="btn ghost mono" data-a="s5">s5 · SELECT id, mmas</button>
+          <button class="btn ghost mono" data-a="s6">s6 · SELECT *</button>
+        </div>
+      </div>
+      <div class="row ixPl" id="fIxPlan" style="gap:5px"></div>
+      <div class="msg" id="fIxMsg" style="font:500 13.5px/1.42 Inter,sans-serif;min-height:0"></div>
+      <div id="fIxRes"></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:14.5px"><span class="lbl">Daha da kısası</span>heap → Table Scan · clustered → Clustered Index Scan · NC + kapsayan sorgu → Seek / Index Scan · SELECT * + dar NC → Key Lookup · INCLUDE → lookup biter</div>
+</section>
+
+<section class="slide" id="fIxInc" data-title="INCLUDE ve DROP_EXISTING (1/2)">
+  <div class="hd"><p class="eyebrow">08 · İndeksler · 1/2 <span class="src">Ders notu 15 Ara</span></p>
+    <h2>INCLUDE kolonları NC yaprağına ekler, Key Lookup biter; indeksi değiştirmek için ALTER değil DROP_EXISTING</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:13px">CREATE NONCLUSTERED INDEX IX_tblPersonel_mmas
+ON tblPersonel (mmas ASC)
+<span class="hl">INCLUDE (ad, soyad, dogum_tarihi)</span>
+<span class="hl">WITH (DROP_EXISTING = ON)</span></pre>
+      <div class="tw frag"><span class="tn">NC yaprağı <em>· mmas sırasında</em></span>
+        <table class="dt xs"><thead><tr><th class="num">mmas<small>anahtar</small></th><th>ad<small>INCLUDE</small></th><th>soyad<small>INCLUDE</small></th><th>dogum_tarihi<small>INCLUDE</small></th><th class="num">id<small>clustered key</small></th></tr></thead><tbody>
+          <tr><td class="num">42000</td><td>dursun</td><td>özay</td><td>1988-01-01</td><td class="num">2</td></tr>
+          <tr><td class="num">43000</td><td>ayşe</td><td>turan</td><td>1991-01-01</td><td class="num">4</td></tr>
+          <tr><td class="num">59000</td><td>ali</td><td>kaya</td><td>1986-01-01</td><td class="num">3</td></tr>
+          <tr><td class="num">63000</td><td>fatma</td><td>alan</td><td>1979-01-01</td><td class="num">5</td></tr>
+          <tr><td class="num">73000</td><td>veli</td><td>dağlı</td><td>1986-01-01</td><td class="num">1</td></tr></tbody></table></div>
+      <div class="sol frag" style="font-size:14.5px"><span class="lbl">Sonuç</span>yaprakta bütün kolonlar → <code>SELECT * FROM tblPersonel</code> = <b>Index Scan (NC)</b> (derste); <code>SELECT * … WHERE mmas aralık</code> → <b>Index Seek</b>, lookup'sız <span class="pill i">Ek bilgi: beklenen</span></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp frag" style="font-size:14px"><tr><th></th><th>anahtar kolon</th><th>INCLUDE kolon</th></tr>
+        <tr><td><b>sıralanır / seek'e girer</b></td><td>evet</td><td>hayır</td></tr>
+        <tr><td><b>yalnız yaprakta</b></td><td>hayır</td><td>evet</td></tr></table>
+      <div class="mq no" style="min-height:0"><code>ALTER INDEX IX_tblPersonel_mmas ON tblPersonel ADD … (ad) olur mu?</code><span class="tap">tıkla</span><div class="ans"><b>Hayır:</b> ALTER INDEX yalnız REBUILD / REORGANIZE / DISABLE / SET yapar <span class="pill i">Ek bilgi</span>; kolon değiştirmek için aynı adla <code>CREATE … WITH (DROP_EXISTING = ON)</code>. DROP_EXISTING'siz CREATE → Msg 1913 (aynı adlı indeks var) <span class="pill i">Ek bilgi</span>.</div></div>
+      <div class="warn" style="font-size:14px"><b>Defterde</b> “id hariç her sütunu içeriyor; nonclustered alanlar bellekte tekrar yazılır” → id de yaprakta <b>var</b> (clustered key) → tam kapsar; bedel <b>diskte</b> ikinci kopya + her UPDATE'te iki yerde güncelleme (bellek değil, esas olarak disk + yazma).</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>INCLUDE = yaprağa ek kolon, anahtar değil → lookup yok · ALTER INDEX kolon değiştirmez → CREATE … DROP_EXISTING = ON</div>
+</section>
+
+<section class="slide" id="fIxInc2" data-title="SET STATISTICS IO (2/2)">
+  <div class="hd"><p class="eyebrow">08 · İndeksler · 2/2 <span class="src">Ders notu 15 Ara</span></p>
+    <h2>Planın bedelini SET STATISTICS IO ON ölçer: okunan sayfa sayısı (logical reads) Messages sekmesinde</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:24px;align-items:start">
+    <div class="card" style="padding:14px 18px;display:flex;flex-direction:column;gap:9px"><h3 style="font-size:18px">SET STATISTICS IO ON</h3>
+<pre class="code sql sm" style="font-size:13.5px">SET STATISTICS IO ON
+SELECT * FROM tblPersonel WHERE mmas &gt; 40000 AND mmas &lt; 60000</pre>
+      <p class="cap">Messages sekmesi (biçim; sayı kuruluma göre değişir):</p>
+      <div class="msg" lang="en" style="font-size:13.5px;min-height:0">Table 'tblPersonel'. Scan count 1, logical reads …</div>
+      <p class="cap" style="font-size:14px">logical reads = okunan 8 KB sayfa; az = iyi · 5 satır tek sayfa: fark büyük tabloda görülür · eşi <code>SET STATISTICS TIME ON</code> <span class="pill i">Ek bilgi</span></p>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="warn" style="font-size:14.5px"><b>Defterde</b> <code>set STATISTICS INPUT OUTPUT ON</code> yazıyor → böyle komut yok; doğrusu <b><code>SET STATISTICS IO ON</code></b> (çıktı Messages sekmesinde).</div>
+      <div class="mq" style="min-height:0"><code>5 satırlık tabloda INCLUDE'dan önce ve sonra logical reads belirgin değişir mi?</code><span class="tap">tıkla</span><div class="ans">Pek değişmez: 5 satır tek 8 KB sayfaya sığar. Lookup'ın bedeli (her satır için ayrı okuma) büyük tabloda görülür.</div></div>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Planları tezgâhta karşılaştır. <button class="btn ghost back" data-goto="fIxBench">↩ Tezgâh: index ve plan</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>STATISTICS IO → logical reads (okunan sayfa, az = iyi) · çıktı Messages sekmesinde · INPUT OUTPUT diye komut yok</div>
+</section>
+
+<section class="slide" id="fIxUq" data-title="UNIQUE kısıtı ↔ unique index">
+  <div class="hd"><p class="eyebrow">08 · İndeksler <span class="src">Ders notu 15 Ara</span></p>
+    <h2>UNIQUE kısıtı mantıksal kuraldır; SQL Server onu arkada bir unique nonclustered index ile uygular</h2></div>
+  <div class="g2" style="grid-template-columns:640px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:8px">
+      <table class="t cmp" style="font-size:14px"><tr><th></th><th>UNIQUE kısıtı</th><th lang="en">unique index</th></tr>
+        <tr class="frag"><td><b>nedir</b></td><td>mantıksal kural (ANSI SQL)</td><td>fiziksel yapı</td></tr>
+        <tr class="frag"><td><b>ekleme</b></td><td class="m" style="font-size:13px">ALTER TABLE … ADD CONSTRAINT uq_… UNIQUE (kolon)</td><td class="m" style="font-size:13px">CREATE UNIQUE INDEX ux_… ON tablo(kolon)</td></tr>
+        <tr class="frag"><td><b>silme</b></td><td class="m" style="font-size:13px">ALTER TABLE … DROP CONSTRAINT</td><td class="m" style="font-size:13px">DROP INDEX … ON tablo</td></tr>
+        <tr class="frag"><td><b>ihlal</b></td><td>Msg 2627 <span lang="en">“Violation of UNIQUE KEY constraint”</span></td><td>Msg 2601 <span lang="en">“Cannot insert duplicate key row … unique index”</span> <span class="pill i">Ek bilgi</span></td></tr>
+        <tr class="frag"><td><b>INCLUDE / WHERE</b></td><td>yok</td><td>var <span class="pill i">Ek bilgi</span></td></tr>
+        <tr class="frag"><td><b>varsayılan tür</b></td><td>NONCLUSTERED</td><td>NONCLUSTERED</td></tr></table>
+      <div class="warn" style="font-size:14px"><b>Defterde</b> “kısıt index gibi görev yapıyor” → kısmen: kısıt eklendiğinde SQL Server gerçekten bir unique nonclustered <b>index oluşturur</b> (sp_helpindex'te görünür); “gibi” değil, onunla uygulanır.</div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="card" style="padding:11px 16px"><h3 style="font-size:17px">Varsayılanlar</h3><p style="font-size:14.5px">PK → UNIQUE CLUSTERED (clustered yoksa)<br>UNIQUE → UNIQUE NONCLUSTERED<br><code>UNIQUE CLUSTERED (kolon)</code> yazılabilir: tabloda başka clustered yoksa</p></div>
+      <div class="card" style="padding:11px 16px"><h3 style="font-size:17px">Faydalar (hoca)</h3><p style="font-size:14.5px">veri bütünlüğü · duplicate engellenir · hızlı Index Seek (“en çok 1 satır” bilgisi)</p></div>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span>Tek NULL kuralı, Msg 2627 ve filtered unique index → 01 · Kısıtlar <button class="btn ghost back" data-goto="fUnique">↩ 01 · UNIQUE ve tek NULL</button></div>
+      <div class="warn" style="font-size:14px"><b>Defterde</b> “bir sütun PK ise varsayılan unique clustered” → koşul eksik: <b>tabloda başka clustered index yoksa</b>; varsa PK unique nonclustered olur.</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>kısıt = kural (ANSI) · index = yapı · UNIQUE → unique NC index · PK → unique clustered · kısıt ihlali 2627</div>
+</section>
+
+<section class="slide" id="fIxYon" data-title="tblYonetici: PK yok, tckn UNIQUE (1/2)">
+  <div class="hd"><p class="eyebrow">08 · İndeksler · 1/2 <span class="src">Ders notu 15 Ara</span></p>
+    <h2>PK silinince id = 1 iki kez girer; Hasan'ı durduran id değil tckn'nin UNIQUE kısıtıdır (Msg 2627)</h2></div>
+  <div class="g2" style="grid-template-columns:580px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:12.5px">CREATE TABLE tblYonetici (id INT PRIMARY KEY,
+  ad VARCHAR(30), soyad VARCHAR(30),
+  cinsiyet VARCHAR(5), tckn varchar(11))
+EXEC sp_helpindex tblYonetici</pre>
+      <ol class="steps" style="gap:8px">
+        <li class="frag" style="font-size:14.5px">Object Explorer → Indexes → <code>PK__tblYonet…</code> → Delete → <b>PK kısıtı gider, heap</b> <span class="pill i">Ek bilgi: SSMS bunu ALTER TABLE … DROP CONSTRAINT ile yapar</span></li>
+        <li class="frag" style="font-size:14.5px"><pre class="code sql sm" style="font-size:12px;padding:7px 14px">INSERT INTO tblYonetici VALUES
+  (1,'Ali','kaya','erkek','12345678912')<span class="hl">,</span>
+  (1,'ayşe','kaya','kadın','12345678998')</pre><div class="row" style="gap:8px;margin-top:4px"><div class="msg ok" lang="en" style="font-size:12.5px;min-height:0;padding:5px 12px">(2 rows affected)</div><span style="font-size:14px">id 1 iki kez girdi</span></div></li>
+        <li class="frag" style="font-size:14.5px"><pre class="code sql sm" style="font-size:12px;padding:7px 14px">ALTER TABLE tblYonetici
+  ADD CONSTRAINT uq_tblYonetici_tckn UNIQUE (tckn)</pre><p class="cap" style="margin-top:3px">çalışır; arkada unique nonclustered index</p></li>
+      </ol>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="tw frag"><span class="tn">tblYonetici <em>· ② sonrası, heap</em></span>
+        <table class="dt xs"><thead><tr><th class="num">id</th><th>ad</th><th>soyad</th><th>cinsiyet</th><th>tckn</th></tr></thead><tbody>
+          <tr><td class="num">1</td><td>Ali</td><td>kaya</td><td>erkek</td><td>12345678912</td></tr>
+          <tr><td class="num">1</td><td>ayşe</td><td>kaya</td><td>kadın</td><td>12345678998</td></tr></tbody></table></div>
+      <div class="warn" style="font-size:14px"><b>Defterde</b> iki VALUES satırı arasında <b>virgül yok</b> → yazıldığı gibi Msg 102 (Incorrect syntax near '(') <span class="pill i">Ek bilgi</span>; satırlar virgülle ayrılır.</div>
+      <div class="warn" style="font-size:14px"><b>Defterde</b> “index ya taraftan silince key değeri gitmiş oldu” → Object Explorer'dan PK indeksini silmek <b>PK kısıtını</b> kaldırır (T-SQL karşılığı <code>ALTER TABLE … DROP CONSTRAINT</code>); id tekrarına bu yüzden izin verildi.</div>
+      <p class="cap">Defterde 2. satırın cinsiyeti “dağlı” (soyad gibi) yazılmış; slaytta “kadın” yazıldı.</p>
+      <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="fIxPkDrop">↩ PK'yi T-SQL ile silmek</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>PK silindi → heap, id tekrar eder · VALUES satırları virgülle · UNIQUE kısıtı = arkada unique NC index</div>
+</section>
+
+<section class="slide" id="fIxYon2" data-title="tblYonetici: PK yok, tckn UNIQUE (2/2)">
+  <div class="hd"><p class="eyebrow">08 · İndeksler · 2/2 <span class="src">Ders notu 15 Ara</span></p>
+    <h2>PK silinince id = 1 iki kez girer; Hasan'ı durduran id değil tckn'nin UNIQUE kısıtıdır (Msg 2627)</h2></div>
+  <div class="g2" style="grid-template-columns:580px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:8px">
+      <ol class="steps" style="gap:9px;counter-reset:s 3">
+        <li class="frag" style="font-size:14.5px"><pre class="code sql sm" style="font-size:12px;padding:7px 14px">INSERT INTO tblYonetici
+  VALUES (1,'hasan','durmaz','erkek','12345678912')</pre><div class="msg err" lang="en" style="font-size:12.5px;margin-top:4px;min-height:0;padding:6px 12px">Msg 2627 · Violation of UNIQUE KEY constraint 'uq_tblYonetici_tckn'. Cannot insert duplicate key in object 'dbo.tblYonetici'. The duplicate key value is (12345678912).</div></li>
+        <li class="frag" style="font-size:14.5px"><pre class="code sql sm" style="font-size:12px;padding:7px 14px">ALTER TABLE tblYonetici DROP CONSTRAINT uq_tblYonetici_tckn
+ALTER TABLE tblYonetici
+  ADD CONSTRAINT uq_tblYonetici_tckn <span class="hl">UNIQUE CLUSTERED</span> (tckn)</pre><p class="cap" style="margin-top:3px">çalışır (1. satır defterde yok, tamamlandı): tabloda clustered yoktu → tckn'ye göre sıralı</p></li>
+      </ol>
+      <div class="sol frag" style="font-size:14.5px"><span class="lbl">Sonuç</span>id aynı olabilir ama tckn aynı olamaz; mesaj engelleyen <b>kısıtın adını</b> söyler: <code>uq_tblYonetici_tckn</code>.</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="tw"><span class="tn">tblYonetici <em>· son hâli</em></span>
+        <table class="dt xs"><thead><tr><th class="num">id</th><th>ad</th><th>soyad</th><th>cinsiyet</th><th>tckn</th></tr></thead><tbody>
+          <tr><td class="num">1</td><td>Ali</td><td>kaya</td><td>erkek</td><td>12345678912</td></tr>
+          <tr><td class="num">1</td><td>ayşe</td><td>kaya</td><td>kadın</td><td>12345678998</td></tr></tbody></table></div>
+      <div class="mq no" style="min-height:0"><code>PK hâlâ dursaydı 5. adım olur muydu?</code><span class="tap">tıkla</span><div class="ans"><b>Hayır:</b> PK unique clustered → ikinci clustered yok: Msg 1902 + Msg 1750 “Could not create constraint or index” <span class="pill i">Ek bilgi</span>.</div></div>
+      <div class="mq no" style="min-height:0"><code>Şimdi PRIMARY KEY (id) geri eklenebilir mi?</code><span class="tap">tıkla</span><div class="ans"><b>Hayır:</b> iki id = 1 var → Msg 1505 (duplicate key found) + 1750 <span class="pill i">Ek bilgi</span>; önce tekrarı temizle.</div></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>PK silindi → id tekrar eder · UNIQUE(tckn) → aynı tckn → 2627 · mesaj kısıtın adını söyler · clustered yoksa UNIQUE CLUSTERED olur</div>
+</section>
+
+<section class="slide qs" id="fIxQ1" data-title="İ1 · Üç sorgu: hangi plan operatörü?">
+  <div class="hd"><p class="eyebrow">08 · Soru 1 / 3 · Execution plan <span class="src">Ders notu 15 Ara</span></p></div>
+  <p class="qtext" style="font-size:19px">Clustered index id'de, nonclustered mmas'ta. Gerçek execution plan'da A, B, C için hangi operatörler görünür?</p>
+  <div class="qgrid" style="grid-template-columns:560px 1fr;gap:20px">
+    <div class="col" style="gap:7px">
+<pre class="code sql sm" style="font-size:12px">CREATE TABLE tblPersonel (
+  id INT, ad VARCHAR(30), soyad VARCHAR(30),
+  dogum_tarihi date, mmas FLOAT )
+CREATE CLUSTERED INDEX IX_tblPersonel_id ON tblPersonel (id ASC)
+CREATE NONCLUSTERED INDEX IX_tblPersonel_mmas
+  ON tblPersonel (mmas ASC)</pre>
+      <table class="dt xs"><thead><tr><th class="num">id</th><th>ad</th><th>soyad</th><th>dogum_tarihi</th><th class="num">mmas</th></tr></thead><tbody>
+        <tr><td class="num">1</td><td>veli</td><td>dağlı</td><td>1986-01-01</td><td class="num">73000</td></tr>
+        <tr><td class="num">2</td><td>dursun</td><td>özay</td><td>1988-01-01</td><td class="num">42000</td></tr>
+        <tr><td class="num">3</td><td>ali</td><td>kaya</td><td>1986-01-01</td><td class="num">59000</td></tr>
+        <tr><td class="num">4</td><td>ayşe</td><td>turan</td><td>1991-01-01</td><td class="num">43000</td></tr>
+        <tr><td class="num">5</td><td>fatma</td><td>alan</td><td>1979-01-01</td><td class="num">63000</td></tr></tbody></table>
+<pre class="code sql sm" style="font-size:12px">SELECT mmas FROM tblPersonel WHERE mmas &gt; 40000 AND mmas &lt; 60000 -- A
+SELECT id, mmas FROM tblPersonel                                  -- B
+SELECT * FROM tblPersonel ORDER BY mmas                           -- C</pre>
+      <div class="sol frag" data-o="1" style="font-size:13.5px"><span class="lbl">Cevap a</span>C = derste görülen plan. b: WHERE'li sorguda scan + id'yi NC'de yok sanmak · c: id için lookup sanmak · d: NC'yi hiç kullanılmıyor sanmak.</div>
+      <div class="warn frag" data-o="2" style="font-size:13.5px">Derste <code>SELECT * … WHERE mmas aralık</code> Clustered Index Scan çıktı: 5 satırda lookup pahalı (optimizer kararı; büyük tabloda Seek + Key Lookup) → soruya konmadı.</div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="mcq one">
+        <div class="opt ok" style="font-size:14.5px"><b>a</b><span>A: Index Seek (NC) · B: Index Scan (NC) · C: Index Scan (NC) + Key Lookup (Clustered) + Nested Loops</span></div>
+        <div class="opt" style="font-size:14.5px"><b>b</b><span>A: Index Scan (NC) · B: Index Scan (NC) + Key Lookup · C: Clustered Index Scan + Sort</span></div>
+        <div class="opt" style="font-size:14.5px"><b>c</b><span>A: Index Seek (NC) · B: Index Scan (NC) + Key Lookup (id için) · C: Index Scan (NC) + Key Lookup + Nested Loops</span></div>
+        <div class="opt" style="font-size:14.5px"><b>d</b><span>A: Clustered Index Scan · B: Clustered Index Scan · C: Index Seek (NC) + Key Lookup</span></div>
+      </div>
+      <div class="col frag" data-o="1" style="gap:7px">
+        <table class="t cmp" style="font-size:13.5px"><tr><th>sorgu</th><th>istenen</th><th>NC'de hepsi var mı</th><th>WHERE anahtar mı</th><th>operatör</th></tr>
+        <tr><td class="m">A</td><td>mmas</td><td>evet</td><td>evet (mmas)</td><td>Index Seek (NC)</td></tr>
+        <tr><td class="m">B</td><td>id, mmas</td><td>evet (id = clustered key)</td><td>WHERE yok</td><td>Index Scan (NC)</td></tr>
+        <tr class="okr"><td class="m">C</td><td>hepsi</td><td>hayır</td><td>WHERE yok (ORDER BY mmas)</td><td>Index Scan (NC) + Key Lookup + Nested Loops</td></tr></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fIxQ2" data-title="İ2 · Beş komut: hangisi hata verir?">
+  <div class="hd"><p class="eyebrow">08 · Soru 2 / 3 · Hata mesajı <span class="src">Ders notu 15 Ara</span></p></div>
+  <p class="qtext" style="font-size:19px">Aşağıdaki beş komut sırayla, her biri kendi batch'inde çalıştırılıyor. Hangi komutlar hata verir ve sonunda tabloda kaç satır vardır?</p>
+  <div class="qgrid" style="grid-template-columns:580px 1fr;gap:20px">
+    <div class="col" style="gap:7px">
+<pre class="code sql sm" style="font-size:12px">CREATE TABLE tblYonetici (
+  id INT CONSTRAINT pk_tblYonetici PRIMARY KEY,
+  ad VARCHAR(30), tckn VARCHAR(11) )
+INSERT INTO tblYonetici VALUES (1, 'Ali', '12345678912'),
+                               (2, 'Ayşe', '12345678998')</pre>
+      <table class="dt xs" style="width:auto"><thead><tr><th class="num">id</th><th>ad</th><th>tckn</th></tr></thead><tbody>
+        <tr><td class="num">1</td><td>Ali</td><td>12345678912</td></tr>
+        <tr><td class="num">2</td><td>Ayşe</td><td>12345678998</td></tr></tbody></table>
+<pre class="code sql sm" style="font-size:11.5px">① DROP INDEX pk_tblYonetici ON tblYonetici
+② ALTER TABLE tblYonetici DROP CONSTRAINT pk_tblYonetici
+③ INSERT INTO tblYonetici VALUES (1, 'Hasan', '12345678955')
+④ ALTER TABLE tblYonetici ADD CONSTRAINT uq_tblYonetici_tckn UNIQUE (tckn)
+⑤ INSERT INTO tblYonetici VALUES (3, 'Mert', '12345678912')</pre>
+      <ol class="steps frag" style="gap:6px">
+        <li style="font-size:14px">PK'nin indeksi kısıta bağlı → reddedilir, hiçbir şey değişmez.<div class="msg err" lang="en" style="font-size:12.5px;margin-top:3px;min-height:0;padding:5px 12px">Msg 3723 · An explicit DROP INDEX is not allowed on index 'tblYonetici.pk_tblYonetici'. It is being used for PRIMARY KEY constraint enforcement.</div></li>
+        <li style="font-size:14px">Kısıt + indeksi silinir → heap.</li>
+        <li style="font-size:14px">PK yok → id 1 ikinci kez girer → 3 satır.</li>
+      </ol>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="mcq one">
+        <div class="opt ok" style="font-size:15px"><b>a</b><span>① Msg 3723 ve ⑤ Msg 2627 · 3 satır</span></div>
+        <div class="opt" style="font-size:15px"><b>b</b><span>① Msg 3723 ve ③ Msg 2627 · 2 satır</span></div>
+        <div class="opt" style="font-size:15px"><b>c</b><span>yalnız ⑤ Msg 2627 · 3 satır</span></div>
+        <div class="opt" style="font-size:15px"><b>d</b><span>①, ③ ve ⑤ hata · 2 satır</span></div>
+      </div>
+      <ol class="steps frag" style="gap:6px;counter-reset:s 3">
+        <li style="font-size:14px">tckn'ler (…912, …998, …955) farklı → kısıt eklenir, arkada unique NC index.</li>
+        <li style="font-size:14px">tckn …912 zaten var → reddedilir → 3 satır kalır.<div class="msg err" lang="en" style="font-size:12.5px;margin-top:3px;min-height:0;padding:5px 12px">Msg 2627 · Violation of UNIQUE KEY constraint 'uq_tblYonetici_tckn'. Cannot insert duplicate key in object 'dbo.tblYonetici'. The duplicate key value is (12345678912).</div></li>
+      </ol>
+      <div class="sol frag" style="font-size:13.5px"><span class="lbl">Cevap a</span>b: ②'nin PK'yi sildiğini görmemek · c: DROP INDEX'in PK indeksini sildiğini sanmak · d: ikisi birden.</div>
+      <div class="warn frag" style="font-size:13.5px">Şimdi <code>ADD CONSTRAINT pk_tblYonetici PRIMARY KEY (id)</code> → iki id = 1 var → Msg 1505 + 1750 <span class="pill i">Ek bilgi</span>.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fIxQ3" data-title="İ3 · Yaz: lookup'sız maaş aralığı">
+  <div class="hd"><p class="eyebrow">08 · Soru 3 / 3 · İndeks yaz <span class="src">Ders notu 15 Ara</span></p></div>
+  <p class="qtext" style="font-size:19px">tblPersonel büyük (yüz binlerce satır). Sık çalışan aralık sorgusu planda Index Seek + <b>Key Lookup</b> + Nested Loops gösteriyor. İndeksin adını koruyarak, <b>tek komutla</b>, bu sorgudan Key Lookup'ı kaldıracak indeksi yaz.</p>
+  <div class="qgrid" style="grid-template-columns:540px 1fr;gap:20px">
+    <div class="col" style="gap:7px">
+<pre class="code sql sm" style="font-size:12.5px">CREATE TABLE tblPersonel (id INT PRIMARY KEY,
+  ad VARCHAR(30), soyad VARCHAR(30),
+  dogum_tarihi date, mmas FLOAT)
+CREATE NONCLUSTERED INDEX IX_tblPersonel_mmas
+  ON tblPersonel (mmas ASC)</pre>
+<pre class="code sql sm" style="font-size:12.5px">SELECT * FROM tblPersonel WHERE mmas &gt; 40000 AND mmas &lt; 60000</pre>
+      <div class="tw"><span class="tn">tblPersonel <em>· ilk 5 satır (örnek)</em></span>
+        <table class="dt xs"><thead><tr><th class="num">id</th><th>ad</th><th>soyad</th><th>dogum_tarihi</th><th class="num">mmas</th></tr></thead><tbody>
+          <tr><td class="num">1</td><td>veli</td><td>dağlı</td><td>1986-01-01</td><td class="num">73000</td></tr>
+          <tr><td class="num">2</td><td>dursun</td><td>özay</td><td>1988-01-01</td><td class="num">42000</td></tr>
+          <tr><td class="num">3</td><td>ali</td><td>kaya</td><td>1986-01-01</td><td class="num">59000</td></tr>
+          <tr><td class="num">4</td><td>ayşe</td><td>turan</td><td>1991-01-01</td><td class="num">43000</td></tr>
+          <tr><td class="num">5</td><td>fatma</td><td>alan</td><td>1979-01-01</td><td class="num">63000</td></tr></tbody></table></div>
+      <p class="cap">PK → unique clustered (id). Önce kâğıda kendin yaz; → ile çözüm satır satır açılır.</p>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:13.5px"><span class="frag">CREATE NONCLUSTERED INDEX IX_tblPersonel_mmas
+</span><span class="frag">ON tblPersonel (mmas ASC)
+</span><span class="frag">INCLUDE (ad, soyad, dogum_tarihi)
+</span><span class="frag">WITH (DROP_EXISTING = ON)   -- plan: yalnız Index Seek (NC)</span></pre>
+      <ul class="pl sm">
+        <li class="frag" style="font-size:14.5px">anahtar <b>mmas</b>: WHERE aralığı seek için</li>
+        <li class="frag" style="font-size:14.5px">INCLUDE <b>ad, soyad, dogum_tarihi</b>: yaprakta → lookup yok</li>
+        <li class="frag" style="font-size:14.5px"><b>id yazılmaz</b>: clustered anahtar zaten yaprakta (yazılsa hata değil, gereksiz)</li>
+        <li class="frag" style="font-size:14.5px"><b>DROP_EXISTING = ON</b>: yoksa Msg 1913, aynı adlı indeks var <span class="pill i">Ek bilgi</span></li>
+      </ul>
+      <div class="warn frag" style="font-size:14px"><b>Puan kıran hatalar:</b> <code>ALTER INDEX … ADD</code> (böyle sözdizimi yok) · <code>CREATE CLUSTERED INDEX … (mmas)</code> → Msg 1902, PK zaten clustered <span class="pill i">Ek bilgi</span> · INCLUDE'u unutmak (lookup sürer) · tüm kolonları anahtara koymak: çalışır ama indeks gereksiz geniş, anahtar sınırı; iyi pratik değil, puan kırmaz (kabul, ama INCLUDE daha doğru).</div>
+      <div class="mq ok frag" style="min-height:0"><code>Yeni indeksle: SELECT id, ad FROM tblPersonel
+WHERE mmas &gt; 40000 AND mmas &lt; 60000</code><span class="tap">plan? tıkla</span><div class="ans"><b>Index Seek (NC)</b>, lookup yok: ad INCLUDE'da, id clustered key olarak yaprakta.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fIxDY" data-title="İndeksler: doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">08 · İndeksler <span class="src">Ders notu 15 Ara</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>İndeksler: doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:9px;max-width:1000px">
+    <div class="dyr" data-a="Y"><p>1 · Bir tabloda farklı kolonlar üzerinde iki ayrı clustered index tanımlanabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: veri yalnız bir sırada saklanır; çok kolonlu tek clustered olur, ikincisi Msg 1902.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Tabloda hiç clustered index yokken eklenen PRIMARY KEY, varsayılan olarak unique clustered index oluşturur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: clustered varsa unique nonclustered olurdu.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Clustered index'i olan bir tabloda ORDER BY yazılmayan <code>SELECT *</code>, satırları her zaman anahtar sırasında döndürmeyi garanti eder.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: görünen sıra okuma sırasıdır; garanti yalnız ORDER BY ile.</div></div>
+    <div class="dyr" data-a="D"><p>4 · Clustered index'i id olan tabloda, yalnız mmas üzerindeki nonclustered index <code>SELECT id, mmas</code> sorgusunu Key Lookup olmadan karşılayabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: NC yaprağında satır bulucu olarak clustered anahtar id durur.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · Var olan bir nonclustered index'e kolon eklemek için ALTER INDEX kullanılır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: ALTER INDEX rebuild / reorganize / disable yapar; kolon için aynı adla <code>CREATE … WITH (DROP_EXISTING = ON)</code>.</div></div>
+  </div>
+  <div class="tip" style="font-size:15.5px;margin-top:12px"><span class="lbl">Daha da kısası</span>clustered 1 · PK → unique clustered (yoksa) · ORDER BY yoksa sıra yok · NC yaprağında clustered key · kolon değiştirme → DROP_EXISTING</div>
+</section>
+
 <!-- parça: 93-quiz2.html -->
 <!-- QUIZ-2 (2025-26) -->
 <section class="slide qs" id="fq2" data-sec="Çıkmış · Quiz-2 (2025-26)" data-title="Quiz-2: emlak satışı, senaryo ve veri">
@@ -6576,7 +7113,6 @@ create table KITAP_YAZAR (
     </div>
   </div>
 </section>
-
 
 <section class="slide cover" data-title="Son">
   <div class="cover-text">
@@ -8583,6 +9119,121 @@ if ($('k6avg')) $('k6avg').textContent = trunc6(overallAvg);
   });
   init(); sync(); render();
   msg('fTrgMsg', 'Bir komut seç: trigger kendiliğinden çalışır.');
+})();
+
+
+/* ================= final tezgâhları ================= */
+/* 08 · İndeksler: anahtar kelimeler + renklendirme */
+(function(){
+  if (!$('fIxNe') || typeof KW === 'undefined') return;
+  'index clustered nonclustered include statistics io drop_existing sp_helpindex'.split(' ').forEach(w => KW.add(w));
+  document.querySelectorAll('section[id^="fIx"] pre.sql').forEach(p => highlight(p));
+})();
+
+/* 08 · İndeksler: tezgâh (fIxBench) */
+(function(){
+  if (!$('fIxBench')) return;
+  const P0 = [[1, 'veli', 'dağlı', '1986-01-01', 73000], [2, 'dursun', 'özay', '1988-01-01', 42000], [3, 'ali', 'kaya', '1986-01-01', 59000],
+    [4, 'ayşe', 'turan', '1991-01-01', 43000], [5, 'fatma', 'alan', '1979-01-01', 63000]]
+    .map(a => ({id: a[0], ad: a[1], soyad: a[2], dogum_tarihi: a[3], mmas: a[4]}));
+  const by = ids => ids.map(i => P0.find(r => r.id === i));
+  const HEAP = by([3, 4, 1, 5, 2]), CLU = by([1, 2, 3, 4, 5]), NCO = by([2, 4, 3, 5, 1]);
+  const RNG = r => r.mmas > 40000 && r.mmas < 60000;
+  const SQL = {s1: 'SELECT * FROM tblPersonel WHERE mmas>40000 AND mmas<60000', s2: 'SELECT mmas FROM tblPersonel WHERE mmas>40000 AND mmas<60000',
+    s3: 'SELECT mmas FROM tblPersonel ORDER BY mmas', s4: 'SELECT * FROM tblPersonel ORDER BY mmas',
+    s5: 'SELECT id, mmas FROM tblPersonel', s6: 'SELECT * FROM tblPersonel'};
+  const DDL = {d1: '-- indeks yok (heap)', d2: 'CREATE CLUSTERED INDEX IX_tblPersonel_id ON tblPersonel(id ASC)'};
+  DDL.d3 = DDL.d2 + '\nCREATE INDEX IX_tblPersonel_mmas ON tblPersonel(mmas ASC)';
+  DDL.d4 = DDL.d3 + '\n  INCLUDE (ad, soyad, dogum_tarihi) WITH (DROP_EXISTING = ON)';
+  // [plan, okunan, sonuç satır, derste(1)/beklenen(0), neden] : akis-indeks.md plan tablosu
+  const T = {
+    d1: {
+      s1: ['Table Scan', 'H5 (3 eşleşir)', 3, 1, 'İndeks yok: 5 satırın hepsi okunur, WHERE her satırda denenir.'],
+      s2: ['Table Scan', 'H5', 3, 0, 'İndeks yok: hangi kolon istenirse istensin tablo taranır.'],
+      s3: ['Table Scan → Sort', 'H5', 5, 0, 'Sıralı kaynak yok: tüm satırlar okunur, sonra Sort.'],
+      s4: ['Table Scan → Sort', 'H5', 5, 0, 'Aynı; ORDER BY için Sort.'],
+      s5: ['Table Scan', 'H5', 5, 0, 'Heap: tek yol tarama.'],
+      s6: ['Table Scan', 'H5', 5, 0, 'Heap: tek yol tarama.']},
+    d2: {
+      s1: ['Clustered Index Scan', 'C5 (3 eşleşir)', 3, 1, 'Anahtar id, aranan mmas: id sırası maaş aralığına yardım etmez → hepsi okunur.'],
+      s2: ['Clustered Index Scan', 'C5', 3, 0, "mmas'a göre yapı yok → clustered taranır."],
+      s3: ['Clustered Index Scan → Sort', 'C5', 5, 0, 'Veri id sırasında, mmas sırası için Sort.'],
+      s4: ['Clustered Index Scan → Sort', 'C5', 5, 0, 'Aynı.'],
+      s5: ['Clustered Index Scan', 'C5', 5, 0, 'Tüm satır lazım; clustered = tablonun kendisi.'],
+      s6: ['Clustered Index Scan', 'C5', 5, 0, 'Tüm satır lazım.']},
+    d3: {
+      s1: ['Clustered Index Scan', 'C5 (3 eşleşir); NC kullanılmaz', 3, 1, "SELECT * ad, soyad, dogum ister; NC'de yok → her satıra Key Lookup gerekirdi. 5 satırda tüm clustered'ı okumak daha ucuz (optimizer kararı). Büyük tabloda, az satır dönerse: Index Seek + Key Lookup + Nested Loops (Ek bilgi)."],
+      s2: ['Index Seek (NC)', 'N3', 3, 1, "mmas hem WHERE'de anahtar hem istenen tek kolon → NC'de 40000'in üstüne inilir, 3 satır okunur, lookup yok."],
+      s3: ['Index Scan (NC)', 'N5', 5, 1, "WHERE yok → NC'nin tamamı okunur; NC zaten mmas sırasında → Sort yok."],
+      s4: ['Index Scan (NC) + Key Lookup (Clustered) → Nested Loops', 'N5 + L5', 5, 1, "Sıra NC'den hazır (Sort yok); ad, soyad, dogum her satır için id ile clustered'dan getirilir (5 lookup)."],
+      s5: ['Index Scan (NC)', 'N5', 5, 1, 'id clustered anahtar → NC yaprağında zaten var → NC kapsar, lookup yok.'],
+      s6: ['Clustered Index Scan', 'C5', 5, 0, 'Tüm kolonlar lazım; NC kapsamaz → clustered taranır.']},
+    d4: {
+      s1: ['Index Seek (NC)', 'N3', 3, 0, 'INCLUDE ile NC bütün kolonları taşıyor → aralığa inilir, lookup yok.'],
+      s2: ['Index Seek (NC)', 'N3', 3, 0, 'd3 ile aynı.'],
+      s3: ['Index Scan (NC)', 'N5', 5, 0, 'd3 ile aynı; Sort yok.'],
+      s4: ['Index Scan (NC)', 'N5', 5, 0, 'NC hem sıralı hem kapsayan → lookup yok, Sort yok.'],
+      s5: ['Index Scan (NC)', 'N5', 5, 0, 'NC kapsar (clustered scan da kapsardı; iki yapı da tüm kolonları tutuyor).'],
+      s6: ['Index Scan (NC)', 'N5', 5, 1, 'NC yaprağında mmas + ad, soyad, dogum (INCLUDE) + id (clustered key) = bütün kolonlar → NC taranır.']}
+  };
+  const CID = {k: 'id', t: 'id', num: true}, CMM = {k: 'mmas', t: 'mmas', num: true};
+  const ALL = [CID, 'ad', 'soyad', 'dogum_tarihi', CMM];
+  const RCOL = {s1: ALL, s2: [CMM], s3: [CMM], s4: ALL, s5: [CID, CMM], s6: ALL};
+  const OKU = s => s.replace(/H5/g, 'heap 5').replace(/C5/g, 'clustered 5').replace(/N(\d)/g, 'NC $1').replace(/L5/g, 'lookup 5');
+  let d = 'd3', q = 's1';
+  function render(){
+    const c = T[d][q], rd = c[1];
+    const rng = q === 's1' || q === 's2', ord = q === 's3' || q === 's4';
+    const tRead = /^[HC]/.test(rd), nRead = /^N/.test(rd), look = /L5/.test(rd);
+    $('fIxDur').querySelectorAll('button').forEach(b => b.classList.toggle('sel-on', b.dataset.k === d));
+    $('fIxSor').querySelectorAll('button').forEach(b => b.classList.toggle('sel-on', b.dataset.a === q));
+    $('fIxDef').innerHTML = hlText(DDL[d] + '\n' + SQL[q]);
+    const note = look ? 'yeşil = Key Lookup ile alındı (5)' : tRead ? (rng ? 'tümü okundu: mavi döndü, soluk elendi' : 'tümü okundu') : 'bu sorguda okunmadı';
+    $('fIxTn').innerHTML = 'tblPersonel <em>· ' + (d === 'd1' ? 'heap (ekleme sırası)' : 'clustered (id)') + ' · ' + note + '</em>';
+    $('fIxTbl').innerHTML = dt(ALL, d === 'd1' ? HEAP : CLU, {size: 'xs',
+      rowCls: r => look ? 'new' : tRead ? (rng && !RNG(r) ? 'dim' : 'hit') : ''});
+    const nc = d === 'd3' || d === 'd4';
+    $('fIxNcW').style.display = nc ? '' : 'none';
+    if (nc) {
+      const cols = d === 'd4' ? [CMM, 'ad', 'soyad', 'dogum_tarihi', CID] : [CMM, CID];
+      $('fIxNcE').textContent = '· NC · ' + (d === 'd4' ? 'italik = INCLUDE · ' : 'mmas + clustered key · ') + (nRead ? (rd === 'N3' ? 'seek: yalnız 3 satır okundu' : 'tümü okundu') : 'bu sorguda kullanılmadı');
+      $('fIxNcT').innerHTML = dt(cols, NCO, {size: 'xs',
+        thCls: k => d === 'd4' && (k === 'ad' || k === 'soyad' || k === 'dogum_tarihi') ? 'inc' : '',
+        rowCls: r => nRead && (rd !== 'N3' || RNG(r)) ? 'hit' : ''});
+    }
+    $('fIxPlan').innerHTML = c[0].split(/( → | \+ )/).map(t => (t === ' → ' || t === ' + ')
+      ? '<span class="cap">' + t.trim() + '</span>'
+      : '<span class="pill ' + (/Seek/.test(t) ? 'ok' : /Lookup|Sort/.test(t) ? 'no' : 'g') + '">' + esc(t) + '</span>').join('') +
+      '<span class="cap">· okunan: ' + esc(OKU(rd)) + '</span>';
+    let rows;
+    if (ord) rows = NCO;
+    else { const base = rd[0] === 'H' ? HEAP : rd[0] === 'C' ? CLU : NCO; rows = rng ? base.filter(RNG) : base; }
+    const badge = c[3] ? '<span class="pill ok">derste</span>' : '<span class="pill i">Ek bilgi: derste denenmedi (beklenen)</span>';
+    msg('fIxMsg', badge + ' ' + esc(c[4]) + '<br><b>Sonuç: ' + c[2] + ' satır</b> · ' + (ord ? 'ORDER BY: sıra garanti' : 'sıra = okuma sırası, garanti değil'), c[3] ? 'ok' : 'inf');
+    $('fIxMsg').style.font = '500 13.5px/1.42 Inter,sans-serif';
+    $('fIxRes').innerHTML = dt(RCOL[q], rows, {size: 'xs'});
+  }
+  $('fIxBench').querySelector('.ctl').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.k) d = b.dataset.k; else if (b.dataset.a) q = b.dataset.a; else return;
+    render();
+  });
+  render();
+})();
+
+/* 08 · İndeksler: D/Y (fIxDY) */
+(function(){
+  const s = $('fIxDY'); if (!s) return;
+  s.querySelectorAll('.dyr').forEach(function(r){
+    if (r.dataset.dyb) return; r.dataset.dyb = '1';
+    const bs = r.querySelectorAll('.dyb button');
+    bs.forEach(function(b){ b.addEventListener('click', function(){
+      const ok = b.textContent.trim() === r.dataset.a;
+      bs.forEach(function(x){ x.classList.remove('ok', 'no'); if (x.textContent.trim() === r.dataset.a) x.classList.add('ok'); });
+      if (!ok) b.classList.add('no');
+      r.classList.add('done');
+    }); });
+  });
 })();
 
 /* DERS-JS-SON */
