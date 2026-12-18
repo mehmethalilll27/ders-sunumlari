@@ -10,14 +10,9 @@ Vize ve final için hazırlanmış etkileşimli özet sunumlar. Her ders tek bir
 | `pdk.html` | Programlama Dillerinin Kavramları |
 | `veritabani.html` | Veritabanı |
 
-## 1. Erişim
+## 1. Dosyaları indirme
 
-Repo **gizli (private)**. Görebilmek için:
-
-1. Bana GitHub kullanıcı adını gönder, seni repoya eklerim.
-2. GitHub'dan gelen daveti kabul et (e-postana gelir, ya da [github.com/notifications](https://github.com/notifications) sayfasına bak).
-
-## 2. Dosyaları indirme
+Repo herkese açık; GitHub hesabın olmasa da indirebilirsin.
 
 **Kolay yol (git bilmeyenler için):**
 
@@ -40,13 +35,13 @@ ZIP ile indirdiysen güncel sürüm için ZIP'i yeniden indirmen gerekir.
 
 > GitHub'da `.html` dosyasına tıklarsan sunum açılmaz, sadece kodu görürsün. Dosyayı indirip kendi bilgisayarında açman lazım.
 
-## 3. Sunumu açma
+## 2. Sunumu açma
 
 İndirdiğin klasördeki `.html` dosyasına çift tıkla; varsayılan tarayıcında açılır (Chrome, Edge, Firefox, hepsi olur). Telefonda da açılır ama bilgisayarda daha rahat.
 
 İnternet olmadan da çalışır; sadece yazı tipleri biraz farklı görünebilir.
 
-## 4. Kullanım
+## 3. Kullanım
 
 | Tuş | İşlev |
 |---|---|
