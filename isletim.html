@@ -861,7 +861,50 @@ pre.code .ln.bad{background:rgba(220,60,60,.16);box-shadow:inset 3px 0 0 var(--r
 .t tr.fLoBad td{background:var(--red-bg);color:var(--red)}
 #fLoOzT td,#fLoOzT th{padding:4px 8px;font-size:13.5px}
 #fLoIzT td,#fLoIzT th{padding:4px 9px;font-size:14px}
-#fYol .agg{gap:7px} #fYol .agg .ag p{font-size:13px;line-height:1.28} #fYol .agg .ag{padding-top:7px;padding-bottom:7px} #fYol .agg .ag h3{font-size:16px;line-height:1.2}
+#fYol .agg{gap:7px} #fYol .agg .ag p{font-size:13px;line-height:1.28} #fYol .agg .ag{padding-top:7px;padding-bottom:7px} #fYol .agg .ag h3{font-size:16px;line-height:1.2} #fYol .agg.five{grid-template-columns:repeat(7,1fr)} #fYol .agg.five .ag p{font-size:12px;line-height:1.25} #fYol .agg.five .ag h3{font-size:14px} #fYol .agg.five .lg{font-size:12px;padding:2px 7px} #fYol .agg.five .ag{padding:6px 8px;gap:2px} #fYol .agg.five .ag .num{font-size:11px} #fYol .agg.five .ag h3{font-size:13.5px;line-height:1.15} #fYol .agg.five .ag p{font-size:11.5px;line-height:1.2} #fYol .agg.five .lgs{padding-top:2px;gap:3px} #fYol .legend{margin-top:6px} #fYol .legend .lg{font-size:12px;padding:3px 9px} #fYol .cap{font-size:12px;margin-top:4px}
+
+/* ---------- final ekleri ---------- */
+/* 14 · Condition variable'lar */
+.t tr.fCvBad td{background:var(--red-bg);color:var(--red)}
+ol.steps.fCvPn{display:none}
+ol.steps.fCvPn.on{display:flex}
+#fCvYzT td,#fCvYzT th{padding:5px 9px;font-size:14px}
+#fCvS1T td,#fCvS1T th{padding:4px 8px;font-size:14px}
+/* 15 · Producer/consumer (CV) */
+.t tr.fPcBad td{background:var(--red-bg);color:var(--red)}
+#fPcV1T td,#fPcV1T th,#fPcV2T td,#fPcV2T th{padding:4px 8px;font-size:13.5px}
+#fPcIkiT td,#fPcIkiT th,#fPcS1T td,#fPcS1T th,#fPcS2T td,#fPcS2T th{padding:4px 8px;font-size:13.5px}
+#fPcTezH td,#fPcTezH th{padding:3px 8px;font-size:13px}
+.fPcTh{border:2px solid var(--line);border-radius:10px;background:#fff;padding:5px 10px;display:flex;flex-direction:column;gap:1px;transition:all .25s}
+.fPcTh b{font:800 18px var(--mono)}
+.fPcTh span{font:600 13px var(--mono);color:var(--soft)}
+.fPcTh.run{border-color:var(--green);background:var(--green-bg)}
+.fPcTh.rdy{border-color:var(--blue)}
+.fPcTh.slp{border-color:var(--violet);background:var(--violet-bg)}
+.fPcTh.err{border-color:var(--red);background:var(--red-bg)}
+.fPcQ{display:flex;align-items:center;gap:6px}
+.fPcQ>small{font:700 12px var(--mono);color:var(--muted);min-width:44px}
+/* 16 · Semaphore */
+.vbox.fSmNeg{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.vbox.fSmPos{background:var(--green-bg);border-color:var(--green)}
+.fLkKT.fSmSl{border-color:var(--red);background:var(--red-bg)}
+.fLkKT.fSmWk{border-color:var(--blue);background:var(--blue-bg)}
+#fSmCase .t td,#fSmCase .t th{padding:3px 9px;font-size:13.5px}
+#fSmLock .t td,#fSmLock .t th{padding:4px 9px;font-size:14px}
+#fSmTzH td,#fSmTzH th{padding:3px 9px;font-size:13.5px}
+#fSmTzK td,#fSmTzK th{padding:3px 9px;font-size:13.5px}
+#fSmS1 .t td,#fSmS1 .t th{padding:4px 10px}
+.fSmChk{font:600 14px var(--mono);color:var(--soft);line-height:1.5}
+/* 17 · Semaphore: bounded buffer */
+.t tr.fSbBad td{background:var(--red-bg);color:var(--red)}
+#fSbYT td,#fSbYT th{padding:5px 9px;font-size:14.5px}
+#fSbDA td,#fSbDA th,#fSbDB td,#fSbDB th{padding:4px 8px;font-size:14px}
+.fSbS td,.fSbS th{padding:4px 8px;font-size:14px}
+.fSkT{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font:600 14px var(--mono)}
+.fSkT div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 6px;text-align:center}
+.fSkT b{display:block;color:var(--blue)}
+.fSkT .w{background:var(--red-bg);border-color:var(--red)}
+.fSkP{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 </style>
 </head>
 <body>
@@ -2917,9 +2960,9 @@ int main(void) {
 <!-- parça: 00-giris.html -->
 <section class="slide cover final" data-exam="final" data-sec="Final · Giriş" data-title="Final kapağı" id="fKapak">
   <div class="cover-text">
-    <p class="eyebrow">İşletim Sistemleri · BIL303 · Final hazırlık · Hafta 7–12</p>
+    <p class="eyebrow">İşletim Sistemleri · BIL303 · Final hazırlık · Hafta 7–13</p>
     <h1>Bilet oranından sayfa tablosuna <em>· final</em></h1>
-    <p class="lead">Vizeden sonraki on üç bölüm: orantılı pay zamanlama, Linux CFS, adres alanı ve bellek API’si, base &amp; bounds, segmentasyon, boş alan yönetimi, paging, TLB, eşzamanlılık (thread, Thread API, lock’lar). Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
+    <p class="lead">Vizeden sonraki on sekiz bölüm: orantılı pay zamanlama, Linux CFS, adres alanı ve bellek API’si, base &amp; bounds, segmentasyon, boş alan yönetimi, paging, TLB, eşzamanlılık (thread, Thread API, lock’lar), condition variable’lar ve semaphore. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
     <div class="kh"><span><kbd>→</kbd>ilerlet</span><span><kbd>M</kbd>konu listesi (← → ile Vize/Final)</span><span><kbd>F</kbd>tam ekran</span></div>
   </div>
   <div class="cart" aria-hidden="true">
@@ -2952,14 +2995,19 @@ int main(void) {
     <div class="ag"><span class="num">10 · Hafta 11</span><h3>Thread ve race condition</h3><p>TCB · thread başına stack · t0.c izleri · race 50 → 51 · critical section</p><div class="lgs"><button class="lg e" data-goto="conc">vize: thread.c</button></div></div>
     <div class="ag"><span class="num">11 · Hafta 12</span><h3>Thread API</h3><p>create · join · stack’ten dönüş · mutex · condition variable · while</p></div>
     <div class="ag"><span class="num">12–13 · Hafta 12</span><h3>Lock’lar</h3><p>interrupt · TAS · CAS · LL/SC · ticket · yield · park · futex · two-phase</p></div>
-    <div class="ag q"><span class="num">! ✎</span><h3>Tekrar + 12 soru</h3><p>28 tuzak + D/Y · stride, CFS, bounds, segment, heap, paging hesabı: → ile çözüm</p></div>
+    <div class="ag"><span class="num">14 · Hafta 13</span><h3>Condition variable’lar</h3><p>join · üçlü paket · wait/signal · done + lock · kayıp signal</p><div class="lgs"><button class="lg e" data-goto="fTaCond">cond_wait</button></div></div>
+    <div class="ag"><span class="num">15 · Hafta 13</span><h3>Producer/consumer (CV)</h3><p>bounded buffer · if → while · Mesa/Hoare · tek CV: herkes uyur · iki CV · broadcast</p></div>
+    <div class="ag"><span class="num">16 · Hafta 13</span><h3>Semaphore</h3><p>sem_wait/post · negatif değer · lock X=1 · sıralama X=0 · başlangıç değeri</p></div>
+    <div class="ag"><span class="num">17 · Hafta 13</span><h3>Semaphore: bounded buffer</h3><p>empty/full · yarış · mutex sırası deadlock</p></div>
+    <div class="ag"><span class="num">18 · Hafta 13</span><h3>Reader-writer, dining philosophers, Zemaphore</h3><p>rwlock · writer starvation · döngüsel bekleme · lock + CV ile semaphore</p></div>
+    <div class="ag q"><span class="num">! ✎</span><h3>Tekrar + 12 soru</h3><p>36 tuzak + D/Y · stride, CFS, bounds, segment, heap, paging hesabı: → ile çözüm</p></div>
   </div>
   <div class="legend">
-    <span class="lg x">Etkileşimli: 12 tezgâh (… LRU, flag/TAS, ticket lock)</span>
+    <span class="lg x">Etkileşimli: 14 tezgâh (… ticket lock, producer/consumer, semaphore değeri)</span>
     <span class="lg w">Dikkat: slayttaki hatalar ve sık karıştırılanlar</span>
     <span class="lg e">Mavi düğme: vizedeki ilgili slayta atlar</span>
   </div>
-  <p class="cap"><b>Kapsam:</b> Hafta 7.0 (Lottery, Stride, CFS) ve Hafta 9.0–10.1 (bellek sanallaştırma) ve Hafta 11–12 (eşzamanlılık). MLFQ vizede anlatıldı; burada 1 slaytlık hatırlatma var.</p>
+  <p class="cap"><b>Kapsam:</b> Hafta 7.0 (Lottery, Stride, CFS) ve Hafta 9.0–10.1 (bellek sanallaştırma) ve Hafta 11–13 (eşzamanlılık, condition variable, semaphore). MLFQ vizede anlatıldı; burada 1 slaytlık hatırlatma var.</p>
 </section>
 
 <!-- parça: 01-orantili-pay.html -->
@@ -4993,7 +5041,7 @@ Pthread_mutex_unlock(&lock);</script></pre></div>
       <div class="warn small"><b>Lock tutarak wait zorunlu;</b> signal'ı lock tutarken vermek <b>iyi pratik</b>. Condition variable değer tutmaz: durum ayrı değişkende.</div>
     </div>
     <div class="note small"><span class="lbl">Bağlantı</span>Uyuyan thread = blocked durumu.
-      <button class="btn ghost sm" data-goto="states">vize: süreç durumları →</button></div>
+      <button class="btn ghost sm" data-goto="states">vize: süreç durumları →</button> <button class="btn ghost sm" data-goto="fCvPaket">14 · CV: üçlü paket ve join →</button></div>
   </div>
 </section>
 
@@ -5009,7 +5057,7 @@ Pthread_mutex_unlock(&lock);</script></pre></div>
     </div>
     <div class="mq" style="min-height:0"><code>if ile yazılan kod hep mi bozulur?</code><span class="tap">tıkla</span><div class="ans">Hayır, çoğu zaman çalışır; nadir durumda yanlış sonuç verir. Yine de <b>while</b> kullan.</div></div>
     <div class="mq" style="min-height:0"><code>Spin neden tek CPU'da en kötü?</code><span class="tap">tıkla</span><div class="ans">Bayrağı yazacak thread o sırada koşamaz; bekleyen thread zaman dilimini boşa döner. Aynı israf spin lock'ta da var.</div></div>
-    <div class="note small"><span class="lbl">Bağlantı</span><button class="btn ghost sm" data-goto="conc">vize: konsolda gcc -pthread →</button></div>
+    <div class="note small"><span class="lbl">Bağlantı</span><button class="btn ghost sm" data-goto="conc">vize: konsolda gcc -pthread →</button> <button class="btn ghost sm" data-goto="fCvProb">spin ile done → CV’ye geçiş →</button></div>
   </div>
 </section>
 
@@ -5436,6 +5484,7 @@ void lock() {
       <div class="mq" style="min-height:0"><code>Spin tamamen gitti mi?</code><span class="tap">tıkla</span><div class="ans">Hayır: guard için kısa spin kaldı, ama kritik bölge boyunca değil, yalnız birkaç komutluk kuyruk işlemi boyunca.</div></div>
       <div class="mq" style="min-height:0"><code>guard neden park()'tan önce bırakılıyor?</code><span class="tap">tıkla</span><div class="ans"><b>Zorunlu:</b> guard'ı tutarak uyusa, unlock eden thread guard'ı alamaz, kimse onu uyandıramaz.</div></div>
       <div class="warn small"><b>Kaynak notu:</b> s.25 başlığında "Yield" geçer, kodda yield yok. Kuyruk FIFO → starvation yok.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>park/unpark ve futex, sem_wait'in uyuma mekanizmasının altındadır. <button class="btn ghost sm" data-goto="fSmTanim">semaphore →</button></div>
     </div>
     <div class="col" style="gap:8px">
 <pre class="code xs"><script type="text/x-c">void lock(lock_t *m) {
@@ -5676,6 +5725,1095 @@ void unlock(lock_t *m) {
     <div class="dyr" data-a="D"><p>5 · Two-phase lock, lock'u hemen alamazsa önce bir süre spin eder, yine alamazsa çağıranı uyutur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Kısa beklemede context switch'ten, uzun beklemede spin israfından kaçar.</div></div>
   </div>
 </section>
+<!-- parça: 14-condvar.html -->
+<!-- 14 · CONDITION VARIABLE'LAR · PROBLEM -->
+<section class="slide" id="fCvProb" data-sec="14 · Condition variable'lar" data-title="Join: koşulun doğru olmasını beklemek">
+  <div class="hd"><p class="eyebrow">14 · Condition variable <span class="src">Hafta 13 · CV · s.3–5</span></p><h2>Thread devam etmeden önce bir koşulu bekler: spin çalışır ama CPU yakar</h2></div>
+  <div class="split" style="grid-template-columns:1fr 520px">
+    <div class="col" style="gap:11px">
+      <p class="lead">Parent, child bitmeden devam etmemeli (<b>join</b>). İlk fikir: paylaşılan bir bayrak ve onu sürekli kontrol etmek.</p>
+<pre class="code sm"><script type="text/x-c">volatile int done = 0;
+void *child(void *arg) { printf("child\n"); done = 1; return NULL; }
+// parent: Pthread_create(&c, NULL, child, NULL);
+while (done == 0)
+    ;   // spin
+printf("parent: end\n");</script></pre>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>done bayrağı + while (done == 0); → doğru sonuç, ama bekleyen CPU'yu boşa yakar → <b>uyuyarak</b> beklemek lazım</div>
+      <div class="warn small"><b>Kaynakta:</b> başlık "waiting fore child" → <b>for</b>. <b>volatile</b> derleyicinin done'u register'a alıp döngüyü sonsuz yapmasını önler. <span class="pill i">Ek bilgi</span></div>
+    </div>
+    <div class="col" style="gap:11px">
+      <ol class="steps">
+        <li class="frag"><b>İstenen çıktı</b> her zaman: <code>parent: begin</code> → <code>child</code> → <code>parent: end</code>.</li>
+        <li class="frag"><b>Beklemesiz kod:</b> parent child'ı beklemezse <code>parent: end</code>, "child"dan <b>önce</b> basılabilir (zamanlayıcıya bağlı).</li>
+        <li class="frag"><b>Spin:</b> sıra doğru olur ama parent tüm dilimini done'a bakarak harcar; tek CPU'da child'ın çalışacağı zamanı da yer.</li>
+      </ol>
+      <div class="note small"><span class="lbl">Bağlantı</span>Spin lock'un derdiyle aynı: çözüm uyumak. <button class="btn ghost sm" data-goto="fTaKural">11 · spin etme kuralı →</button> <button class="btn ghost sm" data-goto="fLoYield">13 · spin israfı →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · CONDITION VARIABLE'LAR · ÜÇLÜ PAKET -->
+<section class="slide" id="fCvPaket" data-title="CV: bekleyen thread kuyruğu, üçlü paket">
+  <div class="hd"><p class="eyebrow">14 · Condition variable <span class="src">Hafta 13 · CV · s.6–7</span></p><h2>Condition variable bir bekleme kuyruğudur; wait/signal'in yanında durum değişkeni ve lock şart</h2></div>
+  <div class="col" style="gap:12px">
+    <div class="g3">
+      <div class="card"><h3>CV c</h3><p>Uyuyan thread <b>kuyruğu</b>. <code>wait</code> → kuyruğa gir, uyu · <code>signal</code> → bekleyenlerden <b>birini</b> uyandır.</p></div>
+      <div class="card"><h3>Durum değişkeni</h3><p>done, count, bytesLeft… "Koşul doğru mu?" bilgisini <b>bu</b> tutar; CV değer tutmaz.</p></div>
+      <div class="card"><h3>Lock L</h3><p>Durum değişkenini korur. wait çağrılırken <b>tutulmak zorunda</b>; wait onu bırakıp uyur.</p></div>
+    </div>
+    <div class="split" style="grid-template-columns:1fr 1fr">
+<pre class="code sm"><script type="text/x-c">pthread_cond_t c = PTHREAD_COND_INITIALIZER;
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+pthread_cond_wait(&c, &m);  // birak + uyu, donerken geri al
+pthread_cond_signal(&c);    // birini uyandir</script></pre>
+      <div class="col" style="gap:9px">
+        <div class="warn small"><b>wait'te lock zorunlu:</b> neden bırakır? Tutsa, signal atacak thread lock'u alamaz → <b>deadlock</b>. Neden atomik? Bırak ile uyu arasına signal girerse uyandırma <b>kaybolur</b>.</div>
+        <div class="warn small"><b>Kaynakta:</b> s.6 durum değişkenine "m" der; s.8'den itibaren <code>m</code> <b>mutex</b>'tir, durum değişkeni done. CV'nin ilklenmesi zorunlu.</div>
+      </div>
+    </div>
+    <div class="note small"><span class="lbl">Bağlantı</span>bırak → uyu → geri al anlatımı Thread API'de; aynı atomiklik fikri setpark'ta. <button class="btn ghost sm" data-goto="fTaCond">11 · cond_wait adım adım →</button> <button class="btn ghost sm" data-goto="fLoSetpark">13 · setpark →</button></div>
+  </div>
+</section>
+
+<!-- 14 · CONDITION VARIABLE'LAR · JOIN -->
+<section class="slide" id="fCvJoin" data-title="thr_exit / thr_join">
+  <div class="hd"><p class="eyebrow">14 · Condition variable <span class="src">Hafta 13 · CV · s.8–11</span> <span class="pill i">Etkileşimli</span></p><h2>done + lock + while: child ne zaman bitirirse bitirsin join doğru çalışır</h2></div>
+  <div class="split" style="grid-template-columns:500px 1fr">
+    <div class="col" style="gap:11px">
+<pre class="code sm"><script type="text/x-c">int done = 0;   // durum degiskeni
+void thr_exit() { lock(&m); done = 1;
+    signal(&c); unlock(&m); }
+void thr_join() { lock(&m);
+    while (done == 0) wait(&c, &m);
+    unlock(&m); }</script></pre>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>Signal'in hafızası yok; "olay oldu" bilgisini <b>done</b> tutar. wait'ten önce her zaman durumu kontrol et.</div>
+      <div class="mq" style="min-height:0"><code>wait'ten sonra neden ayrıca unlock yok?</code><span class="tap">tıkla</span><div class="ans">Lock'u wait'in kendisi bırakır, dönerken geri alır. Join'in sonundaki unlock tek; o da lock(&m)'in eşi.</div></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="seg" id="fCvJoinSeg"><button class="btn ghost sel-on" data-v="p">Parent önce</button><button class="btn ghost" data-v="c">Child önce</button><button class="btn ghost" data-v="n">done'suz</button></div>
+      <ol class="steps fCvPn on" id="fCvJoinP">
+        <li>Parent join: lock, <b>done 0</b> → wait: lock'u bırakır, uyur.</li>
+        <li>Child exit: lock, <b>done = 1</b>, signal → parent uyanır (Ready), unlock.</li>
+        <li>Parent lock'u geri alır, while: done 1 → çıkar, unlock. <b>Doğru.</b></li>
+      </ol>
+      <ol class="steps fCvPn" id="fCvJoinC">
+        <li>Child hemen çalışır: lock, <b>done = 1</b>, signal → kuyrukta kimse yok, iz bırakmaz.</li>
+        <li>Parent join: lock, while: <b>done 1</b> → wait'e hiç girmez.</li>
+        <li>unlock, devam. <b>Hiç uyumadı, yine doğru</b>; bunu done sağlar.</li>
+      </ol>
+      <ol class="steps fCvPn" id="fCvJoinN">
+        <li>done kaldırıldı: exit = lock · signal · unlock; join = lock · wait · unlock.</li>
+        <li>Child önce çalışır: signal → bekleyen yok → <b>kaybolur</b>.</li>
+        <li>Parent join: wait → <b>sonsuza dek uyur</b>; onu uyandıracak thread kalmadı.</li>
+      </ol>
+      <div class="msg sans inf" id="fCvJoinMsg">Parent önce join'e girer: uyur, child uyandırır.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · CONDITION VARIABLE'LAR · LOCK'SUZ YARIŞ -->
+<section class="slide" id="fCvYaris" data-title="Lock'suz versiyon: kontrol ile wait arası yarış">
+  <div class="hd"><p class="eyebrow">14 · Condition variable <span class="src">Hafta 13 · CV · s.12</span></p><h2>Lock'suz thr_join: kontrol ile wait arasına signal girer, parent sonsuza dek uyur</h2></div>
+  <div class="split" style="grid-template-columns:440px 1fr">
+    <div class="col" style="gap:11px">
+<pre class="code sm" id="fCvYzC"><script type="text/x-c">void thr_exit() {
+    done = 1;
+    Pthread_cond_signal(&c);
+}
+void thr_join() {
+    if (done == 0)
+        Pthread_cond_wait(&c);
+}</script></pre>
+      <div class="warn small"><b>Kaynakta:</b> s.12'de <code>Pthread_cond_wait(&c)</code> tek argüman; slayt lock'suz hali kısaltmış. Gerçek çağrı mutex ister: <code>pthread_cond_wait(&c, &m)</code>.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Kontrol ile eylem arasına başka thread girer: race izinin aynı kalıbı. <button class="btn ghost sm" data-goto="conc">vize: race →</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t cmp" id="fCvYzT">
+        <tr><th>adım</th><th>parent</th><th>child</th><th lang="en">done</th></tr>
+        <tr class="frag" data-o="1"><td class="m">1</td><td><code>if (done == 0)</code> → 0 gördü</td><td></td><td class="m">0</td></tr>
+        <tr class="frag" data-o="2"><td class="m">2</td><td>wait'ten önce <b>kesildi</b></td><td><code>done = 1</code></td><td class="m">1</td></tr>
+        <tr class="frag fCvBad" data-o="3"><td class="m">3</td><td></td><td>signal → bekleyen yok, <b>kaybolur</b></td><td class="m">1</td></tr>
+        <tr class="frag fCvBad" data-o="4"><td class="m">4</td><td>wait → <b>uyur</b>, kimse uyandırmaz</td><td>(bitti)</td><td class="m">1</td></tr>
+      </table>
+      <div class="sol small frag" data-o="5"><span class="lbl">Ders</span>Kontrol + uyuma <b>lock altında tek parça</b> olmalı; wait'in "bırak + uyu" atomikliği şart. Lock tutarken kontrol edilirse child done'u o arada değiştiremez.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · SORU 1 -->
+<section class="slide qs fq" id="fCvS1" data-title="14 · Soru 1: kayıp signal izi">
+  <div class="hd"><p class="eyebrow">14 · Soru 1 / 2 · Condition variable <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:18px">Lock'suz join (wait'in mutex argümanı var ama lock alınmıyor). Parent <code>thr_join</code>, child <code>thr_exit</code> çağırır. Sıra: <b>(1)</b> parent <code>done == 0</code> testini yapar · <b>(2)</b> parent wait'e girmeden kesilir · <b>(3)</b> child thr_exit'i tamamen çalıştırır · <b>(4)</b> parent wait'e girer. Her adımdan sonra done? Signal kime ulaşır? Parent'ın sonu? Hangi iki eksik bu hatayı çözer?</p>
+  <div class="qgrid" style="grid-template-columns:450px 1fr">
+<pre class="code sm"><script type="text/x-c">int done = 0;
+pthread_mutex_t m; pthread_cond_t c;
+void thr_exit() {
+    done = 1; pthread_cond_signal(&c); }
+void thr_join() {
+    if (done == 0) pthread_cond_wait(&c, &m);
+}</script></pre>
+    <div class="col" style="gap:8px">
+      <table class="t cmp" id="fCvS1T">
+        <tr><th>adım</th><th>olay</th><th lang="en">done</th><th>CV kuyruğu</th></tr>
+        <tr class="frag" data-o="1"><td class="m">1</td><td>parent test: 0 gördü</td><td class="m">0</td><td class="m">{}</td></tr>
+        <tr class="frag" data-o="2"><td class="m">2</td><td>parent kesildi</td><td class="m">0</td><td class="m">{}</td></tr>
+        <tr class="frag fCvBad" data-o="3"><td class="m">3</td><td>child: done = 1, signal → <b>kimse yok</b></td><td class="m">1</td><td class="m">{}</td></tr>
+        <tr class="frag fCvBad" data-o="4"><td class="m">4</td><td>parent wait → uyur</td><td class="m">1</td><td class="m">{parent}</td></tr>
+      </table>
+      <div class="sol small frag" data-o="5"><span class="lbl">Sonuç</span>Signal <b>hiçbir thread'e ulaşmaz</b>, kaybolur. done 1 olduğu hâlde parent <b>sonsuza dek uyur</b>.</div>
+      <div class="sol small frag" data-o="6"><span class="lbl">Çözüm</span>(1) join'de <b>lock</b>: kontrol + wait lock altında (wait lock'u atomik bırakır), exit'te de done = 1 + signal lock altında · (2) <b>if yerine while</b>. Doğrulama: signal'in hafızası yok; bilgi yalnız done'da.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · SORU 2 -->
+<section class="slide qs fq" id="fCvS2" data-title="14 · Soru 2: pthread_cond_wait">
+  <div class="hd"><p class="eyebrow">14 · Soru 2 / 2 · Condition variable <span class="pill w">Test</span></p></div>
+  <p class="qtext"><code>pthread_cond_wait(&c, &m)</code> çağrısı için hangisi doğrudur?</p>
+  <div class="qgrid" style="grid-template-columns:520px 1fr">
+    <div class="pan"><ul class="pl">
+      <li>a) Çağrılırken m tutulmamalıdır.</li>
+      <li>b) m'i bırakıp uyur; uyanınca m'i geri aldıktan sonra döner.</li>
+      <li>c) Signal gelince m bırakılmış hâlde döner.</li>
+      <li>d) m'i bırakmaz; signal atan thread m'i zorla alır.</li>
+      <li>e) m yalnız ilk çağrıda bırakılır.</li>
+    </ul></div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag"><span class="lbl">Cevap · b</span>wait m'i <b>atomik</b> olarak bırakıp uyur; dönmeden önce m'i <b>geri alır</b> (başkası tutuyorsa bekler). Döndüğünde m kesin tutuluyordur.</div>
+      <div class="sol small frag"><span class="lbl">Diğerleri</span>a: m <b>tutulmalı</b> (zorunlu) · c: geri alınmış döner · d: bırakır, yoksa signal atan lock'u alamaz → deadlock · e: <b>her</b> çağrıda bırakır.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · D / Y -->
+<section class="slide" id="fCvDy" data-title="14 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">14 · Condition variable · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fCvDyBox">
+    <div class="dyr" data-a="D"><p>1 · Bekleyen thread yokken atılan <code>pthread_cond_signal</code> hiçbir iz bırakmaz; bu yüzden "olay oldu" bilgisi ayrı bir durum değişkeninde tutulur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Signal'in hafızası yok; done gibi bir değişken olmadan child önce biterse parent sonsuza dek uyur.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Child, parent join'e girmeden önce bitiyorsa done + lock + while'lı thr_join'de parent hiç uyumaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Parent done'u 1 görür, wait'e girmeden çıkar.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Condition variable, koşulun doğru olduğu bilgisini kendisi saklar; ayrı bir durum değişkeni gerekmez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">CV yalnız bekleyen kuyruğudur; durumu done / count tutar.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · wait çağrısı sırasında lock tutulur ve uyuyan thread lock'u tutmaya devam eder.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">wait lock'u bırakır; yoksa signal atacak thread lock'u alamaz (deadlock). Dönerken geri alır.</div></div>
+    <div class="dyr" data-a="D"><p>5 · <code>volatile</code> bayrakta spin ederek beklemek doğru sonucu verebilir ama bekleyen thread CPU zamanı harcar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Spin doğru ama israf; CV ile bekleyen thread uyur.</div></div>
+  </div>
+</section>
+
+<!-- parça: 15-prodcons.html -->
+<!-- 15 · PRODUCER/CONSUMER · SORUN -->
+<section class="slide" id="fPcSorun" data-sec="15 · Producer/consumer (CV)" data-title="Producer/consumer: iki ayrı bekleme">
+  <div class="hd"><p class="eyebrow">15 · Producer/consumer <span class="src">Hafta 13 · CV · s.13–16</span></p><h2>Bounded buffer paylaşılan kaynaktır: producer dolu, consumer boş buffer'da beklemeli</h2></div>
+  <div class="split" style="grid-template-columns:1fr 470px">
+    <div class="col" style="gap:11px">
+      <div class="g2">
+        <div class="card"><h3>Producer · put</h3><p>Veri üretip buffer'a koyar. Buffer <b>doluysa</b> beklemeli.</p></div>
+        <div class="card"><h3>Consumer · get</h3><p>Buffer'dan alıp tüketir. Buffer <b>boşsa</b> beklemeli.</p></div>
+      </div>
+      <div class="chips"><span class="chip">web sunucusu: producer istekleri kuyruğa koyar, consumer thread'ler işler</span><span class="chip">grep foo file.txt | wc -l: grep producer, wc consumer, arada in-kernel bounded buffer</span></div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>count 0 = boş → put · count 1 = dolu → get · iki farklı koşul → iki ayrı bekleme</div>
+      <div class="warn small"><b>Bu sürümde senkronizasyon yok:</b> assert ihlali = hata. İzlerdeki "Oh oh! No data", get'teki <code>assert(count == 1)</code>'in patladığı an. Kaynakta "Bound Buffer" → <b>Bounded</b>.</div>
+    </div>
+    <div class="col" style="gap:10px">
+<pre class="code sm"><script type="text/x-c">int buffer; int count = 0;   // basta bos
+void put(int value) {
+    assert(count == 0);
+    count = 1; buffer = value;
+}</script></pre>
+<pre class="code sm"><script type="text/x-c">int get() {
+    assert(count == 1);
+    count = 0; return buffer;
+}</script></pre>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · PRODUCER/CONSUMER · V1 (if) -->
+<section class="slide" id="fPcV1" data-title="Tek CV + if: iki consumer ile bozulur">
+  <div class="hd"><p class="eyebrow">15 · Producer/consumer <span class="src">Hafta 13 · CV · s.17–19</span></p><h2>Tek CV ve if: Tc1 uyandırıldı ama Tc2 araya girip veriyi aldı, Tc1 boş buffer'dan get eder</h2></div>
+  <div class="split" style="grid-template-columns:440px 1fr">
+    <div class="col" style="gap:10px">
+<pre class="code sm" id="fPcV1C"><script type="text/x-c">Pthread_mutex_lock(&mutex);          // c1
+if (count == 0)                      // c2
+    Pthread_cond_wait(&cond, &mutex);// c3
+int tmp = get();                     // c4
+Pthread_cond_signal(&cond);          // c5
+Pthread_mutex_unlock(&mutex);        // c6</script></pre>
+      <p class="hint">Producer aynı kalıp: p1 lock · p2 <code>if (count == 1)</code> · p3 wait · p4 put · p5 signal · p6 unlock. 1 producer + 1 consumer ile doğru çalışır.</p>
+      <div class="sol small frag" data-o="7"><span class="lbl">Neden</span>Tc1 wait'ten döner; <b>if</b> olduğu için koşulu <b>tekrar kontrol etmez</b>, doğrudan c4 → count 0 iken get → assert.</div>
+    </div>
+    <table class="t cmp" id="fPcV1T">
+      <tr><th lang="en">Tc1</th><th lang="en">Tc2</th><th lang="en">Tp</th><th lang="en">count</th><th>yorum</th></tr>
+      <tr class="frag" data-o="1"><td class="m">c1–c3 Sleep</td><td>Ready</td><td>Ready</td><td class="m">0</td><td>alacak yok, uyu</td></tr>
+      <tr class="frag" data-o="2"><td>Sleep</td><td>Ready</td><td class="m">p1, p2, p4</td><td class="m">1</td><td>put: buffer doldu</td></tr>
+      <tr class="frag" data-o="3"><td><b>Ready</b></td><td>Ready</td><td class="m">p5, p6</td><td class="m">1</td><td>signal → Tc1 uyandı</td></tr>
+      <tr class="frag" data-o="4"><td>Ready</td><td>Ready</td><td class="m">p1–p3 Sleep</td><td class="m">1</td><td>buffer dolu, Tp uyur</td></tr>
+      <tr class="frag" data-o="5"><td>Ready</td><td class="m">c1, c2, c4–c6</td><td><b>Ready</b></td><td class="m">0</td><td><b>Tc2 araya girdi</b>, veriyi aldı, Tp'yi uyandırdı</td></tr>
+      <tr class="frag fPcBad" data-o="6"><td class="m">c4 Running</td><td>Ready</td><td>Ready</td><td class="m">0</td><td><b>Oh oh! No data</b></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 15 · PRODUCER/CONSUMER · MESA / HOARE -->
+<section class="slide" id="fPcMesa" data-title="Mesa ve Hoare: signal bir ipucudur">
+  <div class="hd"><p class="eyebrow">15 · Producer/consumer <span class="src">Hafta 13 · CV · s.20</span></p><h2>Mesa'da signal yalnızca "durum değişmiş olabilir" der: uyanan thread tekrar kontrol etmeli, while şart</h2></div>
+  <div class="split" style="grid-template-columns:1fr 500px">
+    <div class="col" style="gap:11px">
+      <div class="g2">
+        <div class="card"><h3>Mesa</h3><p>Uyanan thread yalnız <b>Ready</b> olur; çalışana dek durum değişebilir. <b>Neredeyse tüm sistemler</b> (pthread dahil).</p></div>
+        <div class="card"><h3>Hoare</h3><p>Uyanan thread <b>hemen</b> çalışır; durum garanti. Daha güçlü ama gerçeklemesi zor.</p></div>
+      </div>
+      <div class="warn small"><b>Tuzak:</b> "signal → uyanan hemen çalışır" <b>Hoare</b>'dur. pthread <b>Mesa</b>'dır: uyanan Ready olur, lock için de bekleyebilir.</div>
+      <div class="warn small"><b>Ad:</b> Mesa, Xerox'un Mesa dilinden gelir (Lampson & Redell, 1980). <span class="pill i">Ek bilgi</span></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>"while, if değil" kuralının gerekçesi burası. <button class="btn ghost sm" data-goto="fTaKural">11 · while kuralı →</button></div>
+    </div>
+    <div class="sol" style="font-size:15.5px"><span class="lbl">Neden if değil while?</span>
+      <ol class="steps" style="margin-top:6px">
+        <li class="frag">Mesa: uyandırılan thread Ready; çalışana dek Tc2 durumu değiştirebilir.</li>
+        <li class="frag"><b>if:</b> tekrar bakmaz → boş buffer'dan get → assert patlar.</li>
+        <li class="frag"><b>while:</b> koşula tekrar bakar; sağlanmıyorsa geri uyur.</li>
+        <li class="frag">Ek: spurious wakeup ve broadcast de while ister. <span class="pill i">Ek bilgi</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · PRODUCER/CONSUMER · V2 (tek CV + while) -->
+<section class="slide" id="fPcV2" data-title="Tek CV + while: herkes uyuyabilir">
+  <div class="hd"><p class="eyebrow">15 · Producer/consumer <span class="src">Hafta 13 · CV · s.21–34</span></p><h2>while if hatasını giderir ama tek CV'de consumer'ın signal'i başka consumer'ı uyandırır: herkes uyur</h2></div>
+  <div class="split" style="grid-template-columns:330px 1fr">
+    <div class="col" style="gap:10px">
+      <div class="card"><h3>Kod: V1 ile aynı</h3><p>Yalnız c2 <code>while (count == 0)</code>, p2 <code>while (count == 1)</code>. Uyanan thread koşula yeniden bakar.</p></div>
+      <div class="warn small"><b>while doğruluğu çözer, ilerlemeyi değil:</b> assert hatası gider; ama <b>liveness</b> sorunu kalır, herkes uyuyabilir.</div>
+      <div class="tip small frag" data-o="7"><span class="lbl">Daha da kısası</span>consumer yalnız producer'ı, producer yalnız consumer'ı uyandırmalı → iki CV.</div>
+      <div class="mq s" style="min-height:0"><code>Signal hangi thread'i seçer?</code><span class="tap">tıkla</span><div class="ans">Bekleyenlerden birini; hangisi garanti değil. İz FIFO varsayar: kuyruğun başındaki Tc2.</div></div>
+    </div>
+    <table class="t cmp" id="fPcV2T">
+      <tr><th lang="en">Tc1</th><th lang="en">Tc2</th><th lang="en">Tp</th><th lang="en">count</th><th>kuyruk</th></tr>
+      <tr class="frag" data-o="1"><td class="m">c1–c3 Sleep</td><td class="m">c1–c3 Sleep</td><td>Ready</td><td class="m">0</td><td class="m">{Tc1, Tc2}</td></tr>
+      <tr class="frag" data-o="2"><td><b>Ready</b></td><td>Sleep</td><td class="m">put, p1–p3 Sleep</td><td class="m">1</td><td class="m">{Tc2, Tp}</td></tr>
+      <tr class="frag" data-o="3"><td class="m">c2, c4 get</td><td>Sleep</td><td>Sleep</td><td class="m">0</td><td class="m">{Tc2, Tp}</td></tr>
+      <tr class="frag" data-o="4"><td class="m">c5 signal</td><td><b>Ready</b></td><td>Sleep</td><td class="m">0</td><td class="m">{Tp}<br><b>Oops! Woke Tc2</b></td></tr>
+      <tr class="frag" data-o="5"><td class="m">c6, c1–c3 Sleep</td><td>Ready</td><td>Sleep</td><td class="m">0</td><td class="m">{Tp, Tc1}</td></tr>
+      <tr class="frag fPcBad" data-o="6"><td>Sleep</td><td class="m">c2 → c3 Sleep</td><td>Sleep</td><td class="m">0</td><td class="m">{Tp, Tc1, Tc2}<br><b>everyone asleep</b></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 15 · PRODUCER/CONSUMER · İKİ CV -->
+<section class="slide" id="fPcIki" data-title="İki CV: empty ve fill">
+  <div class="hd"><p class="eyebrow">15 · Producer/consumer <span class="src">Hafta 13 · CV · s.35–39</span></p><h2>Producer empty'de bekler fill'e signal atar, consumer tersini; while ile birlikte doğru</h2></div>
+  <div class="split" style="grid-template-columns:450px 1fr">
+    <div class="col" style="gap:9px">
+<pre class="code sm"><script type="text/x-c">// producer
+Pthread_mutex_lock(&mutex);
+while (count == 1) Pthread_cond_wait(&empty, &mutex);
+put(i);
+Pthread_cond_signal(&fill);
+Pthread_mutex_unlock(&mutex);</script></pre>
+<pre class="code sm frag"><script type="text/x-c">// consumer
+Pthread_mutex_lock(&mutex);
+while (count == 0) Pthread_cond_wait(&fill, &mutex);
+int tmp = get();
+Pthread_cond_signal(&empty);
+Pthread_mutex_unlock(&mutex);</script></pre>
+      <div class="warn small"><b>İki "fill":</b> <code>int fill</code> indeks (s.37) ≠ <code>cond_t fill</code> (s.38); gerçekte derlenmez, ad değiştir. put/get <b>lock altında</b> çağrılır.</div>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp" id="fPcIkiT">
+        <tr><th>sürüm</th><th>sonuç</th></tr>
+        <tr><td>done'suz join</td><td>child önce → kayıp signal, parent sonsuz uyur</td></tr>
+        <tr><td>lock'suz join</td><td>kontrol–wait arası yarış, sonsuz uyku</td></tr>
+        <tr><td>if'li P/C</td><td>araya giren → boş buffer'dan get, assert</td></tr>
+        <tr><td>tek CV + while</td><td>yanlış tür uyanır → herkes uyur</td></tr>
+        <tr class="hit"><td><b>iki CV + while</b></td><td><b>doğru</b></td></tr>
+      </table>
+      <div class="tip small"><span class="lbl">İkisi birlikte şart</span>İki CV "yanlış türü uyandırma"yı, while "uyanana dek durum değişti"yi çözer; biri eksikse bozuk.</div>
+      <div class="card"><h3>MAX slot: dairesel buffer</h3><p><code>int buffer[MAX]; fill, use, count;</code> · put: <code>buffer[fill] = v; fill = (fill+1) % MAX; count++;</code> · producer <code>count == MAX</code>'ta, consumer <code>count == 0</code>'da uyur. Kazanç: eşzamanlılık, daha az context switch.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · PRODUCER/CONSUMER · TEZGÂH -->
+<section class="slide" id="fPcTez" data-title="Tezgâh: producer/consumer">
+  <div class="hd"><p class="eyebrow">15 · Producer/consumer <span class="src">Hafta 13 · CV · s.19, s.33–36</span> <span class="pill i">Etkileşimli</span></p><h2>Sürümü seç, adım adım çalıştır: no data, herkes uyur ya da doğru çözüm</h2></div>
+  <div class="col" style="gap:9px">
+    <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap">
+      <span class="lab">sürüm</span><div class="seg" id="fPcTezSeg"><button class="btn ghost sel-on" data-v="if1">if · tek CV</button><button class="btn ghost" data-v="wh1">while · tek CV</button><button class="btn ghost" data-v="wh2">while · iki CV</button></div>
+      <span class="lab">senaryo</span><div class="seg" id="fPcTezSen"><button class="btn ghost sel-on" data-v="A">A · Tc2 araya girer</button><button class="btn ghost" data-v="B">B · Tc1, Tc2 önce uyur</button></div>
+    </div>
+    <div class="split" style="grid-template-columns:1fr 400px">
+      <div class="col" style="gap:8px">
+        <div class="g3" style="gap:8px">
+          <div class="fPcTh" id="fPcTezT0"><b style="color:var(--blue)">Tc1</b><span id="fPcTezS0">Ready</span></div>
+          <div class="fPcTh" id="fPcTezT1"><b style="color:var(--violet)">Tc2</b><span id="fPcTezS1">Ready</span></div>
+          <div class="fPcTh" id="fPcTezT2"><b style="color:var(--teal)">Tp</b><span id="fPcTezS2">Ready</span></div>
+        </div>
+        <div class="row" style="gap:12px;align-items:center">
+          <div class="vbox" id="fPcTezCnt"><small>count</small><b id="fPcTezCv">0</b></div>
+          <div class="col" style="gap:4px;flex:1">
+            <div class="fPcQ"><small id="fPcTezL1">cond</small><div class="fLq" id="fPcTezQ1"></div></div>
+            <div class="fPcQ" id="fPcTezR2"><small>empty</small><div class="fLq" id="fPcTezQ2"></div></div>
+          </div>
+          <button class="btn sm" id="fPcTezStep">Adım</button><button class="btn ghost sm" id="fPcTezPlay">Oynat</button><button class="btn ghost sm" id="fPcTezRst">Sıfırla</button>
+        </div>
+        <div class="msg sans inf" id="fPcTezMsg"></div>
+        <table class="t cmp" id="fPcTezH"></table>
+      </div>
+      <div class="col" style="gap:8px">
+        <pre class="code xs" id="fPcTezCode"></pre>
+        <div class="note small"><span class="lbl">İki CV</span>Aynı B senaryosunda Tc1'in signal'i <code>empty</code> kuyruğunda yalnız Tp'yi bulur → ilerleme sürer. <span class="pill i">Ek bilgi</span> iki CV izi kaynakta yok, aynı senaryodan türetildi.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · PRODUCER/CONSUMER · BROADCAST -->
+<section class="slide" id="fPcBc" data-title="Covering condition: broadcast">
+  <div class="hd"><p class="eyebrow">15 · Producer/consumer <span class="src">Hafta 13 · CV · s.40–42</span></p><h2>signal kimi uyandıracağını bilmez: broadcast herkesi uyandırır, while herkesin kendi koşuluna bakmasını sağlar</h2></div>
+  <div class="split" style="grid-template-columns:500px 1fr">
+    <div class="col" style="gap:10px">
+<pre class="code sm"><script type="text/x-c">int bytesLeft = MAX_HEAP_SIZE;
+void *allocate(int size) { lock(&m);
+    while (bytesLeft < size) wait(&c, &m);
+    bytesLeft -= size; unlock(&m); ... }
+void free(void *ptr, int size) { lock(&m);
+    bytesLeft += size; signal(&c); unlock(&m); }</script></pre>
+      <div class="warn small"><b>Bedel:</b> thundering herd: N thread uyanır, çoğu geri uyur (gereksiz context switch, lock çekişmesi). <span class="pill i">Ek bilgi</span> <b>Ne zaman:</b> bekleyenlerin koşulları farklı, kimin ilerleyeceği bilinmiyor; tek tür bekleyende <b>signal</b> yeter.</div>
+      <div class="note small"><span class="lbl">Not</span>Kitaptaki <code>free</code> libc'deki free ile çakışır; örnek kavramsal. <button class="btn ghost sm" data-goto="fTaCond">11 · signal / broadcast →</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <ol class="steps">
+        <li class="frag"><b>0 bayt boş.</b> Ta <code>allocate(100)</code>, Tb <code>allocate(10)</code> → ikisi de uyur, kuyruk {Ta, Tb}.</li>
+        <li class="frag">Tc <code>free(50)</code>: bytesLeft 50, <b>signal</b>.</li>
+        <li class="frag">Signal <b>Ta</b>'yı seçerse: 50 &lt; 100 → Ta geri uyur; Tb (10 ≤ 50) <b>hiç uyanmaz</b>.</li>
+        <li class="frag"><b>broadcast</b> (<code>pthread_cond_broadcast</code>): ikisi uyanır; Ta geri uyur, Tb ilerler → bytesLeft <b>40</b>.</li>
+      </ol>
+      <div class="tip small frag"><span class="lbl">Covering condition</span>Uyandırılması gereken tüm durumları kapsayan (muhafazakâr) koşul: broadcast + while. Lampson & Redell'in önerisi.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · SORU 1 -->
+<section class="slide qs fq" id="fPcS1" data-title="15 · Soru 1: iki CV izi">
+  <div class="hd"><p class="eyebrow">15 · Soru 1 / 3 · Producer/consumer <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:17px">Tek slot (MAX = 1), count başta 0. signal kuyrukta <b>en önce bekleyeni</b> uyandırır; uyanan Ready olur, lock'u geri alarak döner. Sıra: <b>Tc1 get dener · Tc2 get dener · Tp iki kez put dener (ikincide buffer dolu) · Tc1 çalışır ve get'i bitirir.</b> Tp'nin ilk put'undan sonra fill/empty kuyrukları? Tp ikinci put'ta ne yapar? Tc1'in get'inden sonra count, kuyruklar ve Tp'nin durumu? Tek CV olsaydı Tc1'in signal'i kimi uyandırabilirdi?</p>
+  <div class="qgrid" style="grid-template-columns:430px 1fr">
+<pre class="code xs"><script type="text/x-c">cond_t empty, fill; mutex_t mutex;
+void producer(int i) {
+    lock(&mutex);
+    while (count == 1) wait(&empty, &mutex);
+    put(i); signal(&fill); unlock(&mutex);
+}
+void consumer() {
+    lock(&mutex);
+    while (count == 0) wait(&fill, &mutex);
+    get(); signal(&empty); unlock(&mutex);
+}</script></pre>
+    <div class="col" style="gap:7px">
+      <table class="t cmp" id="fPcS1T">
+        <tr><th>olay</th><th lang="en">count</th><th lang="en">fill</th><th lang="en">empty</th></tr>
+        <tr class="frag" data-o="1"><td>Tc1: count 0 → wait(fill), uyur</td><td class="m">0</td><td class="m">{Tc1}</td><td class="m">{}</td></tr>
+        <tr class="frag" data-o="2"><td>Tc2: aynı, uyur</td><td class="m">0</td><td class="m">{Tc1, Tc2}</td><td class="m">{}</td></tr>
+        <tr class="frag" data-o="3"><td>Tp put 1: signal(fill) → Tc1 Ready</td><td class="m">1</td><td class="m">{Tc2}</td><td class="m">{}</td></tr>
+        <tr class="frag" data-o="4"><td>Tp put 2: count == 1 → wait(empty)</td><td class="m">1</td><td class="m">{Tc2}</td><td class="m">{Tp}</td></tr>
+        <tr class="frag hit" data-o="5"><td>Tc1: while recheck → get, signal(empty) → Tp</td><td class="m">0</td><td class="m">{Tc2}</td><td class="m">{}</td></tr>
+      </table>
+      <div class="sol small frag" data-o="6"><span class="lbl">Sonuç</span>count <b>0</b>, fill {Tc2}, empty {}, Tp <b>Ready</b> (Running değil, Mesa). Her signal karşı türü buldu.</div>
+      <div class="sol small frag" data-o="7"><span class="lbl">Tek CV</span>Kuyrukta Tc2 ve Tp → signal ikisinden birini uyandırabilir; <b>Tc2</b>'yi seçerse Tc2 boş buffer görüp uyur → herkes uyur. Doğrulama: put 1 − get 1 = count 0 ✓.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · SORU 2 -->
+<section class="slide qs fq" id="fPcS2" data-title="15 · Soru 2: dairesel buffer">
+  <div class="hd"><p class="eyebrow">15 · Soru 2 / 3 · Producer/consumer <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:18px">MAX = 3, başta fill = use = count = 0. Sıra: <b>put(A) · put(B) · get() · put(C) · put(D)</b>. Her adımdan sonra fill, use, count ve buffer? get() ne döndürür? Bir put daha gelirse ne olur (kod iki CV'li, p2 <code>while (count == MAX)</code>)?</p>
+  <div class="qgrid" style="grid-template-columns:430px 1fr">
+<pre class="code sm"><script type="text/x-c">int buffer[MAX]; int fill = 0, use = 0, count = 0;
+void put(int v) { buffer[fill] = v;
+    fill = (fill + 1) % MAX; count++; }
+int get() { int tmp = buffer[use];
+    use = (use + 1) % MAX; count--; return tmp; }</script></pre>
+    <div class="col" style="gap:7px">
+      <table class="t cmp" id="fPcS2T">
+        <tr><th>işlem</th><th lang="en">fill</th><th lang="en">use</th><th lang="en">count</th><th lang="en">buffer[0..2]</th></tr>
+        <tr class="frag" data-o="1"><td>put(A)</td><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">[A, –, –]</td></tr>
+        <tr class="frag" data-o="2"><td>put(B)</td><td class="m">2</td><td class="m">0</td><td class="m">2</td><td class="m">[A, B, –]</td></tr>
+        <tr class="frag" data-o="3"><td>get() → <b>A</b></td><td class="m">2</td><td class="m">1</td><td class="m">1</td><td class="m">[A, B, –]</td></tr>
+        <tr class="frag" data-o="4"><td>put(C)</td><td class="m">(2+1)%3 = <b>0</b></td><td class="m">1</td><td class="m">2</td><td class="m">[A, B, C]</td></tr>
+        <tr class="frag hit" data-o="5"><td>put(D)</td><td class="m">1</td><td class="m">1</td><td class="m"><b>3</b></td><td class="m">[D, B, C]</td></tr>
+      </table>
+      <div class="sol small frag" data-o="6"><span class="lbl">Sonuç</span>fill 1, use 1, count 3; D, alınmış A'nın yerine yazıldı. Sıradaki get'ler B, C, D (FIFO). Bir put daha: <code>count == MAX</code> → <b>wait(&empty)</b>, producer uyur.</div>
+      <div class="sol small frag" data-o="7"><span class="lbl">Doğrulama</span>4 put − 1 get = count 3 ✓ · fill 4 put'tan sonra 4 % 3 = 1 ✓ · use 1 get'ten sonra 1 ✓.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · SORU 3 -->
+<section class="slide qs fq" id="fPcS3" data-title="15 · Soru 3: signal mı broadcast mı?">
+  <div class="hd"><p class="eyebrow">15 · Soru 3 / 3 · Producer/consumer <span class="pill w">İz</span></p></div>
+  <p class="qtext" style="font-size:18px">bytesLeft başta 0. Ta <code>allocate(100)</code>, Tb <code>allocate(10)</code> çağırıp uyur (kuyruk {Ta, Tb}); sonra Tc <code>free(50)</code> çağırır. <b>(a)</b> signal Ta'yı uyandırırsa sonuç? <b>(b)</b> broadcast kullanılırsa her thread ne yapar, bytesLeft son değeri? <b>(c)</b> broadcast neden while ister?</p>
+  <div class="qgrid" style="grid-template-columns:470px 1fr">
+<pre class="code sm"><script type="text/x-c">int bytesLeft = 0;
+void allocate(int size) { lock(&m);
+    while (bytesLeft < size) wait(&c, &m);
+    bytesLeft -= size; unlock(&m); }
+void free(int size) { lock(&m);
+    bytesLeft += size;
+    signal(&c);   // ya da broadcast(&c)
+    unlock(&m); }</script></pre>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag"><span class="lbl">a · signal → Ta</span>bytesLeft 50. Ta: 50 &lt; 100 → <b>geri uyur</b>. Tb'yi kimse uyandırmaz (10 ≤ 50 olduğu hâlde) → <b>ilerleme yok</b>.</div>
+      <div class="sol small frag"><span class="lbl">b · broadcast</span>İkisi de Ready. Ta (50 &lt; 100) geri uyur; Tb (10 ≤ 50) ilerler → bytesLeft = <b>40</b>. Ta sonra tekrar bakarsa 40 &lt; 100, yine uyur.</div>
+      <div class="sol small frag"><span class="lbl">c · while</span>Uyanan her thread koşulu yeniden kontrol etmeli: bazıları hiç uyanmamalıydı (Ta), biri durumu değiştirmiş olabilir (Mesa).</div>
+      <div class="sol small frag"><span class="lbl">Doğrulama</span>0 + 50 − 10 = 40 ✓.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · D / Y -->
+<section class="slide" id="fPcDy" data-title="15 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">15 · Producer/consumer · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fPcDyBox">
+    <div class="dyr" data-a="Y"><p>1 · Mesa semantiğinde signal atan thread'in uyandırdığı thread hemen çalışmaya başlar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yalnız Ready olur; "hemen çalışır" Hoare'dur.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Tek CV ve while kullanan çok producer/consumer kodunda while doğruluk hatasını giderir ama tüm thread'ler uyuyabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Consumer'ın signal'i başka consumer'ı uyandırabilir → everyone asleep.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · İki CV (empty, fill) kullanılıyorsa while'a gerek kalmaz, çünkü yanlış türü uyandırma sorunu çözülmüştür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Aynı türden başka thread araya girip durumu değiştirebilir; Mesa'da while hâlâ şart.</div></div>
+    <div class="dyr" data-a="D"><p>4 · Broadcast bekleyen tüm thread'leri uyandırır; her biri koşulunu while ile tekrar kontrol ettiği için sonuç doğrudur ama gereksiz uyanmalar maliyet getirir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru ama pahalı: thundering herd.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · Buffer'daki producer ve consumer için <code>put</code>/<code>get</code> kendi içinde senkronizedir, çağıran lock tutmak zorunda değildir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">put/get senkronize değil; lock altında çağrılır.</div></div>
+  </div>
+</section>
+
+<!-- parça: 16-semaphore.html -->
+<!-- 16 · SEMAPHORE · TANIM -->
+<section class="slide" id="fSmTanim" data-sec="16 · Semaphore" data-title="Semaphore: sem_init, sem_wait, sem_post">
+  <div class="hd"><p class="eyebrow">16 · Semaphore <span class="src">Hafta 13 · Semaphore · s.3–5</span></p><h2>Semaphore tamsayı değerli bir nesnedir: wait azaltır, negatifse uyur; post artırır, birini uyandırır</h2></div>
+  <div class="split" style="grid-template-columns:1fr 420px">
+    <div class="col" style="gap:10px">
+<pre class="code sm"><script type="text/x-c">#include <semaphore.h>
+sem_t s;
+sem_init(&s, 0, 1);   // adres, pshared, başlangıç değeri</script></pre>
+      <div class="kv"><code>&amp;s</code><b class="sm">semaphore'un adresi</b><code>0</code><b class="sm">pshared: 0 → aynı süreçteki thread'ler paylaşır</b><code>1</code><b>başlangıç değeri <span style="font:600 13px var(--mono);color:var(--soft)">(sınavda "X kaç?" = 3. argüman)</span></b></div>
+      <div class="g2" style="gap:10px">
+<pre class="code sm frag"><script type="text/x-c">int sem_wait(sem_t *s) {
+    s->value--;          // önce azalt
+    if (s->value < 0)    // sonra bak
+        sleep;
+}</script></pre>
+<pre class="code sm frag"><script type="text/x-c">int sem_post(sem_t *s) {
+    s->value++;
+    if (bekleyen var)
+        wake one;   // asla beklemez
+}</script></pre>
+      </div>
+      <div class="tip small frag"><span class="lbl">Daha da kısası</span>wait: değer−1 → &lt; 0 ise uyu · post: değer+1 → bekleyen varsa birini uyandır · uyanan thread değeri tekrar azaltmaz</div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="warn"><b>Değer negatif olabilir:</b> OSTEP semaphore'unda değer negatifken <b>|değer| = bekleyen thread sayısı</b> (−3 → 3 thread uyuyor). Bölüm 18'deki Zemaphore bu noktada farklı davranır.</div>
+      <div class="warn small"><b>"Değer 0 ise bekler" eksik:</b> wait önce azaltır, sonra &lt; 0'a bakar. Değer 0 iken çağıran −1 yapar ve uyur; ≥ 1 iken çağıran hemen döner.</div>
+      <div class="tip small"><span class="lbl">CV'den farkı</span> <span class="pill i">Ek bilgi</span> CV'nin signal'i bekleyen yoksa <b>kaybolur</b>; sem_post değeri artırarak sinyali <b>hatırlar</b>.</div>
+      <p class="cap"><span class="pill i">Ek bilgi</span> Semaphore'u Dijkstra buldu: sem_wait = <b>P</b> (proberen, dene), sem_post = <b>V</b> (verhogen, artır). Azaltma + kontrol atomik yürür.</p>
+      <div class="note small"><span class="lbl">Bağlantı</span>Uyuma/uyandırma kuyruklu lock'taki park/unpark'la aynı fikir. <button class="btn ghost sm" data-goto="fLoPark">park ve unpark →</button> <button class="btn ghost sm" data-goto="fCvPaket">CV: wait ve signal →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · SEMAPHORE · HOCANIN ÇİZİMİ -->
+<section class="slide" id="fSmIz4" data-title="Hocanın çizimi: 0 → −3 → −2">
+  <div class="hd"><p class="eyebrow">16 · Semaphore <span class="src">Hafta 13 · Semaphore · s.6</span></p><h2>Başlangıç 0: üç wait değeri −3 yapar, bir post −2'ye çıkarır; |değer| bekleyen sayısıdır</h2></div>
+  <div class="split" style="grid-template-columns:1fr 400px">
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th>zaman</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>s</th><th>bekleyen</th></tr>
+        <tr><td class="m">t0</td><td></td><td></td><td></td><td></td><td class="res">0</td><td>–</td></tr>
+        <tr class="frag" data-o="1"><td class="m">t1</td><td>sem_wait → uyur</td><td></td><td></td><td></td><td class="res">−1</td><td>T1</td></tr>
+        <tr class="frag" data-o="2"><td class="m">t2</td><td></td><td>sem_wait → uyur</td><td></td><td></td><td class="res">−2</td><td>T1, T2</td></tr>
+        <tr class="frag" data-o="3"><td class="m">t3</td><td></td><td></td><td>sem_wait → uyur</td><td></td><td class="res">−3</td><td>T1, T2, T3</td></tr>
+        <tr class="frag hit" data-o="4"><td class="m">t4</td><td></td><td></td><td></td><td>sem_post → birini uyandırır</td><td class="res">−2</td><td>2 thread</td></tr>
+      </table>
+      <div class="chips frag" data-o="4"><span class="chip">3 × wait → −3 (3 uyuyan)</span><span class="chip">1 × post → −2 (2 uyuyan)</span><span class="chip">kontrol: 0 + 1 − 3 = −2</span></div>
+      <div class="mq s" style="min-height:0"><code>t4'ten sonra T4 bir post daha yapsa s ve bekleyen kaç olur?</code><span class="tap">tıkla</span><div class="ans">s = <b>−1</b>, 1 thread bekler (|−1| = 1). Kontrol: 0 + 2 − 3 = −1.</div></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="warn"><b>T1 de uyur:</b> başlangıç 0 olduğu için ilk wait bile 0 → −1 yapar. Başlangıç 1 olsaydı T1 geçerdi: 1 → 0 → −1 → −2, post sonrası <b>−1</b> (1 bekleyen).</div>
+      <div class="warn small"><b>Hangisi uyanır?</b> Kaynak yalnız "birini" der; FIFO garantisi yok. Sınavda "T1 uyanır" diye kesin yazma, "bekleyenlerden biri" yaz.</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>negatif değer = uyuyan sayısı · post |değer|'i 1 azaltır · son değer = başlangıç + post − wait</div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · SEMAPHORE · LOCK -->
+<section class="slide" id="fSmLock" data-title="Binary semaphore: lock için X = 1">
+  <div class="hd"><p class="eyebrow">16 · Semaphore <span class="src">Hafta 13 · Semaphore · s.7–8</span></p><h2>Lock olarak semaphore X = 1 ile başlar: T0 geçer, T1 −1'e inip uyur, post T1'i uyandırır</h2></div>
+  <div class="split" style="grid-template-columns:400px 1fr">
+    <div class="col" style="gap:9px">
+<pre class="code sm"><script type="text/x-c">sem_t m;
+sem_init(&m, 0, X);   // X = ?
+sem_wait(&m);
+// kritik bölge
+sem_post(&m);</script></pre>
+      <div class="sol small frag" data-o="1"><span class="lbl">X = 1</span>İlk gelen 1 → 0 yapıp geçer, ikinci 0 → −1 yapıp uyur. İki durum (held / not held) → <b>binary semaphore</b>.<br><b>X = 0:</b> ilk thread bile −1 yapar, sonsuza dek uyur · <b>X = 2:</b> iki thread aynı anda içeride.</div>
+      <div class="mq s" style="min-height:0"><code>Uyanan T1 sem_wait'ten dönerken değeri tekrar düşürür mü?</code><span class="tap">tıkla</span><div class="ans"><b>Hayır.</b> Azaltmayı uyumadan önce yaptı (0 → −1). Post sonrası değer 0 kalır.</div></div>
+      <p class="cap"><b>Kaynak hataları:</b> Slaytta "sema_wait", "crit set", satır 13'te "<b>wait(T1)</b>", "retruns" yazıyor → doğrusu sem_wait, crit sect, <b>wake(T1)</b> (T0 beklemez, T1'i uyandırır), returns.</p>
+    </div>
+    <div class="col" style="gap:8px">
+      <table class="t cmp">
+        <tr><th>adım</th><th>değer</th><th>Thread 0</th><th>Thread 1</th></tr>
+        <tr class="frag" data-o="2"><td class="m">1</td><td class="m">1 → 0</td><td>sem_wait() döner, kritik bölge</td><td>Ready</td></tr>
+        <tr class="frag" data-o="3"><td class="m">2</td><td class="m">0</td><td>Interrupt; switch → T1</td><td>Running</td></tr>
+        <tr class="frag" data-o="4"><td class="m">3</td><td class="m">0 → −1</td><td>Ready</td><td>call sem_wait(): azalt</td></tr>
+        <tr class="frag" data-o="5"><td class="m">4</td><td class="m">−1</td><td>Ready</td><td>(sem &lt; 0) → sleep · <b>Sleeping</b></td></tr>
+        <tr class="frag" data-o="6"><td class="m">5</td><td class="m">−1</td><td>switch → T0; kritik bölge biter</td><td>Sleeping</td></tr>
+        <tr class="frag hit" data-o="7"><td class="m">6</td><td class="m">−1 → 0</td><td>sem_post(): artır, <b>wake(T1)</b></td><td>Sleeping → Ready</td></tr>
+        <tr class="frag" data-o="8"><td class="m">7</td><td class="m">0</td><td>Ready</td><td>sem_wait() returns · değer <b>0 kalır</b></td></tr>
+        <tr class="frag" data-o="9"><td class="m">8</td><td class="m">0 → 1</td><td>Ready</td><td>kritik bölge → sem_post()</td></tr>
+      </table>
+      <div class="tip small frag" data-o="9"><span class="lbl">Daha da kısası</span>lock = sem_init(m, 0, <b>1</b>) · wait = lock() · post = unlock() · bir wait + bir post → değer başa (1) döner</div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · SEMAPHORE · SIRALAMA -->
+<section class="slide" id="fSmSira" data-title="Sıralama: parent child'ı bekler, X = 0">
+  <div class="hd"><p class="eyebrow">16 · Semaphore <span class="src">Hafta 13 · Semaphore · s.9</span></p><h2>Olay beklerken başlangıç değeri 0: ebeveyn wait eder, çocuk post eder</h2></div>
+  <div class="split" style="grid-template-columns:1fr 430px">
+    <div class="col" style="gap:9px">
+<pre class="code sm"><script type="text/x-c">void *child(void *arg) {
+    printf("child\n"); sem_post(&s); return NULL;
+}
+sem_init(&s, 0, 0);                      // X = 0
+pthread_create(&c, NULL, child, NULL);   // önce "parent: begin"
+sem_wait(&s); printf("parent: end\n");</script></pre>
+      <table class="t cmp frag">
+        <tr><th></th><th>lock</th><th>sıralama</th></tr>
+        <tr><td>wait / post</td><td><b>aynı</b> thread</td><td>wait bir thread, post <b>başka</b> thread</td></tr>
+        <tr><td>başlangıç</td><td class="m">X = 1</td><td class="m">X = 0</td></tr>
+        <tr><td>anlamı</td><td>bir thread girebilir</td><td>olay henüz olmadı</td></tr>
+      </table>
+      <p class="cap"><b>Kaynak hatası:</b> Slaytta <code>pthread_create(c, …)</code> yazıyor → doğrusu <code>pthread_create(&amp;c, …)</code> (ilk argüman pthread_t işaretçisi).</p>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="card frag" style="border-color:var(--green)"><h3>X = 0 ✓</h3><p>Çıktı her zamanlamada aynı: <b>parent: begin → child → parent: end</b>. Ebeveyn önce gelirse uyur; çocuk önce gelirse post değeri 1 yapıp olayı saklar.</p></div>
+      <div class="card frag" style="border-color:var(--red)"><h3>X = 1 ✗</h3><p>Ebeveyn hiç beklemeden geçer (1 → 0); <b>parent: end</b>, <b>child</b>'dan önce basılabilir.</p></div>
+      <div class="tip small"><span class="lbl">CV'ye göre</span> <span class="pill i">Ek bilgi</span> CV ile aynı iş için done + lock + while gerekirdi; semaphore'un değeri durumu kendisi tutar.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span><button class="btn ghost sm" data-goto="fCvJoin">aynı iş CV ile →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · SEMAPHORE · CASE 1 / 2 -->
+<section class="slide" id="fSmCase" data-title="Sıralama izi: iki zamanlama, aynı sonuç">
+  <div class="hd"><p class="eyebrow">16 · Semaphore <span class="src">Hafta 13 · Semaphore · s.10–11</span> <span class="pill i">Etkileşimli</span></p><h2>Parent önce uyur ya da child önce post eder: iki zamanlamada da son değer 0, çıktı aynı</h2></div>
+  <div class="split" style="grid-template-columns:1fr 330px">
+    <div class="col" style="gap:8px">
+      <div class="seg" id="fSmCaseSeg"><button class="btn ghost sel-on" data-v="1">Case 1: parent önce wait</button><button class="btn ghost" data-v="2">Case 2: child önce biter</button></div>
+      <table class="t cmp" id="fSmCase1">
+        <tr><th>#</th><th>değer</th><th>parent</th><th>durum</th><th lang="en">child</th><th>durum</th></tr>
+        <tr class="frag" data-o="1"><td class="m">1</td><td class="m">0</td><td>Create(Child)</td><td>Running</td><td></td><td>Ready</td></tr>
+        <tr class="frag" data-o="1"><td class="m">2</td><td class="m">0</td><td>call sem_wait()</td><td>Running</td><td></td><td>Ready</td></tr>
+        <tr class="frag" data-o="1"><td class="m">3</td><td class="m">−1</td><td>decrement sem</td><td>Running</td><td></td><td>Ready</td></tr>
+        <tr class="frag hit" data-o="1"><td class="m">4</td><td class="m">−1</td><td>(sem &lt; 0) → sleep</td><td><b>Sleeping</b></td><td></td><td>Ready</td></tr>
+        <tr class="frag" data-o="2"><td class="m">5</td><td class="m">−1</td><td>switch → child</td><td>Sleeping</td><td>child runs</td><td>Running</td></tr>
+        <tr class="frag" data-o="2"><td class="m">6</td><td class="m">−1</td><td></td><td>Sleeping</td><td>call sem_post()</td><td>Running</td></tr>
+        <tr class="frag" data-o="2"><td class="m">7</td><td class="m">0</td><td></td><td>Sleeping</td><td>increment sem</td><td>Running</td></tr>
+        <tr class="frag hit" data-o="2"><td class="m">8</td><td class="m">0</td><td></td><td>Ready</td><td>wake(Parent)</td><td>Running</td></tr>
+        <tr class="frag" data-o="3"><td class="m">9</td><td class="m">0</td><td></td><td>Ready</td><td>sem_post() returns</td><td>Running</td></tr>
+        <tr class="frag" data-o="3"><td class="m">10</td><td class="m">0</td><td>switch → parent</td><td>Running</td><td></td><td>Ready</td></tr>
+        <tr class="frag" data-o="3"><td class="m">11</td><td class="m">0</td><td>sem_wait() returns</td><td>Running</td><td></td><td>Ready</td></tr>
+      </table>
+      <table class="t cmp" id="fSmCase2" style="display:none">
+        <tr><th>#</th><th>değer</th><th>parent</th><th>durum</th><th lang="en">child</th><th>durum</th></tr>
+        <tr class="frag" data-o="1"><td class="m">1</td><td class="m">0</td><td>Create(Child)</td><td>Running</td><td></td><td>Ready</td></tr>
+        <tr class="frag" data-o="1"><td class="m">2</td><td class="m">0</td><td>Interrupt; switch → child</td><td>Ready</td><td>child runs</td><td>Running</td></tr>
+        <tr class="frag" data-o="1"><td class="m">3</td><td class="m">0</td><td></td><td>Ready</td><td>call sem_post()</td><td>Running</td></tr>
+        <tr class="frag" data-o="2"><td class="m">4</td><td class="m">1</td><td></td><td>Ready</td><td>increment sem</td><td>Running</td></tr>
+        <tr class="frag hit" data-o="2"><td class="m">5</td><td class="m">1</td><td></td><td>Ready</td><td>wake(nobody)</td><td>Running</td></tr>
+        <tr class="frag" data-o="2"><td class="m">6</td><td class="m">1</td><td></td><td>Ready</td><td>sem_post() returns</td><td>Running</td></tr>
+        <tr class="frag" data-o="2"><td class="m">7</td><td class="m">1</td><td>parent runs</td><td>Running</td><td>switch → parent</td><td>Ready</td></tr>
+        <tr class="frag" data-o="3"><td class="m">8</td><td class="m">1</td><td>call sem_wait()</td><td>Running</td><td></td><td>Ready</td></tr>
+        <tr class="frag" data-o="3"><td class="m">9</td><td class="m">0</td><td>decrement sem</td><td>Running</td><td></td><td>Ready</td></tr>
+        <tr class="frag hit" data-o="3"><td class="m">10</td><td class="m">0</td><td><b>(sem ≥ 0) → uyumaz, devam</b></td><td>Running</td><td></td><td>Ready</td></tr>
+        <tr class="frag" data-o="3"><td class="m">11</td><td class="m">0</td><td>sem_wait() returns</td><td>Running</td><td></td><td>Ready</td></tr>
+      </table>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="warn small"><b>Case 2, satır 10:</b> Slaytta "(sem&lt;0)→awake" yazıyor → doğrusu <b>sem = 0, negatif değil → parent uyumadan devam eder</b>. Uyumadığı için "awake" da olmaz. Ayrıca "retruns" → returns.</div>
+      <div class="sol small frag" data-o="4"><span class="lbl">Aynı sonuç</span>İki case'te de 1 wait + 1 post → son değer <b>0</b>, çıktı begin → child → end. Fark yalnız parent'ın uyuyup uyumaması.</div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>Case 2 CV'de done'suz kayıp signal'di; semaphore post'u değerde saklar (0 → 1), sonraki wait uyumadan harcar.</div>
+      <p class="hint">Üstteki düğmeyle iki zamanlama arasında geç; → satırları gruplar halinde açar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · SEMAPHORE · TEZGÂH -->
+<section class="slide" id="fSmTez" data-title="Tezgâh: semaphore değeri">
+  <div class="hd"><p class="eyebrow">16 · Semaphore <span class="src">Hafta 13 · Semaphore · s.4–11</span> <span class="pill i">Etkileşimli</span></p><h2>Başlangıç değerini seç, thread'lerle wait/post yap: değer, uyuyan kuyruğu ve tutarlılık anlık görünür</h2></div>
+  <div class="split" style="grid-template-columns:1fr 390px">
+    <div class="col" style="gap:7px">
+      <div class="row" style="gap:7px;align-items:center"><span class="lab">başlangıç <input class="inp" id="fSmTzS0" value="1" style="width:56px"></span><button class="btn ghost sm" data-fsm="1">lock 1</button><button class="btn ghost sm" data-fsm="0">sıralama 0</button><button class="btn ghost sm" data-fsm="3">N = 3</button><button class="btn ghost sm" id="fSmTzDemo">Hocanın çizimi</button><button class="btn ghost sm" id="fSmTzRst">Sıfırla</button></div>
+      <div id="fSmTzThr" class="col" style="gap:5px"></div>
+      <div class="msg sans inf" id="fSmMsg"></div>
+      <table class="t cmp" id="fSmTzH"></table>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="row" style="gap:10px;align-items:flex-end">
+        <div class="vbox big" id="fSmTzV"><small>s</small><b id="fSmTzVv">1</b></div>
+        <div class="col" style="gap:3px;flex:1"><span class="hint">uyuyan kuyruğu (FIFO varsayımı)</span><div class="fLq" id="fSmTzQ"></div></div>
+      </div>
+      <div class="fSmChk" id="fSmTzChk"></div>
+      <table class="t cmp" id="fSmTzK">
+        <tr><th>kullanım</th><th>başlangıç</th></tr>
+        <tr><td>lock (binary semaphore)</td><td class="m">1</td></tr>
+        <tr><td>parent child'ı bekler</td><td class="m">0</td></tr>
+        <tr><td>bounded buffer: empty · full · mutex</td><td class="m">MAX · 0 · 1</td></tr>
+        <tr><td>rwlock: lock · writelock</td><td class="m">1 · 1</td></tr>
+        <tr><td>dining philosophers: forks[i]</td><td class="m">1</td></tr>
+      </table>
+      <div class="tip small"><span class="lbl">Kural</span>Başlangıç değeri = başta kaç thread sem_wait'ten <b>uyumadan</b> geçebilmeli?</div>
+      <div class="warn small"><b>Gösterim:</b> OSTEP semaphore'u, değer negatif olabilir. Kaynak "birini uyandırır" der; FIFO burada yalnız varsayım. Zemaphore (→ 18) farklıdır.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · SORU 1 -->
+<section class="slide qs fq" id="fSmS1" data-title="16 · Soru 1: semaphore değer izi">
+  <div class="hd"><p class="eyebrow">16 · Soru 1 / 2 · Semaphore <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:18.5px"><b>Verilen:</b> <code>sem_init(&amp;s, 0, 2);</code> OSTEP semaphore'u (değer negatif olabilir). wait önce azaltır, sonuç &lt; 0 ise çağıran uyur; post artırır, bekleyen varsa birini uyandırır; uyanan thread değeri tekrar azaltmaz. Sıra: <b>T1 wait · T2 wait · T3 wait · T4 wait · T1 post · T2 post</b>, sonra uyanan iki thread (T3, T4) birer post eder. <b>İste:</b> her adımdan sonra s ve uyuyan sayısı; son değer; başka bir yoldan kontrol.</p>
+  <div class="qgrid" style="grid-template-columns:330px 1fr">
+    <div class="pan"><h4>Kurallar</h4>
+      <ul class="pl">
+        <li>wait: s − 1; s &lt; 0 → uyu</li>
+        <li>post: s + 1; uyuyan varsa biri Ready</li>
+        <li>uyanan wait'ten döner, s'ye dokunmaz</li>
+        <li>s &lt; 0 iken uyuyan = |s|</li>
+      </ul>
+    </div>
+    <div class="col" style="gap:7px">
+      <table class="t cmp">
+        <tr><th>adım</th><th>s</th><th>uyuyan</th><th>ne oldu</th></tr>
+        <tr class="frag" data-o="1"><td>T1 wait</td><td class="res">2 → 1</td><td class="m">0</td><td>1 ≥ 0 → geçti</td></tr>
+        <tr class="frag" data-o="2"><td>T2 wait</td><td class="res">1 → 0</td><td class="m">0</td><td>0 ≥ 0 → geçti</td></tr>
+        <tr class="frag" data-o="3"><td>T3 wait</td><td class="res">0 → −1</td><td class="m">1</td><td>−1 &lt; 0 → T3 uyur</td></tr>
+        <tr class="frag" data-o="4"><td>T4 wait</td><td class="res">−1 → −2</td><td class="m">2</td><td>T4 de uyur</td></tr>
+        <tr class="frag" data-o="5"><td>T1 post</td><td class="res">−2 → −1</td><td class="m">1</td><td>T3 ya da T4'ten biri uyanır</td></tr>
+        <tr class="frag" data-o="6"><td>T2 post</td><td class="res">−1 → 0</td><td class="m">0</td><td>diğeri uyanır</td></tr>
+        <tr class="frag" data-o="7"><td>T3 post</td><td class="res">0 → 1</td><td class="m">0</td><td>bekleyen yok</td></tr>
+        <tr class="frag hit" data-o="8"><td>T4 post</td><td class="res">1 → 2</td><td class="m">0</td><td>bekleyen yok</td></tr>
+      </table>
+      <div class="sol small frag" data-o="9"><span class="lbl">Sonuç</span><b>Son değer 2.</b> Kontrol 1: başlangıç + post − wait = 2 + 4 − 4 = 2 ✓. Kontrol 2: 4 wait sonrası 2 − 4 = −2 → |−2| = 2 uyuyan (T3, T4) ✓; iki post ikisini de uyandırır → 0 uyuyan.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · SORU 2 -->
+<section class="slide qs fq" id="fSmS2" data-title="16 · Soru 2: başlangıç değeri kaç?">
+  <div class="hd"><p class="eyebrow">16 · Soru 2 / 2 · Semaphore <span class="pill w">Doldur</span></p></div>
+  <p class="qtext" style="font-size:19px"><b>Verilen:</b> semaphore şu üç iş için kullanılıyor. Her biri için <code>sem_init</code>'in 3. argümanı kaç olmalı? (a) kritik bölgeyi koruyan lock; (b) child bitince post eder, parent wait ile bekler; (c) 5 slotlu tamponda <code>empty</code> (boş yer) ve <code>full</code> (dolu yer). <b>İste:</b> doğru değer ve yanlış değerde ne olacağı.</p>
+  <div class="col" style="gap:10px">
+    <table class="t">
+      <tr><th>kullanım</th><th>değer</th><th>yanlış değer seçilirse</th></tr>
+      <tr><td>(a) lock</td><td><span class="blank frag">1</span></td><td class="frag with">0 → ilk thread bile −1 yapıp uyur, kimse giremez · 2 → iki thread aynı anda içeride</td></tr>
+      <tr><td>(b) parent child'ı bekler</td><td><span class="blank frag">0</span></td><td class="frag with">1 → parent beklemeden geçer; "parent: end" "child"dan önce basılabilir</td></tr>
+      <tr><td>(c) empty (5 slot)</td><td><span class="blank frag">5</span></td><td class="frag with">0 → producer hiç başlayamaz (ilk wait uyur)</td></tr>
+      <tr><td>(c) full</td><td><span class="blank frag">0</span></td><td class="frag with">5 → consumer boş tampondan okur</td></tr>
+    </table>
+    <div class="sol frag"><span class="lbl">Kural</span>Başlangıç değeri = hemen (uyumadan) geçebilecek thread / kaynak sayısı. Lock: 1 kişi · olay henüz olmadı: 0 · 5 boş yer: 5 · başta dolu yer yok: 0.</div>
+  </div>
+</section>
+
+<!-- 16 · D / Y -->
+<section class="slide" id="fSmDy" data-title="16 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">16 · Semaphore · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fSmDyBox">
+    <div class="dyr" data-a="D"><p>1 · OSTEP'in semaphore tanımında değer negatifken mutlak değeri bekleyen thread sayısına eşittir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">−3 → 3 thread uyuyor. Her uyuyan wait'te bir azaltma yapmıştır.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · Bekleyen thread yokken çağrılan sem_post, CV'deki signal gibi hiçbir iz bırakmaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Değeri artırır; sinyal hatırlanır. Sonraki wait bu değeri harcayıp uyumadan geçer (Case 2).</div></div>
+    <div class="dyr" data-a="Y"><p>3 · sem_wait'ten uyandırılan thread, dönmeden önce değeri bir kez daha azaltır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Azaltmayı uyumadan önce yaptı; uyanınca değere dokunmadan döner.</div></div>
+    <div class="dyr" data-a="D"><p>4 · Binary semaphore'u lock olarak kullanmak için başlangıç değeri 1 olmalıdır; 0 olsaydı ilk wait bile uyurdu.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">X = 0'da ilk thread 0 → −1 yapar ve post eden olmadığı için sonsuza dek uyur.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · Değeri 1 olan bir semaphore'da sem_wait çağıran thread uyur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">1 → 0 olur, uyumaz. Uyku yalnız azaltma sonrası değer &lt; 0 ise.</div></div>
+  </div>
+</section>
+
+<!-- parça: 17-sem-buffer.html -->
+<!-- 17 · BOUNDED BUFFER · EMPTY / FULL -->
+<section class="slide" id="fSbPut" data-sec="17 · Semaphore: bounded buffer" data-title="Bounded buffer: empty ve full">
+  <div class="hd"><p class="eyebrow">17 · Bounded buffer <span class="src">Hafta 13 · Semaphore · s.12–14</span></p><h2>empty boş yeri, full dolu yeri sayar: producer wait(empty) → put → post(full)</h2></div>
+  <div class="split" style="grid-template-columns:1fr 480px">
+    <div class="col" style="gap:11px">
+      <p class="lead"><b>Dairesel tampon</b> (<code>buffer[MAX]</code>): <code>fill</code> sıradaki yazılacak, <code>use</code> sıradaki okunacak indeks. Satır adları (f1, f2, g1, g2) sınavda geçer.</p>
+<pre class="code sm"><script type="text/x-c">void put(int value) {
+    buffer[fill] = value;          // f1
+    fill = (fill + 1) % MAX;       // f2
+}
+int get() {
+    int tmp = buffer[use];         // g1
+    use = (use + 1) % MAX;         // g2
+    return tmp;
+}</script></pre>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>empty = MAX, full = 0 · producer boş yer, consumer dolu yer bekler · % MAX: sona gelince başa döner</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Aynı problem CV ile de çözülmüştü. <button class="btn ghost sm" data-goto="fPcSorun">producer/consumer (CV) →</button></div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="card"><h3>İlk deneme: <span lang="en" style="text-transform:none">empty = MAX, full = 0</span></h3>
+        <table class="t cmp">
+          <tr><th lang="en">producer</th><th lang="en">consumer</th></tr>
+          <tr><td class="m">P1 wait(&amp;empty)</td><td class="m">C1 wait(&amp;full)</td></tr>
+          <tr><td class="m">P2 put(i)</td><td class="m">C2 tmp = get()</td></tr>
+          <tr><td class="m">P3 post(&amp;full)</td><td class="m">C3 post(&amp;empty)</td></tr>
+        </table></div>
+      <div class="warn small"><b>Counting semaphore:</b> değer = kaynak sayısı (boş / dolu yer), binary değil. <b>MAX = 1 ve tek producer / tek consumer'da doğru</b>; MAX &gt; 1 ve çok producer'da yarış çıkar. <span class="pill i">Ek bilgi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · MAX > 1 YARIŞ -->
+<section class="slide" id="fSbYaris" data-title="MAX > 1: iki producer aynı fill'e yazar">
+  <div class="hd"><p class="eyebrow">17 · Bounded buffer <span class="src">Hafta 13 · Semaphore · s.14–15</span> <span class="pill i">Etkileşimli</span></p><h2>empty birden çok thread'i geçirir: f1 ile f2 arasında kesilince veri ezilir, bir yer boş kalır</h2></div>
+  <div class="split" style="grid-template-columns:1fr 400px">
+    <table class="t cmp" id="fSbYT">
+      <tr><th>#</th><th>P1</th><th>P2</th><th>sonuç</th></tr>
+      <tr class="frag" data-o="1"><td>1</td><td class="m">wait(&amp;empty) geçti</td><td></td><td></td></tr>
+      <tr class="frag" data-o="2"><td>2</td><td class="m">(kesme →)</td><td class="m">wait(&amp;empty) geçti</td><td>ikisi de put'a girebilir</td></tr>
+      <tr class="frag" data-o="3"><td>3</td><td></td><td class="m">f1: buffer[fill] = v</td><td>fill = k; k yerinde P2'nin verisi</td></tr>
+      <tr class="frag fSbBad" data-o="4"><td>4</td><td class="m">(← kesme) f1: buffer[fill] = v</td><td></td><td><b>aynı k</b> yerine P1 yazar → P2'nin verisi <b>ezildi</b></td></tr>
+      <tr class="frag" data-o="5"><td>5</td><td class="m">f2: fill = fill + 1</td><td></td><td>fill = k+1</td></tr>
+      <tr class="frag" data-o="6"><td>6</td><td></td><td class="m">f2: fill = fill + 1</td><td>fill = k+2 → k+1 yeri hiç yazılmadı</td></tr>
+    </table>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag" data-o="7"><span class="lbl">Sonuç · iki hata</span>Bir veri <b>kaybolur</b> (ezilir); bir yer hiç yazılmaz ama consumer onu dolu sanıp okur. <span class="pill i">Ek bilgi</span></div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>put = <b>kritik bölge</b> (f1 + f2) → mutex gerek</div>
+      <div class="warn small"><b>Çizim ≠ kod:</b> çizimde <code>fill = fill + 1</code>; kodda <code>(fill + 1) % MAX</code>.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span>counter++ yarışıyla aynı kalıp: oku → yaz arasında kesme. <button class="btn ghost sm" data-goto="fCcRace">counter++ yarışı →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · MUTEX DIŞTA: DEADLOCK -->
+<section class="slide" id="fSbDead" data-title="Mutex'i dışa koymak: deadlock">
+  <div class="hd"><p class="eyebrow">17 · Bounded buffer <span class="src">Hafta 13 · Semaphore · s.16–19</span></p><h2>wait(mutex) en dışta olunca thread mutex'i tutarak uyur, karşı taraf mutex'e takılır: deadlock</h2></div>
+  <div class="split" style="grid-template-columns:330px 1fr">
+    <div class="col" style="gap:9px">
+<pre class="code sm"><script type="text/x-c">// kırık producer
+sem_wait(&mutex);   // p0
+sem_wait(&empty);   // p1
+put(i);             // p2
+sem_post(&full);    // p3
+sem_post(&mutex);   // p4</script></pre>
+      <div class="tip small"><span class="lbl">Daha da kısası</span><b>hold and wait:</b> bir kaynağı (mutex) tutarak diğerini beklemek <span class="pill i">Ek bilgi</span></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <h4 style="margin:0">A · metin: tampon <b>boş</b> (full = 0), consumer önce</h4>
+      <table class="t cmp" id="fSbDA">
+        <tr><th>thread · satır</th><th lang="en">mutex</th><th lang="en">full</th><th>durum</th></tr>
+        <tr class="frag" data-o="1"><td>Consumer c0 wait(mutex)</td><td class="m">1 → 0</td><td class="m">0</td><td>mutex alındı</td></tr>
+        <tr class="frag" data-o="2"><td>Consumer c1 wait(full)</td><td class="m">0</td><td class="m">0 → <b>−1</b></td><td>mutex'i tutarak <b>uyur</b></td></tr>
+        <tr class="frag fSbBad" data-o="3"><td>Producer p0 wait(mutex)</td><td class="m">0 → <b>−1</b></td><td class="m">−1</td><td>uyur → <b>deadlock</b></td></tr>
+      </table>
+      <h4 style="margin:0">B · çizim: tampon <b>dolu</b> (empty = 0), producer önce</h4>
+      <table class="t cmp" id="fSbDB">
+        <tr><th>thread · satır</th><th lang="en">mutex</th><th lang="en">empty</th><th>durum</th></tr>
+        <tr class="frag" data-o="4"><td>P1 p0 wait(mutex)</td><td class="m">1 → 0</td><td class="m">0</td><td>mutex alındı</td></tr>
+        <tr class="frag" data-o="5"><td>P1 p1 wait(empty)</td><td class="m">0</td><td class="m">0 → <b>−1</b></td><td>mutex'i tutarak <b>uyur</b></td></tr>
+        <tr class="frag fSbBad" data-o="6"><td>C1 c0 wait(mutex)</td><td class="m">0 → <b>−1</b></td><td class="m">−1</td><td>uyur → <b>deadlock</b></td></tr>
+      </table>
+      <div class="warn small frag" data-o="7"><b>Çizimde empty = 0 görünüyor, doğrusu −1:</b> hocanın tablosunda P1'in wait(empty)'sinden sonra empty sütunu 0 kalmış; değer önce azaltılır. İki senaryo simetriktir: A'da consumer full'da, B'de producer empty'de uyur; ortak hata mutex tutarken uyumak.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · ÇALIŞAN ÇÖZÜM -->
+<section class="slide" id="fSbCoz" data-title="Çalışan çözüm: koşul önce, mutex içte">
+  <div class="hd"><p class="eyebrow">17 · Bounded buffer <span class="src">Hafta 13 · Semaphore · s.20–21</span> <span class="pill i">Etkileşimli</span></p><h2>Önce wait(empty), sonra wait(mutex): mutex yalnız put/get'i korur, uyurken hiçbir thread mutex tutmaz</h2></div>
+  <div class="split" style="grid-template-columns:1fr 400px">
+    <div class="col" style="gap:10px">
+<pre class="code sm"><script type="text/x-c">// producer
+sem_wait(&empty);   // önce koşul
+sem_wait(&mutex);   // sonra mutex
+put(i);
+sem_post(&mutex);
+sem_post(&full);</script></pre>
+      <p>Consumer simetrik: <code>wait(full)</code> → <code>wait(mutex)</code> → <code>get()</code> → <code>post(mutex)</code> → <code>post(empty)</code>.</p>
+      <div class="mq s" style="min-height:0"><code>wait(mutex) ile wait(empty) yer değiştirirse?</code><span class="tap">tıkla</span><div class="ans">Önceki slayttaki kırık sürüm: thread mutex'i tutarak uyur → <b>deadlock</b>.</div></div>
+      <div class="note small"><span class="lbl">Bağlantı</span><button class="btn ghost sm" data-goto="fSbDead">← deadlock'lu sürüm</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="kv"><code>empty</code><b>MAX</b></div>
+      <div class="kv"><code>full</code><b>0</b></div>
+      <div class="kv"><code>mutex</code><b>1</b></div>
+      <div class="warn small"><b>Wait sırası doğruluktur</b> (önce koşul, sonra mutex); <b>post sırası</b> yalnız performans: post hiç beklemez, deadlock çıkmaz. <span class="pill i">Ek bilgi</span></div>
+      <div class="warn small"><b>printf mutex dışında:</b> <b>iyi pratik</b> (mutex'i uzun tutmamak), doğruluk için zorunlu değil.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · SORU 1 -->
+<section class="slide qs fq" id="fSbS1" data-title="17 · Soru 1: deadlock izi">
+  <div class="hd"><p class="eyebrow">17 · Soru 1 / 3 · Bounded buffer <span class="pill w">İz</span></p></div>
+  <p class="qtext" style="font-size:17.5px">Üç semaphore: <code>empty = 3, full = 0, mutex = 1</code>. Tampon boş; <b>önce consumer, sonra producer</b> çalışır. Her wait'ten sonra mutex, full, empty değerlerini ve thread durumlarını yaz. Deadlock var mı, neden, nasıl düzeltilir?</p>
+  <div class="qgrid" style="grid-template-columns:500px 1fr">
+<pre class="code xs"><script type="text/x-c">// producer
+sem_wait(&mutex);
+sem_wait(&empty);
+put(i);
+sem_post(&full);
+sem_post(&mutex);
+// consumer
+sem_wait(&mutex);
+sem_wait(&full);
+tmp = get();
+sem_post(&empty);
+sem_post(&mutex);</script></pre>
+    <div class="col" style="gap:7px">
+      <table class="t cmp fSbS">
+        <tr><th>adım</th><th lang="en">mutex</th><th lang="en">full</th><th lang="en">empty</th><th>durum</th></tr>
+        <tr><td>başta</td><td class="m">1</td><td class="m">0</td><td class="m">3</td><td></td></tr>
+        <tr class="frag" data-o="1"><td>C wait(mutex)</td><td class="m">0</td><td class="m">0</td><td class="m">3</td><td>geçti</td></tr>
+        <tr class="frag" data-o="2"><td>C wait(full)</td><td class="m">0</td><td class="m"><b>−1</b></td><td class="m">3</td><td><b>uyur</b> (mutex elinde)</td></tr>
+        <tr class="frag fSbBad" data-o="3"><td>P wait(mutex)</td><td class="m"><b>−1</b></td><td class="m">−1</td><td class="m">3</td><td>uyur</td></tr>
+      </table>
+      <div class="sol small frag" data-o="4"><span class="lbl">Sonuç · deadlock</span>full'ü artıracak producer mutex'te, mutex'i tutan consumer full'da uyuyor: <b>hold and wait</b>. empty hiç değişmedi (3). <b>Düzeltme:</b> önce wait(empty) / wait(full), sonra wait(mutex).</div>
+      <div class="sol small frag" data-o="5"><span class="lbl">Doğrulama</span>wait sayısı: mutex 2, full 1, post yok → mutex 1 − 2 = −1, full 0 − 1 = −1 ✓.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · SORU 2 -->
+<section class="slide qs fq" id="fSbS2" data-title="17 · Soru 2: 5 producer, hiç consumer yok">
+  <div class="hd"><p class="eyebrow">17 · Soru 2 / 3 · Bounded buffer <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:17.5px">Doğru çözüm, <code>empty = 4, full = 0, mutex = 1</code>. Hiç consumer yok; <b>5 producer</b> sırayla (biri bitmeden öbürü başlamaz) birer kez çalışır. Her producer'dan sonra empty ve full? Kaç producer geçer? 5. producer nerede, hangi değerle uyur? mutex'in son değeri?</p>
+  <div class="qgrid" style="grid-template-columns:400px 1fr">
+<pre class="code xs"><script type="text/x-c">// producer
+sem_wait(&empty);
+sem_wait(&mutex);
+put(i);
+sem_post(&mutex);
+sem_post(&full);</script></pre>
+    <div class="col" style="gap:7px">
+      <table class="t cmp fSbS">
+        <tr><th>thread</th><th lang="en">empty</th><th lang="en">full</th><th>not</th></tr>
+        <tr class="frag" data-o="1"><td>P1</td><td class="m">3</td><td class="m">1</td><td></td></tr>
+        <tr class="frag" data-o="2"><td>P2</td><td class="m">2</td><td class="m">2</td><td></td></tr>
+        <tr class="frag" data-o="3"><td>P3</td><td class="m">1</td><td class="m">3</td><td></td></tr>
+        <tr class="frag" data-o="4"><td>P4</td><td class="m">0</td><td class="m">4</td><td>tampon dolu</td></tr>
+        <tr class="frag fSbBad" data-o="5"><td>P5 wait(empty)</td><td class="m"><b>−1</b></td><td class="m">4</td><td><b>uyur</b>; mutex'e hiç dokunmaz</td></tr>
+      </table>
+      <div class="sol small frag" data-o="6"><span class="lbl">Sonuç</span>İlk <b>4</b> producer geçer; P5 <code>sem_wait(&amp;empty)</code>'de <b>−1</b> ile uyur. mutex her producer'da 1 → 0 → 1: son değer <b>1</b>.</div>
+      <div class="sol small frag" data-o="7"><span class="lbl">Doğrulama</span>empty = 4 − 5 wait = −1; full = 0 + 4 post = 4 ✓.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · SORU 3 -->
+<section class="slide qs fq" id="fSbS3" data-title="17 · Soru 3: hangisi deadlock üretir?">
+  <div class="hd"><p class="eyebrow">17 · Soru 3 / 3 · Bounded buffer <span class="pill w">Test</span></p></div>
+  <p class="qtext">Doğru bounded buffer kodunda (<code>empty = MAX, full = 0, mutex = 1</code>; producer: wait(empty), wait(mutex), put, post(mutex), post(full)) aşağıdaki değişikliklerden hangisi <b>deadlock</b> üretir?</p>
+  <div class="qgrid" style="grid-template-columns:500px 1fr">
+    <div class="pan"><ul class="pl">
+      <li>a) <code>post(mutex)</code> ile <code>post(full)</code> yer değiştirir</li>
+      <li>b) <code>printf</code> mutex'in içine alınır</li>
+      <li>c) <code>wait(mutex)</code>, <code>wait(empty)</code>'den önceye taşınır</li>
+      <li>d) mutex başlangıç değeri 1 yerine 2 yapılır</li>
+      <li>e) Consumer'da <code>post(empty)</code> ile <code>post(mutex)</code> yer değiştirir</li>
+    </ul></div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag"><span class="lbl">Cevap · c</span>Thread mutex'i tutarak empty'de uyur; empty'yi artıracak consumer mutex'te takılır → deadlock.</div>
+      <div class="sol small frag"><span class="lbl">Diğerleri</span><b>a, e:</b> post hiç beklemez, yalnız performans. <b>b:</b> doğru ama mutex gereksiz uzun tutulur. <b>d:</b> deadlock değil; iki thread birden girer, mutual exclusion bozulur.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · D / Y -->
+<section class="slide" id="fSbDy" data-title="17 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">17 · Bounded buffer · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fSbDyBox">
+    <div class="dyr" data-a="D"><p>1 · empty/full ile yazılan ilk deneme (mutex yok) tek slotlu buffer'da, tek producer ve tek consumer ile doğru çalışır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yarış yalnız MAX &gt; 1 ve çok producer/consumer'da çıkar.</div></div>
+    <div class="dyr" data-a="D"><p>2 · MAX &gt; 1 iken iki producer aynı anda wait(empty)'den geçip aynı fill indeksine yazabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">empty birden çok boş yer sayar; f1 ile f2 arasında kesilirse veri ezilir.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Mutex'i wait(empty)'nin dışına koymak yarışı kapatır ve başka bir sorun çıkarmaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Thread mutex'i tutarak uyuyabilir; karşı taraf mutex'te takılır: <b>deadlock</b>.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Doğru çözümde post(mutex) ile post(full) sırasının değişmesi deadlock üretir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">post asla beklemez; yalnız performans etkisi olabilir. Deadlock üreten, wait sırasıdır.</div></div>
+    <div class="dyr" data-a="D"><p>5 · Bounded buffer'da empty başlangıçta MAX, full başlangıçta 0 olmalıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Başta MAX yerin hepsi boş, hiçbiri dolu değil.</div></div>
+  </div>
+</section>
+
+<!-- parça: 18-sem-klasik.html -->
+<!-- 18 · SEMAPHORE: READER-WRITER, DINING PHILOSOPHERS, ZEMAPHORE -->
+
+<section class="slide" id="fSkRw" data-sec="18 · Reader-writer, dining philosophers, Zemaphore" data-title="Reader-writer lock: yapı">
+  <div class="hd"><p class="eyebrow">18 · Reader-writer <span class="src">Hafta 13 · Semaphore · s.30</span></p>
+    <h2>Birçok reader aynı anda ya da tek writer: lock sayacı, writelock yazarı korur</h2></div>
+  <div class="split" style="grid-template-columns:1fr 420px">
+    <div class="col" style="gap:11px">
+      <p class="lead">Liste örneği: <b>insert</b> yazar, <b>lookup</b> okur. Insert yokken birçok lookup aynı anda çalışabilir; tek lock gereksiz yavaştır.</p>
+      <div class="kv"><code>lock</code><b>readers sayacını korur</b></div>
+      <div class="kv"><code>writelock</code><b>1 writer ya da N reader</b></div>
+      <div class="kv"><code>readers</code><b>içerideki okuyucu sayısı</b></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Hocanın çizimi: <code>reader_count</code> lock tarafından korunur; lock veriyi değil <b>yalnız sayacı</b> korur. <button class="btn ghost sm" data-goto="fSmLock">semaphore lock (X=1) →</button></div>
+    </div>
+    <div class="col" style="gap:11px">
+      <pre class="code sm" id="fSkRwCode"><script type="text/x-c">
+typedef struct {
+  sem_t lock;       // readers'ı korur
+  sem_t writelock;  // writer / ilk reader
+  int readers;
+} rwlock_t;
+// init: readers = 0; lock = 1; writelock = 1
+</script></pre>
+      <div class="mq small" style="min-height:0"><code>writelock neden başlangıçta 1?</code><span class="tap">tıkla</span><div class="ans">İlk okuyucu ya da writer hemen alabilmeli: başta bir thread uyumadan geçebilir (başlangıç değeri kuralı).</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fSkRwAcq" data-title="Reader-writer: acquire ve starvation">
+  <div class="hd"><p class="eyebrow">18 · Reader-writer <span class="src">Hafta 13 · Semaphore · s.30</span></p>
+    <h2>İlk reader writelock'u alır, son reader bırakır; okuyucular sürekli gelirse writer açlıktan ölür</h2></div>
+  <div class="split" style="grid-template-columns:1fr 440px">
+    <div class="col" style="gap:11px">
+      <pre class="code sm" id="fSkAcqCode"><script type="text/x-c">
+sem_wait(&rw->lock);
+rw->readers++;
+if (rw->readers == 1)
+  sem_wait(&rw->writelock);  // ilk reader
+sem_post(&rw->lock);
+</script></pre>
+      <p>Release ayna: readers--; <code>readers == 0</code> ise <code>sem_post(&amp;writelock)</code> (son reader). Writer: yalnız <code>wait/post(writelock)</code>.</p>
+      <div class="warn small"><b>Writer starvation:</b> W beklerken R3 gelirse readers 3 olur ve girer; readers hiç 0'a düşmezse writelock bırakılmaz. Adil değil. <button class="btn ghost sm" data-goto="prio">vize: starvation →</button></div>
+      <div class="tip small"><span class="lbl">Daha da kısası</span>İlk giren kilitler, son çıkan açar · turnike semaphore'u ya da writer önceliği çözebilir · rwlock çoğu zaman basit lock'tan yavaş <span class="pill i">Ek bilgi</span></div>
+    </div>
+    <table class="t cmp">
+      <tr><th>olay</th><th>readers</th><th>writelock</th></tr>
+      <tr class="frag" data-o="1"><td>R1 acquire</td><td class="m">1</td><td class="m">1 → 0</td></tr>
+      <tr class="frag" data-o="2"><td>R2 acquire</td><td class="m">2</td><td class="m">0</td></tr>
+      <tr class="frag bad" data-o="3"><td>W acquire</td><td class="m">2</td><td class="m">0 → −1 (uyur)</td></tr>
+      <tr class="frag" data-o="4"><td>R1 release</td><td class="m">1</td><td class="m">−1</td></tr>
+      <tr class="frag" data-o="5"><td>R2 release</td><td class="m">0</td><td class="m">−1 → 0, W uyanır</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="slide" id="fSkDin" data-title="Dining philosophers: kırık çözüm">
+  <div class="hd"><p class="eyebrow">18 · Dining philosophers <span class="src">Hafta 13 · Semaphore · s.32</span></p>
+    <h2>Beş filozof, beş çatal: herkes önce sol çatalı alırsa her filozof sağı bekler: deadlock</h2></div>
+  <div class="split" style="grid-template-columns:1fr 440px">
+    <div class="col" style="gap:10px">
+      <div class="pan"><h4>Masa (daire): her filozofun solunda kendi numaralı çatalı</h4>
+        <div class="fNl"><div class="fNd">P0<small>f0|f1</small></div><span class="ar">f1</span><div class="fNd">P1<small>f1|f2</small></div><span class="ar">f2</span><div class="fNd">P2<small>f2|f3</small></div><span class="ar">f3</span><div class="fNd">P3<small>f3|f4</small></div><span class="ar">f4</span><div class="fNd">P4<small>f4|f0</small></div><span class="ar">f0 ↺ P0</span></div></div>
+      <pre class="code sm" id="fSkDinCode"><script type="text/x-c">
+int left(int p)  { return p; }
+int right(int p) { return (p + 1) % 5; }
+void getforks() {
+  sem_wait(&forks[left(p)]);
+  sem_wait(&forks[right(p)]);
+}
+</script></pre>
+      <div class="chips"><span class="chip">deadlock yok</span><span class="chip">açlık yok</span><span class="chip">yüksek eşzamanlılık</span></div>
+      <div class="warn small"><b>Kaynak yazımı:</b> “refer to the for” → fork; <code>sem_wait(forks[…])</code> işaretçi kısaltmasıdır → <code>&amp;forks[…]</code>. forks[i] = 1.</div>
+    </div>
+    <ol class="steps">
+      <li class="frag" data-o="1">P0…P4 sırayla <b>sol</b> çatalı alır: f0…f4, her forks[i] 1 → 0.</li>
+      <li class="frag" data-o="2">Sağ çatal komşuda: P0 f1'i (P1'de), …, <b>P4 f0'ı</b> (P0'da) bekler → her forks[i] <b>−1</b>.</li>
+      <li class="frag" data-o="3">Döngü P0 → P1 → P2 → P3 → P4 → P0: <b>deadlock</b> (circular wait). Tablo: P4 = f4 ve f0.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" id="fSkDinCoz" data-title="P4 ters sırada alır: döngü kırılır">
+  <div class="hd"><p class="eyebrow">18 · Dining philosophers <span class="src">Hafta 13 · Semaphore · s.33</span></p>
+    <h2>Filozof 4 önce sağ çatalı alır: circular wait kırılır</h2></div>
+  <div class="split" style="grid-template-columns:1fr 400px">
+    <div class="col" style="gap:11px">
+      <pre class="code sm" id="fSkCozCode"><script type="text/x-c">
+if (p == 4) {
+  sem_wait(&forks[right(p)]);
+  sem_wait(&forks[left(p)]);
+} else { ... }
+</script></pre>
+      <div class="sol frag" data-o="1"><span class="lbl">Neden kırılır</span>P4'ün sağı f0, P0'ın solu da f0: ikisi de önce f0'ı ister, yalnız biri alır; öbürü <b>elinde çatal yokken</b> bekler → bir çatal boşta kalır, biri yer.</div>
+      <div class="tip small"><span class="lbl">Genel kural</span>Kilitleri hep aynı global sırayla al. <span class="pill i">Ek bilgi</span></div>
+      <div class="warn small"><b>Sınır:</b> kaynak yalnız deadlock olmadığını gösterir; “hiç açlık olmaz” kanıtlanmaz.</div>
+      <div class="note small"><span class="lbl">Bağlantı</span><button class="btn ghost sm" data-goto="fSbDead">hold and wait: bounded buffer deadlock'u →</button></div>
+    </div>
+    <table class="t cmp">
+      <tr><th>deadlock koşulu</th><th>burada</th></tr>
+      <tr><td>mutual exclusion</td><td>sürer</td></tr>
+      <tr><td>hold and wait</td><td>sürer</td></tr>
+      <tr><td>no preemption</td><td>sürer</td></tr>
+      <tr class="hit"><td>circular wait</td><td><b>kırılır</b></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="slide" id="fSkZem" data-title="Zemaphore: lock + CV ile semaphore">
+  <div class="hd"><p class="eyebrow">18 · Zemaphore <span class="src">Hafta 13 · Semaphore · s.34</span></p>
+    <h2>Zemaphore: önce <code>value &lt;= 0</code> bekle, sonra azalt; değer 0'ın altına inmez</h2></div>
+  <div class="col" style="gap:10px">
+    <div class="fSkP">
+      <pre class="code sm" id="fSkZw"><script type="text/x-c">
+Zem_wait(s):
+  Mutex_lock(&s->lock);
+  while (s->value <= 0)
+    Cond_wait(&s->cond, &s->lock);
+  s->value--;  Mutex_unlock(&s->lock);
+</script></pre>
+      <pre class="code sm" id="fSkZp"><script type="text/x-c">
+Zem_post(s):
+  Mutex_lock(&s->lock);
+  s->value++;
+  Cond_signal(&s->cond);
+  Mutex_unlock(&s->lock);
+</script></pre>
+    </div>
+    <table class="t cmp">
+      <tr><th></th><th>OSTEP semaphore (Dijkstra)</th><th>Zemaphore</th></tr>
+      <tr><td>wait</td><td>önce azalt, &lt; 0 ise uyu</td><td><b>önce &gt; 0 bekle</b>, sonra azalt</td></tr>
+      <tr><td>değer</td><td>negatif olabilir, |değer| = bekleyen</td><td><b>hep ≥ 0</b>; bekleyen sayısı değerden okunamaz</td></tr>
+      <tr><td>0 → 3 wait → 1 post</td><td>−3 → −2</td><td>0 kalır → 1, uyanan 0'a indirir</td></tr>
+    </table>
+    <div class="g2" style="gap:9px 16px">
+      <div class="warn small"><b>while (if değil):</b> Mesa; uyanınca koşulu tekrar kontrol et. Linux gerçekleştirimi de değeri 0'ın altına indirmez. <button class="btn ghost sm" data-goto="fPcMesa">Mesa →</button></div>
+      <div class="note small"><span class="lbl">Bağlantı</span>Negatif değer izi: <button class="btn ghost sm" data-goto="fSmIz4">0 → −3 → −2 →</button> Kaynak s.34 cümlesi yarım; “değer = bekleyen” değişmezi Zemaphore'da tutmaz.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs fq" id="fSkS1" data-title="18 · Soru 1: reader-writer izi">
+  <div class="hd"><p class="eyebrow">18 · Soru 1 / 2 · Reader-writer <span class="pill w">İz</span></p></div>
+  <p class="qtext"><code>sem_t lock (1), writelock (1); int readers = 0;</code> Read acquire: <code>wait(&amp;lock); readers++; if (readers == 1) wait(&amp;writelock); post(&amp;lock);</code> · read release: <code>wait(&amp;lock); readers--; if (readers == 0) post(&amp;writelock); post(&amp;lock);</code> · writer: <code>wait(&amp;writelock)</code> / <code>post(&amp;writelock)</code>. Sıra: R1 acquire · R2 acquire · W acquire · R3 acquire · R1, R2, R3 sırayla release. Her adımdan sonra readers ve writelock? W ne zaman uyanır? R3'ün gelişi neyi gösterir?</p>
+  <div class="col" style="gap:10px">
+    <table class="t cmp">
+      <tr><th>adım</th><th>R1</th><th>R2</th><th>W</th><th>R3</th><th>R1 rel</th><th>R2 rel</th><th>R3 rel</th></tr>
+      <tr><td>readers</td><td class="m frag" data-o="1">1</td><td class="m frag" data-o="2">2</td><td class="m frag" data-o="3">2</td><td class="m frag" data-o="4"><b>3</b></td><td class="m frag" data-o="5">2</td><td class="m frag" data-o="6">1</td><td class="m frag" data-o="7">0</td></tr>
+      <tr><td>writelock</td><td class="m frag" data-o="1">0</td><td class="m frag" data-o="2">0</td><td class="m frag" data-o="3"><b>−1</b> (uyur)</td><td class="m frag" data-o="4">−1</td><td class="m frag" data-o="5">−1</td><td class="m frag" data-o="6">−1</td><td class="m frag" data-o="7"><b>0</b></td></tr>
+    </table>
+    <div class="g2" style="gap:10px 16px">
+      <div class="sol small frag" data-o="8"><span class="lbl">W ne zaman</span>R3 release'te readers 0 → <code>post(writelock)</code>: −1 → 0, <b>W uyanır</b>. R3 (readers == 1 değil) writelock'a dokunmadan girdi.</div>
+      <div class="sol small frag" data-o="9"><span class="lbl">Ne gösterir</span>R3, W beklerken girdi → okuyucular sürekli gelirse W hiç giremez: <b>writer starvation</b>.</div>
+    </div>
+    <div class="warn small frag" data-o="10"><b>Kontrol:</b> writelock = 1 − 1 (R1) − 1 (W) + 1 (R3 release) = 0 ✓</div>
+  </div>
+</section>
+
+<section class="slide qs fq" id="fSkS2" data-title="18 · Soru 2: dining philosophers izi">
+  <div class="hd"><p class="eyebrow">18 · Soru 2 / 2 · Dining philosophers <span class="pill w">İz</span></p></div>
+  <p class="qtext"><code>sem_t forks[5]</code> hepsi 1; <code>left(p) = p; right(p) = (p+1) % 5</code>. Filozof 0–3: <code>wait(forks[left(p)]); wait(forks[right(p)]);</code> · <b>filozof 4</b>: <code>wait(forks[right(p)]); wait(forks[left(p)]);</code> (ters). Önce filozof 0, 1, 2, 3 birer birer <b>ilk wait'lerini</b> yapar, sonra filozof 4 çalışır. Her ilk wait'ten sonra forks[…]? Filozof 4 ne yapar? Kimse yiyebilir mi? Döngü var mı?</p>
+  <div class="col" style="gap:10px">
+    <div class="fSkT">
+      <div class="frag" data-o="1">P0 wait f0<b>f0 = 0</b></div>
+      <div class="frag" data-o="2">P1 wait f1<b>f1 = 0</b></div>
+      <div class="frag" data-o="3">P2 wait f2<b>f2 = 0</b></div>
+      <div class="frag" data-o="4">P3 wait f3<b>f3 = 0</b></div>
+      <div class="frag w" data-o="5">P4 wait f0<b>f0 = −1, uyur</b></div>
+    </div>
+    <div class="sol small frag" data-o="6"><span class="lbl">P4</span>İlk wait'i <code>forks[right(4)] = forks[0]</code>: 0 → −1, <b>elinde hiçbir çatal yokken</b> uyur; f4 hâlâ 1.</div>
+    <div class="sol small frag" data-o="7"><span class="lbl">Kim yer</span>P3'ün ikinci wait'i forks[4]: 1 → 0 → P3 f3 + f4 ile <b>yer</b>, bırakır; zincir ilerler (P2 f3'ü alır …). <b>Döngü yok → deadlock yok.</b></div>
+    <div class="warn small frag" data-o="8"><b>Kontrol:</b> f4'ün tek talibi P3; P4 hiçbir çatal tutmuyor, dolayısıyla circular wait oluşamaz.</div>
+  </div>
+</section>
+
+<section class="slide" id="fSkDy" data-title="18 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">18 · Reader-writer, dining philosophers, Zemaphore · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fSkDyBox">
+    <div class="dyr" data-a="D"><p>1 · Reader-writer lock'ta ilk giren reader writelock'u alır, son çıkan bırakır; aradaki reader'lar writelock'a dokunmaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yalnız readers 0 → 1 ve 1 → 0 geçişlerinde writelock'a dokunulur.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Sürekli yeni reader gelirse, basit semaphore'lu reader-writer lock'ta writer açlıktan ölebilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">readers hiç 0'a düşmez → writelock bırakılmaz (writer starvation).</div></div>
+    <div class="dyr" data-a="D"><p>3 · Dining philosophers'ta herkes önce sol çatalı alırsa deadlock çıkabilir; yalnız bir filozofun sırasını ters çevirmek circular wait'i kırar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Döngü kırılır; dört koşuldan biri kalkınca deadlock olmaz.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Zemaphore'da değer negatif olabilir ve |değer| bekleyen thread sayısını verir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Zemaphore'da değer 0'ın altına inmez; negatif = bekleyen kuralı OSTEP'in Dijkstra semaphore'una aittir.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · Reader-writer lock her koşulda basit bir mutex'ten hızlıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Daha fazla iş yaptığı için çoğu zaman yavaştır; okuma ağırlıklı, uzun kritik bölgede kazandırır. <span class="pill i">Ek bilgi</span></div></div>
+  </div>
+</section>
 <section class="slide" id="fDikkat" data-sec="Final · Tekrar" data-title="Final · Dikkat: en sık karıştırılanlar">
   <div class="hd"><p class="eyebrow">Final · Tekrar</p><h2>Dikkat: finalde en sık karıştırılanlar</h2></div>
   <div class="wg2">
@@ -5722,6 +6860,21 @@ void unlock(lock_t *m) {
     <div class="warn"><b>cond_wait: bırak, uyu, geri al; while, if değil</b>Lock'u atomik bırakıp uyur, dönmeden önce geri alır. signal "en az bir" thread uyandırır (kaynak doğru); hepsi için broadcast.</div>
     <div class="warn"><b>TestAndSet eskiyi döndürür</b>0 dönen girer, 1 dönen spin eder. Flag lock'ta test ve set ayrı → ikisi birden içeride. Tek CPU'da spin lock için preemptive zamanlayıcı zorunlu.</div>
     <div class="warn"><b>Spin lock doğru ama adil değil</b>Ticket lock adil (FIFO) ama yine spin eder; park/unpark kuyruğu hem adil hem bekleyeni uyutur.</div>
+  </div>
+</section>
+<!-- parça: 90d-dikkat-cvsem.html -->
+<!-- FİNAL · TEKRAR · DİKKAT (4) -->
+<section class="slide" id="fDikkat4" data-title="Final · Dikkat (4): CV ve semaphore">
+  <div class="hd"><p class="eyebrow">Final · Tekrar</p><h2>Dikkat (4): condition variable ve semaphore'da en sık karıştırılanlar</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>CV ≠ semaphore: signal ↔ sem_post</b>Bekleyen yoksa CV signal'i <b>kaybolur</b> (durumu done tutar); sem_post değeri <b>artırır</b>, sinyal hatırlanır. Sıralamada semaphore X = 0 ile done'suz çalışır.</div>
+    <div class="warn"><b>signal ↔ broadcast</b>signal bekleyenlerden birini uyandırır (hangisi garanti değil); farklı koşullu bekleyenlerde (allocate/free) broadcast + while; bedeli thundering herd.</div>
+    <div class="warn"><b>Mesa ↔ Hoare</b>“Signal → uyanan hemen çalışır” Hoare; pthread Mesa: uyanan yalnız Ready olur. Sonuç: if değil <b>while</b> (araya giren thread, spurious wakeup).</div>
+    <div class="warn"><b>while tek başına yetmez</b>Tek CV + while'da assert gider ama consumer başka consumer'ı uyandırır → herkes uyur. İki CV (empty/fill) <b>ve</b> while birlikte şart.</div>
+    <div class="warn"><b>Başlangıç değerleri</b>lock 1 · parent child'ı bekler <b>0</b> · empty MAX, full 0, mutex 1 · rwlock lock 1, writelock 1 · forks[i] 1. Kural: başta uyumadan geçecek thread sayısı.</div>
+    <div class="warn"><b>OSTEP'te değer negatif olabilir, Zemaphore/Linux'ta 0'ın altına inmez</b>Wait önce azaltır, sonra &lt; 0'a bakar; uyanan değeri tekrar azaltmaz. Case 2'deki “(sem&lt;0)→awake” kaynak hatası.</div>
+    <div class="warn"><b>Mutex sırası</b>wait(mutex) en dışta → mutex'i tutarak uyumak → <b>deadlock</b> (hold and wait). Doğrusu wait(empty/full) → wait(mutex). Wait sırası doğruluk, post sırası performans.</div>
+    <div class="warn"><b>Deadlock ve açlık</b>Herkes önce sol → circular wait; P4'ü ters çevirmek yalnız onu kırar, açlıksızlık kanıtlanmaz. Reader-writer adil değil: writer starvation.</div>
   </div>
 </section>
 <!-- FİNAL · TEKRAR · D / Y -->
@@ -6053,6 +7206,7 @@ void unlock(lock_t *m) {
 
 
 <!-- parça: assets0.html -->
+
 
 
 <!-- SON -->
@@ -8422,6 +9576,209 @@ const mcNf = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
 (function(){
   if (!$('fLoSpCode')) return;
   hl('fLoSpCode', 1);
+})();
+
+
+/* ================= final tezgâhları ================= */
+/* ---------- 14 · CV: join senaryoları ---------- */
+(function(){
+  if (!$('fCvJoin')) return;
+  const P = {p: 'fCvJoinP', c: 'fCvJoinC', n: 'fCvJoinN'};
+  const M = {
+    p: ['inf', 'Parent önce join\'e girer: uyur, child uyandırır.'],
+    c: ['ok', 'Child önce biter: signal boşa gider ama <b>done = 1</b> kalır; parent hiç uyumaz.'],
+    n: ['err', '<b>done\'suz:</b> kayıp signal → parent wait\'te sonsuza dek uyur.']
+  };
+  hl('fCvYzC', [5, 6]);
+  seg('fCvJoinSeg', v => {
+    Object.keys(P).forEach(k => $(P[k]).classList.toggle('on', k === v));
+    setMsg('fCvJoinMsg', M[v][0], M[v][1]);
+  });
+})();
+/* ---------- 15 · Producer/consumer: statik vurgular ---------- */
+(function(){
+  if ($('fPcV1C')) hl('fPcV1C', 1);
+})();
+
+/* ---------- 15 · Producer/consumer: tezgâh ---------- */
+(function(){
+  if (!$('fPcTez')) return;
+  const NAMES = ['Tc1', 'Tc2', 'Tp'], COL = ['var(--blue)', 'var(--violet)', 'var(--teal)'];
+  // senaryo: [thread, 'b' = uyuyana dek | 'i' = bir tur (unlock) bitene dek]
+  const SC = {
+    A: [[0, 'b'], [2, 'b'], [1, 'i'], [0, 'b'], [2, 'i']],
+    B: [[0, 'b'], [1, 'b'], [2, 'b'], [0, 'b'], [1, 'b'], [2, 'i']]
+  };
+  let ver = 'if1', sen = 'A', th, count, Q, si, segRun, done, hist, n, last;
+  const two = () => ver === 'wh2', useIf = () => ver === 'if1';
+  const cv = () => two() ? {cw: 'fill', cs: 'empty', pw: 'empty', ps: 'fill'} : {cw: 'cond', cs: 'cond', pw: 'cond', ps: 'cond'};
+  function code(){
+    const c = cv(), w = useIf() ? 'if   ' : 'while';
+    return '// consumer (Tc1, Tc2)\n' +
+      'Pthread_mutex_lock(&mutex);       // c1\n' +
+      w + ' (count == 0)               // c2\n' +
+      '    Pthread_cond_wait(&' + c.cw + ', &mutex);' + (c.cw === 'cond' ? '' : '') + ' // c3\n' +
+      'int tmp = get();                  // c4\n' +
+      'Pthread_cond_signal(&' + c.cs + ');' + (c.cs === 'empty' ? '      ' : '       ') + ' // c5\n' +
+      'Pthread_mutex_unlock(&mutex);     // c6\n' +
+      '// producer (Tp)\n' +
+      'Pthread_mutex_lock(&mutex);       // p1\n' +
+      w + ' (count == 1)               // p2\n' +
+      '    Pthread_cond_wait(&' + c.pw + ', &mutex); // p3\n' +
+      'put(i);                           // p4\n' +
+      'Pthread_cond_signal(&' + c.ps + ');' + (c.ps === 'fill' ? '       ' : '       ') + ' // p5\n' +
+      'Pthread_mutex_unlock(&mutex);     // p6';
+  }
+  function reset(){
+    stop();
+    th = NAMES.map((nm, i) => ({nm, k: i < 2 ? 'c' : 'p', pc: 1, st: 'Ready', ln: '–'}));
+    count = 0; Q = {cond: [], fill: [], empty: []}; si = 0; segRun = false; done = false; hist = []; n = 0; last = null;
+    renderCode($('fPcTezCode'), code());
+    $('fPcTezL1').textContent = two() ? 'fill' : 'cond';
+    $('fPcTezR2').style.display = two() ? '' : 'none';
+    setMsg('fPcTezMsg', 'inf', 'Senaryo ' + sen + ': ' + (sen === 'A' ? 'Tc1 uyur → Tp iki put dener → Tc2 araya girer → Tc1 döner.' : 'Tc1 ve Tc2 boş buffer\'da uyur → Tp → Tc1 → Tc2.') + ' <b>Adım</b> bir satır çalıştırır.');
+    draw();
+  }
+  const qs = () => two() ? 'fill {' + Q.fill.map(i => NAMES[i]).join(', ') + '} · empty {' + Q.empty.map(i => NAMES[i]).join(', ') + '}' : '{' + Q.cond.map(i => NAMES[i]).join(', ') + '}';
+  function wake(q){
+    if (!Q[q].length) return 'signal(' + q + ') → bekleyen yok';
+    const w = Q[q].shift(); th[w].st = 'Ready';
+    return 'signal(' + q + ') → <b>' + NAMES[w] + '</b> Ready';
+  }
+  function exec(i){
+    const t = th[i], c = cv(), L = t.k + t.pc, cons = t.k === 'c';
+    let ev = '', endSeg = false, bad = false;
+    th.forEach(x => { if (x.st === 'Running') x.st = 'Ready'; });
+    t.st = 'Running'; t.ln = L;
+    const full = cons ? count === 0 : count === 1;   // beklenecek koşul
+    switch (t.pc) {
+      case 1: ev = 'lock'; t.pc = 2; break;
+      case 2: t.pc = full ? 3 : 4; ev = 'count ' + count + (full ? ' → bekle' : ' → geç'); if (t.re) { ev = 'recheck: ' + ev; t.re = false; } break;
+      case 3: {
+        const q = cons ? c.cw : c.pw; Q[q].push(i); t.st = 'Sleep';
+        t.pc = useIf() ? 4 : 2; t.re = !useIf(); ev = 'wait(' + q + ') → uyur'; endSeg = true; break; }
+      case 4:
+        if (cons) {
+          if (count === 0) { ev = '<b>Oh oh! No data</b> (assert)'; bad = true; t.st = 'Err'; break; }
+          count = 0; ev = 'get → count 0';
+        } else {
+          if (count === 1) { ev = '<b>put: buffer dolu</b> (assert)'; bad = true; t.st = 'Err'; break; }
+          count = 1; ev = 'put → count 1';
+        }
+        t.pc = 5; break;
+      case 5: ev = wake(cons ? c.cs : c.ps); t.pc = 6; break;
+      case 6: ev = 'unlock'; t.pc = 1; if (SC[sen][si][1] === 'i') endSeg = true; break;
+    }
+    n++; last = {i, pc: L};
+    hist.push({n, t: NAMES[i], L, count, q: qs(), ev, bad});
+    return {endSeg, bad, ev};
+  }
+  function finish(cls, html){ done = true; stop(); setMsg('fPcTezMsg', cls, html); }
+  function step(){
+    if (done) return;
+    const S = SC[sen];
+    while (si < S.length && !segRun && th[S[si][0]].st === 'Sleep') si++;   // uyuyan thread çalışamaz, atla
+    if (si >= S.length) {
+      if (ver === 'wh2') finish('ok', '<b>İlerleme sürer:</b> her signal karşı türü buldu (consumer → empty → Tp, producer → fill → consumer).');
+      else finish('ok', 'Senaryo bitti, hata yok: bu sırada <b>while</b> yetti. Tek CV hatasını görmek için <b>Senaryo B</b>.');
+      draw(); return;
+    }
+    const i = S[si][0]; segRun = true;
+    const r = exec(i);
+    if (r.bad) {
+      finish('err', ver === 'if1' && th[i].k === 'c' ? '<b>Oh oh! No data:</b> ' + NAMES[i] + ' wait\'ten döndü, <b>if</b> olduğu için count\'a tekrar bakmadan get etti (count 0).' : r.ev);
+    } else {
+      if (r.endSeg) { segRun = false; si++; if (th[i].st === 'Running') th[i].st = 'Ready'; }
+      if (th.every(x => x.st === 'Sleep')) finish('err', '<b>Everyone asleep:</b> Tc1, Tc2, Tp uyuyor, kimse kimseyi uyandıramaz. Consumer\'ın signal\'i producer yerine consumer\'ı uyandırdı (tek CV).');
+      else setMsg('fPcTezMsg', 'inf', NAMES[i] + ' · ' + last.pc + ': ' + r.ev);
+    }
+    flash($('fPcTezCnt'));
+    draw();
+  }
+  function draw(){
+    const ST = {Running: 'run', Ready: 'rdy', Sleep: 'slp', Err: 'err'};
+    th.forEach((t, i) => {
+      $('fPcTezT' + i).className = 'fPcTh ' + ST[t.st];
+      $('fPcTezS' + i).textContent = (t.st === 'Err' ? 'assert!' : t.st) + ' · ' + t.ln;
+    });
+    $('fPcTezCv').textContent = count;
+    const box = (arr) => arr.map(i => '<span style="background:' + COL[i] + '">' + NAMES[i] + '</span>').join('');
+    $('fPcTezQ1').innerHTML = box(two() ? Q.fill : Q.cond);
+    $('fPcTezQ2').innerHTML = box(Q.empty);
+    const rows = hist.slice(-6);
+    $('fPcTezH').innerHTML = '<tr><th>#</th><th>thread</th><th>satır</th><th lang="en">count</th><th>kuyruk</th><th>olay</th></tr>' +
+      rows.map((h, k) => '<tr class="' + (h.bad ? 'fPcBad' : k === rows.length - 1 ? 'hit' : '') + '"><td class="m">' + h.n + '</td><td>' + h.t + '</td><td class="m">' + h.L + '</td><td class="m">' + h.count + '</td><td class="m">' + h.q + '</td><td>' + h.ev + '</td></tr>').join('');
+    if (last) hl('fPcTezCode', (last.pc[0] === 'c' ? 0 : 7) + Number(last.pc[1])); else hl('fPcTezCode', []);
+  }
+  const stop = () => tStop('fPcTez');
+  $('fPcTezStep').onclick = () => { stop(); step(); };
+  $('fPcTezPlay').onclick = () => { if (done) reset(); tStart('fPcTez', () => { if (done) stop(); else step(); }, 700); };
+  $('fPcTezRst').onclick = reset;
+  seg('fPcTezSeg', v => { ver = v; reset(); });
+  seg('fPcTezSen', v => { sen = v; reset(); });
+  onLeave('fPcTez', stop);
+  reset();
+})();
+/* ---------- 16 · Semaphore: Case 1 / Case 2 geçişi ---------- */
+(function(){
+  if (!$('fSmCaseSeg')) return;
+  seg('fSmCaseSeg', v => { $('fSmCase1').style.display = v === '1' ? '' : 'none'; $('fSmCase2').style.display = v === '2' ? '' : 'none'; });
+})();
+
+/* ---------- 16 · Semaphore: değer tezgâhı ---------- */
+(function(){
+  if (!$('fSmTez')) return;
+  const N = ['T1', 'T2', 'T3', 'T4'], COL = {T1: 'var(--blue)', T2: 'var(--violet)', T3: 'var(--teal)', T4: 'var(--amber)'};
+  const LBL = {idle: 'çalışıyor', pass: 'wait\'ten geçti', sleep: '<b style="color:var(--red)">uyuyor</b>', woke: '<b style="color:var(--blue)">uyandı, wait döndü</b>', post: 'post etti'};
+  let s0, s, nW, nP, q, st, cnt, hist;
+  $('fSmTzThr').innerHTML = N.map(n => '<div class="fLkKT" id="fSmTzR' + n + '"><b style="color:' + COL[n] + '">' + n + '</b><span class="m" id="fSmTzC' + n + '"></span><span id="fSmTzS' + n + '"></span><button class="btn sm" id="fSmTzW' + n + '">wait</button><button class="btn ghost sm" id="fSmTzP' + n + '">post</button></div>').join('');
+  function reset(){
+    let x = parseInt($('fSmTzS0').value, 10);
+    if (isNaN(x) || x < 0) x = 0; if (x > 9) x = 9;
+    s0 = s = x; nW = nP = 0; q = []; hist = [];
+    st = {}; cnt = {}; N.forEach(n => { st[n] = 'idle'; cnt[n] = [0, 0]; });
+    setMsg('fSmMsg', 'inf', 's = ' + s0 + ' ile başladı: ' + (s0 === 0 ? 'ilk wait bile uyur.' : 'ilk ' + s0 + ' wait uyumadan geçer.') + ' Bir thread için <b>wait</b> ya da <b>post</b> de.');
+    draw();
+  }
+  function wait(n){
+    if (st[n] === 'sleep') return;
+    const b = s; s--; nW++; cnt[n][0]++;
+    if (s < 0) { st[n] = 'sleep'; q.push(n); setMsg('fSmMsg', 'wr', n + ' wait: azalt ' + b + ' → ' + s + ' → <b>s &lt; 0 → uyu</b>. Uyuyan ' + q.length + ' = |' + s + '|.'); log(n, 'wait', b, 'uyudu'); }
+    else { st[n] = 'pass'; setMsg('fSmMsg', 'ok', n + ' wait: azalt ' + b + ' → ' + s + ' → <b>s ≥ 0 → geçti</b>, uyumadı.'); log(n, 'wait', b, 'geçti'); }
+    flash($('fSmTzV')); draw();
+  }
+  function post(n){
+    if (st[n] === 'sleep') return;
+    const b = s; s++; nP++; cnt[n][1]++; st[n] = 'post';
+    if (q.length) { const w = q.shift(); st[w] = 'woke'; setMsg('fSmMsg', 'ok', n + ' post: artır ' + b + ' → ' + s + '; bekleyen vardı → <b>' + w + ' uyandı</b> (Ready). Uyanan değeri <b>tekrar azaltmaz</b>.'); log(n, 'post', b, 'uyandırdı: ' + w); }
+    else { setMsg('fSmMsg', 'inf', n + ' post: artır ' + b + ' → ' + s + '; bekleyen yok → kimse uyanmaz, <b>değer post\'u hatırlar</b>.'); log(n, 'post', b, 'kimse uyanmadı'); }
+    flash($('fSmTzV')); draw();
+  }
+  function log(n, op, b, r){ hist.push({n, op, b, a: s, r}); }
+  function draw(){
+    N.forEach(n => {
+      $('fSmTzC' + n).textContent = 'w' + cnt[n][0] + ' · p' + cnt[n][1];
+      $('fSmTzS' + n).innerHTML = LBL[st[n]];
+      $('fSmTzR' + n).className = 'fLkKT' + (st[n] === 'sleep' ? ' fSmSl' : st[n] === 'woke' ? ' fSmWk' : st[n] === 'pass' ? ' in' : '');
+      $('fSmTzW' + n).disabled = st[n] === 'sleep';
+      $('fSmTzP' + n).disabled = st[n] === 'sleep';
+    });
+    $('fSmTzVv').textContent = s < 0 ? '−' + (-s) : s;
+    $('fSmTzV').className = 'vbox big' + (s < 0 ? ' fSmNeg' : s > 0 ? ' fSmPos' : '');
+    $('fSmTzQ').innerHTML = q.length ? q.map(n => '<span style="background:' + COL[n] + '">' + n + '</span>').join('') : '<small class="hint">boş</small>';
+    const sg = v => v < 0 ? '−' + (-v) : '' + v;
+    $('fSmTzChk').innerHTML = 'son = başlangıç + post − wait<br>' + sg(s) + ' = ' + s0 + ' + ' + nP + ' − ' + nW + ' ' + (s0 + nP - nW === s ? '<b style="color:var(--green)">✓</b>' : '✗') +
+      '<br>uyuyan = max(0, −s) = ' + Math.max(0, -s) + ' · kuyrukta ' + q.length + ' ' + (Math.max(0, -s) === q.length ? '<b style="color:var(--green)">✓</b>' : '✗');
+    const rows = hist.slice(-5);
+    $('fSmTzH').innerHTML = '<tr><th>adım</th><th>thread</th><th>işlem</th><th>önceki → yeni</th><th>sonuç</th></tr>' +
+      (rows.length ? rows.map((h, i) => '<tr' + (i === rows.length - 1 ? ' class="hit"' : '') + '><td class="m">' + (hist.length - rows.length + i + 1) + '</td><td><b style="color:' + COL[h.n] + '">' + h.n + '</b></td><td class="m">' + h.op + '</td><td class="m">' + sg(h.b) + ' → ' + sg(h.a) + '</td><td>' + h.r + '</td></tr>').join('') : '<tr><td colspan="5" class="hint">henüz işlem yok</td></tr>');
+  }
+  N.forEach(n => { $('fSmTzW' + n).onclick = () => wait(n); $('fSmTzP' + n).onclick = () => post(n); });
+  $$('[data-fsm]', $('fSmTez')).forEach(b => b.onclick = () => { $('fSmTzS0').value = b.dataset.fsm; reset(); });
+  $('fSmTzS0').addEventListener('input', reset);
+  $('fSmTzRst').onclick = reset;
+  $('fSmTzDemo').onclick = () => { $('fSmTzS0').value = 0; reset(); wait('T1'); wait('T2'); wait('T3'); post('T4'); };
+  reset();
 })();
 
 /* ================= gezinme ================= */
