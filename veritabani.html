@@ -474,6 +474,59 @@ table.nt.lg{border-radius:0;padding:0}
 #fIyPlan .cap{font-size:13.5px}
 #fIyBench .dt small{font:600 10.5px var(--mono);color:var(--green);margin-left:4px}
 .iyM{font-size:12.5px;margin-top:3px;min-height:0;padding:5px 12px}
+
+/* ---------- final ekleri ---------- */
+.izS{display:block;width:100%;height:auto}
+.izS text{font:500 14px var(--mono);fill:var(--ink)}
+.izS .b{font-weight:800}
+.izS .h{font:700 13px var(--mono);fill:var(--soft)}
+.izS .s{font:500 13.5px Inter,sans-serif;fill:var(--soft)}
+.izK{display:flex;gap:4px;flex-wrap:wrap}
+.izK .pill{font:700 13px var(--mono);text-transform:none;letter-spacing:0;padding:2px 8px}
+#fIzBench .izT{width:44px;height:22px;border-radius:7px;border:1.5px solid var(--line);background:#fff;font:800 13px var(--mono);cursor:pointer}
+#fIzBench .izT.a{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+#fIzBench .izT:hover{border-color:var(--ink)}
+#fIzBench .dt tr.dim td{opacity:.5}
+#izSor .btn{font-size:12.5px;padding:6px 10px;text-align:left}
+#izPlan .pill{font-size:14px;padding:4px 11px}
+svg.tnS{display:block;width:100%;height:auto}
+svg.tnS text{font:600 13.5px Inter,sans-serif;fill:var(--ink)}
+svg.tnS .m{font-family:var(--mono)}
+svg.tnS .w{fill:#fff}
+svg.tnS .s{fill:var(--soft);font-weight:500}
+.tnV{display:grid;grid-template-columns:1fr 128px;gap:10px;align-items:center}
+.tnV>b{font:800 19px var(--mono);text-align:center;border-radius:8px;padding:5px 0;background:#fff;border:2px solid var(--line)}
+.tnV>b.a{background:var(--amber-bg);border-color:var(--amber);color:var(--amber)}
+.tnV>b.g{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+section[id^="fTn"] pre.code{font-variant-ligatures:none}
+#fTnDemo ol.steps li::before{top:5px}
+#fTnBench .btn{font-size:13px;padding:6px 10px}
+#fTnBench .btn:disabled{opacity:.38;cursor:not-allowed}
+#fTnBench .msg{font:500 14px/1.42 Inter,sans-serif;min-height:62px}
+.tnO{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:12px;padding:10px 13px;display:flex;flex-direction:column;gap:7px}
+.tnO.o2{border-top-color:var(--violet)}
+.tnO h3{font-size:16px}
+.mfB{display:flex;flex-wrap:wrap}
+.mfB i{width:var(--w,28px);font-style:normal;text-align:center}
+.mfB b{display:block;height:30px;border:1.5px solid #c9cfdb;margin-right:-1.5px;background:#fff;font:700 16px/27px var(--mono);color:var(--ink);position:relative}
+.mfB u{display:block;text-decoration:none;font:600 13px/17px var(--mono);color:var(--muted)}
+.mfB .hit b{background:var(--blue-bg);border-color:var(--blue);color:var(--blue);z-index:1}
+.mfB .del b{background:var(--red-bg);border-color:var(--red);color:var(--red);text-decoration:line-through;z-index:1}
+.mfB .sp b{text-decoration:none!important} .mfB .new b{background:var(--green-bg);border-color:var(--green);color:var(--green);z-index:1}
+.mfB .at b{background:var(--amber-bg);border-color:var(--amber);color:var(--amber);z-index:1}
+.mfR{display:grid;grid-template-columns:270px 334px 52px 1fr;gap:16px;align-items:center}
+.mfR>code{white-space:pre;font-size:15px;justify-self:start}
+.mfN{font:800 26px var(--mono);color:var(--blue);text-align:center} .mfS{color:var(--muted)}
+.mfP{display:flex;gap:6px}
+.mfP span{font:700 15px var(--mono);border:1.5px solid #c9cfdb;border-radius:7px;background:#fff;padding:3px 10px;text-align:center}
+.mfP u{display:block;text-decoration:none;font:600 13px var(--mono);color:var(--muted)}
+.mfP .on{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)} .mfP .bad{background:var(--red-bg);border-color:#f0c4bb}
+.mfX{margin-top:7px} .mfX>code{font-size:14px;white-space:pre}.mfL{margin-top:5px}
+.mfQ{display:flex;align-items:center;gap:14px}.mfQ .mfB{width:264px;flex:none} .mfK>div{min-height:49px}
+#fMfBench .btn.mono{font-size:13px;padding:5px 9px}
+#fMfPar label{display:flex;align-items:center;gap:6px} #fMfPar .inp{font-size:15px;padding:4px 7px}
+section[id^="fMf"] .t th{font-size:13px;letter-spacing:.04em} section[id^="fMf"] :is(table,th)[lang=en],section[id^="fMf"] table[lang=en] th{text-transform:none}
+#fMfQ1 td.m{white-space:pre}
 </style>
 </head>
 <body>
@@ -3767,7 +3820,7 @@ where d.DoktorID = 1;</pre>
   <div class="cover-text">
     <p class="eyebrow">Veritabanı · Final hazırlık</p>
     <h1>Veritabanı <em>· final</em></h1>
-    <p class="lead">Vizeden sonraki konular: kısıtlar (CHECK, DEFAULT, UNIQUE) ve FK referans eylemleri. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
+    <p class="lead">Vizeden sonraki konular: kısıtlar, FK eylemleri, view, CTE, stored procedure, trigger, indeksler, transaction ve metin fonksiyonları. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir.</p>
     <div class="kh"><span><kbd>→</kbd>ilerlet / sonraki adım</span><span><kbd>←</kbd>geri</span><span><kbd>M</kbd>konu listesi (← → ile Vize/Final)</span><span><kbd>F</kbd>tam ekran</span></div>
   </div>
   <div class="cover-tbl" aria-hidden="true">
@@ -3785,19 +3838,22 @@ where d.DoktorID = 1;</pre>
 
 <!-- FİNAL YOL HARİTASI -->
 <section class="slide" id="fYol" data-title="Final yol haritası">
-  <div class="hd"><p class="eyebrow">Final yol haritası <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span> <span class="src">SQLQuery8</span> <span class="src">LAB6</span> <span class="src">SQLQuery9</span> <span class="src">Ders ekranı 8 Ara</span> <span class="src">Ders notu 18 Ara</span></p><h2>Final: 9 bölüm + çıkmış sınavlar</h2></div>
-  <div class="g3" style="gap:6px 10px">
-    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">01</span><h3 style="font-size:16px">Kısıtlar: CHECK, UNIQUE</h3><p style="font-size:13px">6 tür · CHECK: önce veri · DEFAULT · UNIQUE</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">02</span><h3 style="font-size:16px">FK referans eylemleri</h3><p style="font-size:13px">NO ACTION · CASCADE · SET NULL · drop + add</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">03</span><h3 style="font-size:16px">View: saklanan SELECT</h3><p style="font-size:13px">güvenlik · view'e yazma · Msg 4406</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">04</span><h3 style="font-size:16px">CTE (WITH)</h3><p style="font-size:13px">tek sorguluk ad · ; kuralı · kapsam · view farkı</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px"><span class="num">05</span><h3 style="font-size:16px">LAB6: OkulDB'de view ve CTE</h3><p style="font-size:13px">view insert → NULL · CHECK OPTION 550 · Msg 1939</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fSpNe"><span class="num">06</span><h3 style="font-size:16px">Stored Procedure</h3><p style="font-size:13px">exec · GO'suz → Msg 217 · parametre sırası · OUTPUT</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fTrgNe"><span class="num">07</span><h3 style="font-size:16px">Trigger</h3><p style="font-size:13px">inserted / deleted · INSTEAD OF · DDL → 3609</p></div>
-    <div class="ag" style="padding:9px 14px;gap:3px" data-goto="fIxNe"><span class="num">08</span><h3 style="font-size:16px">İndeksler I · II</h3><p style="font-size:13px">clustered · NC + Key Lookup · hint · unique 1505 / 2601</p></div>
-    <div class="ag q" style="padding:9px 14px;gap:3px"><span class="num">↺</span><h3 style="font-size:16px">Çıkmış sınavlar</h3><p style="font-size:13px"><b>Quiz-2</b> 2025-26 · <b>2022-23 final</b></p></div>
+  <div class="hd"><p class="eyebrow">Final yol haritası <span class="src">SQLQuery7</span> <span class="src">SQLQuery7.1</span> <span class="src">LAB5</span> <span class="src">SQLQuery8</span> <span class="src">LAB6</span> <span class="src">SQLQuery9</span> <span class="src">Ders ekranı 8 Ara</span> <span class="src">Ders notu 18 Ara</span> <span class="src">Ders notu 22 Ara</span></p><h2>Final: 12 bölüm + çıkmış sınavlar</h2></div>
+  <div class="g4" style="gap:6px 10px">
+    <div class="ag" style="padding:5px 14px;gap:2px"><span class="num">01</span><h3 style="font-size:16px">Kısıtlar: CHECK, UNIQUE</h3><p style="font-size:13px">6 tür · CHECK: önce veri · DEFAULT · UNIQUE</p></div>
+    <div class="ag" style="padding:5px 14px;gap:2px"><span class="num">02</span><h3 style="font-size:16px">FK referans eylemleri</h3><p style="font-size:13px">NO ACTION · CASCADE · SET NULL · drop + add</p></div>
+    <div class="ag" style="padding:5px 14px;gap:2px"><span class="num">03</span><h3 style="font-size:16px">View: saklanan SELECT</h3><p style="font-size:13px">güvenlik · view'e yazma · Msg 4406</p></div>
+    <div class="ag" style="padding:5px 14px;gap:2px"><span class="num">04</span><h3 style="font-size:16px">CTE (WITH)</h3><p style="font-size:13px">tek sorguluk ad · ; kuralı · kapsam · view farkı</p></div>
+    <div class="ag" style="padding:5px 14px;gap:2px"><span class="num">05</span><h3 style="font-size:16px">LAB6: OkulDB'de view ve CTE</h3><p style="font-size:13px">view insert → NULL · CHECK OPTION 550 · Msg 1939</p></div>
+    <div class="ag" style="padding:5px 14px;gap:2px" data-goto="fSpNe"><span class="num">06</span><h3 style="font-size:16px">Stored Procedure</h3><p style="font-size:13px">exec · GO'suz → Msg 217 · parametre sırası · OUTPUT</p></div>
+    <div class="ag" style="padding:5px 14px;gap:2px" data-goto="fTrgNe"><span class="num">07</span><h3 style="font-size:16px">Trigger</h3><p style="font-size:13px">inserted / deleted · INSTEAD OF · DDL → 3609</p></div>
+    <div class="ag" style="padding:5px 14px;gap:2px" data-goto="fIxNe"><span class="num">08</span><h3 style="font-size:16px">İndeksler I · II</h3><p style="font-size:13px">clustered · NC + Key Lookup · hint · unique 1505 / 2601</p></div>
+    <div class="ag" style="padding:5px 14px;gap:2px" data-goto="fIzNe"><span class="num">10</span><h3 style="font-size:16px">Filtered Index</h3><p style="font-size:13px">WHERE'li NC index · selectivity · aktif = 1</p></div>
+    <div class="ag" style="padding:5px 14px;gap:2px" data-goto="fTnNe"><span class="num">11</span><h3 style="font-size:16px">Transaction</h3><p style="font-size:13px">COMMIT / ROLLBACK · TRY/CATCH · dirty read</p></div>
+    <div class="ag" style="padding:5px 14px;gap:2px" data-goto="fMfAscii"><span class="num">12</span><h3 style="font-size:16px">Metin fonksiyonları</h3><p style="font-size:13px">CHARINDEX · SUBSTRING · REPLACE / STUFF</p></div>
+    <div class="ag q" style="padding:5px 14px;gap:2px"><span class="num">↺</span><h3 style="font-size:16px">Çıkmış sınavlar</h3><p style="font-size:13px"><b>Quiz-2</b> 2025-26 · <b>2022-23 final</b></p></div>
   </div>
-  <div class="note"><span class="lbl">Bağlantı</span>Final konuları vizedeki şu slaytların üstüne kurulu. Tıkla, vize slaytına git:
+  <div class="note" style="padding-top:8px;padding-bottom:8px"><span class="lbl">Bağlantı</span>Final konuları vizedeki şu slaytların üstüne kurulu. Tıkla, vize slaytına git:
     <div class="row" style="gap:6px;margin-top:6px">
       <span class="lg e">Veri tipleri ve kısıtlar <button class="btn ghost back" data-goto="ddl-types">↩ 03 · DDL</button></span>
       <span class="lg e">Primary key, foreign key <button class="btn ghost back" data-goto="fk">↩ 15 · PK ve FK</button></span>
@@ -3808,13 +3864,7 @@ where d.DoktorID = 1;</pre>
       <span class="lg e">GRANT / DENY <button class="btn ghost back" data-goto="dcl">↩ 05 · DCL</button></span>
     </div>
   </div>
-  <div class="legend">
-    <span class="lg s">Kaynak etiketi <span class="src">SQLQuery7</span> <span class="src">LAB5</span> … içeriğin geldiği dosya</span>
-    <span class="lg x">Ek bilgi / Etkileşimli: kaynakta yok ya da tıkla</span>
-    <span class="lg w">Dikkat: tuzak</span>
-    <span class="lg e">Vizeden bağlantı</span>
-  </div>
-  <div class="tip"><span class="lbl">Daha da kısası</span>kısıt = ihlal eden komut iptal · FK eylemi = parent değişince child'a ne olur · view = saklanan SELECT · CTE = tek sorguluk with · check option = view'den kaçış yok · SP: exec + GO · trigger = olay → SP · index = sıralı arama</div>
+  <div class="tip" style="padding-top:8px;padding-bottom:8px"><span class="lbl">Daha da kısası</span>kısıt = ihlal eden komut iptal · FK eylemi = parent değişince child'a ne olur · view = saklanan SELECT · CTE = tek sorguluk with · check option = view'den kaçış yok · SP: exec + GO · trigger = olay → SP · index = sıralı arama · transaction = ya hep ya hiç · CHARINDEX + SUBSTRING = metinden parça</div>
 </section>
 
 <!-- parça: 01-kisitlar.html -->
@@ -5720,7 +5770,7 @@ BEGIN
 <span class="hl">    ROLLBACK;  -- yapılan tüm işlemleri iptal et</span>
 END</pre>
 <pre class="code sql sm" style="font-size:13px">DROP TABLE TblDeneme</pre>
-      <div class="card" style="padding:9px 14px"><h3 style="font-size:16px">Transaction <span class="cap">(hocanın son notu "-- TRANSACTION")</span></h3><p style="font-size:14px">Birlikte, ya hep ya hiç yapılan işlemler. <b>COMMIT</b> onaylar, <b>ROLLBACK</b> iptal eder. AFTER / DDL trigger, tetikleyen komutla aynı transaction'dadır.</p></div>
+      <div class="card" style="padding:9px 14px"><h3 style="font-size:16px">Transaction <span class="cap">(hocanın son notu "-- TRANSACTION")</span></h3><p style="font-size:14px">Birlikte, ya hep ya hiç yapılan işlemler. <b>COMMIT</b> onaylar, <b>ROLLBACK</b> iptal eder. AFTER / DDL trigger, tetikleyen komutla aynı transaction'dadır.</p><button class="btn ghost back" data-goto="fTnNe">↪ 11 · Transaction</button></div>
     </div>
     <div class="col" style="gap:8px">
       <div class="msg frag" style="font-size:14px">① Messages: Tablo silme islemi engellendi.</div>
@@ -6294,7 +6344,7 @@ DROP INDEX IX_tblPersonel_Dtarihi_Maas ON tblPersonel</pre>
           <button class="btn ghost mono" data-a="s6">s6 · SELECT *</button>
         </div>
       </div>
-      <div class="row ixPl" id="fIxPlan" style="gap:5px"></div>
+      <div class="row ixPl" id="fIxPlanOut" style="gap:5px"></div>
       <div class="msg" id="fIxMsg" style="font:500 13.5px/1.42 Inter,sans-serif;min-height:0"></div>
       <div id="fIxRes"></div>
     </div>
@@ -7006,6 +7056,946 @@ WHERE sinif = 9 ORDER BY ortalama DESC</pre>
 </section>
 
 
+<!-- parça: 10-filtered-index.html -->
+<!-- 10 · Filtered Index (H-K01–H-K06) -->
+
+
+<section class="slide" id="fIzNe" data-sec="10 · Filtered Index" data-title="Filtered index: yalnız koşula uyan satırlar">
+  <div class="hd"><p class="eyebrow">10 · <span lang="en">Filtered Index</span> <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p>
+    <h2>Filtered index, WHERE'e uymayan satırı hiç tutmaz: küçük, ucuz ve hedefli bir nonclustered index</h2></div>
+  <div class="g2" style="grid-template-columns:640px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13.5px">CREATE NONCLUSTERED INDEX IX_TblUrunler_Aktif_Ad
+ON dbo.TblUrunler (ad) INCLUDE (fiyat)
+<span class="hl">WHERE aktif = 1</span>;</pre>
+<svg class="izS" viewBox="0 0 660 232" role="img" aria-label="TblUrunler tablosundan yalnız aktif = 1 olan üç satır, ad sırasıyla indeks yaprağına gider">
+<text x="2" y="17" class="b">TblUrunler</text><text x="92" y="17" class="s">clustered (id) · 5 satır</text>
+<rect x="1" y="28" width="290" height="178" rx="9" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+<text x="16" y="47" class="h">id</text><text x="56" y="47" class="h">ad</text><text x="205" y="47" class="h" text-anchor="end">fiyat</text><text x="252" y="47" class="h" text-anchor="middle">aktif</text>
+<line x1="1" y1="56" x2="291" y2="56" stroke="var(--ink)" stroke-width="2"/>
+<rect x="3" y="57.5" width="286" height="27" rx="5" fill="var(--green-bg)"/>
+<g><text x="16" y="76">1</text><text x="56" y="76">Elma</text><text x="205" y="76" text-anchor="end">30.00</text><text x="252" y="76" text-anchor="middle" class="b">1</text></g>
+<rect x="3" y="87.5" width="286" height="27" rx="5" fill="var(--green-bg)"/>
+<g><text x="16" y="106">2</text><text x="56" y="106">Armut</text><text x="205" y="106" text-anchor="end">35.00</text><text x="252" y="106" text-anchor="middle" class="b">1</text></g>
+<rect x="3" y="117.5" width="286" height="27" rx="5" fill="var(--red-bg)" opacity=".5"/>
+<g opacity=".5"><text x="16" y="136">3</text><text x="56" y="136">Kiraz</text><text x="205" y="136" text-anchor="end">80.00</text><text x="252" y="136" text-anchor="middle" class="b">0</text></g>
+<path d="M293 131h20" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 3"/><path d="M317 126l10 10m0 -10l-10 10" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="3" y="147.5" width="286" height="27" rx="5" fill="var(--red-bg)" opacity=".5"/>
+<g opacity=".5"><text x="16" y="166">4</text><text x="56" y="166">Karpuz</text><text x="205" y="166" text-anchor="end">25.00</text><text x="252" y="166" text-anchor="middle" class="b">0</text></g>
+<path d="M293 161h20" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 3"/><path d="M317 156l10 10m0 -10l-10 10" stroke="var(--red)" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="3" y="177.5" width="286" height="27" rx="5" fill="var(--green-bg)"/>
+<g><text x="16" y="196">5</text><text x="56" y="196">Muz</text><text x="205" y="196" text-anchor="end">60.00</text><text x="252" y="196" text-anchor="middle" class="b">1</text></g>
+<g class="frag"><text x="402" y="17" class="b">IX_TblUrunler_Aktif_Ad</text><text x="402" y="37" class="s">yaprak · ad sırasında · 3 satır</text><rect x="401" y="50" width="256" height="118" rx="9" fill="#fff" stroke="var(--green)" stroke-width="2"/><text x="418" y="69" class="h">ad</text><text x="560" y="69" class="h" text-anchor="end">fiyat</text><text x="618" y="69" class="h" text-anchor="middle">id</text><line x1="401" y1="77" x2="657" y2="77" stroke="var(--green)" stroke-width="2"/>
+<rect x="403" y="78.5" width="252" height="27" rx="5" fill="var(--green-bg)"/><text x="418" y="97">Armut</text><text x="560" y="97" text-anchor="end">35.00</text><text x="618" y="97" text-anchor="middle">2</text>
+<path d="M293 101C345 101 345 92 390 92" fill="none" stroke="var(--green)" stroke-width="2.4"/><path d="M389 87l9 5l-9 5z" fill="var(--green)"/>
+<rect x="403" y="108.5" width="252" height="27" rx="5" fill="var(--green-bg)"/><text x="418" y="127">Elma</text><text x="560" y="127" text-anchor="end">30.00</text><text x="618" y="127" text-anchor="middle">1</text>
+<path d="M293 71C345 71 345 122 390 122" fill="none" stroke="var(--green)" stroke-width="2.4"/><path d="M389 117l9 5l-9 5z" fill="var(--green)"/>
+<rect x="403" y="138.5" width="252" height="27" rx="5" fill="var(--green-bg)"/><text x="418" y="157">Muz</text><text x="560" y="157" text-anchor="end">60.00</text><text x="618" y="157" text-anchor="middle">5</text>
+<path d="M293 191C345 191 345 152 390 152" fill="none" stroke="var(--green)" stroke-width="2.4"/><path d="M389 147l9 5l-9 5z" fill="var(--green)"/>
+<text x="402" y="192" class="s">id = clustered key, kendiliğinden taşınır</text></g><text x="2" y="226" class="s">kırmızı satırlar (aktif = 0) indekse hiç girmez</text></svg>
+      <div class="note" style="font-size:14px;padding:8px 14px"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="fIyFilt">↩ 09 · filtered unique</button> <button class="btn ghost back" data-goto="fIxInc">↩ 08 · INCLUDE</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="card frag" style="padding:9px 13px"><h3 style="font-size:16px">Küçük boyut</h3><p style="font-size:14px">yalnız uyan satırlar saklanır</p></div>
+        <div class="card frag" style="padding:9px 13px"><h3 style="font-size:16px">Az I/O</h3><p style="font-size:14px">okunacak sayfa azalır</p></div>
+        <div class="card frag" style="padding:9px 13px"><h3 style="font-size:16px">Ucuz bakım</h3><p style="font-size:14px">filtre dışı satır eklenince indekse yazılmaz</p></div>
+        <div class="card frag" style="padding:9px 13px"><h3 style="font-size:16px">Hedefli istatistik</h3><p style="font-size:14px">yalnız o alt kümeyi anlatır, tahmin isabetli</p></div>
+      </div>
+      <div class="mq no" style="min-height:0;padding:10px 14px"><code>CREATE CLUSTERED INDEX … WHERE aktif = 1</code><span class="tap">tıkla</span><div class="ans"><b>Olmaz:</b> clustered index tablonun kendisi, satır dışarıda kalamaz. View üzerine de kurulmaz.</div></div>
+      <div class="mq ok" style="min-height:0;padding:10px 14px"><code>Elma'nın aktif'i 1 → 0 olursa?</code><span class="tap">tıkla</span><div class="ans"><b>Satır indeksten çıkar</b>; tabloda durur.</div></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:14.5px;margin-top:10px"><span class="lbl">Daha da kısası</span>filtered index = NC index + WHERE → küçük · az I/O · ucuz bakım · hedefli istatistik · clustered olmaz</div>
+</section>
+
+<section class="slide" id="fIzSec" data-title="Ne zaman işe yarar: selectivity">
+  <div class="hd"><p class="eyebrow">10 · <span lang="en">Filtered Index</span> <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p>
+    <h2>Seçicilik oranı ne kadar küçükse filtered index o kadar kazandırır</h2></div>
+  <div class="g2" style="grid-template-columns:560px 1fr;gap:26px;align-items:start">
+    <div class="col" style="gap:16px">
+      <div class="card" style="padding:12px 18px"><p style="font:700 17px var(--mono)"><span lang="en">selectivity</span> = koşulu sağlayan satır / toplam satır</p></div>
+<svg class="izS" viewBox="0 0 548 136" role="img" aria-label="İki selectivity çubuğu: 0,6 ve 0,02"><g class="frag"><text x="2" y="16" class="b">TblUrunler · aktif = 1</text><text x="542" y="16" class="s" text-anchor="end">3 / 5 = <tspan class="b">0,6</tspan></text>
+<rect x="2" y="26" width="540" height="34" rx="6" fill="#fff" stroke="var(--line)" stroke-width="1.5"/><rect x="2" y="26" width="324" height="34" rx="6" fill="var(--amber)"/>
+<text x="14" y="48" style="fill:#fff">tablonun çoğu: zayıf aday</text></g><g class="frag"><text x="2" y="88" class="b">Sipariş · 'Beklemede'</text><text x="542" y="88" class="s" text-anchor="end">2 000 / 100 000 = <tspan class="b">0,02</tspan></text>
+<rect x="2" y="98" width="540" height="34" rx="6" fill="#fff" stroke="var(--line)" stroke-width="1.5"/><rect x="2" y="98" width="11" height="34" rx="3" fill="var(--green)"/>
+<text x="23" y="120" style="fill:var(--soft)">← indeks yalnız bu dilimi tutar: iyi aday</text></g></svg>
+      <div class="warn" style="font-size:17px"><b>Düşük oran = yüksek ayırt edicilik:</b> “düşük seçicilik” sözü burada kötü değil, <b>az satır</b> demek. Defterdeki <code>\</code> bölme işareti değil → <code>/</code>.</div>
+    </div>
+    <div class="col" style="gap:12px">
+      <table class="t cmp" style="font-size:17px"><tr><th></th><th>uygun</th></tr>
+        <tr class="frag okr"><td><span class="pill ok">✓</span></td><td>kolonda <b>çok NULL</b> var, sorgu dolu olanları arıyor</td></tr>
+        <tr class="frag okr"><td><span class="pill ok">✓</span></td><td><b>pasif / iptal / arşiv</b> kolonu: işe yarayan satır az</td></tr>
+        <tr class="frag okr"><td><span class="pill ok">✓</span></td><td>sorgular hep <b>aynı küçük alt kümeyi</b> istiyor</td></tr></table>
+      <table class="t cmp" style="font-size:17px"><tr><th></th><th>uygun değil</th></tr>
+        <tr class="frag"><td><span class="pill no">✗</span></td><td>birkaç yüz satırlık tablo: az sayfa, <b>Scan zaten ucuz</b></td></tr>
+        <tr class="frag"><td><span class="pill no">✗</span></td><td>satırların <b>çoğu</b> filtreye uyuyor: indeks neredeyse tablo kadar</td></tr></table>
+    </div>
+  </div>
+  <div class="tip" style="font-size:14.5px;margin-top:10px"><span class="lbl">Daha da kısası</span>selectivity = sağlayan / toplam · 0,02 iyi aday, 0,6 zayıf aday · küçük tabloda Scan yeter</div>
+</section>
+
+<section class="slide" id="fIzPlan" data-title="Üç sorgu, üç plan">
+  <div class="hd"><p class="eyebrow">10 · <span lang="en">Filtered Index</span> <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p>
+    <h2>Aynı ürün, iki plan: SELECT * filtre kolonunu da istediği için Seek kaybolur</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 330px;gap:22px;align-items:start">
+    <div class="col" style="gap:11px">
+      <table class="t cmp" style="font-size:14px"><tr><th></th><th>sorgu <span style="text-transform:none">(FROM dbo.TblUrunler)</span></th><th>istenen kolonlar</th><th>plan</th></tr>
+        <tr class="frag"><td>①</td><td class="m">SELECT *<br>WHERE aktif = 1 AND ad = 'Elma'</td><td><div class="izK"><span class="pill ok">id</span><span class="pill ok">ad</span><span class="pill ok">fiyat</span><span class="pill no">aktif</span></div></td><td><span class="pill no" lang="en">Clustered Index Scan</span></td></tr>
+        <tr class="frag okr"><td>②</td><td class="m">SELECT id, ad, fiyat<br>WHERE aktif = 1 AND ad = 'Elma'</td><td><div class="izK"><span class="pill ok">id</span><span class="pill ok">ad</span><span class="pill ok">fiyat</span></div></td><td><span class="pill ok" lang="en">Index Seek</span></td></tr>
+        <tr class="frag"><td>③</td><td class="m">SELECT id, ad, fiyat<br>WHERE aktif = 0 AND ad = 'Kiraz'</td><td><div class="izK"><span class="pill ok">id</span><span class="pill ok">ad</span><span class="pill ok">fiyat</span></div><span class="cap" style="font-size:13px">kolonlar tamam ama Kiraz <b>satırı</b> yok</span></td><td><span class="pill no" lang="en">Clustered Index Scan</span></td></tr></table>
+      <div class="warn" style="font-size:14.5px"><b>Defterde</b> “yıldızdan dolayı tablonun tamamına baktı”: gözlem doğru. Asıl neden <code>*</code>ın <b>aktif</b>i de istemesi: aktif filtrede geçer ama yaprakta kolon olarak yok. Lookup gerekirdi; 5 satırda Scan daha ucuz.</div>
+      <div class="mq ok" style="min-height:0;padding:10px 14px"><code>① nasıl Index Seek olur?</code><span class="tap">tıkla</span><div class="ans"><b>INCLUDE (fiyat, aktif)</b>: istenen bütün kolonlar yaprakta olur.</div></div>
+    </div>
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:12.5px;padding:9px 13px">CREATE NONCLUSTERED INDEX
+  IX_TblUrunler_Aktif_Ad
+ON dbo.TblUrunler (ad)
+INCLUDE (fiyat)
+WHERE aktif = 1;</pre>
+      <div class="tw"><span class="tn">yaprak <em>· 3 satır, ad sırasında</em></span>
+        <table class="dt sm"><thead><tr><th>ad</th><th class="num">fiyat</th><th class="num">id</th></tr></thead><tbody>
+          <tr><td>Armut</td><td class="num">35.00</td><td class="num">2</td></tr>
+          <tr class="hit"><td>Elma</td><td class="num">30.00</td><td class="num">1</td></tr>
+          <tr><td>Muz</td><td class="num">60.00</td><td class="num">5</td></tr></tbody></table></div>
+      <p class="cap">aktif kolonu yok · Kiraz ve Karpuz satırı yok</p>
+      <div class="note" style="font-size:14px;padding:8px 14px"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="fIxPlan">↩ 08 · Scan, Seek, Lookup</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:14.5px;margin-top:10px"><span class="lbl">Daha da kısası</span>filtre kolonu SELECT'te → INCLUDE'a da koy · aktif = 0 satırları bu indekste yok → Scan</div>
+</section>
+
+<section class="slide" id="fIzKural" data-title="Filtrenin kuralları: kapsama ve @değişken">
+  <div class="hd"><p class="eyebrow">10 · <span lang="en">Filtered Index</span> <span class="src">Ders notu 22 Ara</span></p>
+    <h2>İndeks ancak sorgunun koşulu filtrenin içinde kalıyorsa kullanılır; @değişken bunu garanti edemez</h2></div>
+  <div class="g2" style="grid-template-columns:500px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:11px">
+      <table class="t cmp" style="font-size:16.5px"><tr><th></th><th>filtre ifadesinde <span style="text-transform:none">(CREATE INDEX … WHERE)</span></th></tr>
+        <tr class="okr"><td><span class="pill ok">✓</span></td><td class="m">= &nbsp;&lt;&gt; &nbsp;&gt; &nbsp;&gt;= &nbsp;&lt; &nbsp;&lt;=</td></tr>
+        <tr class="okr"><td><span class="pill ok">✓</span></td><td class="m">IS NULL / IS NOT NULL</td></tr>
+        <tr class="okr"><td><span class="pill ok">✓</span></td><td><code>IN (1, 2)</code> · koşullar arasında <code>AND</code></td></tr>
+        <tr><td><span class="pill no">✗</span></td><td><code>LIKE</code> · fonksiyon · alt sorgu · computed kolon</td></tr>
+        <tr><td><span class="pill no">✗</span></td><td><code>OR</code> · <code>BETWEEN</code> · <code>NOT IN</code> <span class="pill i">Ek bilgi</span></td></tr></table>
+      <div class="warn" style="font-size:16.5px"><b>SARGable</b> = koşul, indekste Seek yapılabilecek biçimde yazılmış: kolon yalın durur, fonksiyona girmez.</div>
+    </div>
+    <div class="col" style="gap:9px">
+      <p class="cap">İndeks: <code>… (ad) INCLUDE (fiyat) WHERE aktif = 1</code>. Bu koşullar onu kullanabilir mi?</p>
+      <div class="mq no" style="min-height:0;padding:10px 14px"><code>WHERE ISNULL(aktif, 0) = 1</code><span class="tap">tıkla</span><div class="ans"><b>Hayır:</b> kolon fonksiyonda → SARGable değil. <code>aktif = 1</code> yaz.</div></div>
+      <div class="mq no" style="min-height:0;padding:10px 14px"><code>WHERE aktif IN (0, 1)</code><span class="tap">tıkla</span><div class="ans"><b>Hayır:</b> koşul filtreden geniş; 0'lar indekste yok.</div></div>
+      <div class="mq no" style="min-height:0;padding:10px 14px"><code>WHERE aktif = @Aktif      (@Aktif = 1)</code><span class="tap">tıkla</span><div class="ans"><b>Hayır:</b> plan <b>her değer</b> için geçerli olmalı; @Aktif = 0 da gelebilir. <code>OPTION (RECOMPILE)</code> → değer o an bilinir → Index Seek.</div></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:14.5px;margin-top:10px"><span class="lbl">Daha da kısası</span>filtre = kolon işleç sabit, IN, AND · sorgunun koşulu ⊆ indeksin filtresi · @değişken → indeks seçilmez</div>
+</section>
+
+<section class="slide" id="fIzBench" data-title="Tezgâh: aktif'i değiştir, planı gör">
+  <div class="hd"><p class="eyebrow">10 · <span lang="en">Filtered Index</span> <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Tezgâh: aktif'i değiştir, sorguyu seç, planı gör</h2></div>
+  <div class="g2" style="grid-template-columns:500px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:9px">
+      <div class="tw"><span class="tn" id="izTn"></span><div id="izTab"></div></div>
+      <div class="tw"><span class="tn" id="izLn"></span><div id="izYap" style="min-height:112px"></div></div>
+      <p class="cap" style="font-size:13.5px">indeks: <code>(ad) INCLUDE (fiyat) WHERE aktif = 1</code></p>
+      <div class="msg" id="izUpd" style="font:500 13.5px/1.42 Inter,sans-serif;min-height:62px"></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="ctl" style="gap:6px"><label>Sorgu (FROM dbo.TblUrunler)</label>
+        <div class="col" id="izSor" style="gap:5px">
+          <button class="btn ghost mono" data-a="q1">SELECT id, ad, fiyat … WHERE aktif = 1 AND ad = 'Elma'</button>
+          <button class="btn ghost mono" data-a="q2">SELECT * … WHERE aktif = 1 AND ad = 'Elma'</button>
+          <button class="btn ghost mono" data-a="q3">SELECT id, ad, fiyat … WHERE aktif = 0 AND ad = 'Kiraz'</button>
+          <button class="btn ghost mono" data-a="q4">SELECT id, ad, fiyat … WHERE aktif IN (0, 1) AND ad = 'Elma'</button>
+          <button class="btn ghost mono" data-a="q5">SELECT id, ad, fiyat … WHERE aktif = @Aktif AND ad = 'Elma'  (@Aktif = 1)</button>
+        </div></div>
+      <div class="row" style="gap:8px;min-height:34px"><span id="izPlan"></span>
+        <button class="btn ghost tog mono" id="izRec" style="font-size:12.5px;padding:5px 10px">+ OPTION (RECOMPILE)</button>
+        <button class="btn ghost" id="izReset" style="font-size:12.5px;padding:5px 10px;margin-left:auto">↺ başa dön</button></div>
+      <div class="msg" id="izMsg" style="font:500 14px/1.42 Inter,sans-serif;min-height:62px"></div>
+      <div id="izRes"></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:14px;margin-top:10px"><span class="lbl">Daha da kısası</span>aktif 1 → 0: satır indeksten çıkar, 0 → 1: girer · plan sorgunun yazılışına bağlı, sonuç veriye</div>
+</section>
+
+<section class="slide qs" id="fIzQ1" data-title="İ7 · Hangi sorgu indeksi kullanamaz?">
+  <div class="hd"><p class="eyebrow">10 · Soru 1 / 3 · <span lang="en">Filtered index</span> <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p></div>
+  <p class="qtext" style="font-size:19px">Tablo büyük, 'Beklemede' satırları az. Hangi sorgular IX_TblSiparis_Bekleyen indeksini <b>kullanamaz</b>?</p>
+  <div class="qgrid" style="grid-template-columns:530px 1fr;gap:22px">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:14.5px">CREATE TABLE dbo.TblSiparis (
+  SiparisId INT PRIMARY KEY, MusteriId INT,
+  Durum VARCHAR(20), Tutar DECIMAL(10,2) );
+CREATE NONCLUSTERED INDEX IX_TblSiparis_Bekleyen
+ON dbo.TblSiparis (MusteriId) INCLUDE (Tutar)
+WHERE Durum = 'Beklemede';</pre>
+<pre class="code sql sm" style="font-size:14.5px">-- A
+SELECT SiparisId, MusteriId, Tutar FROM dbo.TblSiparis
+WHERE Durum = 'Beklemede' AND MusteriId = 15;
+-- B
+SELECT SiparisId, MusteriId, Tutar FROM dbo.TblSiparis
+WHERE LOWER(Durum) = 'beklemede' AND MusteriId = 15;
+-- C
+SELECT SiparisId, MusteriId, Tutar FROM dbo.TblSiparis
+WHERE Durum IN ('Beklemede', 'Onaylandi');</pre>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="mcq" style="gap:8px 12px">
+        <div class="opt" style="font-size:15.5px"><b>a</b><span>yalnız B</span></div>
+        <div class="opt ok" style="font-size:15.5px"><b>b</b><span>B ve C</span></div>
+        <div class="opt" style="font-size:15.5px"><b>c</b><span>yalnız C</span></div>
+        <div class="opt" style="font-size:15.5px"><b>d</b><span>A ve B</span></div>
+      </div>
+      <table class="t cmp" style="font-size:14px"><tr><th></th><th>neden</th><th>plan</th></tr>
+        <tr class="frag okr"><td><b>A</b></td><td>filtre birebir, MusteriId anahtar, kolonlar yaprakta</td><td><span class="pill ok" lang="en">Index Seek</span></td></tr>
+        <tr class="frag"><td><b>B</b></td><td>kolon fonksiyonda → filtreyle eşleşmez</td><td><span class="pill no" lang="en">Clustered Index Scan</span></td></tr>
+        <tr class="frag"><td><b>C</b></td><td>'Onaylandi' satırları indekste yok</td><td><span class="pill no" lang="en">Clustered Index Scan</span></td></tr></table>
+      <div class="sol frag" style="font-size:16px"><span class="lbl">Cevap: <span style="text-transform:none">b</span></span>Sorgunun koşulu filtrenin <b>içinde</b> kalmalı ve kolon <b>yalın</b> yazılmalı.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fIzQ2" data-title="İ8 · Yaz: NULL serbest, dolu olan tekil">
+  <div class="hd"><p class="eyebrow">10 · Soru 2 / 3 · <span lang="en">Unique filtered index</span> yaz <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p></div>
+  <p class="qtext" style="font-size:21px">SeriNo'su girilmemiş ürün sayısı sınırsız olsun, dolu seri numaraları tekil olsun. Tek komut yaz.</p>
+  <div class="qgrid" style="grid-template-columns:500px 1fr;gap:22px">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm" style="font-size:14px">CREATE TABLE dbo.TblEnvanter (
+  UrunId  INT PRIMARY KEY,
+  UrunAdi VARCHAR(50) NOT NULL,
+  SeriNo  VARCHAR(30) NULL );</pre>
+      <p class="cap">Önce kâğıda kendin yaz; → ile çözüm satır satır açılır.</p>
+      <div class="warn frag" style="font-size:16px"><b>Puan kıran hatalar</b><br>UNIQUE'i unutmak: tekrar engellenmez<br><code>SeriNo &lt;&gt; NULL</code>: NULL yalnız <code>IS NOT NULL</code> ile sorulur<br>UNIQUE <b>kısıtı</b>: WHERE almaz, ikinci NULL → <b>Msg 2627</b></div>
+      <p class="cap frag">Derste aynı kalıp: TblKullanici.Eposta <button class="btn ghost back" data-goto="fIyFilt">↩ 09 · filtered unique</button></p>
+    </div>
+    <div class="col" style="gap:10px">
+<pre class="code sql sm" style="font-size:14px"><span class="frag">CREATE UNIQUE NONCLUSTERED INDEX UQ_TblEnvanter_SeriNo_NotNull
+</span><span class="frag">ON dbo.TblEnvanter (SeriNo)
+</span><span class="frag">WHERE SeriNo IS NOT NULL;</span></pre>
+      <div class="mq ok frag" style="min-height:0;padding:10px 14px"><code>INSERT INTO dbo.TblEnvanter VALUES (1, 'Vida', NULL), (2, 'Somun', NULL);</code><span class="tap">tıkla</span><div class="ans"><b>İkisi de girer:</b> NULL satırlar indekste yok, tekillik onlara bakmaz.</div></div>
+      <div class="mq ok frag with" style="min-height:0;padding:10px 14px"><code>INSERT INTO dbo.TblEnvanter VALUES (3, 'Pul', 'A1');</code><span class="tap">tıkla</span><div class="ans"><b>Girer:</b> A1 ilk kez geliyor.</div></div>
+      <div class="mq no frag with" style="min-height:0;padding:10px 14px"><code>INSERT INTO dbo.TblEnvanter VALUES (4, 'Kama', 'A1');</code><span class="tap">tıkla</span><div class="ans"><b>Msg 2601:</b> A1 indekste zaten var. Kısıt değil <b>unique index</b> ihlali.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fIzQ3" data-title="İ9 · Yaz: indeksi covering yap">
+  <div class="hd"><p class="eyebrow">10 · Soru 3 / 3 · <span lang="en">Covering index</span> yaz <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p></div>
+  <p class="qtext" style="font-size:21px">İndeksi, alttaki sık çalışan sorguyu tam kapsar hale getir. Aynı adla değiştir.</p>
+  <div class="qgrid" style="grid-template-columns:530px 1fr;gap:22px">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm" style="font-size:14.5px">CREATE TABLE dbo.TblSiparis (
+  SiparisId INT PRIMARY KEY, MusteriId INT,
+  Durum VARCHAR(20), Tutar DECIMAL(10,2) );
+CREATE NONCLUSTERED INDEX IX_TblSiparis_Bekleyen
+ON dbo.TblSiparis (MusteriId) INCLUDE (Tutar)
+WHERE Durum = 'Beklemede';</pre>
+<pre class="code sql sm" style="font-size:14.5px">-- sık çalışan sorgu
+SELECT SiparisId, MusteriId, Tutar, Durum
+FROM dbo.TblSiparis WHERE Durum = 'Beklemede';</pre>
+      <p class="cap">Önce kâğıda kendin yaz; → ile çözüm satır satır açılır.</p>
+    </div>
+    <div class="col" style="gap:10px">
+<pre class="code sql sm" style="font-size:14px"><span class="frag">CREATE NONCLUSTERED INDEX IX_TblSiparis_Bekleyen
+</span><span class="frag">ON dbo.TblSiparis (MusteriId)
+</span><span class="frag">INCLUDE (Tutar, Durum)
+</span><span class="frag">WHERE Durum = 'Beklemede'
+</span><span class="frag">WITH (DROP_EXISTING = ON);</span></pre>
+      <div class="sol frag" style="font-size:16px"><span class="lbl">Neden</span><b>Durum</b> filtrede geçiyor ama yaprakta kolon değildi; SELECT istediği için INCLUDE'a girer. <b>SiparisId</b> yazılmaz: clustered key, zaten yaprakta.</div>
+      <div class="warn frag" style="font-size:16px"><b>Plan Index Scan olur, Seek değil:</b> sorguda MusteriId koşulu yok. Ama yalnız küçük filtered indeks taranır, lookup yok.</div>
+      <p class="cap frag">DROP_EXISTING yazılmazsa aynı ad → <b>Msg 1913</b> <span class="pill i">Ek bilgi</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fIzDY" data-title="Filtered index: doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">10 · <span lang="en">Filtered Index</span> <span class="src">Ders notu 22 Ara</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Filtered index: doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:9px;max-width:1000px">
+    <div class="dyr" data-a="Y"><p>1 · Filtered index istenirse clustered olarak da oluşturulabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: clustered index tablonun kendisidir; satır dışarıda bırakamaz.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Filtre koşuluna uymayan bir satırın eklenmesi filtered index'te yazma işi doğurmaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: satır indekse girmez; bakım bu yüzden ucuz.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · İndeksin WHERE'inde geçen kolon, anahtar ya da INCLUDE'da olmasa da SELECT listesinde lookup'sız döner.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: filtre kolonu yaprakta kolon olarak yok; INCLUDE'a eklemek gerekir.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Filtre <code>durum = 1</code> iken sorguda <code>durum = @p</code> yazılır ve @p = 1 verilirse optimizer indeksi normal olarak kullanır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: plan her değer için geçerli olmalı. <code>OPTION (RECOMPILE)</code> ile kullanabilir.</div></div>
+    <div class="dyr" data-a="D"><p>5 · Filtre ifadesinde IN kullanılabilir, LIKE kullanılamaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: yalnız basit karşılaştırma, IS (NOT) NULL, IN ve aralarında AND.</div></div>
+  </div>
+  <div class="tip" style="font-size:15px;margin-top:10px"><span class="lbl">Daha da kısası</span>clustered olmaz · filtre dışı satır = bakım yok · filtre kolonu SELECT'te → INCLUDE · @değişken → seçilmez · IN var, LIKE yok</div>
+</section>
+
+<!-- parça: 11-transaction.html -->
+<!-- 11 · Transaction (H-K07–H-K12) -->
+
+
+<section class="slide" id="fTnNe" data-sec="11 · Transaction" data-title="Transaction: ya hep ya hiç">
+  <div class="hd"><p class="eyebrow">11 · <span lang="en">Transaction</span> <span class="src">Ders notu 22 Ara</span></p>
+    <h2>Transaction birkaç komutu tek iş yapar: hepsi onaylanır ya da hiçbiri olmamış sayılır</h2></div>
+  <div class="g2" style="grid-template-columns:580px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:10px">
+      <svg class="tnS" viewBox="0 0 580 212" role="img" aria-label="Transaction akışı">
+        <defs><marker id="tnA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4a5263"/></marker>
+          <marker id="tnAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#cf3f2c"/></marker></defs>
+        <rect x="1" y="50" width="106" height="46" rx="10" fill="#1c2230"/><text class="m w" x="54" y="78" text-anchor="middle">BEGIN TRAN</text>
+        <path d="M108 73H132" stroke="#4a5263" stroke-width="2" marker-end="url(#tnA)"/>
+        <rect x="134" y="36" width="136" height="74" rx="10" fill="#fff" stroke="#2b56c9" stroke-width="2"/>
+        <text class="m" x="202" y="67" text-anchor="middle">UPDATE …</text><text class="m" x="202" y="90" text-anchor="middle">UPDATE …</text>
+        <path d="M271 73H292" stroke="#4a5263" stroke-width="2" marker-end="url(#tnA)"/>
+        <path d="M362 28L430 73L362 118L294 73Z" fill="#fcf1dc" stroke="#a86a12" stroke-width="2"/><text x="362" y="78" text-anchor="middle">hata var mı?</text>
+        <path d="M431 73H474" stroke="#4a5263" stroke-width="2" marker-end="url(#tnA)"/><text x="451" y="64" text-anchor="middle" style="fill:#23805a">hayır</text>
+        <rect x="477" y="46" width="102" height="54" rx="10" fill="#e2f3ea" stroke="#23805a" stroke-width="2"/>
+        <text class="m" x="528" y="69" text-anchor="middle" style="fill:#23805a;font-weight:800">COMMIT</text><text x="528" y="88" text-anchor="middle" style="fill:#23805a">kalıcı ✓</text>
+        <path d="M362 119V154" stroke="#cf3f2c" stroke-width="2" marker-end="url(#tnAr)"/><text x="372" y="140" style="fill:#cf3f2c">evet</text>
+        <rect x="302" y="157" width="120" height="44" rx="10" fill="#fbebe7" stroke="#cf3f2c" stroke-width="2"/><text class="m" x="362" y="184" text-anchor="middle" style="fill:#cf3f2c;font-weight:800">ROLLBACK</text>
+        <path d="M301 179H54V99" fill="none" stroke="#cf3f2c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#tnAr)"/>
+        <text x="66" y="170" style="fill:#cf3f2c">başa dön: hiçbiri olmamış gibi</text>
+      </svg>
+<pre class="code sql sm">BEGIN TRAN;
+  UPDATE … ;  UPDATE … ;
+COMMIT TRAN;        -- hata yoksa: kalıcı
+-- ROLLBACK TRAN;   -- hata varsa: COMMIT yerine</pre>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Trigger içinde ROLLBACK de aynı iş: DROP'u geri almıştık. <button class="btn ghost back" data-goto="fTrgDrop">↩ 07 · DROP_TABLE + ROLLBACK</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="card" style="padding:10px 15px"><h3 style="font-size:17px">Neden? Para transferi</h3><p style="font-size:15px">Birinci hesaptan 300 TL düştü, ikinciye eklenmeden hata çıktı → para <b>kaybolur</b>. İki UPDATE tek transaction olursa ikisi de geri alınır.</p></div>
+      <table class="t cmp frag" style="font-size:14px"><tr><th colspan="2">ACID <span class="pill i">Ek bilgi</span></th></tr>
+        <tr><td lang="en"><b>A</b>tomicity</td><td>ya hep ya hiç</td></tr>
+        <tr><td lang="en"><b>C</b>onsistency</td><td>kurallar (CHECK, FK …) bozulmaz</td></tr>
+        <tr><td lang="en"><b>I</b>solation</td><td>eş zamanlı işler birbirine karışmaz</td></tr>
+        <tr><td lang="en"><b>D</b>urability</td><td>COMMIT edilen kalıcıdır</td></tr></table>
+      <div class="mq" style="min-height:0"><code>BEGIN TRAN yazmazsam?</code><span class="tap">tıkla</span><div class="ans"><b>Autocommit:</b> her ifade tek başına, hemen kalıcı olur. Sonradan ROLLBACK → <b>Msg 3903</b> (geri alınacak transaction yok) <span class="pill i">Ek bilgi</span></div></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>BEGIN TRAN → komutlar → hata yok: COMMIT · hata var: ROLLBACK · açık kaldığı sürece kilit tutar</div>
+</section>
+
+<section class="slide" id="fTnDemo" data-title="UPDATE'i geri al">
+  <div class="hd"><p class="eyebrow">11 · <span lang="en">Transaction</span> <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p>
+    <h2>COMMIT'ten önce kendi oturumun yeni maaşı görür, ROLLBACK eskisini geri getirir</h2></div>
+  <div class="g2" style="grid-template-columns:530px 1fr;gap:24px;align-items:start">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm" style="font-size:13.5px">begin tran
+update TblPersonel set maas = 97000 where id = 1
+select * from TblPersonel      -- 97000
+rollback tran
+select * from TblPersonel      -- 73000</pre>
+      <div class="tw"><span class="tn">TblPersonel <em>· başlangıç · id INT PRIMARY KEY, maas FLOAT</em></span>
+        <table class="dt sm"><thead><tr><th class="num">id</th><th>ad</th><th class="num">maas</th></tr></thead><tbody>
+          <tr class="hit"><td class="num">1</td><td>veli</td><td class="num">73000</td></tr>
+          <tr><td class="num">2</td><td>dursun</td><td class="num">42000</td></tr>
+          <tr><td class="num">3</td><td>ali</td><td class="num">59000</td></tr>
+          <tr><td class="num">4</td><td>ayşe</td><td class="num">43000</td></tr>
+          <tr><td class="num">5</td><td>fatma</td><td class="num">63000</td></tr></tbody></table></div>
+    </div>
+    <div class="col" style="gap:12px">
+      <div class="tnV cap" style="font-weight:700"><span>ne oluyor?</span><span style="text-align:center">id 1 · maas</span></div>
+      <ol class="steps" style="gap:10px">
+        <li class="frag"><div class="tnV"><span><code>begin tran</code> transaction açıldı, veri aynı</span><b>73000</b></div></li>
+        <li class="frag"><div class="tnV"><span><code>update</code> değer değişti ama <b>kesinleşmedi</b></span><b class="a">97000</b></div></li>
+        <li class="frag"><div class="tnV"><span><code>select</code> aynı oturum <b>kendi</b> değişikliğini görür</span><b class="a">97000</b></div></li>
+        <li class="frag"><div class="tnV"><span><code>rollback tran</code> transaction öncesine dönüldü</span><b class="g">73000</b></div></li>
+        <li class="frag"><div class="tnV"><span><code>select</code> UPDATE hiç olmamış gibi</span><b class="g">73000</b></div></li>
+      </ol>
+      <div class="warn" style="font-size:15px"><b>Session (oturum)</b> = bir sorgu penceresi = bir bağlantı. Açık bırakılan transaction kilidini tutar: işin bitince COMMIT ya da ROLLBACK yaz.</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>begin tran → update (97000, kesin değil) → kendi select'in görür → rollback → 73000</div>
+</section>
+
+<section class="slide" id="fTnKilit" data-title="İkinci oturum neden bekler?">
+  <div class="hd"><p class="eyebrow">11 · <span lang="en">Transaction</span> <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p>
+    <h2>Değişen satır kilitlidir: ikinci pencere COMMIT ya da ROLLBACK gelene kadar bekler</h2></div>
+  <div class="g2" style="grid-template-columns:810px 1fr;gap:22px;align-items:start">
+    <svg class="tnS" viewBox="0 0 810 268" role="img" aria-label="İki oturumun zaman çizelgesi">
+      <defs><pattern id="tnH" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fcf1dc"/><rect width="4" height="10" fill="#f1dcb0"/></pattern>
+        <marker id="tnAg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#23805a"/></marker>
+        <marker id="tnAz" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7d8597"/></marker></defs>
+      <rect x="0" y="34" width="810" height="78" rx="10" fill="#e8eefc" opacity=".6"/><rect x="0" y="164" width="810" height="78" rx="10" fill="#efebf8" opacity=".7"/>
+      <text x="12" y="69" style="fill:#2b56c9;font-weight:800">Oturum 1</text><text class="s" x="12" y="88">pencere 1</text>
+      <text x="12" y="199" style="fill:#6b4fb3;font-weight:800">Oturum 2</text><text class="s" x="12" y="218">pencere 2</text>
+      <path d="M96 256H800" stroke="#7d8597" stroke-width="1.5" marker-end="url(#tnAz)"/>
+      <g class="frag"><text class="m" x="104" y="22">t1</text>
+        <rect x="104" y="44" width="190" height="58" rx="8" fill="#fff" stroke="#2b56c9" stroke-width="2"/>
+        <text class="m" x="116" y="68">BEGIN TRAN</text><text class="m" x="116" y="90">UPDATE … id = 1</text>
+        <rect x="104" y="122" width="210" height="30" rx="6" fill="#fbebe7" stroke="#cf3f2c" stroke-width="1.5"/>
+        <text x="114" y="142" style="fill:#cf3f2c">🔒 X kilidi: id 1 (97000)</text></g>
+      <g class="frag"><text class="m" x="326" y="22">t2</text>
+        <rect x="314" y="122" width="226" height="30" rx="6" fill="#fbebe7" stroke="#cf3f2c" stroke-width="1.5"/><text x="427" y="142" text-anchor="middle" style="fill:#cf3f2c">kilit sürüyor</text>
+        <rect x="326" y="174" width="128" height="58" rx="8" fill="#fff" stroke="#6b4fb3" stroke-width="2"/>
+        <text class="m" x="336" y="198">SELECT * FROM</text><text class="m" x="336" y="220">TblPersonel</text>
+        <rect x="454" y="180" width="188" height="46" fill="url(#tnH)" stroke="#a86a12" stroke-width="1.5"/>
+        <text x="548" y="199" text-anchor="middle" style="fill:#7a4a08">⏳ bekliyor</text><text x="548" y="217" text-anchor="middle" style="fill:#7a4a08">Executing query…</text></g>
+      <g class="frag"><text class="m" x="540" y="22">t3</text>
+        <rect x="540" y="44" width="150" height="58" rx="8" fill="#fff" stroke="#cf3f2c" stroke-width="2"/>
+        <text class="m" x="552" y="68" style="fill:#cf3f2c">ROLLBACK TRAN</text><text class="m" x="552" y="90">97000 → 73000</text>
+        <path d="M615 103V177" stroke="#23805a" stroke-width="2.5" marker-end="url(#tnAg)"/><text x="626" y="142" style="fill:#23805a">🔓 kilit kalkar</text></g>
+      <g class="frag"><text class="m" x="650" y="22">t4</text>
+        <rect x="642" y="174" width="160" height="58" rx="8" fill="#e2f3ea" stroke="#23805a" stroke-width="2"/>
+        <text x="654" y="198" style="fill:#23805a">sonuç şimdi gelir</text><text class="m" x="654" y="220" style="fill:#23805a;font-weight:800">id 1 → 73000</text></g>
+    </svg>
+    <div class="tw"><span class="tn">TblPersonel <em>· id PK</em></span>
+      <table class="dt sm"><thead><tr><th class="num">id</th><th>ad</th><th class="num">maas</th></tr></thead><tbody>
+        <tr class="bad"><td class="num">1</td><td>veli 🔒</td><td class="num">73000</td></tr>
+        <tr><td class="num">2</td><td>dursun</td><td class="num">42000</td></tr>
+        <tr><td class="num">3</td><td>ali</td><td class="num">59000</td></tr>
+        <tr><td class="num">4</td><td>ayşe</td><td class="num">43000</td></tr>
+        <tr><td class="num">5</td><td>fatma</td><td class="num">63000</td></tr></tbody></table>
+      <p class="cap">O1'in UPDATE'i: <code>set maas = 97000 where id = 1</code></p></div>
+  </div>
+  <div class="g2" style="gap:16px;align-items:start">
+    <div class="mq ok" style="min-height:0"><code>Oturum 2 WHERE id = 2 deseydi?</code><span class="tap">tıkla</span><div class="ans"><b>Beklemez, 42000 gelir:</b> kilit yalnız id 1'de; id PRIMARY KEY olduğu için sorgu doğrudan 2'ye iner (seek), kilitli satıra değmez.</div></div>
+    <div class="mq" style="min-height:0"><code>Oturum 1 ROLLBACK yerine COMMIT deseydi?</code><span class="tap">tıkla</span><div class="ans"><b>Oturum 2 97000 görür:</b> bekleme yine biter ama bu kez yeni değer kesinleşmiştir.</div></div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>UPDATE → satıra X kilidi → transaction bitene kadar kalır → başka oturumun SELECT'i bekler → COMMIT / ROLLBACK → sonuç gelir</div>
+</section>
+
+<section class="slide" id="fTnIzo" data-title="Isolation level ve dirty read">
+  <div class="hd"><p class="eyebrow">11 · <span lang="en">Transaction · Isolation level</span> <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p>
+    <h2>READ UNCOMMITTED beklemez ama hiç var olmayacak bir maaşı okuyabilir</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm">SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED
+SELECT * FROM TblPersonel</pre>
+      <p class="cap">Durum: Oturum 1 <code>BEGIN TRAN</code> + <code>UPDATE</code> yaptı, veli (id 1) 73000 → 97000, henüz commit yok. Bu kod Oturum 2'de.</p>
+      <div class="g2" style="gap:12px">
+        <div class="card frag" style="padding:11px 14px;border-top:5px solid var(--green)"><h3 style="font-size:16px">READ COMMITTED</h3><p style="font-size:14px"><b>varsayılan</b></p>
+          <p style="font-size:15px;margin-top:6px">⏳ bekler<br>↓ O1 ROLLBACK<br><b style="color:var(--green)">73000</b> okur: doğru değer</p></div>
+        <div class="card frag" style="padding:11px 14px;border-top:5px solid var(--red)"><h3 style="font-size:16px">READ UNCOMMITTED</h3><p style="font-size:14px">kilidi beklemez</p>
+          <p style="font-size:15px;margin-top:6px">hemen <b style="color:var(--red)">97000</b> okur<br>↓ O1 ROLLBACK<br>97000 hiç olmadı → <b style="color:var(--red)">dirty read</b></p></div>
+      </div>
+      <div class="warn" style="font-size:14.5px"><b>Defterde</b> “read committed yazınca hâlâ aynı galdı” → doğrusu: sorgu yine <b>beklemeye</b> döndü; COMMIT / ROLLBACK gelene kadar sonuç yok.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t cmp frag" style="font-size:13.5px"><tr><th lang="en">level <span class="pill i">Ek bilgi</span></th><th lang="en">dirty</th><th lang="en">non-repeat.</th><th lang="en">phantom</th></tr>
+        <tr><td class="m" style="font-size:13px">READ UNCOMMITTED</td><td>olur</td><td>olur</td><td>olur</td></tr>
+        <tr class="okr"><td class="m" style="font-size:13px">READ COMMITTED</td><td>–</td><td>olur</td><td>olur</td></tr>
+        <tr><td class="m" style="font-size:13px">REPEATABLE READ</td><td>–</td><td>–</td><td>olur</td></tr>
+        <tr><td class="m" style="font-size:13px">SERIALIZABLE</td><td>–</td><td>–</td><td>–</td></tr></table>
+      <p class="cap"><b>dirty</b>: commit edilmemiş veri okunur · <b>non-repeatable</b>: aynı satır ikinci okuyuşta farklı · <b>phantom</b>: ikinci okuyuşta yeni satır çıkar</p>
+      <div class="card" style="padding:10px 14px"><p style="font-size:14.5px"><b>SET</b> yalnız o <b>oturumu</b> etkiler, değiştirene kadar geçerli.</p>
+        <p style="font-size:14.5px;margin-top:5px"><code>WITH (NOLOCK)</code> = yalnız o tabloda READ UNCOMMITTED. <span class="pill i">Ek bilgi</span></p>
+        <p style="font-size:14.5px;margin-top:5px">READ_COMMITTED_SNAPSHOT <b>ON</b> ise (varsayılan OFF) READ COMMITTED beklemez, son commit'li değer gelir. <span class="pill i">Ek bilgi</span></p></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>READ COMMITTED → bekle, doğru oku · READ UNCOMMITTED → bekleme, kirli oku · ayar oturuma özel</div>
+</section>
+
+<section class="slide" id="fTnBench" data-title="Tezgâh: iki oturum">
+  <div class="hd"><p class="eyebrow">11 · <span lang="en">Transaction</span> <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Tezgâh: iki pencere, bir satır</h2></div>
+  <div style="display:grid;grid-template-columns:350px 1fr 372px;gap:16px;align-items:start">
+    <div class="tnO" id="tnO1"><h3>Oturum 1 <span class="pill" id="tnTx"></span></h3>
+      <button class="btn ghost mono" data-a="begin">BEGIN TRAN</button>
+      <button class="btn ghost mono" data-a="upd">UPDATE TblPersonel
+SET maas = 97000 WHERE id = 1</button>
+      <button class="btn ghost mono" data-a="sel">SELECT * FROM TblPersonel</button>
+      <div class="g2" style="gap:7px"><button class="btn ghost mono" data-a="com">COMMIT</button><button class="btn ghost mono" data-a="rol">ROLLBACK</button></div>
+      <div class="msg" id="tnM1"></div><div id="tnR1"></div></div>
+    <div class="col" style="gap:9px">
+      <div class="tw"><span class="tn">TblPersonel <em>· ilk iki satır</em></span><div id="tnTb"></div></div>
+      <div class="card" style="padding:9px 13px" id="tnSt"></div>
+      <button class="btn" id="tnReset">↺ Başa al</button>
+      <p class="cap">READ_COMMITTED_SNAPSHOT OFF (varsayılan)</p>
+      <p class="cap"><b>Dene:</b> BEGIN → UPDATE → sağda SELECT * → ROLLBACK. Sonra aynısını READ UNCOMMITTED ile yap.</p>
+    </div>
+    <div class="tnO o2" id="tnO2"><h3>Oturum 2 <span class="pill" id="tnBk"></span></h3>
+      <div class="g2" style="gap:7px"><button class="btn ghost tog" data-i="RC">READ COMMITTED</button><button class="btn ghost tog" data-i="RU">READ UNCOMMITTED</button></div>
+      <button class="btn ghost mono" data-a="all">SELECT * FROM TblPersonel</button>
+      <button class="btn ghost mono" data-a="two">SELECT * FROM TblPersonel
+WHERE id = 2</button>
+      <button class="btn ghost" data-a="iptal">■ Sorguyu iptal et</button>
+      <div class="msg" id="tnM2"></div><div id="tnR2"></div><div class="warn" id="tnW" style="font-size:14px" hidden></div></div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>kilit var + READ COMMITTED → bekle · kilit var + READ UNCOMMITTED → kirli oku · kilitsiz satır → hiç bekleme</div>
+</section>
+
+<section class="slide" id="fTnSp" data-title="İki maaşı güncelleyen SP">
+  <div class="hd"><p class="eyebrow">11 · <span lang="en">Transaction</span> <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p>
+    <h2>TRY'da iki UPDATE ve COMMIT, CATCH'te ROLLBACK: biri patlarsa ikisi de geri döner</h2></div>
+  <div class="g2" style="grid-template-columns:600px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:8px">
+      <div class="frag"><p class="cap" style="margin-bottom:3px"><b>① İmza:</b> iki id, iki yeni maaş</p>
+<pre class="code sql sm" style="font-size:13.5px;line-height:1.5">create proc up_TblPersonel_Maas
+  @id1 int, @id2 int, @maas1 float, @maas2 float
+as begin</pre></div>
+      <div class="frag"><p class="cap" style="margin-bottom:3px"><b>② Gövde:</b> hata yoksa try sonuna kadar, hata varsa doğrudan catch'e</p>
+<pre class="code sql sm" style="font-size:13.5px;line-height:1.5">begin try
+  begin tran
+    update TblPersonel set maas = @maas1 where id = @id1
+    update TblPersonel set maas = @maas2 where id = @id2
+  commit tran
+  print 'Committed: işlem başarıyla gerçekleşti.'
+end try
+begin catch
+  rollback tran
+  print 'Rollback: işlem geriye alındı.'
+end catch
+end</pre></div>
+    </div>
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13px">exec up_TblPersonel_Maas 2, 4, 60000, 63000</pre>
+      <table class="dt sm"><thead><tr><th class="num">id</th><th>ad</th><th class="num">önce</th><th class="num">sonra</th></tr></thead><tbody>
+        <tr><td class="num">1</td><td>veli</td><td class="num">73000</td><td class="num">73000</td></tr>
+        <tr class="hit"><td class="num">2</td><td>dursun</td><td class="num">42000</td><td class="num"><b class="frag">60000</b></td></tr>
+        <tr><td class="num">3</td><td>ali</td><td class="num">59000</td><td class="num">59000</td></tr>
+        <tr class="hit"><td class="num">4</td><td>ayşe</td><td class="num">43000</td><td class="num"><b class="frag">63000</b></td></tr>
+        <tr><td class="num">5</td><td>fatma</td><td class="num">63000</td><td class="num">63000</td></tr></tbody></table>
+      <div class="msg ok frag" style="min-height:0">Committed: işlem başarıyla gerçekleşti.</div>
+      <div class="warn" style="font-size:14.5px"><b>İyi pratik:</b> para için <b>decimal(10,2)</b>. float yaklaşık değer tutar; SP çalışır ama kuruş farkı çıkabilir.</div>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Parametreler tanım sırasıyla eşleşir: id1, id2, maas1, maas2. <button class="btn ghost back" data-goto="fSpParam">↩ 06 · Input parametre</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>try { begin tran → update → update → commit } catch { rollback } → ikisi de olur ya da hiçbiri</div>
+</section>
+
+<section class="slide" id="fTnCheck" data-title="CHECK patlarsa: dört yazım">
+  <div class="hd"><p class="eyebrow">11 · <span lang="en">Transaction</span> <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p>
+    <h2>BEGIN TRAN tek başına yetmez: TRY/CATCH yoksa ilk UPDATE yine kalıcı olur</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 330px;gap:16px;align-items:center">
+<pre class="code sql sm" style="font-size:13px">alter table TblPersonel add constraint ck_tblPersonel_MaasPozitif check (maas &gt; 0)
+exec up_TblPersonel_Maas 1, 2, 90000, -87000   -- id 1 → 90000, id 2 → -87000 ✗</pre>
+    <p class="cap"><b>Başlangıç:</b> id 1 = 73000, id 2 = 60000.<br>Aynı iki UPDATE dört farklı yazımla:</p>
+  </div>
+  <table class="t cmp" style="font-size:14.5px"><tr><th>yazım</th><th lang="en">id 1</th><th lang="en">id 2</th><th>sonuç</th></tr>
+    <tr class="frag"><td>yalnız iki UPDATE</td><td class="m">90000</td><td class="m">60000</td><td><span class="pill no">yarım</span> her ifade kendi başına kalıcı</td></tr>
+    <tr class="frag"><td>BEGIN TRAN … COMMIT, <b>TRY yok</b></td><td class="m">90000</td><td class="m">60000</td><td><span class="pill no">yarım</span> 547 yalnız o UPDATE'i iptal eder, kod devam eder, COMMIT çalışır</td></tr>
+    <tr class="frag"><td>TRY/CATCH, <b>TRAN yok</b></td><td class="m">90000</td><td class="m">60000</td><td><span class="pill no">yarım</span> mesaj çıkar ama geri alınacak transaction yok</td></tr>
+    <tr class="frag okr"><td><b>TRY/CATCH + TRAN + ROLLBACK</b></td><td class="m">73000</td><td class="m">60000</td><td><span class="pill ok">hepsi geri ✓</span></td></tr></table>
+  <div class="g2" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+    <div class="col" style="gap:6px">
+      <div class="msg err" lang="en" style="font-size:13px;min-height:0">Msg 547 · The UPDATE statement conflicted with the CHECK constraint "ck_tblPersonel_MaasPozitif"…</div>
+      <p class="cap">SP'de bu metin görünmez: CATCH yakalar, yalnız PRINT çıkar.</p>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="mq ok" style="min-height:0;padding:9px 14px"><code>TRY yazmadan tek satırlık çare?</code><span class="tap">tıkla</span><div class="ans"><code>SET XACT_ABORT ON</code>: hata bütün transaction'ı geri alır. <span class="pill i">Ek bilgi</span></div></div>
+      <div class="note" style="font-size:14.5px;padding:8px 14px"><span class="lbl">Bağlantı</span><button class="btn ghost back" data-goto="fCheck">↩ 01 · CHECK kısıtı</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>TRAN = geri alınabilir · TRY/CATCH = hatayı fark eder · ROLLBACK = geri alır → üçü birlikte gerekir</div>
+</section>
+
+<section class="slide" id="fTnSifir" data-title="0 satır hata değildir">
+  <div class="hd"><p class="eyebrow">11 · <span lang="en">Transaction</span> <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p>
+    <h2>Olmayan id'yi güncellemek hata değildir: CATCH çalışmaz, “Committed” yazar</h2></div>
+  <div class="g2" style="grid-template-columns:1fr 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13px">update TblPersonel set maas = 118000 where id = 13</pre>
+      <div class="msg inf" lang="en" style="min-height:0">(0 rows affected)</div>
+      <div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:14px">
+        <div class="tw" style="flex:none;width:200px"><span class="tn">TblPersonel <em>· 13 yok</em></span>
+          <table class="dt sm"><thead><tr><th class="num">id</th><th>ad</th><th class="num">maas</th></tr></thead><tbody>
+            <tr><td class="num">1</td><td>veli</td><td class="num">73000</td></tr><tr><td class="num">2</td><td>dursun</td><td class="num">42000</td></tr>
+            <tr class="hit"><td class="num">3</td><td>ali</td><td class="num">59000</td></tr><tr><td class="num">4</td><td>ayşe</td><td class="num">43000</td></tr>
+            <tr><td class="num">5</td><td>fatma</td><td class="num">63000</td></tr></tbody></table></div>
+        <div class="col" style="gap:7px;flex:1">
+<pre class="code sql sm" style="font-size:13px;padding:8px 12px">exec up_TblPersonel_Maas
+  3, 13, 67000, 81000</pre>
+          <ol class="steps" style="gap:11px">
+            <li class="frag" style="font-size:14.5px">id 3: 59000 → <b>67000</b></li>
+            <li class="frag" style="font-size:14.5px">id 13 yok → 0 satır, <b>hata yok</b></li>
+            <li class="frag" style="font-size:14.5px">CATCH atlanır → <b>COMMIT</b></li>
+            <li class="frag" style="font-size:14.5px">“Committed” yazar, iş <b>yarım</b></li></ol></div>
+      </div>
+    </div>
+    <div class="col" style="gap:9px">
+      <p class="cap"><b>Çözüm:</b> her UPDATE'in hemen altına kendi hatanı fırlat</p>
+<pre class="code sql sm frag" style="font-size:13px">update TblPersonel set maas = @maas2 where id = @id2;
+if @@ROWCOUNT = 0
+  throw 50001, 'Personel bulunamadı', 1;</pre>
+      <div class="sol frag" style="font-size:15px"><span class="lbl">Aynı exec şimdi</span>13 yok → THROW → CATCH → <b>ROLLBACK</b> → id 3 yine <b>59000</b>.</div>
+      <div class="warn" style="font-size:15px"><b>@@ROWCOUNT hemen okunur:</b> son ifadenin etkilediği satır sayısıdır; araya giren her ifade (<code>print</code>, <code>set</code>, <code>select</code> …) değerini değiştirir.</div>
+      <div class="mq no" style="min-height:0"><code>TRY/CATCH olmayan id'yi yakalar mı?</code><span class="tap">tıkla</span><div class="ans"><b>Yakalamaz:</b> CATCH yalnız <b>hata</b> olunca çalışır. “Satır yok” durumunu sen kontrol edersin: @@ROWCOUNT ya da IF EXISTS.</div></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>WHERE kimseyi bulmadı → 0 satır, hata yok → COMMIT · çare: UPDATE → IF @@ROWCOUNT = 0 THROW</div>
+</section>
+
+<section class="slide" id="fTnKalip" data-title="Sınavda transaction'lı SP yazma">
+  <div class="hd"><p class="eyebrow">11 · <span lang="en">Transaction</span> <span class="src">Ders notu 22 Ara</span> <span class="pill w">Yazma kalıbı</span></p>
+    <h2>Transaction'lı SP: iskelet hep aynı, yalnız ortadaki komutlar değişir</h2></div>
+  <div class="g2" style="grid-template-columns:530px 1fr;gap:22px;align-items:start">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:14px;line-height:1.55"><span class="frag">CREATE PROC up_Ad @p int AS BEGIN
+</span><span class="frag">  BEGIN TRY
+</span><span class="frag">    BEGIN TRAN;
+</span><span class="frag">      UPDATE … WHERE id = @p;
+      IF @@ROWCOUNT = 0 THROW 50001, '…', 1;
+</span><span class="frag">    COMMIT TRAN;
+  END TRY
+</span><span class="frag">  BEGIN CATCH
+</span><span class="frag">    IF @@TRANCOUNT &gt; 0 ROLLBACK TRAN;
+</span><span class="frag">    THROW;
+</span><span class="frag">  END CATCH
+END</span></pre>
+      <p class="cap">@@TRANCOUNT = açık transaction sayısı. Parametresiz THROW = yakalanan hatayı aynen çağırana ilet.</p>
+      <div class="note" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Quiz-2 emlak satışı bu kalıpla yazılır. <button class="btn ghost back" data-goto="fq2">↪ Quiz-2 (2025-26)</button></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp" style="font-size:14px"><tr><th>parça</th><th></th><th>yazmazsan</th></tr>
+        <tr><td class="m" style="font-size:13px">BEGIN / COMMIT / ROLLBACK</td><td><span class="pill no">zorunlu</span></td><td>geri alma yok, iş yarım kalır</td></tr>
+        <tr><td class="m" style="font-size:13px">TRY / CATCH</td><td><span class="pill no">zorunlu</span></td><td>ROLLBACK'e hiç gidilmez (alternatif: XACT_ABORT ON)</td></tr>
+        <tr><td class="m" style="font-size:13px">@@ROWCOUNT</td><td><span class="pill g">iyi pratik</span></td><td>olmayan id sessizce geçer</td></tr>
+        <tr><td class="m" style="font-size:13px">@@TRANCOUNT</td><td><span class="pill g">iyi pratik</span></td><td>açık tran yoksa ROLLBACK 3903 verir</td></tr>
+        <tr><td class="m" style="font-size:13px">THROW</td><td><span class="pill g">iyi pratik</span></td><td>çağıran hatayı bilmez</td></tr></table>
+      <div class="warn frag" style="font-size:14.5px"><b>Puan kıranlar</b><br>
+        · <b>COMMIT'i unutmak</b>: transaction ve kilit açık kalır<br>
+        · <b>ROLLBACK'i TRY'a yazmak</b>: yeri CATCH<br>
+        · <b>CATCH'te yalnız PRINT</b>: geri alma da haber verme de yok<br>
+        · <code>ROLLBACK TRAN THROW</code> noktalı virgülsüz: THROW transaction adı sanılır → <b>Msg 6401</b>, transaction açık kalır <span class="pill i">Ek bilgi</span></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15px"><span class="lbl">Daha da kısası</span>TRY: BEGIN TRAN; → iş + @@ROWCOUNT → COMMIT TRAN; · CATCH: @@TRANCOUNT &gt; 0 → ROLLBACK TRAN; → THROW;</div>
+</section>
+
+<section class="slide qs" id="fTnQ1" data-title="Tr1 · Dört exec sonrası tablo">
+  <div class="hd"><p class="eyebrow">11 · Soru 1 / 3 · <span lang="en">Commit</span> mi <span lang="en">rollback</span> mi? <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p></div>
+  <p class="qtext" style="font-size:18px">Dört exec sırayla çalışıyor. Hangi mesajlar yazılır ve sonunda id 1, 2, 3'ün maaşı kaçtır?</p>
+  <div class="qgrid" style="grid-template-columns:540px 1fr;gap:20px">
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:13px;line-height:1.45">CREATE TABLE TblCalisan (id INT PRIMARY KEY,
+  ad VARCHAR(20), maas FLOAT CHECK (maas &gt; 0))</pre>
+      <table class="dt sm"><thead><tr><th class="num">id</th><th>ad</th><th class="num">maas</th></tr></thead><tbody>
+        <tr><td class="num">1</td><td>Ayşe</td><td class="num">40000</td></tr><tr><td class="num">2</td><td>Burak</td><td class="num">50000</td></tr><tr><td class="num">3</td><td>Ceren</td><td class="num">60000</td></tr></tbody></table>
+<pre class="code sql sm" style="font-size:13px;line-height:1.45">CREATE PROC up_Maas @id1 int, @id2 int,
+  @maas1 float, @maas2 float AS BEGIN
+BEGIN TRY
+  BEGIN TRAN
+  UPDATE TblCalisan SET maas = @maas1 WHERE id = @id1
+  UPDATE TblCalisan SET maas = @maas2 WHERE id = @id2
+  COMMIT TRAN; PRINT 'Committed'
+END TRY
+BEGIN CATCH
+  ROLLBACK TRAN; PRINT 'Rollback'
+END CATCH END</pre>
+<pre class="code sql sm" style="font-size:13px;line-height:1.45">exec up_Maas 1, 2, 45000, 55000   -- 1
+exec up_Maas 1, 3, 70000, -1      -- 2
+exec up_Maas 2, 9, 58000, 90000   -- 3
+exec up_Maas 3, 1, -5, 80000      -- 4</pre>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="mcq one" style="gap:6px">
+        <div class="opt ok" style="font-size:14px"><b>a</b><span>Committed, Rollback, Committed, Rollback<br>45000 · 58000 · 60000</span></div>
+        <div class="opt" style="font-size:14px"><b>b</b><span>Committed, Rollback, Committed, Rollback<br>70000 · 58000 · 60000</span></div>
+        <div class="opt" style="font-size:14px"><b>c</b><span>Committed, Rollback, Rollback, Rollback<br>45000 · 55000 · 60000</span></div>
+        <div class="opt" style="font-size:14px"><b>d</b><span>Committed, Rollback, Committed, Committed<br>80000 · 58000 · 60000</span></div>
+      </div>
+      <table class="t cmp" style="font-size:13px"><tr class="frag"><th>exec</th><th>ne oldu?</th><th>1 · 2 · 3 (bin)</th></tr>
+        <tr class="frag"><td class="m">1</td><td>ikisi de tamam → Committed</td><td class="m">45 · 55 · 60</td></tr>
+        <tr class="frag"><td class="m">2</td><td>70000 yazılır, -1 → 547 → ikisi geri</td><td class="m">45 · 55 · 60</td></tr>
+        <tr class="frag"><td class="m">3</td><td>id 9 yok → 0 satır, hata değil → Committed</td><td class="m">45 · 58 · 60</td></tr>
+        <tr class="frag okr"><td class="m">4</td><td>ilk UPDATE 547 → CATCH; ikinci hiç çalışmaz</td><td class="m">45 · 58 · 60</td></tr></table>
+      <div class="sol frag" style="font-size:13.5px;padding:8px 14px"><span class="lbl">Cevap a</span>b: exec 2 yarım kaldı sanmak · c: 0 satırı hata sanmak · d: hatadan sonra TRY'ın sürdüğünü sanmak.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fTnQ2" data-title="Tr2 · İkinci oturum ne görür?">
+  <div class="hd"><p class="eyebrow">11 · Soru 2 / 3 · <span lang="en">Isolation level</span> <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p></div>
+  <p class="qtext" style="font-size:19px">İki sorgu penceresi (O1, O2) aynı veritabanına bağlı; READ_COMMITTED_SNAPSHOT kapalı. O2, t2'de ve t3'te ne görür?</p>
+  <div class="qgrid" style="grid-template-columns:640px 1fr;gap:20px">
+    <div class="col" style="gap:10px">
+      <div class="row" style="flex-wrap:nowrap;gap:14px;align-items:flex-start">
+<pre class="code sql sm" style="font-size:13px;flex:1">CREATE TABLE TblStok (
+  id INT PRIMARY KEY,
+  urun VARCHAR(20), adet INT )</pre>
+        <table class="dt sm" style="width:230px;flex:none"><thead><tr><th class="num">id</th><th>urun</th><th class="num">adet</th></tr></thead><tbody>
+          <tr><td class="num">1</td><td>Kalem</td><td class="num">10</td></tr><tr><td class="num">2</td><td>Defter</td><td class="num">20</td></tr></tbody></table>
+      </div>
+      <table class="t cmp" style="font-size:13px"><tr><th></th><th>O1</th><th>O2</th></tr>
+        <tr><td class="m">t1</td><td class="m">BEGIN TRAN;<br>UPDATE TblStok<br>SET adet = 4<br>WHERE id = 1;</td><td></td></tr>
+        <tr><td class="m">t2</td><td></td><td class="m">SET TRANSACTION ISOLATION LEVEL<br>&nbsp;&nbsp;READ UNCOMMITTED;<br>SELECT adet FROM TblStok WHERE id = 1;</td></tr>
+        <tr><td class="m">t3</td><td></td><td class="m">SET TRANSACTION ISOLATION LEVEL<br>&nbsp;&nbsp;READ COMMITTED;<br>SELECT adet FROM TblStok WHERE id = 1;</td></tr>
+        <tr><td class="m">t4</td><td class="m">ROLLBACK TRAN;</td><td></td></tr></table>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="mcq one" style="gap:7px">
+        <div class="opt ok" style="font-size:15px"><b>a</b><span>t2: 4 · t3: bekler, t4'ten sonra 10</span></div>
+        <div class="opt" style="font-size:15px"><b>b</b><span>t2: 10 · t3: 10, beklemez</span></div>
+        <div class="opt" style="font-size:15px"><b>c</b><span>t2: bekler · t3: 4</span></div>
+        <div class="opt" style="font-size:15px"><b>d</b><span>t2: 4 · t3: bekler, t4'ten sonra 4</span></div>
+      </div>
+      <ol class="steps" style="gap:11px">
+        <li class="frag" style="font-size:14.5px">O1 satır 1'e X kilidi koydu; adet 4 ama commit yok.</li>
+        <li class="frag" style="font-size:14.5px"><b>t2:</b> READ UNCOMMITTED kilidi beklemez → <b>4</b> (dirty read).</li>
+        <li class="frag" style="font-size:14.5px"><b>t3:</b> READ COMMITTED kilide takılır → <b>bekler</b>.</li>
+        <li class="frag" style="font-size:14.5px"><b>t4:</b> ROLLBACK → adet yine 10, kilit kalkar → O2 <b>10</b> görür.</li></ol>
+      <div class="sol frag" style="font-size:14px"><span class="lbl">Cevap a</span>b: snapshot açık sanmak · c: iki seviyeyi ters çevirmek · d: ROLLBACK'i COMMIT sanmak.</div>
+      <div class="warn frag" style="font-size:14px"><b>4 adet hiçbir zaman kesinleşmedi:</b> t2'deki sonuca göre iş yapan program yanlış karar verir.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs" id="fTnQ3" data-title="Tr3 · Yaz: para transferi SP'si">
+  <div class="hd"><p class="eyebrow">11 · Soru 3 / 3 · SP yaz <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p></div>
+  <p class="qtext" style="font-size:18px"><code>@gonderen</code> hesabından <code>@alan</code> hesabına <code>@tutar</code> aktaran <code>up_ParaTransfer</code> SP'sini yaz. Herhangi bir hatada ya da olmayan hesapta hiçbir bakiye değişmesin, hata çağırana iletilsin.</p>
+  <div class="qgrid" style="grid-template-columns:610px 1fr;gap:18px">
+    <div class="col" style="gap:7px">
+<pre class="code sql sm" style="font-size:13px;line-height:1.5"><span class="frag">CREATE PROC up_ParaTransfer
+  @gonderen int, @alan int, @tutar decimal(10,2)
+AS BEGIN
+</span><span class="frag">  BEGIN TRY
+    BEGIN TRAN;
+</span><span class="frag">    UPDATE TblHesap SET Bakiye = Bakiye - @tutar
+      WHERE HesapID = @gonderen;
+</span><span class="frag">    IF @@ROWCOUNT = 0 THROW 50001, 'Gönderen hesap yok', 1;
+</span><span class="frag">    UPDATE TblHesap SET Bakiye = Bakiye + @tutar
+      WHERE HesapID = @alan;
+</span><span class="frag">    IF @@ROWCOUNT = 0 THROW 50002, 'Alan hesap yok', 1;
+</span><span class="frag">    COMMIT TRAN;
+  END TRY</span></pre>
+<pre class="code sql sm" style="font-size:13px;line-height:1.5"><span class="frag">  BEGIN CATCH
+    IF @@TRANCOUNT &gt; 0 ROLLBACK TRAN;
+</span><span class="frag">    THROW;
+  END CATCH
+END</span></pre>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sql sm" style="font-size:13px;line-height:1.5">CREATE TABLE TblHesap (
+  HesapID INT PRIMARY KEY, Sahip VARCHAR(20),
+  Bakiye DECIMAL(10,2) NOT NULL
+    CHECK (Bakiye &gt;= 0) );</pre>
+      <table class="dt sm"><thead><tr><th class="num">HesapID</th><th>Sahip</th><th class="num">Bakiye</th></tr></thead><tbody>
+        <tr><td class="num">1</td><td>Ali</td><td class="num">1000.00</td></tr><tr><td class="num">2</td><td>Zeynep</td><td class="num">500.00</td></tr></tbody></table>
+      <table class="t cmp" style="font-size:13px"><tr class="frag"><th>test (sırayla)</th><th>sonuç</th><th>Ali / Zeynep</th></tr>
+        <tr class="frag okr"><td class="m">exec up_ParaTransfer 1, 2, 300</td><td>tamam</td><td class="m">700 / 800</td></tr>
+        <tr class="frag"><td class="m">exec up_ParaTransfer 1, 2, 5000</td><td>547</td><td class="m">700 / 800</td></tr>
+        <tr class="frag"><td class="m">exec up_ParaTransfer 1, 99, 100</td><td>50002</td><td class="m">700 / 800</td></tr></table>
+      <div class="warn frag" style="font-size:13.5px;padding:8px 13px"><b>Puan kıran:</b> @@ROWCOUNT kontrolü yok → 99'a giden 100 TL <b>kaybolur</b>, COMMIT olur · ROLLBACK yok · COMMIT'i CATCH'ten sonraya yazmak.<br>Eksi @tutar parayı ters yöne taşır → istenirse <code>IF @tutar &lt;= 0 THROW 50003, 'Tutar pozitif olmalı', 1;</code> <span class="pill i">Ek bilgi</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="fTnDY" data-title="Transaction: doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">11 · <span lang="en">Transaction</span> <span class="src">Ders notu 22 Ara</span> <span class="pill i">Etkileşimli</span></p>
+    <h2>Transaction: doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:9px;max-width:1000px">
+    <div class="dyr" data-a="Y"><p>1 · TRY içinde var olmayan bir id'ye yapılan UPDATE, CATCH bloğunu çalıştırır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: 0 satır etkilenir, hata oluşmaz. İstersen <code>IF @@ROWCOUNT = 0 THROW …</code> yazarsın.</div></div>
+    <div class="dyr" data-a="D"><p>2 · READ UNCOMMITTED kilitli satırı beklemeden okur; okuduğu değer sonradan geri alınabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: buna dirty read denir.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Transaction açan oturum, COMMIT etmeden kendi UPDATE'inin sonucunu göremez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: kendisi görür; bekleyen başka oturumdur (READ COMMITTED).</div></div>
+    <div class="dyr" data-a="Y"><p>4 · BEGIN TRAN ile COMMIT arasındaki ikinci UPDATE CHECK'e takılırsa, TRY/CATCH olmasa da ilk UPDATE kendiliğinden geri alınır (XACT_ABORT OFF).</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: 547 yalnız o ifadeyi iptal eder, kod devam eder, COMMIT ilk UPDATE'i kalıcı yapar.</div></div>
+    <div class="dyr" data-a="D"><p>5 · CATCH bloğunda yalnız ROLLBACK ve PRINT varsa, SP'yi çağıran program hata almaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: CATCH hatayı yutar, PRINT yalnız mesajdır. İletmek için <code>THROW;</code></div></div>
+  </div>
+  <div class="tip" style="font-size:15.5px;margin-top:12px"><span class="lbl">Daha da kısası</span>0 satır ≠ hata · RU = kirli okuma · kendi değişikliğini görürsün · TRY'sız TRAN yarım kalabilir · THROW = çağırana haber</div>
+</section>
+
+<!-- parça: 12-metin-fonksiyonlari.html -->
+<!-- 12 · Metin fonksiyonları (H-K13–H-K19) -->
+
+
+<section class="slide" id="fMfAscii" data-sec="12 · Metin fonksiyonları" data-title="ASCII, CHAR ve A–Z döngüsü">
+  <div class="hd"><p class="eyebrow">12 · Metin fonksiyonları <span class="src">Ders notu 22 Ara</span></p>
+    <h2 style="font-size:30px">ASCII harfi koda, CHAR kodu harfe çevirir: 65'ten 90'a sayan döngü A–Z yazar</h2></div>
+  <div class="g2" style="grid-template-columns:470px 1fr">
+    <div class="col">
+<pre class="code sql sm">SELECT ASCII('A'), CHAR(65)   -- 65   A</pre>
+<pre class="code sql">declare @start int
+set @start = 65
+while (@start &lt;= 90) begin
+  print char(@start)
+  set @start = @start + 1
+end</pre>
+      <div class="mq no" style="min-height:0"><code>set @start = @start + 1   unutulursa?</code><span class="tap">cevap için tıkla</span><div class="ans"><b>Sonsuz döngü:</b> @start hep 65 kalır, hep A yazılır.</div></div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:14px 16px 8px"><svg viewBox="0 0 560 262" style="width:100%;display:block" font-family="JetBrains Mono,Consolas,monospace"><defs><marker id="mfAr" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="#7d8597"/></marker></defs><rect x="14" y="8" width="46" height="44" rx="8" fill="#e8eefc" stroke="#2b56c9" stroke-width="2"/><text x="37.0" y="38" text-anchor="middle" font-size="22" font-weight="800" fill="#2b56c9">A</text><path d="M37.0 56v18" stroke="#2b56c9" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="37.0" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">65</text><rect x="76" y="8" width="46" height="44" rx="8" fill="#e8eefc" stroke="#2b56c9" stroke-width="2"/><text x="99.0" y="38" text-anchor="middle" font-size="22" font-weight="800" fill="#2b56c9">B</text><path d="M99.0 56v18" stroke="#2b56c9" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="99.0" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">66</text><rect x="138" y="8" width="46" height="44" rx="8" fill="#e8eefc" stroke="#2b56c9" stroke-width="2"/><text x="161.0" y="38" text-anchor="middle" font-size="22" font-weight="800" fill="#2b56c9">C</text><path d="M161.0 56v18" stroke="#2b56c9" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="161.0" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">67</text><rect x="200" y="8" width="46" height="44" rx="8" fill="#e8eefc" stroke="#2b56c9" stroke-width="2"/><text x="223.0" y="38" text-anchor="middle" font-size="22" font-weight="800" fill="#2b56c9">D</text><path d="M223.0 56v18" stroke="#2b56c9" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="223.0" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">68</text><text x="285.0" y="38" text-anchor="middle" font-size="26" font-weight="800" fill="#7d8597">…</text><rect x="324" y="8" width="46" height="44" rx="8" fill="#e8eefc" stroke="#2b56c9" stroke-width="2"/><text x="347.0" y="38" text-anchor="middle" font-size="22" font-weight="800" fill="#2b56c9">X</text><path d="M347.0 56v18" stroke="#2b56c9" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="347.0" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">88</text><rect x="386" y="8" width="46" height="44" rx="8" fill="#e8eefc" stroke="#2b56c9" stroke-width="2"/><text x="409.0" y="38" text-anchor="middle" font-size="22" font-weight="800" fill="#2b56c9">Y</text><path d="M409.0 56v18" stroke="#2b56c9" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="409.0" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">89</text><rect x="448" y="8" width="46" height="44" rx="8" fill="#e8eefc" stroke="#2b56c9" stroke-width="2"/><text x="471.0" y="38" text-anchor="middle" font-size="22" font-weight="800" fill="#2b56c9">Z</text><path d="M471.0 56v18" stroke="#2b56c9" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="471.0" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">90</text><rect x="14" y="132" width="46" height="44" rx="8" fill="#e2f3ea" stroke="#23805a" stroke-width="2"/><text x="37.0" y="162" text-anchor="middle" font-size="22" font-weight="800" fill="#23805a">a</text><path d="M37.0 180v18" stroke="#23805a" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="37.0" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">97</text><rect x="76" y="132" width="46" height="44" rx="8" fill="#e2f3ea" stroke="#23805a" stroke-width="2"/><text x="99.0" y="162" text-anchor="middle" font-size="22" font-weight="800" fill="#23805a">b</text><path d="M99.0 180v18" stroke="#23805a" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="99.0" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">98</text><rect x="138" y="132" width="46" height="44" rx="8" fill="#e2f3ea" stroke="#23805a" stroke-width="2"/><text x="161.0" y="162" text-anchor="middle" font-size="22" font-weight="800" fill="#23805a">c</text><path d="M161.0 180v18" stroke="#23805a" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="161.0" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">99</text><rect x="200" y="132" width="46" height="44" rx="8" fill="#e2f3ea" stroke="#23805a" stroke-width="2"/><text x="223.0" y="162" text-anchor="middle" font-size="22" font-weight="800" fill="#23805a">d</text><path d="M223.0 180v18" stroke="#23805a" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="223.0" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">100</text><text x="285.0" y="162" text-anchor="middle" font-size="26" font-weight="800" fill="#7d8597">…</text><rect x="324" y="132" width="46" height="44" rx="8" fill="#e2f3ea" stroke="#23805a" stroke-width="2"/><text x="347.0" y="162" text-anchor="middle" font-size="22" font-weight="800" fill="#23805a">x</text><path d="M347.0 180v18" stroke="#23805a" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="347.0" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">120</text><rect x="386" y="132" width="46" height="44" rx="8" fill="#e2f3ea" stroke="#23805a" stroke-width="2"/><text x="409.0" y="162" text-anchor="middle" font-size="22" font-weight="800" fill="#23805a">y</text><path d="M409.0 180v18" stroke="#23805a" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="409.0" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">121</text><rect x="448" y="132" width="46" height="44" rx="8" fill="#e2f3ea" stroke="#23805a" stroke-width="2"/><text x="471.0" y="162" text-anchor="middle" font-size="22" font-weight="800" fill="#23805a">z</text><path d="M471.0 180v18" stroke="#23805a" stroke-width="2" marker-end="url(#mfAr)" marker-start="url(#mfAr)"/><text x="471.0" y="220" text-anchor="middle" font-size="17" font-weight="700" fill="#1c2230">122</text><text x="14" y="250" font-size="14.5" font-weight="700" fill="#4a5263">↓ ASCII: harf → kod</text><text x="300" y="250" font-size="14.5" font-weight="700" fill="#4a5263">↑ CHAR: kod → harf</text></svg></div>
+      <p class="cap"><b>print</b> → Messages'a 26 satır. Derste yazılan <code>select char(@start)</code> → 26 ayrı sonuç tablosu; ikisi de doğru.<br>Yer: <span lang="en">Programmability → Functions → System Functions → String Functions</span></p>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>A–Z = 65–90 · a–z = 97–122 · ASCII harften koda, CHAR koddan harfe</div>
+</section>
+
+<section class="slide" id="fMfTrim" data-title="LTRIM, RTRIM, LEN">
+  <div class="hd"><p class="eyebrow">12 · Metin fonksiyonları <span class="src">Ders notu 22 Ara</span></p>
+    <h2 style="font-size:33px">LEN baştaki boşluğu sayar, sondakini saymaz; LTRIM yalnız boşluk siler, sekme değil</h2></div>
+  <div class="card" style="padding:12px 18px">
+    <div class="col" style="gap:8px"><div class="mfR"><code>LEN('   Merhaba')</code><div class="mfB" style="--w:32px"><i class="hit sp"><b>·</b><u>1</u></i><i class="hit sp"><b>·</b><u>2</u></i><i class="hit sp"><b>·</b><u>3</u></i><i class="hit"><b>M</b><u>4</u></i><i class="hit"><b>e</b><u>5</u></i><i class="hit"><b>r</b><u>6</u></i><i class="hit"><b>h</b><u>7</u></i><i class="hit"><b>a</b><u>8</u></i><i class="hit"><b>b</b><u>9</u></i><i class="hit"><b>a</b><u>10</u></i></div><span class="mfN">10</span><span class="cap">baştaki 3 boşluk sayılır</span></div><div class="mfR"><code>LEN('Merhaba   ')</code><div class="mfB" style="--w:32px"><i class="hit"><b>M</b><u>1</u></i><i class="hit"><b>e</b><u>2</u></i><i class="hit"><b>r</b><u>3</u></i><i class="hit"><b>h</b><u>4</u></i><i class="hit"><b>a</b><u>5</u></i><i class="hit"><b>b</b><u>6</u></i><i class="hit"><b>a</b><u>7</u></i><i class="del sp"><b>·</b><u>8</u></i><i class="del sp"><b>·</b><u>9</u></i><i class="del sp"><b>·</b><u>10</u></i></div><span class="mfN">7</span><span class="cap">sondaki 3 boşluk sayılmaz</span></div><div class="mfR frag"><code>LEN(LTRIM('   Merhaba'))</code><div class="mfB" style="--w:32px"><i class="del sp"><b>·</b><u>1</u></i><i class="del sp"><b>·</b><u>2</u></i><i class="del sp"><b>·</b><u>3</u></i><i class="hit"><b>M</b><u>4</u></i><i class="hit"><b>e</b><u>5</u></i><i class="hit"><b>r</b><u>6</u></i><i class="hit"><b>h</b><u>7</u></i><i class="hit"><b>a</b><u>8</u></i><i class="hit"><b>b</b><u>9</u></i><i class="hit"><b>a</b><u>10</u></i></div><span class="mfN">7</span><span class="cap">LTRIM baştakileri sildi</span></div></div>
+    <p class="cap" style="margin-top:6px"><b>·</b> = boşluk · mavi sayılan, kırmızı sayılmayan / silinen. <b>LTRIM</b> soldaki, <b>RTRIM</b> sağdaki boşlukları siler. <span class="pill i">Ek bilgi</span> <code>DATALENGTH('Merhaba&nbsp;&nbsp;&nbsp;')</code> = 10: bayt sayar.</p>
+  </div>
+  <div class="g2">
+    <div class="mq no" style="min-height:0"><code>LTRIM('⇥Merhaba')   -- başında TAB (⇥) var</code><span class="tap">cevap için tıkla</span><div class="ans"><b>Silinmez, LEN 8.</b> Sekmeyi silmek için: <code>REPLACE(x, CHAR(9), '')</code></div></div>
+    <div class="warn"><b>Defterde</b> ltrim'e TAB'lı metin verilmiş: boşluk gibi görünür ama o karakter <code>CHAR(9)</code>. LTRIM yalnız boşluğu (<code>CHAR(32)</code>) siler.</div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>LTRIM sol, RTRIM sağ · LEN sondaki boşluğu saymaz · TAB boşluk değildir</div>
+</section>
+
+<section class="slide" id="fMfKisi" data-title="TblKisiler: temizle, birleştir, çevir">
+  <div class="hd"><p class="eyebrow">12 · Metin fonksiyonları <span class="src">Ders notu 22 Ara</span></p>
+    <h2 style="font-size:33px">Baştaki boşluklar LTRIM(RTRIM()) ile gider, + ile ad ve soyad tek hücrede birleşir</h2></div>
+  <div class="g2" style="grid-template-columns:430px 1fr">
+    <div class="col">
+<pre class="code sql sm">Create table TblKisiler(
+  isim varchar(20), soyisim varchar(20) )
+Insert into TblKisiler values
+  ('      Ali',      '    KAYA'),
+  ('        Hasan',  '         DAĞ'),
+  ('   Ayşe',        '   BİLİR')</pre>
+    </div>
+    <div class="col" style="gap:8px">
+<pre class="code sql sm frag" data-o="1">select ltrim(rtrim(isim)) + ' ' + ltrim(rtrim(soyisim))   -- 1</pre>
+<pre class="code sql sm frag" data-o="2">select upper(ltrim(rtrim(isim))) + ' ' + lower(ltrim(rtrim(soyisim)))  -- 2</pre>
+<pre class="code sql sm frag" data-o="3">select reverse(isim)   -- 3 · baştaki boşluk sona geçer</pre>
+    </div>
+  </div>
+  <table class="t" lang="en"><tr><th>isim</th><th>soyisim</th><th class="frag" data-o="1">1 · <span lang="tr">birleşik</span></th><th class="frag" data-o="2">2 · UPPER + LOWER</th><th class="frag" data-o="3">3 · REVERSE(isim)</th></tr><tr><td class="m"><span class="mfS">······</span>Ali</td><td class="m"><span class="mfS">····</span>KAYA</td><td class="m frag mf1" data-o="1">Ali KAYA</td><td class="m frag mf2" data-o="2">ALİ kaya</td><td class="m frag mf3" data-o="3">ilA<span class="mfS">······</span></td></tr><tr><td class="m"><span class="mfS">········</span>Hasan</td><td class="m"><span class="mfS">·········</span>DAĞ</td><td class="m frag mf1" data-o="1">Hasan DAĞ</td><td class="m frag mf2" data-o="2">HASAN dağ</td><td class="m frag mf3" data-o="3">nasaH<span class="mfS">········</span></td></tr><tr><td class="m"><span class="mfS">···</span>Ayşe</td><td class="m"><span class="mfS">···</span>BİLİR</td><td class="m frag mf1" data-o="1">Ayşe BİLİR</td><td class="m frag mf2" data-o="2">AYŞE bilir</td><td class="m frag mf3" data-o="3">eşyA<span class="mfS">···</span></td></tr></table>
+  <div class="g2">
+    <div class="mq no" style="min-height:0"><code>soyisim NULL olsaydı, isim + soyisim?</code><span class="tap">cevap için tıkla</span><div class="ans"><b>+ → sonuç NULL.</b> <code>CONCAT(isim, soyisim)</code> NULL’ı boş metin sayar. <span class="pill i">Ek bilgi</span></div></div>
+    <p class="cap" style="align-self:center"><b>·</b> = boşluk. <span class="pill i">Ek bilgi</span> <code>UPPER('ali')</code> Türkçe <span lang="en">collation</span>’da <b>ALİ</b>, Latin <span lang="en">collation</span>’da <b>ALI</b> verir.</p>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>LTRIM(RTRIM(x)) iki ucu temizler · araya <code>' '</code> koymazsan ad ve soyad yapışır</div>
+</section>
+
+<section class="slide" id="fMfKes" data-title="LEFT, RIGHT, CHARINDEX, SUBSTRING">
+  <div class="hd"><p class="eyebrow">12 · Metin fonksiyonları <span class="src">Ders notu 22 Ara</span></p>
+    <h2 style="font-size:32px">SUBSTRING(metin, başlangıç, uzunluk): saymaya 1'den başla, üçüncü sayı bitiş değil uzunluktur</h2></div>
+  <div class="card" style="padding:10px 18px 4px"><svg viewBox="0 0 1034 178" style="width:100%;display:block" font-family="JetBrains Mono,Consolas,monospace"><rect x="24" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="53.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">a</text><text x="53.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">1</text><rect x="82" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="111.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">l</text><text x="111.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">2</text><rect x="140" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="169.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">i</text><text x="169.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">3</text><rect x="198" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="227.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">k</text><text x="227.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">4</text><rect x="256" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="285.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">a</text><text x="285.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">5</text><rect x="314" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="343.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">y</text><text x="343.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">6</text><rect x="372" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="401.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">a</text><text x="401.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">7</text><rect x="430" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="459.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">@</text><text x="459.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">8</text><rect x="488" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="517.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">g</text><text x="517.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">9</text><rect x="546" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="575.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">m</text><text x="575.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">10</text><rect x="604" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="633.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">a</text><text x="633.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">11</text><rect x="662" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="691.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">i</text><text x="691.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">12</text><rect x="720" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="749.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">l</text><text x="749.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">13</text><rect x="778" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="807.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">.</text><text x="807.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">14</text><rect x="836" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="865.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">c</text><text x="865.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">15</text><rect x="894" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="923.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">o</text><text x="923.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">16</text><rect x="952" y="54" width="58" height="54" fill="#fff" stroke="#c9cfdb" stroke-width="2"/><text x="981.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2230">m</text><text x="981.0" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#7d8597">17</text><g class="frag fade"><rect x="430" y="54" width="58" height="54" fill="#fcf1dc" stroke="#a86a12" stroke-width="3"/><text x="459.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#a86a12">@</text><path d="M459.0 32v16" stroke="#a86a12" stroke-width="3"/><path d="M453.0 44h12l-6 9z" fill="#a86a12"/><text x="459.0" y="23" text-anchor="middle" font-size="18" font-weight="700" fill="#a86a12">CHARINDEX('@', mail) = 8</text></g><g class="frag fade"><rect x="198" y="54" width="58" height="54" fill="#e8eefc" stroke="#2b56c9" stroke-width="3"/><text x="227.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#2b56c9">k</text><rect x="256" y="54" width="58" height="54" fill="#e8eefc" stroke="#2b56c9" stroke-width="3"/><text x="285.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#2b56c9">a</text><rect x="314" y="54" width="58" height="54" fill="#e8eefc" stroke="#2b56c9" stroke-width="3"/><text x="343.0" y="90" text-anchor="middle" font-size="26" font-weight="700" fill="#2b56c9">y</text><path d="M202 140v10H368v-10" fill="none" stroke="#2b56c9" stroke-width="3"/><text x="285.0" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="#2b56c9">uzunluk 3</text><text x="188" y="154" text-anchor="end" font-size="17" font-weight="700" fill="#2b56c9">başlangıç 4 →</text><text x="388" y="164" font-size="18" font-weight="700" fill="#2b56c9">SUBSTRING(mail, 4, 3) = 'kay'</text></g></svg></div>
+  <div class="g2" style="grid-template-columns:1fr 440px;gap:18px">
+    <div class="col" style="gap:9px">
+      <table class="t"><tr><th>çağrı</th><th>ne alır</th><th>sonuç</th></tr>
+        <tr><td class="m">LEFT('NECMETTİN ERBAKAN ÜNİVERSİTESİ', 9)</td><td>ilk 9</td><td class="m">NECMETTİN</td></tr>
+        <tr><td class="m">RIGHT('NECMETTİN ERBAKAN ÜNİVERSİTESİ', 5)</td><td>son 5</td><td class="m">İTESİ</td></tr></table>
+      <div class="warn" style="font-size:15px"><b>Notta</b> “ilk parametredeki indis, ikinci parametre kadar” yazıyor. Doğrusu: 1. parametre <b>metin</b>, başlangıç <b>2.</b>, uzunluk <b>3.</b> parametre.</div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="mq no" style="min-height:0"><code>CHARINDEX('#', 'alikaya@gmail.com')   -- yok</code><span class="tap">cevap için tıkla</span><div class="ans"><b>0 döner</b>, NULL değil.</div></div>
+      <div class="note" style="font-size:15px"><span class="lbl">Bağlantı</span>Çıkmış 2022-23 final, <b>T8</b>: LEFT, CHARINDEX, LEN ve SUBSTRING tek soruda sorulmuştu. <button class="btn ghost back" data-goto="fc22T8">↩ Çıkmış T8</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>LEFT baştan · RIGHT sondan · CHARINDEX yerini söyler · SUBSTRING ortadan keser</div>
+</section>
+
+<section class="slide" id="fMfDomain" data-title="Domain'i çek, domain'e göre say">
+  <div class="hd"><p class="eyebrow">12 · Metin fonksiyonları <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p>
+    <h2 style="font-size:32px">@'in bir sağından başla: CHARINDEX + 1 domain'i verir, GROUP BY aynı ifadeyi ister</h2></div>
+  <div class="g2" style="gap:20px">
+    <div class="col" style="gap:10px">
+<pre class="code sql sm">select SUBSTRING(mail, CHARINDEX('@', mail) + 1,
+                 len(mail)) from TblKisiler</pre>
+      <div class="card" style="padding:9px 10px"><div class="mfB" style="--w:25px"><i><b>h</b><u>1</u></i><i><b>a</b><u>2</u></i><i><b>s</b><u>3</u></i><i><b>a</b><u>4</u></i><i><b>n</b><u>5</u></i><i class="at"><b>@</b><u>6</u></i><i class="hit"><b>e</b><u>7</u></i><i class="hit"><b>r</b><u>8</u></i><i class="hit"><b>b</b><u>9</u></i><i class="hit"><b>a</b><u>10</u></i><i class="hit"><b>k</b><u>11</u></i><i class="hit"><b>a</b><u>12</u></i><i class="hit"><b>n</b><u>13</u></i><i class="hit"><b>.</b><u>14</u></i><i class="hit"><b>e</b><u>15</u></i><i class="hit"><b>d</b><u>16</u></i><i class="hit"><b>u</b><u>17</u></i><i class="hit"><b>.</b><u>18</u></i><i class="hit"><b>t</b><u>19</u></i><i class="hit"><b>r</b><u>20</u></i></div>
+        <p class="cap"><b style="color:var(--amber)">@ = 6</b> → 6 + 1 = <b style="color:var(--blue)">7'den başla</b>, len(mail) = 20: kalan ne varsa al.</p></div>
+      <table class="t" lang="en"><tr><th>mail</th><th>CHARINDEX</th><th>domain</th></tr>
+        <tr><td class="m">alikaya@gmail.com</td><td class="m">8</td><td class="m">gmail.com</td></tr>
+        <tr><td class="m">hasan@erbakan.edu.tr</td><td class="m">6</td><td class="m">erbakan.edu.tr</td></tr>
+        <tr><td class="m">ayse@gmail.com</td><td class="m">5</td><td class="m">gmail.com</td></tr></table>
+      <div class="mq no" style="min-height:0"><code>mail = 'yanlisadres' olsaydı?   -- @ yok</code><span class="tap">cevap için tıkla</span><div class="ans">CHARINDEX 0 → 0 + 1 = 1'den başlar → <b>metnin tümü</b> döner.</div></div>
+    </div>
+    <div class="col" style="gap:10px">
+<pre class="code sql sm">select SUBSTRING(mail, CHARINDEX('@', mail) + 1,
+         len(mail)) as DomainName, COUNT(*) as ToplamSayi
+from TblKisiler
+group by SUBSTRING(mail, CHARINDEX('@', mail) + 1,
+         len(mail))   -- takma ad değil, aynı ifade</pre>
+      <table class="t frag" lang="en"><tr><th>DomainName</th><th>ToplamSayi</th></tr>
+        <tr><td class="m">gmail.com</td><td class="m">2</td></tr><tr><td class="m">erbakan.edu.tr</td><td class="m">1</td></tr></table>
+      <div class="warn" style="font-size:15px"><b>Önce doldur:</b> <code>ALTER TABLE … ADD mail</code> ile eklenen kolon <b>NULL</b> başlar. Doldurmazsan GROUP BY tek satır verir: NULL, 3.</div>
+      <div class="note" style="font-size:15px"><span class="lbl">Bağlantı</span>Grupla ve say: <button class="btn ghost back" data-goto="grp">↩ 12 · GROUP BY</button></div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>CHARINDEX('@') + 1 = domain'in başı · GROUP BY'a takma ad değil ifade yazılır</div>
+</section>
+
+<section class="slide" id="fMfParse" data-title="PARSENAME kısayolu nerede yanılır?">
+  <div class="hd"><p class="eyebrow">12 · Metin fonksiyonları <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p>
+    <h2 style="font-size:33px">PARSENAME sağdan parça sayar: gmail.com'da doğru, edu.tr'de yanlış sonuç verir</h2></div>
+<pre class="code sql">select PARSENAME(REPLACE(mail, '@', '.'), 2) as MailSaglayici from TblKisiler   -- sağdan 2. parça</pre>
+  <table class="t"><tr><th lang="en">mail</th><th>@ yerine nokta: parçalar, sağdan numaralı</th><th>2. parça</th><th></th><th class="frag" data-o="1">sağlam ifade</th></tr>
+    <tr><td class="m">alikaya@gmail.com</td><td><div class="mfP"><span class="">alikaya<u>3</u></span><span class="on">gmail<u>2</u></span><span class="">com<u>1</u></span></div></td><td class="m">gmail</td><td><span class="pill ok">✓ doğru</span></td><td class="m frag" data-o="1" style="color:var(--green)">gmail</td></tr>
+    <tr><td class="m">hasan@erbakan.edu.tr</td><td><div class="mfP"><span class="">hasan<u>4</u></span><span class="">erbakan<u>3</u></span><span class="on">edu<u>2</u></span><span class="">tr<u>1</u></span></div></td><td class="m">edu</td><td><span class="pill no">✗ yanlış</span></td><td class="m frag" data-o="1" style="color:var(--green)">erbakan</td></tr>
+    <tr><td class="m">a.b@erbakan.edu.tr</td><td><div class="mfP"><span class="bad">a<u>5</u></span><span class="bad">b<u>4</u></span><span class="bad">erbakan<u>3</u></span><span class="bad">edu<u>2</u></span><span class="bad">tr<u>1</u></span></div></td><td class="m"><span class="nul">NULL</span></td><td><span class="pill no">✗ yanlış</span></td><td class="m frag" data-o="1" style="color:var(--green)">erbakan</td></tr></table>
+  <div class="g2" style="grid-template-columns:1fr 430px">
+<pre class="code sql sm frag" data-o="1">SUBSTRING(mail, CHARINDEX('@', mail) + 1,   -- @'ten sonra başla
+  CHARINDEX('.', mail, CHARINDEX('@', mail))  -- @'ten sonraki nokta
+  - CHARINDEX('@', mail) - 1)                 -- aradaki uzunluk</pre>
+    <div class="col" style="gap:8px"><div class="warn" style="font-size:15px"><b>5 parça → NULL:</b> PARSENAME en çok 4 parçalı adı okur; fazlasında hata vermez, NULL döner.</div>
+    <p class="cap"><span class="pill i">Ek bilgi</span> Asıl işi: <code>sunucu.veritabanı.şema.nesne</code> adını bölmek.</p></div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>PARSENAME yalnız “ad@sağlayıcı.com” biçiminde güvenli · genel çözüm SUBSTRING + CHARINDEX</div>
+</section>
+
+<section class="slide" id="fMfDegis" data-title="REPLACE ↔ STUFF">
+  <div class="hd"><p class="eyebrow">12 · Metin fonksiyonları <span class="src">Ders notu 22 Ara</span></p>
+    <h2 style="font-size:36px">REPLACE ne aradığını, STUFF nereden keseceğini bilir</h2></div>
+  <div class="g2" style="gap:18px">
+    <div class="card" style="padding:10px 14px"><h3 lang="en">REPLACE(metin, eski, yeni)</h3><div class="mfX"><code>REPLACE('Tazilim', 'T', 'Y')</code><div class="mfL"><div class="mfB" style="--w:26px"><i class="del"><b>T</b></i><i><b>a</b></i><i><b>z</b></i><i><b>i</b></i><i><b>l</b></i><i><b>i</b></i><i><b>m</b></i></div></div><div class="mfL frag"><div class="mfB" style="--w:26px"><i class="new"><b>Y</b></i><i><b>a</b></i><i><b>z</b></i><i><b>i</b></i><i><b>l</b></i><i><b>i</b></i><i><b>m</b></i></div></div></div><div class="mfX"><code>REPLACE('Yazilim', 'm', 'm Mutfagi')</code><div class="mfL"><div class="mfB" style="--w:26px"><i><b>Y</b></i><i><b>a</b></i><i><b>z</b></i><i><b>i</b></i><i><b>l</b></i><i><b>i</b></i><i class="del"><b>m</b></i></div></div><div class="mfL frag"><div class="mfB" style="--w:26px"><i><b>Y</b></i><i><b>a</b></i><i><b>z</b></i><i><b>i</b></i><i><b>l</b></i><i><b>i</b></i><i class="new"><b>m</b></i><i class="new sp"><b>·</b></i><i class="new"><b>M</b></i><i class="new"><b>u</b></i><i class="new"><b>t</b></i><i class="new"><b>f</b></i><i class="new"><b>a</b></i><i class="new"><b>g</b></i><i class="new"><b>i</b></i></div></div></div></div>
+    <div class="card" style="padding:10px 14px"><h3 lang="en">STUFF(metin, başlangıç, uzunluk, yeni)</h3><div class="mfX"><code>STUFF('Yazilim Güzeldir', 7, 1, ' Mutfagi')</code><div class="mfL"><div class="mfB" style="--w:22px"><i><b>Y</b><u>1</u></i><i><b>a</b><u>2</u></i><i><b>z</b><u>3</u></i><i><b>i</b><u>4</u></i><i><b>l</b><u>5</u></i><i><b>i</b><u>6</u></i><i class="del"><b>m</b><u>7</u></i><i class="sp"><b>·</b><u>8</u></i><i><b>G</b><u>9</u></i><i><b>ü</b><u>10</u></i><i><b>z</b><u>11</u></i><i><b>e</b><u>12</u></i><i><b>l</b><u>13</u></i><i><b>d</b><u>14</u></i><i><b>i</b><u>15</u></i><i><b>r</b><u>16</u></i></div></div><div class="mfL frag"><div class="mfB" style="--w:22px"><i><b>Y</b></i><i><b>a</b></i><i><b>z</b></i><i><b>i</b></i><i><b>l</b></i><i><b>i</b></i><i class="new sp"><b>·</b></i><i class="new"><b>M</b></i><i class="new"><b>u</b></i><i class="new"><b>t</b></i><i class="new"><b>f</b></i><i class="new"><b>a</b></i><i class="new"><b>g</b></i><i class="new"><b>i</b></i><i class="sp"><b>·</b></i><i><b>G</b></i><i><b>ü</b></i><i><b>z</b></i><i><b>e</b></i><i><b>l</b></i><i><b>d</b></i><i><b>i</b></i><i><b>r</b></i></div></div></div><div class="mfX"><code>STUFF('abcdefg', 2, 3, 'ghjkl')</code><div class="mfL"><div class="mfB" style="--w:26px"><i><b>a</b><u>1</u></i><i class="del"><b>b</b><u>2</u></i><i class="del"><b>c</b><u>3</u></i><i class="del"><b>d</b><u>4</u></i><i><b>e</b><u>5</u></i><i><b>f</b><u>6</u></i><i><b>g</b><u>7</u></i></div></div><div class="mfL frag"><div class="mfB" style="--w:26px"><i><b>a</b></i><i class="new"><b>g</b></i><i class="new"><b>h</b></i><i class="new"><b>j</b></i><i class="new"><b>k</b></i><i class="new"><b>l</b></i><i><b>e</b></i><i><b>f</b></i><i><b>g</b></i></div></div></div></div>
+  </div>
+  <div class="g2" style="gap:18px">
+    <table class="t" style="font-size:14.5px"><tr><th></th><th lang="en">REPLACE</th><th lang="en">STUFF</th></tr>
+      <tr><td>neye bakar</td><td>desene (hangi metin)</td><td>konuma (kaçıncı karakter)</td></tr>
+      <tr><td>kaç yer</td><td>geçen <b>hepsi</b></td><td><b>bir kez</b></td></tr>
+      <tr><td>parametre</td><td>3</td><td>4</td></tr></table>
+    <div class="col" style="gap:8px">
+      <div class="mq no" style="min-height:0"><code>STUFF('abc', 5, 1, 'x')</code><span class="tap">cevap için tıkla</span><div class="ans"><b>NULL:</b> başlangıç metnin dışında. <span class="pill i">Ek bilgi</span></div></div>
+      <div class="warn" style="font-size:14.5px;padding:8px 14px"><b>Tabloyu değiştirmezler:</b> yalnız sonuç değişir; kalıcı olması için <code>UPDATE</code>.</div>
+    </div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>REPLACE desen + hepsi · STUFF konum + tek parça: kes, yerine koy</div>
+</section>
+
+<section class="slide" id="fMfBench" data-title="Tezgâh: metin fonksiyonları">
+  <div class="hd"><p class="eyebrow">12 · Metin fonksiyonları <span class="src">Ders notu 22 Ara</span> <span class="pill i">Etkileşimli</span></p>
+    <h2 style="font-size:33px">Metni yaz, fonksiyonu seç: hangi harfler alınıyor, hangileri gidiyor?</h2></div>
+  <div class="row" id="fMfMet"><input class="inp" id="fMfS" maxlength="24" value="alikaya@gmail.com" aria-label="Metin" spellcheck="false" autocomplete="off" style="width:290px"><button class="btn ghost mono" data-s="alikaya@gmail.com">alikaya@gmail.com</button><button class="btn ghost mono" data-s="   Merhaba  ">···Merhaba··</button><button class="btn ghost mono" data-s="Yazilim Güzeldir">Yazilim Güzeldir</button><button class="btn ghost mono" data-s="yanlisadres">yanlisadres</button></div>
+  <div class="g2" style="grid-template-columns:372px 1fr;gap:20px">
+    <div class="ctl"><label>Fonksiyon</label><div class="row" id="fMfFn" style="gap:7px"><button class="btn ghost tog mono" data-f="LEN">LEN</button><button class="btn ghost tog mono" data-f="LTRIM">LTRIM</button><button class="btn ghost tog mono" data-f="RTRIM">RTRIM</button><button class="btn ghost tog mono" data-f="UPPER">UPPER</button><button class="btn ghost tog mono" data-f="LOWER">LOWER</button><button class="btn ghost tog mono" data-f="REVERSE">REVERSE</button><button class="btn ghost tog mono" data-f="LEFT">LEFT</button><button class="btn ghost tog mono" data-f="RIGHT">RIGHT</button><button class="btn ghost tog mono" data-f="CHARINDEX">CHARINDEX</button><button class="btn ghost tog mono" data-f="SUBSTRING">SUBSTRING</button><button class="btn ghost tog mono" data-f="REPLACE">REPLACE</button><button class="btn ghost tog mono" data-f="STUFF">STUFF</button><button class="btn ghost tog mono" data-f="DOMAIN">Domain formülü</button></div>
+      <label>Parametreler</label><div class="row" id="fMfPar" style="min-height:42px"></div></div>
+    <div class="col" style="gap:10px">
+      <div class="card mfK" style="padding:10px 12px"><p class="cap">Metin</p><div id="fMfIn"></div><p class="cap">Sonuç</p><div id="fMfOut"></div></div>
+      <div class="livesql" id="fMfSql"></div>
+      <div class="msg" id="fMfMsg"></div>
+    </div>
+  </div>
+  <p class="cap"><b>·</b> = boşluk · <b style="color:var(--blue)">mavi</b> alınan · <b style="color:var(--red)">kırmızı</b> silinen ya da sayılmayan · <b style="color:var(--green)">yeşil</b> yeni gelen · Arama büyük/küçük harf duyarsız: Turkish_CI_AS gibi davranır.</p>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>Önce konumu bul (CHARINDEX), sonra kes (SUBSTRING) ya da değiştir (REPLACE / STUFF)</div>
+</section>
+
+<section class="slide qs" id="fMfQ1" data-title="M1 · Beş ifadenin sonucu">
+  <div class="hd"><p class="eyebrow">12 · Soru 1 / 2 · Çıktıyı yaz <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p></div>
+  <p class="qtext" style="font-size:21px">Her ifadenin sonucunu yaz (SQL Server; karşılaştırma büyük/küçük harf duyarsız). 1. ifadede başta 2, sonda 2 boşluk var.</p>
+  <table class="t" style="font-size:15.5px"><tr><th style="width:34px"></th><th style="width:360px">ifade</th><th style="width:140px">sonuç</th><th>çözüm</th></tr><tr><td><b>1</b></td><td class="m">LEN('  SQL  ')</td><td class="m frag" data-o="1" style="color:var(--green);font-size:17px"><b>5</b></td><td class="frag" data-o="1"><div class="mfQ"><div class="mfB" style="--w:26px"><i class="hit sp"><b>·</b><u>1</u></i><i class="hit sp"><b>·</b><u>2</u></i><i class="hit"><b>S</b><u>3</u></i><i class="hit"><b>Q</b><u>4</u></i><i class="hit"><b>L</b><u>5</u></i><i class="del sp"><b>·</b><u>6</u></i><i class="del sp"><b>·</b><u>7</u></i></div><span class="cap">2 + 3; sondaki 2 boşluk sayılmaz</span></div></td></tr><tr><td><b>2</b></td><td class="m">CHARINDEX('a', 'Merhaba')</td><td class="m frag" data-o="2" style="color:var(--green);font-size:17px"><b>5</b></td><td class="frag" data-o="2"><div class="mfQ"><div class="mfB" style="--w:26px"><i><b>M</b><u>1</u></i><i><b>e</b><u>2</u></i><i><b>r</b><u>3</u></i><i><b>h</b><u>4</u></i><i class="hit"><b>a</b><u>5</u></i><i><b>b</b><u>6</u></i><i><b>a</b><u>7</u></i></div><span class="cap">ilk a 5. sırada</span></div></td></tr><tr><td><b>3</b></td><td class="m">SUBSTRING('Veritabani', 5, 3)</td><td class="m frag" data-o="3" style="color:var(--green);font-size:17px"><b>tab</b></td><td class="frag" data-o="3"><div class="mfQ"><div class="mfB" style="--w:26px"><i><b>V</b><u>1</u></i><i><b>e</b><u>2</u></i><i><b>r</b><u>3</u></i><i><b>i</b><u>4</u></i><i class="hit"><b>t</b><u>5</u></i><i class="hit"><b>a</b><u>6</u></i><i class="hit"><b>b</b><u>7</u></i><i><b>a</b><u>8</u></i><i><b>n</b><u>9</u></i><i><b>i</b><u>10</u></i></div><span class="cap">5'ten başla, 3 harf al</span></div></td></tr><tr><td><b>4</b></td><td class="m">STUFF('Veritabani', 1, 4, 'Kitap')</td><td class="m frag" data-o="4" style="color:var(--green);font-size:17px"><b>Kitaptabani</b></td><td class="frag" data-o="4"><div class="mfQ"><div class="mfB" style="--w:26px"><i class="del"><b>V</b><u>1</u></i><i class="del"><b>e</b><u>2</u></i><i class="del"><b>r</b><u>3</u></i><i class="del"><b>i</b><u>4</u></i><i><b>t</b><u>5</u></i><i><b>a</b><u>6</u></i><i><b>b</b><u>7</u></i><i><b>a</b><u>8</u></i><i><b>n</b><u>9</u></i><i><b>i</b><u>10</u></i></div><span class="cap">'Veri' gider, yerine 'Kitap' gelir</span></div></td></tr><tr><td><b>5</b></td><td class="m">REPLACE('ankara', 'a', 'e')</td><td class="m frag" data-o="5" style="color:var(--green);font-size:17px"><b>enkere</b></td><td class="frag" data-o="5"><div class="mfQ"><div class="mfB" style="--w:26px"><i class="del"><b>a</b><u>1</u></i><i><b>n</b><u>2</u></i><i><b>k</b><u>3</u></i><i class="del"><b>a</b><u>4</u></i><i><b>r</b><u>5</u></i><i class="del"><b>a</b><u>6</u></i></div><span class="cap">üç a da değişir</span></div></td></tr></table>
+  <div class="warn frag" data-o="6" style="font-size:15px"><b>Puan kıranlar:</b> LEN'e sondaki boşlukları katmak (7) · SUBSTRING'de 3'ü bitiş sanmak · saymaya 0'dan başlamak · REPLACE'te yalnız ilk a'yı değiştirmek.</div>
+</section>
+
+<section class="slide qs" id="fMfQ2" data-title="M2 · Yaz: kullanıcı adı ve domain sayısı">
+  <div class="hd"><p class="eyebrow">12 · Soru 2 / 2 · Sorguyu yaz <span class="src">Ders notu 22 Ara</span> <span class="src">örnek veri</span></p></div>
+  <p class="qtext" style="font-size:18px"><b>(a)</b> Maili olan üyelerin adını, kullanıcı adını (@ öncesi) ve <span lang="en">domain</span>'ini listele. <b>(b)</b> Her <span lang="en">domain</span>'de kaç üye var, çoktan aza sırala; maili olmayan sayılmasın.</p>
+  <div class="qgrid" style="grid-template-columns:396px 1fr;gap:18px">
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13.5px">CREATE TABLE TblUye (
+  id INT PRIMARY KEY,
+  ad VARCHAR(20),
+  mail VARCHAR(30) NULL );</pre>
+      <table class="dt sm"><thead><tr><th class="num">id</th><th>ad</th><th>mail</th></tr></thead><tbody><tr><td class="num">1</td><td>Ali</td><td>alikaya@gmail.com</td></tr><tr><td class="num">2</td><td>Veli</td><td>veli.tas@hotmail.com</td></tr><tr><td class="num">3</td><td>Ayşe</td><td>ayse@gmail.com</td></tr><tr><td class="num">4</td><td>Can</td><td><span class=nul>NULL</span></td></tr><tr><td class="num">5</td><td>Ece</td><td>ece@hotmail.com</td></tr><tr><td class="num">6</td><td>Nur</td><td>nur@gmail.com</td></tr></tbody></table>
+      <p class="cap">Önce kâğıda yaz; → ile çözüm parça parça açılır.</p>
+    </div>
+    <div class="col" style="gap:9px">
+<pre class="code sql sm" style="font-size:13.5px;line-height:1.5"><span class="frag" data-o="1">-- (a)
+SELECT ad, LEFT(mail, CHARINDEX('@', mail) - 1) AS kullanici,
+       SUBSTRING(mail, CHARINDEX('@', mail) + 1, LEN(mail)) AS domain
+FROM TblUye WHERE mail IS NOT NULL;
+</span><span class="frag" data-o="3">-- (b)
+SELECT SUBSTRING(mail, CHARINDEX('@', mail) + 1, LEN(mail)) AS domain,
+       COUNT(*) AS sayi
+FROM TblUye WHERE mail IS NOT NULL
+GROUP BY SUBSTRING(mail, CHARINDEX('@', mail) + 1, LEN(mail))
+ORDER BY sayi DESC;</span></pre>
+      <div class="g2" style="grid-template-columns:1fr 262px;gap:14px;align-items:start">
+        <table class="dt sm frag" data-o="2"><thead><tr><th>ad</th><th>kullanici</th><th>domain</th></tr></thead><tbody><tr><td>Ali</td><td>alikaya</td><td>gmail.com</td></tr><tr><td>Veli</td><td>veli.tas</td><td>hotmail.com</td></tr><tr><td>Ayşe</td><td>ayse</td><td>gmail.com</td></tr><tr><td>Ece</td><td>ece</td><td>hotmail.com</td></tr><tr><td>Nur</td><td>nur</td><td>gmail.com</td></tr></tbody></table>
+        <table class="dt sm frag" data-o="4"><thead><tr><th>domain</th><th class="num">sayi</th></tr></thead><tbody><tr><td>gmail.com</td><td class="num">3</td></tr><tr><td>hotmail.com</td><td class="num">2</td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+  <div class="warn frag" data-o="5" style="font-size:14px;padding:8px 14px"><b>Puan kıranlar:</b> <code>- 1</code> unutmak → 'alikaya@' · <code>+ 1</code> unutmak → '@gmail.com' · <code>GROUP BY domain</code> → <span lang="en">Msg 207</span> (takma ad GROUP BY'da kullanılamaz) · WHERE yok → fazladan NULL satırı (1).</div>
+</section>
+
+<section class="slide" id="fMfDY" data-title="Metin fonksiyonları: doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">12 · Metin fonksiyonları <span class="src">Ders notu 22 Ara</span> <span class="pill i">Etkileşimli</span></p>
+    <h2 style="font-size:38px">Metin fonksiyonları: doğru mu, yanlış mı?</h2></div>
+  <div class="col" style="gap:9px;max-width:1000px">
+    <div class="dyr" data-a="Y"><p>1 · LEN, metnin sonundaki boşlukları da sayar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: baştaki boşluğu sayar, sondakini saymaz.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · CHARINDEX aranan metni bulamazsa NULL döndürür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: 0 döndürür.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · SUBSTRING'in üçüncü parametresi, alınacak son karakterin sırasıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: alınacak karakter sayısıdır (uzunluk). <code>SUBSTRING('abcdef', 2, 3)</code> → bcd.</div></div>
+    <div class="dyr" data-a="D"><p>4 · REPLACE eşleşen bütün yerleri, STUFF yalnız verilen konumdaki parçayı değiştirir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: REPLACE desene, STUFF konuma bakar.</div></div>
+    <div class="dyr" data-a="D"><p>5 · mail kolonu NULL olan satırlar, mail'e göre GROUP BY yapıldığında tek bir grupta toplanır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: GROUP BY bütün NULL'ları aynı grup sayar.</div></div>
+  </div>
+  <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>LEN sondaki boşluğu saymaz · bulunamayan 0 · üçüncü sayı uzunluk · REPLACE hepsi, STUFF tek yer · NULL’lar tek grup</div>
+</section>
+
 <!-- parça: 93-quiz2.html -->
 <!-- QUIZ-2 (2025-26) -->
 <section class="slide qs" id="fq2" data-sec="Çıkmış · Quiz-2 (2025-26)" data-title="Quiz-2: emlak satışı, senaryo ve veri">
@@ -7018,7 +8008,7 @@ WHERE sinif = 9 ORDER BY ortalama DESC</pre>
         <tr class="frag"><td><b>Hata</b></td><td>alıcı Kisiler’de yok · satıcı = alıcı</td><td>log: Hata</td></tr>
         <tr class="frag"><td><b>Kabul</b></td><td>teklif %5’ten <b>daha az</b> düşük</td><td>Emlak.SahibID + Fiyat güncellenir, log: Kabul</td></tr>
       </table>
-      <div class="note frag" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Aynı EmlakDB, vizedeki Quiz-1’in veritabanı <button class="btn ghost back" data-goto="qz">↩ Quiz-1: EmlakDB</button> · SP, THROW ve ROLLBACK konuları <button class="btn ghost back" data-goto="fSpNe">↩ Stored procedure</button> <button class="btn ghost back" data-goto="fTrgInst">↩ THROW</button></div>
+      <div class="note frag" style="font-size:14.5px"><span class="lbl">Bağlantı</span>Aynı EmlakDB, vizedeki Quiz-1’in veritabanı <button class="btn ghost back" data-goto="qz">↩ Quiz-1: EmlakDB</button> · SP, THROW ve ROLLBACK konuları <button class="btn ghost back" data-goto="fSpNe">↩ Stored procedure</button> <button class="btn ghost back" data-goto="fTrgInst">↩ THROW</button> <button class="btn ghost back" data-goto="fTnKalip">↩ Transaction'lı SP kalıbı</button></div>
     </div>
     <div class="col" style="gap:8px"><div class="tw"><span class="tn">Kisiler <em>· Telefon, Email de var</em></span><table class="dt xs"><thead><tr><th class="num">KisiID</th><th>Ad</th><th>Soyad</th><th>Adres</th></tr></thead><tbody><tr><td class="num">1</td><td>Ahmet</td><td>Yılmaz</td><td>Istanbul, Kadıköy</td></tr><tr><td class="num">2</td><td>Mehmet</td><td>Demir</td><td>Ankara, Çankaya</td></tr><tr><td class="num">3</td><td>Ayse</td><td>Kara</td><td>Izmir, Bornova</td></tr><tr><td class="num">4</td><td>Fatma</td><td>Çelik</td><td>Bursa, Nilüfer</td></tr><tr><td class="num">5</td><td>Ali</td><td>Aydın</td><td>Antalya, Muratpasa</td></tr></tbody></table></div><div class="tw"><span class="tn">Emlak <em>· 15 satır</em></span><table class="dt xs"><thead><tr><th class="num">EmlakID</th><th class="num">TurID</th><th class="num">SahibID</th><th>Baslik</th><th class="num">Fiyat</th></tr></thead><tbody><tr class="u"><td class="num">1</td><td class="num">1</td><td class="num">1</td><td>Merkezde Satılık Arsa</td><td class="num">1250000</td></tr><tr><td class="num">2</td><td class="num">1</td><td class="num">2</td><td>Köse Basında Arsa</td><td class="num">980000</td></tr><tr><td class="num">3</td><td class="num">1</td><td class="num">3</td><td>Deniz Manzaralı Arsa</td><td class="num">2250000</td></tr><tr><td class="num">4</td><td class="num">1</td><td class="num">4</td><td>Sanayi Arsası</td><td class="num">3200000</td></tr><tr><td class="num">5</td><td class="num">1</td><td class="num">5</td><td>Konut Imarlı Arsa</td><td class="num">1100000</td></tr><tr class="u"><td class="num">6</td><td class="num">2</td><td class="num">1</td><td>Sulu Tarla</td><td class="num">750000</td></tr><tr><td class="num">7</td><td class="num">2</td><td class="num">2</td><td>Verimli Tarla</td><td class="num">680000</td></tr><tr><td class="num">8</td><td class="num">2</td><td class="num">3</td><td>Zeytinlik Tarla</td><td class="num">950000</td></tr><tr><td class="num">9</td><td class="num">2</td><td class="num">4</td><td>Bag Tarlası</td><td class="num">870000</td></tr><tr><td class="num">10</td><td class="num">2</td><td class="num">5</td><td>Yol Kenarı Tarla</td><td class="num">1200000</td></tr><tr><td class="num">11</td><td class="num">3</td><td class="num">1</td><td>3+1 Daire</td><td class="num">3500000</td></tr><tr><td class="num">12</td><td class="num">3</td><td class="num">2</td><td>2+1 Yeni Daire</td><td class="num">2700000</td></tr><tr><td class="num">13</td><td class="num">3</td><td class="num">3</td><td>4+1 Dubleks</td><td class="num">4500000</td></tr><tr><td class="num">14</td><td class="num">3</td><td class="num">4</td><td>1+1 Stüdyo Daire</td><td class="num">1750000</td></tr><tr><td class="num">15</td><td class="num">3</td><td class="num">5</td><td>5+1 Lüks Daire</td><td class="num">7200000</td></tr></tbody></table></div></div>
   </div>
@@ -7282,11 +8272,11 @@ as select * from Kisi where Yas &gt; @yas;</pre></div>
   <div class="mcq"><div class="opt"><b>A</b><span>ASCII: Kendisine parametre olarak gelen karakterin ascii kod karşılığını döndürür</span></div><div class="opt"><b>B</b><span>CHAR: Kendisine parametre olarak verilen karakter kodunu ascii karakterine döndürür</span></div><div class="opt ok"><b>C</b><span>LENGTH: Kendisine parametre olarak verilen metinsel ifadenin karakter uzunluğunu döndürür</span></div><div class="opt"><b>D</b><span>LTRIM: Kendisine parametre olarak verilen metinsel ifadenin solundaki boşlukları temizler</span></div></div>
   <div class="g2 frag" style="grid-template-columns:1fr 1fr;align-items:start;gap:18px">
     <table class="t"><tr><th>Fonksiyon</th><th>Örnek</th><th>Durum</th></tr><tr><td><code>ASCII</code></td><td><code>ascii('A')</code> → 65</td><td>doğru</td></tr><tr><td><code>CHAR</code></td><td><code>char(65)</code> → A</td><td>doğru</td></tr><tr class="okr"><td><b><code>LENGTH</code></b></td><td><b>MSSQL’de yok</b></td><td><b>yanlış</b></td></tr><tr><td><code>LTRIM</code></td><td><code>ltrim('  ab')</code> → ab</td><td>doğru</td></tr></table>
-    <div class="col"><div class="sol"><span class="lbl">Neden</span>MSSQL’de uzunluk fonksiyonu <b><code>LEN</code></b>. <code>LENGTH</code> MySQL / Oracle / PostgreSQL’de var, MSSQL’de yok. <button class="btn ghost back" data-goto="fCkOrnek">↩ len kullanımı</button></div><div class="tip"><span class="lbl">Daha da kısası</span>LEN = uzunluk · ASCII = harf → kod · CHAR = kod → harf · LTRIM = soldaki boşluk, RTRIM = sağdaki.</div></div>
+    <div class="col"><div class="sol"><span class="lbl">Neden</span>MSSQL’de uzunluk fonksiyonu <b><code>LEN</code></b>. <code>LENGTH</code> MySQL / Oracle / PostgreSQL’de var, MSSQL’de yok. <button class="btn ghost back" data-goto="fCkOrnek">↩ len kullanımı</button> <button class="btn ghost back" data-goto="fMfAscii">↩ 12 · ASCII / CHAR</button></div><div class="tip"><span class="lbl">Daha da kısası</span>LEN = uzunluk · ASCII = harf → kod · CHAR = kod → harf · LTRIM = soldaki boşluk, RTRIM = sağdaki.</div></div>
   </div>
 </section>
 
-<section class="slide qs" data-title="T8 · Yanlış kod-sonuç çifti (adım adım)">
+<section class="slide qs" id="fc22T8" data-title="T8 · Yanlış kod-sonuç çifti (adım adım)">
   <div class="hd"><p class="eyebrow">Çıkmış 2022-23 final · Test · Soru 8 / 10 · metin fonksiyonları <span class="src">2022-23 Güz final</span></p></div>
   <p class="qtext">8. Aşağıdaki MSSQL kod-sonuç çiftlerinden hangisi doğru <u>değildir</u>?</p>
   <div class="mcq">
@@ -7301,7 +8291,7 @@ as select * from Kisi where Yas &gt; @yas;</pre></div>
     <tr class="frag"><td><b>C</b></td><td>ltrim baştaki boşlukları siler → <code>Merhaba</code>: M-e-r-h-a-b-a = 7 harf; len 7.</td><td><code>7</code></td><td>Doğru</td></tr>
     <tr class="frag"><td><b>D</b></td><td>N(1) E(2) C(3) <b>M(4)</b> E(5) T(6): 4. karakterden başla, 3 karakter al.</td><td><code>MET</code></td><td>Doğru</td></tr>
   </table>
-  <div class="warn frag" style="font-size:14.5px"><span class="lbl">Dikkat</span><code>left</code> baştan, <code>right</code> sondan alır; <code>substring(metin, başlangıç, uzunluk)</code> başlangıcı <b>1’den</b> sayar (0’dan değil). <code>charindex</code> bulamazsa 0 döner. ERBAKAN ÜNİVERSİTESİ’ni almak için <code>left</code> değil <code>substring('NECMETTİN ERBAKAN ÜNİVERSİTESİ', 11, 20)</code> gerekirdi.</div>
+  <div class="warn frag" style="font-size:14.5px"><span class="lbl">Dikkat</span><code>left</code> baştan, <code>right</code> sondan alır; <code>substring(metin, başlangıç, uzunluk)</code> başlangıcı <b>1’den</b> sayar (0’dan değil). <code>charindex</code> bulamazsa 0 döner. ERBAKAN ÜNİVERSİTESİ’ni almak için <code>left</code> değil <code>substring('NECMETTİN ERBAKAN ÜNİVERSİTESİ', 11, 20)</code> gerekirdi. <button class="btn ghost back" data-goto="fMfKes">↩ 12 · LEFT, CHARINDEX, SUBSTRING</button></div>
 </section>
 
 <section class="slide qs" data-title="T9 · MSSQL’de olmayan trigger türü">
@@ -7567,7 +8557,7 @@ create table KITAP_YAZAR (
   <div class="cover-text">
     <p class="eyebrow">Son</p>
     <h1>Bitti. Vizede ve finalde başarılar!</h1>
-    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd>. Etkileşimli slaytlar: komut ağacı, ALTER, DROP / TRUNCATE / DELETE, DML oyun alanı, DCL, SELECT, WHERE, AND / OR, LIKE test edici, ORDER BY, aggregate, yuvarlama, UNION, ROLLUP / CUBE, FK, JOIN, anomaliler. Final: kısıtlar (CHECK, DEFAULT, UNIQUE), FK referans eylemleri tezgâhı.</p>
+    <p class="lead">Takıldığın konuya dönmek için <kbd>M</kbd>. Etkileşimli slaytlar: komut ağacı, ALTER, DROP / TRUNCATE / DELETE, DML oyun alanı, DCL, SELECT, WHERE, AND / OR, LIKE test edici, ORDER BY, aggregate, yuvarlama, UNION, ROLLUP / CUBE, FK, JOIN, anomaliler. Final: kısıtlar (CHECK, DEFAULT, UNIQUE), FK referans eylemleri, stored procedure, trigger, indeks, filtered index, iki oturumlu transaction ve metin fonksiyonları tezgâhları.</p>
   </div>
 </section>
 
@@ -9650,7 +10640,7 @@ if ($('k6avg')) $('k6avg').textContent = trunc6(overallAvg);
         thCls: k => d === 'd4' && (k === 'ad' || k === 'soyad' || k === 'dogum_tarihi') ? 'inc' : '',
         rowCls: r => nRead && (rd !== 'N3' || RNG(r)) ? 'hit' : ''});
     }
-    $('fIxPlan').innerHTML = c[0].split(/( → | \+ )/).map(t => (t === ' → ' || t === ' + ')
+    $('fIxPlanOut').innerHTML = c[0].split(/( → | \+ )/).map(t => (t === ' → ' || t === ' + ')
       ? '<span class="cap">' + t.trim() + '</span>'
       : '<span class="pill ' + (/Seek/.test(t) ? 'ok' : /Lookup|Sort/.test(t) ? 'no' : 'g') + '">' + esc(t) + '</span>').join('') +
       '<span class="cap">· okunan: ' + esc(OKU(rd)) + '</span>';
@@ -9763,6 +10753,307 @@ if ($('k6avg')) $('k6avg').textContent = trunc6(overallAvg);
 /* 09 · İndeksler II: D/Y (fIyDY) */
 (function(){
   const s = $('fIyDY'); if (!s) return;
+  s.querySelectorAll('.dyr').forEach(function(r){
+    if (r.dataset.dyb) return; r.dataset.dyb = '1';
+    const bs = r.querySelectorAll('.dyb button');
+    bs.forEach(function(b){ b.addEventListener('click', function(){
+      const ok = b.textContent.trim() === r.dataset.a;
+      bs.forEach(function(x){ x.classList.remove('ok', 'no'); if (x.textContent.trim() === r.dataset.a) x.classList.add('ok'); });
+      if (!ok) b.classList.add('no');
+      r.classList.add('done');
+    }); });
+  });
+})();
+
+
+/* ================= final tezgâhları ================= */
+/* 10 · Filtered Index: anahtar kelimeler + renklendirme */
+(function(){
+  if (!$('fIzNe') || typeof KW === 'undefined') return;
+  'index clustered nonclustered include option recompile drop_existing'.split(' ').forEach(w => KW.add(w));
+  document.querySelectorAll('section[id^="fIz"] pre.sql').forEach(p => highlight(p));
+})();
+
+/* 10 · Filtered Index: tezgâh A (fIzBench) */
+(function(){
+  if (!$('fIzBench')) return;
+  const U0 = [[1, 'Elma', '30.00', 1], [2, 'Armut', '35.00', 1], [3, 'Kiraz', '80.00', 0], [4, 'Karpuz', '25.00', 0], [5, 'Muz', '60.00', 1]]
+    .map(a => ({id: a[0], ad: a[1], fiyat: a[2], aktif: a[3]}));
+  const C = {id: {k: 'id', t: 'id', num: true}, ad: 'ad', fiyat: {k: 'fiyat', t: 'fiyat', num: true}, aktif: {k: 'aktif', t: 'aktif', num: true}};
+  const UC = [C.id, C.ad, C.fiyat], elma = r => r.ad === 'Elma';
+  const Q = {
+    q1: {seek: 1, f: r => r.aktif === 1 && elma(r), why: 'id, ad, fiyat: üç kolon da yaprakta. Koşul filtrenin içinde.'},
+    q2: {seek: 0, f: r => r.aktif === 1 && elma(r), all: 1, why: '<b>*</b> aktif kolonunu da ister; aktif yaprakta yok. 5 satırda Scan, lookup yapmaktan ucuz.'},
+    q3: {seek: 0, f: r => r.aktif === 0 && r.ad === 'Kiraz', why: 'aktif = 0 satırları indekste yok; indeks bu soruya cevap veremez.'},
+    q4: {seek: 0, f: elma, why: "Koşul filtreden geniş: 0'lar da isteniyor, onlar indekste yok."},
+    q5: {seek: 0, f: r => r.aktif === 1 && elma(r), why: '@Aktif derlemede bilinmiyor; plan 0 gelirse de doğru çalışmalı → indeks seçilmez.',
+      rec: 'RECOMPILE: @Aktif = 1 bu çalıştırmada biliniyor → filtreyle eşleşir.'}};
+  let st, son, rec;
+  const yaprak = () => st.u.filter(r => r.aktif === 1).sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+  function render(){
+    const q = st.q && Q[st.q], seek = q && (q.seek || (st.q === 'q5' && rec)), Y = yaprak();
+    $('izTn').innerHTML = 'TblUrunler <em>· ' + (!q ? "aktif'e tıkla: 0 ↔ 1" : seek ? 'okunmadı' : '5 satırın hepsi okundu') + '</em>';
+    $('izTab').innerHTML = dt([C.id, C.ad, C.fiyat, C.aktif], st.u, {size: 'sm',
+      rowCls: r => q && !seek ? (q.f(r) ? 'hit' : 'dim') : '',
+      cell: (r, k, i, v) => k === 'aktif' ? '<button class="izT' + (v ? ' a' : '') + '" data-id="' + r.id + '" title="aktif değerini değiştir">' + v + '</button>' : undefined});
+    $('izLn').innerHTML = 'IX_TblUrunler_Aktif_Ad <em>· yaprak · ' + (!q ? Y.length + ' satır' : seek ? (Y.some(q.f) ? "Seek: yalnız Elma'ya inildi" : 'Seek: Elma arandı, yok') : 'kullanılmadı') + '</em>';
+    $('izYap').innerHTML = dt([C.ad, C.fiyat, C.id], Y, {size: 'sm', empty: '(0 satır)',
+      rowCls: r => seek && q.f(r) ? 'hit' : r.id === son ? 'new' : ''});
+    $('izSor').querySelectorAll('button').forEach(b => b.classList.toggle('sel-on', b.dataset.a === st.q));
+    $('izRec').style.visibility = st.q === 'q5' ? 'visible' : 'hidden';
+    $('izRec').classList.toggle('sel-on', rec);
+    $('izPlan').innerHTML = !q ? '<span class="pill g">plan: sorgu seç</span>' : '<span class="pill ' + (seek ? 'ok">Index Seek' : 'no">Clustered Index Scan') + '</span>';
+    if (!q) { msg('izMsg', 'Bir sorgu seç: plan, nedeni ve sonuç burada görünür.'); $('izRes').innerHTML = ''; return; }
+    const R = st.u.filter(q.f);
+    msg('izMsg', (st.q === 'q5' && rec ? q.rec : q.why) + '<br><b>sonuç: ' + R.length + ' satır</b>', seek ? 'ok' : 'inf');
+    $('izRes').innerHTML = dt(q.all ? UC.concat(C.aktif) : UC, R, {size: 'sm', empty: '(0 satır)'});
+  }
+  function init(){
+    st = {u: clone(U0), q: null}; son = null; rec = false;
+    msg('izUpd', "Tabloda bir <b>aktif</b> hücresine tıkla: UPDATE çalışır, yaprak kendini günceller.");
+    render();
+  }
+  $('izTab').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const r = st.u.find(x => x.id === +b.dataset.id);
+    r.aktif = r.aktif ? 0 : 1; son = r.aktif ? r.id : null;
+    msg('izUpd', '<code>UPDATE dbo.TblUrunler SET aktif = ' + r.aktif + ' WHERE id = ' + r.id + '</code> → <span lang="en">' + affected(1) + '</span><br><b>' + r.ad + '</b> ' +
+      (r.aktif ? 'indekse <b>girdi</b>, ad sırasındaki yerine.' : 'indeksten <b>çıktı</b>; tabloda duruyor.'), r.aktif ? 'ok' : 'inf');
+    render();
+  });
+  $('izSor').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.q = b.dataset.a; rec = false; render(); });
+  $('izRec').addEventListener('click', () => { rec = !rec; render(); });
+  $('izReset').addEventListener('click', init);
+  init();
+})();
+
+/* 10 · Filtered Index: D/Y (fIzDY) */
+(function(){
+  const s = $('fIzDY'); if (!s) return;
+  s.querySelectorAll('.dyr').forEach(function(r){
+    if (r.dataset.dyb) return; r.dataset.dyb = '1';
+    const bs = r.querySelectorAll('.dyb button');
+    bs.forEach(function(b){ b.addEventListener('click', function(){
+      const ok = b.textContent.trim() === r.dataset.a;
+      bs.forEach(function(x){ x.classList.remove('ok', 'no'); if (x.textContent.trim() === r.dataset.a) x.classList.add('ok'); });
+      if (!ok) b.classList.add('no');
+      r.classList.add('done');
+    }); });
+  });
+})();
+/* 11 · Transaction: anahtar kelimeler + renklendirme */
+(function(){
+  if (!$('fTnNe') || typeof KW === 'undefined') return;
+  'begin end tran transaction commit rollback try catch throw proc isolation level read committed uncommitted check'.split(' ').forEach(w => KW.add(w));
+  document.querySelectorAll('section[id^="fTn"] pre.sql').forEach(p => highlight(p));
+})();
+
+/* 11 · Transaction: tezgâh, iki oturum (fTnBench) */
+(function(){
+  if (!$('fTnBench')) return;
+  const M2 = 42000, YENI = 97000;
+  const COLS = [{k: 'id', t: 'id', num: true}, 'ad', {k: 'maas', t: 'maas', num: true}];
+  let st;
+  const tablo = () => [{id: 1, ad: 'veli', maas: st.m1}, {id: 2, ad: 'dursun', maas: M2}];
+  const OK = '<span lang="en">Commands completed successfully.</span>';
+  function init(){
+    st = {m1: 73000, eski: null, tx: false, kilit: false, iso: 'RC', bekle: false, sag: null, kirli: false,
+      sol: null, uyari: '', m1t: ['Bir komut seç.', ''], m2t: ['Bir sorgu seç.', '']};
+  }
+  function coz(kelime){           // kilit kalktı: bekleyen sorgu sonucunu alır
+    if (!st.bekle) return;
+    st.bekle = false; st.sag = tablo();
+    st.m2t = ['Kilit kalktı (' + kelime + ') → sonuç geldi: id 1 = <b>' + st.m1 + '</b>', 'ok'];
+  }
+  function sol(a){
+    st.sol = null;
+    if (a === 'begin'){
+      if (st.tx) return;
+      st.tx = true; st.eski = st.m1; st.kirli = false; st.uyari = '';
+      st.m1t = ['Transaction açıldı. Henüz kilit yok.', 'ok'];
+    } else if (a === 'upd'){
+      st.m1 = YENI;
+      if (st.tx){ st.kilit = true; st.m1t = ['(1 row affected) · <b>commit edilmedi</b>, id 1 kilitli', 'inf']; }
+      else st.m1t = ['(1 row affected) · autocommit: <b>hemen kalıcı</b>', 'ok'];
+    } else if (a === 'sel'){
+      st.sol = tablo();
+      st.m1t = [st.kilit ? 'Kendi değişikliğini görürsün (commit edilmedi).' : 'Güncel tablo.', 'ok'];
+    } else if (a === 'com'){
+      if (!st.tx){ st.m1t = ['<span lang="en">Msg 3902 · The COMMIT TRANSACTION request has no corresponding BEGIN TRANSACTION.</span>', 'err']; return; }
+      st.tx = st.kilit = false; st.eski = null; st.kirli = false;
+      st.m1t = [OK + '<br>id 1 = <b>' + st.m1 + '</b> artık kalıcı', 'ok'];
+      coz('COMMIT');
+    } else if (a === 'rol'){
+      if (!st.tx){ st.m1t = ['<span lang="en">Msg 3903 · The ROLLBACK TRANSACTION request has no corresponding BEGIN TRANSACTION.</span>', 'err']; return; }
+      st.m1 = st.eski; st.tx = st.kilit = false; st.eski = null;
+      st.m1t = [OK + '<br>id 1 = <b>' + st.m1 + '</b>, transaction öncesi', 'ok'];
+      if (st.kirli){ st.uyari = 'Az önce okuduğun ' + YENI + ' hiç kesinleşmedi: <b>dirty read</b>'; st.kirli = false; }
+      coz('ROLLBACK');
+    }
+  }
+  function sag(a){
+    if (a === 'iptal'){
+      if (!st.bekle) return;
+      st.bekle = false; st.m2t = ['<span lang="en">Query was canceled by user.</span>', 'err']; return;
+    }
+    if (st.bekle) return;
+    st.kirli = false; st.uyari = ''; st.sag = null;
+    if (a === 'two'){
+      st.sag = [tablo()[1]];
+      st.m2t = [st.kilit ? 'Beklemedi: kilit yalnız id 1\'de, bu sorgu id 2\'ye iner.' : '1 satır.', 'ok'];
+    } else if (st.kilit && st.iso === 'RC'){
+      st.bekle = true; st.m2t = ['⏳ <span lang="en">Executing query…</span> id 1\'in kilidi bekleniyor', 'inf'];
+    } else {
+      st.sag = tablo();
+      st.kirli = st.kilit && st.eski !== st.m1;   // değer zaten aynıysa kirli sayılmaz
+      st.m2t = st.kilit ? ['Beklemedi · <b>commit edilmemiş veri</b>', 'err'] : ['Kilit yok, hemen geldi.', 'ok'];
+    }
+  }
+  function render(){
+    const bt = (b, off) => { b.disabled = off; };
+    $('tnO1').querySelectorAll('button').forEach(b => bt(b, b.dataset.a === 'begin' && st.tx));
+    $('tnO2').querySelectorAll('button').forEach(b => {
+      bt(b, b.dataset.a === 'iptal' ? !st.bekle : st.bekle);
+      if (b.dataset.i) b.classList.toggle('sel-on', b.dataset.i === st.iso);
+    });
+    $('tnTx').className = 'pill ' + (st.tx ? 'w' : 'g'); $('tnTx').textContent = st.tx ? 'transaction açık' : 'transaction yok';
+    $('tnBk').className = 'pill ' + (st.bekle ? 'w' : 'g'); $('tnBk').textContent = st.bekle ? '⏳ bekliyor' : 'hazır';
+    const deg = r => r.id === 1 && st.kilit;
+    $('tnTb').innerHTML = dt(COLS, tablo(), {cellCls: (r, k) => k === 'maas' && deg(r) ? 'chg' : '', rowCls: r => deg(r) ? 'bad' : '',
+      cell: (r, k, i, v) => k === 'ad' && deg(r) ? esc(v) + ' 🔒' : undefined});
+    $('tnSt').innerHTML = '<p style="font-size:14.5px"><b>Kilit:</b> ' + (st.kilit ? '🔒 X · Oturum 1 · id 1' : 'yok') +
+      '</p><p style="font-size:14.5px"><b>id 1:</b> ' + (st.kilit ? st.m1 + ' <span class="pill w">commit edilmedi</span>' : st.m1 + ' <span class="pill ok">kesin</span>') +
+      '</p><p style="font-size:14.5px"><b>ROLLBACK olursa:</b> ' + (st.tx ? st.eski : '–') + '</p>';
+    msg('tnM1', st.m1t[0], st.m1t[1]); msg('tnM2', st.m2t[0], st.m2t[1]);
+    $('tnR1').innerHTML = st.sol ? dt(COLS, st.sol, {size: 'sm'}) : '';
+    $('tnR2').innerHTML = st.sag ? dt(COLS, st.sag, {size: 'sm'}) : '';
+    $('tnW').hidden = !st.uyari; $('tnW').innerHTML = st.uyari;
+  }
+  $('tnO1').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; sol(b.dataset.a); render(); });
+  $('tnO2').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.i) st.iso = b.dataset.i; else sag(b.dataset.a); render(); });
+  $('tnReset').addEventListener('click', () => { init(); render(); });
+  init(); render();
+})();
+
+/* 11 · Transaction: D/Y (fTnDY) */
+(function(){
+  const s = $('fTnDY'); if (!s) return;
+  s.querySelectorAll('.dyr').forEach(function(r){
+    if (r.dataset.dyb) return; r.dataset.dyb = '1';
+    const bs = r.querySelectorAll('.dyb button');
+    bs.forEach(function(b){ b.addEventListener('click', function(){
+      const ok = b.textContent.trim() === r.dataset.a;
+      bs.forEach(function(x){ x.classList.remove('ok', 'no'); if (x.textContent.trim() === r.dataset.a) x.classList.add('ok'); });
+      if (!ok) b.classList.add('no');
+      r.classList.add('done');
+    }); });
+  });
+})();
+/* 12 · Metin fonksiyonları: anahtar kelimeler + renklendirme */
+(function(){
+  if (!$('fMfAscii') || typeof KW === 'undefined') return;
+  'begin end while ascii char ltrim rtrim reverse charindex stuff parsename replace concat'.split(' ').forEach(w => KW.add(w));
+  document.querySelectorAll('section[id^="fMf"] pre.sql').forEach(p => highlight(p));
+})();
+
+/* 12 · Metin fonksiyonları: tezgâh (fMfBench) */
+(function(){
+  if (!$('fMfBench')) return;
+  const PAR = {
+    LEFT: [['n', 'n', 7, 0, 24]], RIGHT: [['n', 'n', 9, 0, 24]],
+    CHARINDEX: [['ara', 'aranan', '@']],
+    SUBSTRING: [['bas', 'başlangıç', 4, 1, 99], ['uz', 'uzunluk', 3, 0, 99]],
+    REPLACE: [['eski', 'eski', 'a'], ['yeni', 'yeni', 'e']],
+    STUFF: [['bas', 'başlangıç', 1, 0, 99], ['uz', 'uzunluk', 7, 0, 99], ['yeni', 'yeni', 'veli']]};
+  const st = {s: 'alikaya@gmail.com', f: 'SUBSTRING', p: {}};
+  Object.keys(PAR).forEach(f => { st.p[f] = {}; PAR[f].forEach(a => { st.p[f][a[0]] = a[2]; }); });
+  const low = x => x.toLocaleLowerCase('tr'), q = x => "'" + x.replace(/'/g, "''") + "'";
+  const len = x => x.replace(/ +$/, '').length;
+  const find = (s, a, from) => a ? low(s).indexOf(low(a), from || 0) : -1;
+  const show = x => "'" + esc(x).replace(/ /g, '·') + "'";
+  /* r: sonuç; a, b: metin ve sonuç kutularının sınıfı (i 0'dan) */
+  function calc(s, f, p){
+    const S = q(s), n = s.length, all = () => 'hit';
+    const kes = (i, u) => ({r: s.slice(i, i + u), a: k => k >= i && k < i + u ? 'hit' : '', b: all});
+    if (f === 'LEN') { const L = len(s); return {sql: 'LEN(' + S + ')', r: L, a: k => k < L ? 'hit' : 'del', t: L < n ? 'Sondaki ' + (n - L) + ' boşluk sayılmadı.' : 'Baştaki boşluk da sayılır, sondaki sayılmaz.'}; }
+    if (f === 'LTRIM' || f === 'RTRIM') {
+      const L = f === 'LTRIM', r = s.replace(L ? /^ +/ : / +$/, ''), d = n - r.length;
+      return {sql: f + '(' + S + ')', r: r, a: k => (L ? k < d : k >= n - d) ? 'del' : 'hit', b: all,
+        t: (d ? (L ? 'Baştaki ' : 'Sondaki ') + d + ' boşluk silindi.' : 'Silinecek boşluk yok, metin aynı.') + ' LEN: önce ' + len(s) + ', sonra ' + len(r) + '.'};
+    }
+    if (f === 'UPPER' || f === 'LOWER') {
+      const r = f === 'UPPER' ? s.toLocaleUpperCase('tr') : low(s);
+      return {sql: f + '(' + S + ')', r: r, a: () => '', b: k => r[k] !== s[k] ? 'new' : '', t: r === s ? 'Değişen harf yok.' : "Türkçe collation: i ↔ İ, ı ↔ I."};
+    }
+    if (f === 'REVERSE') return {sql: 'REVERSE(' + S + ')', r: Array.from(s).reverse().join(''), a: () => '', b: all, t: 'Metin sondan başa yazıldı; boşluklar da yer değiştirir.'};
+    if (f === 'LEFT') return Object.assign(kes(0, p.n), {sql: 'LEFT(' + S + ', ' + p.n + ')', t: 'Baştan ' + p.n + ' karakter' + (p.n > n ? ' istendi, olan kadarı geldi.' : '.')});
+    if (f === 'RIGHT') return Object.assign(kes(Math.max(0, n - p.n), p.n), {sql: 'RIGHT(' + S + ', ' + p.n + ')', t: 'Sondan ' + p.n + ' karakter' + (p.n > n ? ' istendi, olan kadarı geldi.' : '.')});
+    if (f === 'CHARINDEX') {
+      const i = find(s, p.ara);
+      return {sql: 'CHARINDEX(' + q(p.ara) + ', ' + S + ')', r: i + 1, a: k => i >= 0 && k >= i && k < i + p.ara.length ? 'hit' : '', t: i < 0 ? 'Bulunamadı → 0 (NULL değil).' : 'İlk geçtiği yer.', c: i < 0 ? 'inf' : ''};
+    }
+    if (f === 'SUBSTRING') return Object.assign(kes(p.bas - 1, p.uz), {sql: 'SUBSTRING(' + S + ', ' + p.bas + ', ' + p.uz + ')',
+      t: p.bas > n ? 'Başlangıç metnin dışında → boş metin.' : p.bas + '. karakterden başla, ' + p.uz + ' karakter al' + (p.bas - 1 + p.uz > n ? ' (taştı, olan kadarı geldi).' : '.')});
+    if (f === 'REPLACE') {
+      const A = [], B = []; let r = '', c = 0, i = 0, j;
+      while ((j = find(s, p.eski, i)) >= 0) {
+        for (; i < j; i++) { A.push(''); B.push(''); r += s[i]; }
+        for (let k = 0; k < p.eski.length; k++) A.push('del');
+        for (let k = 0; k < p.yeni.length; k++) B.push('new');
+        r += p.yeni; i = j + p.eski.length; c++;
+      }
+      r += s.slice(i);
+      return {sql: 'REPLACE(' + S + ', ' + q(p.eski) + ', ' + q(p.yeni) + ')', r: r, a: k => A[k] || '', b: k => B[k] || '', t: c ? c + ' yerde değişti (geçen hepsi).' : 'Eşleşme yok, metin aynı.'};
+    }
+    if (f === 'STUFF') {
+      const o = {sql: 'STUFF(' + S + ', ' + p.bas + ', ' + p.uz + ', ' + q(p.yeni) + ')'}, i = p.bas - 1;
+      if (p.bas < 1 || p.bas > n) return Object.assign(o, {r: null, a: () => '', t: 'Başlangıç metnin dışında → NULL.', c: 'err'});
+      return Object.assign(o, {r: s.slice(0, i) + p.yeni + s.slice(i + p.uz), a: k => k >= i && k < i + p.uz ? 'del' : '', b: k => k >= i && k < i + p.yeni.length ? 'new' : '',
+        t: p.bas + '. karakterden ' + p.uz + ' karakter silindi, yerine ' + show(p.yeni) + ' kondu.'});
+    }
+    const at = find(s, '@');
+    return Object.assign(kes(at + 1, n), {sql: 'SUBSTRING(' + S + ",\n  CHARINDEX('@', " + S + ') + 1, LEN(' + S + '))', a: k => k === at ? 'at' : k > at ? 'hit' : '',
+      t: at < 0 ? "'@' yok → 0 + 1 = 1 → metnin tümü." : "'@' " + (at + 1) + '. sırada → ' + (at + 2) + '. karakterden başla.', c: at < 0 ? 'wr' : ''});
+  }
+  function boxes(s, cls){
+    if (!s) return '<span class="cap">(boş metin)</span>';
+    const M = 46, o = Array.from(s).slice(0, M).map((c, i) => {
+      const k = ((cls ? cls(i) : '') + (c === ' ' ? ' sp' : '')).trim();
+      return '<i' + (k ? ' class="' + k + '"' : '') + '><b>' + (c === ' ' ? '·' : esc(c)) + '</b><u>' + (i + 1) + '</u></i>'; }).join('');
+    return '<div class="mfB" style="--w:27px">' + o + (s.length > M ? '<i>…</i>' : '') + '</div>';
+  }
+  function params(){
+    $('fMfPar').innerHTML = (PAR[st.f] || []).map(a => '<label>' + a[1] + '<input class="inp" data-p="' + a[0] + '" ' +
+      (typeof a[2] === 'number' ? 'type="number" min="' + a[3] + '" max="' + a[4] + '" style="width:66px"' : 'maxlength="10" spellcheck="false" autocomplete="off" style="width:112px"') +
+      ' value="' + esc(String(st.p[st.f][a[0]])) + '"></label>').join('') || '<span class="cap">Bu fonksiyon yalnız metni alır.</span>';
+  }
+  function render(){
+    $('fMfFn').querySelectorAll('button').forEach(b => b.classList.toggle('sel-on', b.dataset.f === st.f));
+    $('fMfMet').querySelectorAll('button').forEach(b => b.classList.toggle('sel-on', b.dataset.s === st.s));
+    if (!st.s) { $('fMfIn').innerHTML = $('fMfOut').innerHTML = $('fMfSql').innerHTML = ''; msg('fMfMsg', 'Bir metin yaz.', 'inf'); return; }
+    const c = calc(st.s, st.f, st.p[st.f] || {});
+    const v = c.r === null ? '<span class="nul">NULL</span>' : typeof c.r === 'number' ? String(c.r) : show(c.r);
+    $('fMfIn').innerHTML = boxes(st.s, c.a);
+    $('fMfOut').innerHTML = typeof c.r === 'string' ? boxes(c.r, c.b) : '<span class="mfN">' + v + '</span>';
+    $('fMfSql').innerHTML = hlText('SELECT ' + c.sql);
+    if (c.c === 'wr') { $('fMfMsg').innerHTML = '<b>' + v + '</b> · ' + c.t; $('fMfMsg').className = 'warn'; }
+    else msg('fMfMsg', '<b>' + v + '</b> · ' + c.t, c.c || 'ok');
+  }
+  $('fMfS').addEventListener('input', e => { st.s = e.target.value; render(); });
+  $('fMfMet').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.s = $('fMfS').value = b.dataset.s; render(); });
+  $('fMfFn').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.f = b.dataset.f; params(); render(); });
+  $('fMfPar').addEventListener('input', e => {
+    const k = e.target.dataset.p, a = (PAR[st.f] || []).find(x => x[0] === k); if (!a) return;
+    st.p[st.f][k] = typeof a[2] === 'number' ? Math.max(a[3], Math.min(a[4], parseInt(e.target.value, 10) || 0)) : e.target.value;
+    render();
+  });
+  params(); render();
+})();
+
+/* 12 · Metin fonksiyonları: D/Y (fMfDY) */
+(function(){
+  const s = $('fMfDY'); if (!s) return;
   s.querySelectorAll('.dyr').forEach(function(r){
     if (r.dataset.dyb) return; r.dataset.dyb = '1';
     const bs = r.querySelectorAll('.dyb button');
