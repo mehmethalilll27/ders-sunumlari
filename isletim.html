@@ -3228,6 +3228,102 @@ insert(queue, current);
   </div>
 </section>
 
+<!-- parça: 01s-sorular.html -->
+<!-- 01 · ORANTILI PAY · SORU 1 -->
+<section class="slide qs fq" id="fOpS1" data-title="01 · Soru 1: lottery kodunun izi">
+  <div class="hd"><p class="eyebrow">01 · Soru 1 / 3 · Orantılı pay <span class="pill w">İz</span></p></div>
+  <p class="qtext" style="font-size:19px">Lottery zamanlayıcı süreçleri bağlı listede tutuyor. Toplam 200 bilet var, <code>winner</code> 0 … 199 arasından eşit olasılıkla çekiliyor. a) winner = 40, 64, 124, 160 için counter hangi değerleri alır, kim çalışır? b) Döngü ortalama kaç düğüme bakar? Liste büyük biletten küçüğe sıralansa? c) Biri <code>&gt;</code> yerine <code>&gt;=</code> yazarsa kimin payı değişir?</p>
+  <div class="qgrid" style="grid-template-columns:440px 1fr">
+    <div class="col" style="gap:9px">
+<pre class="code sm"><script type="text/x-c">int counter = 0;
+node_t *current = head;
+while (current) {
+    counter += current->tickets;
+    if (counter > winner) break;  // kazanan
+    current = current->next;
+}</script></pre>
+      <div class="fNl"><span class="ar">head →</span><div class="fNd">P:40</div><span class="ar">→</span><div class="fNd">Q:25</div><span class="ar">→</span><div class="fNd">R:60</div><span class="ar">→</span><div class="fNd">S:75</div></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp">
+        <tr><th lang="en">winner</th><th lang="en">counter</th><th>Çalışan</th><th>Bilet aralığı</th></tr>
+        <tr><td class="m">40</td><td class="m frag" data-o="1">40 (40 &gt; 40 değil) → 65</td><td class="m frag" data-o="1"><b>Q</b></td><td class="m frag" data-o="1">Q 40–64</td></tr>
+        <tr><td class="m">64</td><td class="m frag" data-o="2">40 → 65</td><td class="m frag" data-o="2"><b>Q</b></td><td class="m frag" data-o="2">64, Q’nun son bileti</td></tr>
+        <tr><td class="m">124</td><td class="m frag" data-o="3">40 → 65 → 125</td><td class="m frag" data-o="3"><b>R</b></td><td class="m frag" data-o="3">R 65–124</td></tr>
+        <tr><td class="m">160</td><td class="m frag" data-o="4">40 → 65 → 125 → 200</td><td class="m frag" data-o="4"><b>S</b></td><td class="m frag" data-o="4">S 125–199</td></tr>
+      </table>
+      <div class="sol small frag" data-o="5"><span class="lbl">b · Ortalama adım</span>P, Q, R, S: (40·1 + 25·2 + 60·3 + 75·4) / 200 = 570 / 200 = <b>2,85</b>. Sıralı S, R, P, Q: (75·1 + 60·2 + 40·3 + 25·4) / 200 = 415 / 200 ≈ <b>2,08</b>. Olasılıklar aynı kalır, döngü kısalır.</div>
+      <div class="sol small frag" data-o="6"><span class="lbl">c · &gt;= hatası</span>Her sınır bir bilet kayar: P 0–40 (<b>41</b> bilet), Q 41–65 (25), R 66–125 (60), S 126–199 (<b>74</b>). Baştaki süreç bir bilet kazanır, sondaki kaybeder.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 · ORANTILI PAY · SORU 2 -->
+<section class="slide qs fq" id="fOpS2" data-title="01 · Soru 2: stride ve yeni gelen iş">
+  <div class="hd"><p class="eyebrow">01 · Soru 2 / 3 · Orantılı pay <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:19px">Stride zamanlayıcı: stride = BÜYÜK / bilet, BÜYÜK = 12&nbsp;000. En küçük pass çalışır, sonra pass’ına stride’ı eklenir; eşitlikte sıra A, B, C. Biletler A 300, B 200, C 100; pass’lar 0’dan başlar. a) Stride’lar ve ilk 6 quantum? b) 600 quantum sonra pass’lar kaçtır? c) Tam o anda 400 biletli D gelir. pass = 0 verilirse kaç quantum üst üste çalışır? d) D’nin pass’ı kaç olmalı, sonra payı ne olur?</p>
+  <div class="qgrid" style="grid-template-columns:450px 1fr">
+    <table class="t cmp">
+      <tr><th lang="en">Quantum</th><th>Pass A</th><th>Pass B</th><th>Pass C</th><th>Çalışan</th></tr>
+      <tr><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m frag" data-o="2">A <span class="muted">(eşit, sıra)</span></td></tr>
+      <tr class="frag" data-o="3"><td class="m">2</td><td class="m">40</td><td class="m">0</td><td class="m">0</td><td class="m">B <span class="muted">(eşit, sıra)</span></td></tr>
+      <tr class="frag" data-o="4"><td class="m">3</td><td class="m">40</td><td class="m">60</td><td class="m">0</td><td class="m">C</td></tr>
+      <tr class="frag" data-o="5"><td class="m">4</td><td class="m">40</td><td class="m">60</td><td class="m">120</td><td class="m">A</td></tr>
+      <tr class="frag" data-o="6"><td class="m">5</td><td class="m">80</td><td class="m">60</td><td class="m">120</td><td class="m">B</td></tr>
+      <tr class="frag" data-o="7"><td class="m">6</td><td class="m">80</td><td class="m">120</td><td class="m">120</td><td class="m">A</td></tr>
+      <tr class="frag" data-o="8"><td class="m">son</td><td class="m">120</td><td class="m">120</td><td class="m">120</td><td class="m">hepsi eşit</td></tr>
+    </table>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag" data-o="1"><span class="lbl">a · <span lang="en">Stride</span>’lar</span>A = 12&nbsp;000 / 300 = <b>40</b> · B = 12&nbsp;000 / 200 = <b>60</b> · C = 12&nbsp;000 / 100 = <b>120</b>.</div>
+      <div class="sol small frag" data-o="8"><span class="lbl">a · Sıra</span><b>A B C A B A</b> → 3 : 2 : 1, bilet oranıyla aynı.</div>
+      <div class="sol small frag" data-o="9"><span class="lbl">b · 600 quantum</span>6 quantumda her pass 120 artar. 600 / 6 = 100 tur → hepsi 100 · 120 = <b>12&nbsp;000</b>.</div>
+      <div class="sol small frag" data-o="10"><span class="lbl">c · pass = 0</span>D’nin stride’ı 12&nbsp;000 / 400 = 30. Ötekilere yetişmesi 12&nbsp;000 / 30 = <b>400 quantum</b> sürer; bu sürede A, B, C hiç çalışmaz. Sistem ne kadar uzun çalışmışsa tekel o kadar uzar.</div>
+      <div class="sol small frag" data-o="11"><span class="lbl">d · Doğru başlangıç</span>pass = kuyruktaki en küçük pass = <b>12&nbsp;000</b> <span class="pill i">Ek bilgi</span>. Tekel olmaz; D’nin payı 400 / 1000 = <b>%40</b>, her 10 quantumda A 3, B 2, C 1, D 4.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 · ORANTILI PAY · SORU 3 -->
+<section class="slide qs fq" id="fOpS3" data-title="01 · Soru 3: ticket currency ve U">
+  <div class="hd"><p class="eyebrow">01 · Soru 3 / 3 · Orantılı pay <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:19px"><b>I.</b> Sistemde 200 global bilet var: User X 120, User Y 80. Her kullanıcı biletini işlerine kendi biriminde dağıtıyor (tablo). <b>II.</b> Ayrı bir deneyde eşit biletli K ve L işleri 6’şar quantum sürüyor; U = ilk bitenin süresi / ikinci bitenin süresi.</p>
+  <div class="qgrid" style="grid-template-columns:440px 1fr">
+    <div class="pan" style="gap:10px">
+      <ul class="pl">
+        <li>a) Her işin global bileti ve CPU payı?</li>
+        <li>b) X, yerel 200 biletle X3’ü açarsa kimlerin payı değişir?</li>
+        <li>c) Lottery sırası <code>K K L K L K K L K …</code> çıktı, sonra yalnız L kaldı. U kaç?</li>
+        <li>d) Bu iki iş için U en az ve en çok kaç olabilir?</li>
+      </ul>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp">
+        <tr><th>İş</th><th>Yerel bilet</th><th>Global bilet</th><th>CPU payı</th></tr>
+        <tr><td class="m">X1</td><td class="m">300</td><td class="m frag" data-o="1">120 · 300 / 400 = <b>90</b></td><td class="m frag" data-o="1">%45</td></tr>
+        <tr><td class="m">X2</td><td class="m">100</td><td class="m frag" data-o="1">120 · 100 / 400 = <b>30</b></td><td class="m frag" data-o="1">%15</td></tr>
+        <tr><td class="m">Y1</td><td class="m">5</td><td class="m frag" data-o="2">80 · 5 / 20 = <b>20</b></td><td class="m frag" data-o="2">%10</td></tr>
+        <tr><td class="m">Y2</td><td class="m">15</td><td class="m frag" data-o="2">80 · 15 / 20 = <b>60</b></td><td class="m frag" data-o="2">%30</td></tr>
+      </table>
+      <div class="sol small frag" data-o="3"><span class="lbl">b · X3 gelince</span>X’in yerel toplamı 600 → X1 <b>60</b>, X2 <b>20</b>, X3 <b>40</b> global (toplam yine 120). Yalnız X’in işleri küçülür; Y1 20 ve Y2 60 <b>aynı kalır</b>.</div>
+      <div class="sol small frag" data-o="4"><span class="lbl">c · U</span>K’nin 6. çalışması 9. quantumda → K 9’da biter. L o ana kadar 3 kez çalıştı, kalan 3 ile 12’de biter. U = 9 / 12 = <b>0,75</b>.</div>
+      <div class="sol small frag" data-o="5"><span class="lbl">d · Sınırlar</span>En az: biri hiç ara vermeden biter → 6 / 12 = <b>0,5</b>. En çok: ilk iş 11’de biter → 11 / 12 ≈ <b>0,92</b>. Tek CPU’da ikisi aynı anda bitemez, 1’e yalnız yaklaşılır.</div>
+      <div class="warn small frag" data-o="5"><b>Tuzak:</b> yerel biletler kullanıcılar arasında karşılaştırılmaz: Y2’nin 15 yerel bileti, X2’nin 100 yerel biletinden değerlidir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 · ORANTILI PAY · D / Y -->
+<section class="slide" id="fOpDy" data-title="01 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">01 · Orantılı pay · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fOpDyBox">
+    <div class="dyr" data-a="D"><p>1 · Lottery’de süreç listesini bilet sayısına göre sıralamak kazanma olasılıklarını değiştirmez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Olasılık yalnız bilet / toplam. Sıralama, döngünün ortalamada <b>daha az düğüme</b> bakmasını sağlar; zorunlu değil, iyi pratik.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · Orantılı pay zamanlayıcılarının hedefi ortalama turnaround süresini en aza indirmektir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Hedef, her işin CPU’dan <b>belli bir yüzde</b> almasıdır; turnaround ve response optimize edilmez.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Ticket currency’de bir kullanıcı bütün işlerinin yerel biletini 10 katına çıkarırsa CPU’dan daha çok pay alır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yerel / yerel toplam oranı aynı kalır, <b>global</b> biletler değişmez. Kullanıcının payını global bileti belirler.</div></div>
+    <div class="dyr" data-a="D"><p>4 · Lottery’de eşit biletli, eşit uzunlukta iki iş ne kadar uzunsa ortalama U değeri 1’e o kadar yaklaşır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Çekiliş sayısı arttıkça paylar bilet oranına yaklaşır, işler birbirine yakın biter. Kısa işte şans payı büyüktür, U düşer.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · Ticket transfer’de süreç kendi bilet sayısını geçici olarak artırır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">O <b>ticket inflation</b>’dır. Transfer’de süreç elindeki biletleri geçici olarak <b>başka bir sürece devreder</b>; toplam bilet değişmez.</div></div>
+  </div>
+</section>
+
 <!-- parça: 02-cfs.html -->
 <!-- 02 · GENEL -->
 <section class="slide" id="fCfsGenel" data-sec="02 · LINUX CFS" data-title="CFS: oran, nice, red-black tree">
@@ -3387,6 +3483,100 @@ insert(queue, current);
   <div class="tip"><span class="lbl">Daha da kısası</span>MLFQ: öncelik + geri besleme · Lottery: rastgele, durumsuz · Stride: en küçük pass, kesin · CFS: en küçük vruntime + weight + RB-tree</div>
 </section>
 
+<!-- parça: 02s-sorular.html -->
+<!-- 02 · CFS · SORU 1 -->
+<section class="slide qs fq" id="fCfsS1" data-title="02 · Soru 1: ağırlıklı dilim ve alt sınır">
+  <div class="hd"><p class="eyebrow">02 · Soru 1 / 3 · <span lang="en">Linux CFS</span> <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:19px">sched_latency = 48 ms, min_granularity = 6 ms. Üç süreç hazır: A (nice −3, ağırlık 1991), B (nice 0, ağırlık 1024), C (nice +5, ağırlık 335). Dilim = ağırlık / toplam ağırlık · sched_latency, ama min_granularity’nin altına inmez. vruntime artışı = (1024 / ağırlık) · çalışılan süre.</p>
+  <div class="qgrid" style="grid-template-columns:400px 1fr">
+    <div class="pan"><ul class="pl">
+      <li>a) Formülden çıkan dilimler?</li>
+      <li>b) Uygulanan dilimler ve bir turun süresi?</li>
+      <li>c) Bu turda her sürecin vruntime’ı ne kadar artar?</li>
+      <li>d) Alt sınıra takılan süreç var mı? Varsa sonraki seçimlerde ona ne olur?</li>
+    </ul></div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag" data-o="1"><span class="lbl">a · Toplam ağırlık</span>1991 + 1024 + 335 = <b>3350</b>.</div>
+      <table class="t cmp">
+        <tr><th>Süreç</th><th>Formül</th><th>Uygulanan dilim</th><th lang="en">Δ vruntime</th></tr>
+        <tr><td class="m">A</td><td class="m frag" data-o="2">1991 / 3350 · 48 ≈ 28,53</td><td class="m frag" data-o="3">28,53 ms</td><td class="m frag" data-o="4">1024 / 1991 · 28,53 ≈ <b>14,67</b></td></tr>
+        <tr><td class="m">B</td><td class="m frag" data-o="2">1024 / 3350 · 48 ≈ 14,67</td><td class="m frag" data-o="3">14,67 ms</td><td class="m frag" data-o="4">1 · 14,67 = <b>14,67</b></td></tr>
+        <tr><td class="m">C</td><td class="m frag" data-o="2">335 / 3350 · 48 = 4,80</td><td class="m frag" data-o="3"><b>6 ms</b> (4,80 &lt; 6)</td><td class="m frag" data-o="4">1024 / 335 · 6 ≈ <b>18,34</b></td></tr>
+      </table>
+      <div class="sol small frag" data-o="3"><span class="lbl">b · Tur</span>28,53 + 14,67 + 6 = <b>49,20 ms</b>: 48’i 1,20 ms aşar.</div>
+      <div class="sol small frag" data-o="5"><span class="lbl">d · Denge</span>C’nin vruntime’ı ötekilerden 3,67 fazla arttı → en küçük olması gecikir, <b>daha seyrek seçilir</b>. Uzun vadede payı yine ağırlık oranına (%10) yaklaşır <span class="pill i">Ek bilgi</span>.</div>
+      <div class="warn small frag" data-o="5"><b>Tuzak:</b> alt sınır “48 / n &lt; 6” ile değil, sürecin <b>kendi dilimiyle</b> karşılaştırılır. Burada n = 3 (48 / 3 = 16) ama C yine sınıra takılır.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · CFS · SORU 2 -->
+<section class="slide qs fq" id="fCfsS2" data-title="02 · Soru 2: vruntime izi">
+  <div class="hd"><p class="eyebrow">02 · Soru 2 / 3 · <span lang="en">Linux CFS</span> <span class="pill w">İz</span></p></div>
+  <p class="qtext" style="font-size:19px">CFS her seferinde vruntime’ı en küçük süreci seçer; vruntime artışı = (1024 / ağırlık) · çalışılan süre. Ağırlıklar (hesap kolay olsun diye yuvarlak): A 2048, B 1024, C 512. Seçilen süreç her seferinde <b>8 ms</b> çalışsın. Başlangıç vruntime’ları A 2, B 1, C 0. a) Bir çalışmada kimin vruntime’ı ne kadar artar? b) İlk 7 seçimi bul. c) Her süreç kaç ms CPU aldı, vruntime’ı ne kadar arttı?</p>
+  <div class="qgrid" style="grid-template-columns:520px 1fr">
+    <table class="t cmp">
+      <tr><th>Seçim</th><th>A</th><th>B</th><th>C</th><th>Seçilen</th><th>Yeni değeri</th></tr>
+      <tr><td class="m">1</td><td class="m">2</td><td class="m">1</td><td class="m">0</td><td class="m frag" data-o="2"><b>C</b></td><td class="m frag" data-o="2">0 + 16 = 16</td></tr>
+      <tr class="frag" data-o="3"><td class="m">2</td><td class="m">2</td><td class="m">1</td><td class="m">16</td><td class="m"><b>B</b></td><td class="m">1 + 8 = 9</td></tr>
+      <tr class="frag" data-o="4"><td class="m">3</td><td class="m">2</td><td class="m">9</td><td class="m">16</td><td class="m"><b>A</b></td><td class="m">2 + 4 = 6</td></tr>
+      <tr class="frag" data-o="5"><td class="m">4</td><td class="m">6</td><td class="m">9</td><td class="m">16</td><td class="m"><b>A</b></td><td class="m">6 + 4 = 10</td></tr>
+      <tr class="frag" data-o="6"><td class="m">5</td><td class="m">10</td><td class="m">9</td><td class="m">16</td><td class="m"><b>B</b></td><td class="m">9 + 8 = 17</td></tr>
+      <tr class="frag" data-o="7"><td class="m">6</td><td class="m">10</td><td class="m">17</td><td class="m">16</td><td class="m"><b>A</b></td><td class="m">10 + 4 = 14</td></tr>
+      <tr class="frag" data-o="8"><td class="m">7</td><td class="m">14</td><td class="m">17</td><td class="m">16</td><td class="m"><b>A</b></td><td class="m">14 + 4 = 18</td></tr>
+      <tr class="frag" data-o="9"><td class="m">son</td><td class="m">18</td><td class="m">17</td><td class="m">16</td><td class="m">sıradaki C</td><td class="m">–</td></tr>
+    </table>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag" data-o="1"><span class="lbl">a · Artışlar</span>A: 1024 / 2048 · 8 = <b>4</b> · B: 1 · 8 = <b>8</b> · C: 1024 / 512 · 8 = <b>16</b>.</div>
+      <div class="sol small frag" data-o="9"><span class="lbl">b · Sıra</span><b>C B A A B A A</b>.</div>
+      <div class="sol small frag" data-o="10"><span class="lbl">c · Gerçek ve sanal süre</span>A 4 · 8 = <b>32 ms</b>, B 2 · 8 = <b>16 ms</b>, C 1 · 8 = <b>8 ms</b> → 4 : 2 : 1, ağırlık oranı. vruntime artışı üçünde de <b>16</b> (4·4, 2·8, 1·16).</div>
+      <div class="warn small frag" data-o="10"><b>Tuzak:</b> ilk seçilen en ağır süreç (A) değil, vruntime’ı en küçük olan C’dir. Ağırlık seçimi doğrudan değil, vruntime’ın <b>artış hızı</b> üzerinden etkiler.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · CFS · SORU 3 -->
+<section class="slide qs fq" id="fCfsS3" data-title="02 · Soru 3: uyuyan süreç ve ağaç">
+  <div class="hd"><p class="eyebrow">02 · Soru 3 / 3 · <span lang="en">Linux CFS</span> <span class="pill w">Kavram ve hesap</span></p></div>
+  <p class="qtext" style="font-size:19px">Hepsi nice 0 (vruntime, çalışılan süre kadar artar). CFS süreçleri vruntime sıralı bir red-black tree’de tutar. Şu anki durum tablodadır; C’nin disk okuması tam bu anda bitiyor.</p>
+  <div class="qgrid" style="grid-template-columns:430px 1fr">
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th>Süreç</th><th>Durum</th><th lang="en">vruntime (ms)</th></tr>
+        <tr><td class="m">A</td><td>çalışıyor</td><td class="m">120</td></tr>
+        <tr><td class="m">B</td><td>hazır</td><td class="m">135</td></tr>
+        <tr><td class="m">C</td><td>disk bekliyor</td><td class="m">40</td></tr>
+        <tr><td class="m">D</td><td>hazır</td><td class="m">128</td></tr>
+      </table>
+      <div class="pan"><ul class="pl">
+        <li>a) C uyanmadan hemen önce ağaçta kimler var, en solda kim?</li>
+        <li>b) C 40 ile dönseydi ne olurdu, kaç ms?</li>
+        <li>c) CFS C’ye hangi vruntime’ı verir, neden?</li>
+        <li>d) S süreci 2 ms çalışıp 6 ms uyuyor ve bunu tekrarlıyor; o uyurken E çalışıyor. Bu kuralın S’ye bedeli?</li>
+      </ul></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag"><span class="lbl">a · Ağaç</span><b>A, D, B</b> (120, 128, 135). En solda <b>A</b>. C bloklu olduğu için ağaçta <b>yok</b>; ağaçta yalnız çalışan ve hazır süreçler durur.</div>
+      <div class="sol small frag"><span class="lbl">b · Önlem olmasa</span>C en küçük olur ve 40’tan 120’ye gelene kadar hep seçilir: 120 − 40 = <b>80 ms tekel</b>. A, B, D bu sürede aç kalır.</div>
+      <div class="sol small frag"><span class="lbl">c · CFS’nin kuralı</span>vruntime = ağaçtaki en küçük değer = <b>120</b>. C ağaca O(log n) ile eklenir, A ile aynı hizadan başlar: hemen sıra alır ama tekel kuramaz.</div>
+      <div class="sol small frag"><span class="lbl">d · Bedel</span>İkisi v’den başlasın: S 2 ms çalışır → v + 2, uyur; E 6 ms çalışır → v + 6. S uyanınca v + 6’ya çekilir, <b>4 ms’lik alacağı silinir</b>. Her 8 ms’de 2 ms alır: <b>%25</b>, eşit pay %50 olurdu.</div>
+      <div class="warn small frag"><b>Tuzak:</b> uyuyan sürecin vruntime’ı uyurken artmaz ve sıfırlanmaz; değer <b>uyanma anında</b> ağaçtaki en küçüğe çekilir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · CFS · D / Y -->
+<section class="slide" id="fCfsDy" data-title="02 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">02 · <span lang="en">Linux CFS</span> · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fCfsDyBox">
+    <div class="dyr" data-a="Y"><p>1 · CFS’de her sürecin dilimi sabittir; nice yalnız çalışma sırasını belirler.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Sabit dilim yok: dilim, ağırlığın toplam ağırlığa <b>oranıyla</b> hesaplanır. nice hem dilimi hem vruntime’ın artış hızını etkiler.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Hazır süreçlerin hepsinin ağırlığı iki katına çıkarsa dilimleri değişmez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Dilim = w / Σw · sched_latency; pay ve payda aynı katla büyür. Ağırlığın kendisi değil <b>oranı</b> önemlidir.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · Çok süreç varken min_granularity’yi küçültmek context switch yükünü azaltır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Tersi: dilim kısalır, geçiş <b>sıklaşır</b>, yük artar. Karşılığında adalet kısa vadede iyileşir.</div></div>
+    <div class="dyr" data-a="D"><p>4 · Red-black tree dengeli olduğu için süreç ekleme en kötü durumda da O(log n) sürer.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Dengesiz bir arama ağacı en kötü durumda listeye döner ve ekleme O(n) olur; RB-tree dengeyi korur.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · nice değeri büyüdükçe sürecin önceliği ve ağırlığı da büyür.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Ters orantı: nice <b>küçüldükçe</b> öncelik ve ağırlık artar. −20 en yüksek, +19 en düşük önceliktir.</div></div>
+  </div>
+</section>
+
 <!-- parça: 03-adres-alani.html -->
 <!-- 03 · ADRES ALANI · 1 -->
 <section class="slide" id="fMemFayda" data-sec="03 · Adres alanı ve bellek sanallaştırma" data-title="Sanallaştırmanın üç faydası">
@@ -3493,6 +3683,105 @@ insert(queue, current);
       <div class="note small frag" data-o="4"><span class="lbl">Bağlantı</span>ASLR açıkken heap ve stack adresleri her çalıştırmada değişir.
         <button class="btn ghost sm" data-goto="memV" style="margin-left:6px">vize: mem.c →</button></div>
     </div>
+  </div>
+</section>
+
+<!-- parça: 03s-sorular.html -->
+<!-- 03 · ADRES ALANI · SORU 1 -->
+<section class="slide qs fq" id="fAsS1" data-title="03 · Soru 1: hangi nesne hangi bölgede">
+  <div class="hd"><p class="eyebrow">03 · Soru 1 / 3 · Adres alanı <span class="pill w">Kod</span></p></div>
+  <p class="qtext" style="font-size:19px">Adres alanının bölgeleri: <b>code, data, heap, stack</b>. Program <code>kare</code> içinde çalışırken tablodaki her şey hangi bölgededir? (Derleyici iyileştirmesi yok, her değişken bellekte.)</p>
+  <div class="qgrid" style="grid-template-columns:400px 1fr">
+<pre class="code sm"><script type="text/x-c">int sayac = 0;
+
+void kare(int n) {
+    int s = n * n;      // şu an buradayız
+    sayac = s;
+}
+
+int main(void) {
+    int *p = malloc(3 * sizeof(int));
+    p[0] = 4;
+    kare(p[0]);
+    free(p);
+}</script></pre>
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th>Ne</th><th>Bölge</th></tr>
+        <tr><td><code>main</code> ve <code>kare</code>'nin komutları</td><td><span class="frag" data-o="1"><b>code</b></span></td></tr>
+        <tr><td><code>sayac</code> (global)</td><td><span class="frag" data-o="2"><b>data</b></span></td></tr>
+        <tr><td><code>n</code>, <code>s</code></td><td><span class="frag" data-o="3"><b>stack</b></span></td></tr>
+        <tr><td><code>kare</code>'den <code>main</code>'e dönüş adresi</td><td><span class="frag" data-o="3"><b>stack</b></span></td></tr>
+        <tr><td><code>p</code> (işaretçinin kendisi)</td><td><span class="frag" data-o="4"><b>stack</b> (<code>main</code>'in yereli)</span></td></tr>
+        <tr><td><code>p[0]</code> (p'nin gösterdiği yer)</td><td><span class="frag" data-o="4"><b>heap</b></span></td></tr>
+      </table>
+      <div class="sol small frag" data-o="5"><span class="lbl">free(p) sonrası</span>Heap'teki blok bırakılır; <code>p</code> hâlâ stack'te durur ve eski heap adresini tutar (artık geçersiz adres).</div>
+      <div class="warn small frag" data-o="5"><b>Tuzak:</b> “p malloc ile alındı, p heap'te” yanlış. Heap'te olan <b>blok</b>, stack'te olan <b>onu gösteren değişken</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · ADRES ALANI · SORU 2 -->
+<section class="slide qs fq" id="fAsS2" data-title="03 · Soru 2: adresleri tanı">
+  <div class="hd"><p class="eyebrow">03 · Soru 2 / 3 · Sanal adres <span class="pill w">İz</span></p></div>
+  <p class="qtext" style="font-size:19px">64-bit Linux'ta bir program beş adres basıyor; satırlar <b>karıştırılmış</b>. Ders modelini kullan (heap başta boş). Hangi harf hangi ifadenin adresi?</p>
+  <div class="qgrid" style="grid-template-columns:430px 1fr">
+    <div class="col" style="gap:8px">
+<pre class="code sm"><script type="text/x-c">void f(void) { int y; /* &y basılır */ }
+
+int main(void) {       // main basılır
+    int x;             // &x basılır
+    char *a = malloc(16);  // a basılır
+    char *b = malloc(16);  // b basılır
+    f();
+}</script></pre>
+      <table class="t cmp">
+        <tr><th>Harf</th><th>Basılan adres</th></tr>
+        <tr><td>K</td><td class="m">0x7ffc81e3a9a4</td></tr>
+        <tr><td>L</td><td class="m">0x1a3c2a0</td></tr>
+        <tr><td>M</td><td class="m">0x401136</td></tr>
+        <tr><td>N</td><td class="m">0x7ffc81e3a9d4</td></tr>
+        <tr><td>P</td><td class="m">0x1a3c2c0</td></tr>
+      </table>
+    </div>
+    <div class="col" style="gap:9px">
+      <ul class="pl">
+        <li>a) <code>main</code>, <code>a</code>, <code>b</code>, <code>&amp;x</code>, <code>&amp;y</code> hangi harf?</li>
+        <li>b) Aynı programdan iki süreç aynı anda çalışıyor, ikisi de <code>&amp;x</code> için N'yi basıyor. Biri x'e 5, diğeri 9 yazarsa ne okurlar?</li>
+      </ul>
+      <div class="sol small frag"><span class="lbl">a · Üç küme</span>En düşük M → <b>code: main</b>. Ortadaki L, P → <b>heap</b>. En yüksek 0x7ffc… olan K, N → <b>stack</b>.</div>
+      <div class="sol small frag"><span class="lbl">a · Küme içi sıra</span>Heap yüksek adrese büyür: <b>a = L, b = P</b>. Stack düşük adrese büyür, sonradan çağrılan <code>f</code> daha aşağıdadır: <b>&amp;x = N, &amp;y = K</b>.</div>
+      <div class="sol small frag"><span class="lbl">b · Sanal adres</span>Biri <b>5</b>, diğeri <b>9</b> okur. N <b>sanal</b> adrestir; OS + donanım iki süreçte onu farklı fiziksel yerlere çevirir.</div>
+      <div class="warn small frag"><b>Tuzak:</b> basılan sayı RAM'deki yer değildir. ASLR açıkken heap ve stack adresleri her çalıştırmada değişebilir. <span class="pill i">Ek bilgi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · ADRES ALANI · SORU 3 -->
+<section class="slide qs fq" id="fAsS3" data-title="03 · Soru 3: hangi fayda">
+  <div class="hd"><p class="eyebrow">03 · Soru 3 / 3 · Bellek sanallaştırma <span class="pill w">Kavram</span></p></div>
+  <p class="qtext" style="font-size:19px">Bellek sanallaştırmanın üç faydası: <b>kolay programlama (K)</b>, <b>verim (V)</b>, <b>izolasyon ve koruma (İ)</b>. Her durum en çok hangisini gösterir? Sonra alttaki soruyu cevapla.</p>
+  <table class="t cmp">
+    <tr><th>Durum</th><th style="width:330px">Fayda</th></tr>
+    <tr><td>1 · Bir süreç bozuk bir işaretçiyle yazmaya kalkar; yandaki sürecin verisi değişmez.</td><td><span class="frag" data-o="1"><b>İ</b> · süreçler birbirinden korunur</span></td></tr>
+    <tr><td>2 · Derleyici ve programcı, programın RAM'de nereye yükleneceğini bilmeden kod üretir.</td><td><span class="frag" data-o="2"><b>K</b> · herkes kendi adres alanına göre yazar</span></td></tr>
+    <tr><td>3 · Birkaç süreç bellekte birlikte durur; biri I/O beklerken diğeri hemen çalışır.</td><td><span class="frag" data-o="3"><b>V</b> · CPU ve bellek boşta kalmaz</span></td></tr>
+    <tr><td>4 · Bir kullanıcı programı OS'in tablolarını ezmeye çalışır, başaramaz.</td><td><span class="frag" data-o="4"><b>İ</b> · OS de süreçlerden korunur</span></td></tr>
+  </table>
+  <div class="pan"><p style="margin:0">5 · Bu faydaların bedeli nedir: süreç 16 KB'lık kendi adres alanında 100. adresi okuduğunda arada ne olmak zorunda?</p></div>
+  <div class="sol small frag" data-o="5"><span class="lbl">5 · Bedel</span>Her bellek erişiminde sanal adres fiziksel adrese <b>çevrilir</b> (donanım + OS desteği). 100 sanal adrestir; gerçek yer başka olabilir.</div>
+  <div class="warn small frag" data-o="5"><b>Tuzak:</b> süreçleri yalnız aynı anda bellekte tutmak verimi artırır ama korumayı kendiliğinden sağlamaz; tersine koruma sorununu doğurur.</div>
+</section>
+
+<!-- 03 · ADRES ALANI · D / Y -->
+<section class="slide" id="fAsDy" data-title="03 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">03 · Adres alanı · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fAsDyBox">
+    <div class="dyr" data-a="D"><p>1 · Code bölgesinin başa sabitlenebilmesinin nedeni, boyutunun çalışma sırasında büyümemesidir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Code statiktir; büyüyen bölgeler heap ve stack'tir.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · Adres alanı 0'dan başlıyorsa süreç fiziksel bellekte de 0. adrese yüklenmek zorundadır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Adres alanı bir <b>soyutlamadır</b>; fiziksel yeri başka olabilir (örn. 320 KB), çeviriyi OS + donanım yapar.</div></div>
+    <div class="dyr" data-a="D"><p>3 · Heap ile stack'in zıt uçlara konması, aradaki boş alanı ihtiyaca göre kullanabilmelerini sağlar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Heap yüksek adrese, stack düşük adrese doğru büyür.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Global değişkenler, <code>malloc</code> ile ayrılan bloklarla aynı bölgede (heap) durur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Global ve static değişkenler <b>data</b> bölgesindedir; heap çalışma anında istenen bellektir.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · Bellekte tek programın durduğu erken sistemlerde program I/O beklerken CPU başka süreci çalıştırır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Bellekte başka süreç yoktur; CPU boşta kalır. Kullanım oranı kötüdür, multiprogramming bunu çözer.</div></div>
   </div>
 </section>
 
@@ -3674,6 +3963,139 @@ else p = tmp;                             // eski p geçersiz</script></pre>
   </div>
 </section>
 
+<!-- parça: 04s-sorular.html -->
+<!-- 04 · MEMORY API · SORU 1 -->
+<section class="slide qs fq" id="fApiS1" data-title="04 · Soru 1: hatayı bul">
+  <div class="hd"><p class="eyebrow">04 · Soru 1 / 3 · <span lang="en">Memory API</span> <span class="pill w">Kod</span></p></div>
+  <p class="qtext" style="font-size:18px">64-bit Linux, <code>int</code> 4 B; gerekli başlıklar ekli, <code>malloc</code> başarılı. Her parçada <b>bir</b> bellek hatası var: adını söyle, düzelt.</p>
+  <div class="g3" style="gap:10px 14px">
+    <div class="col" style="gap:6px">
+<pre class="code sm"><script type="text/x-c">// 1
+int n = 6;
+int *v = malloc(n);
+v[5] = 1;
+free(v);</script></pre>
+      <div class="sol small frag"><span class="lbl">Az ayırma</span>6 B ayrıldı, 6 int için 24 B gerekir; <code>v[5]</code> taşar.<br><code>malloc(n * sizeof(int))</code></div>
+    </div>
+    <div class="col" style="gap:6px">
+<pre class="code sm"><script type="text/x-c">// 2
+int *t = malloc(4 * sizeof(int));
+for (int i = 0; i < 4; i++)
+    t[i] += i;
+free(t);</script></pre>
+      <div class="sol small frag"><span class="lbl">İlklememe</span><code>+=</code> önce eski değeri okur; malloc sıfırlamaz.<br><code>t[i] = i;</code> ya da <code>calloc(4, sizeof(int))</code></div>
+    </div>
+    <div class="col" style="gap:6px">
+<pre class="code sm"><script type="text/x-c">// 3
+char *buf = malloc(64);
+if (oku(buf) < 0)
+    return;
+isle(buf);
+free(buf);</script></pre>
+      <div class="sol small frag"><span class="lbl">Sızıntı (leak)</span>Hata yolunda blok bırakılmadan çıkılıyor.<br><code>{ free(buf); return; }</code></div>
+    </div>
+    <div class="col" style="gap:6px">
+<pre class="code sm"><script type="text/x-c">// 4
+int *p = malloc(sizeof(int));
+int *q = p;
+*p = 7;
+free(p);
+printf("%d", *q);</script></pre>
+      <div class="sol small frag"><span class="lbl">Sarkan işaretçi</span><code>q</code> bırakılan bloğu gösterir; çıktı <b>belirsiz</b>.<br><code>printf</code>'i <code>free</code>'den önceye al.</div>
+    </div>
+    <div class="col" style="gap:6px">
+<pre class="code sm"><script type="text/x-c">// 5
+char *s = malloc(8);
+strcpy(s, "abc");
+s++;
+puts(s);
+free(s);</script></pre>
+      <div class="sol small frag"><span class="lbl">Invalid free</span><code>s</code> artık malloc'un döndürdüğü adres değil.<br><code>puts(s + 1); free(s);</code> (<code>s++</code> yok)</div>
+    </div>
+    <div class="col" style="gap:6px">
+<pre class="code sm"><script type="text/x-c">// 6
+int *y;
+*y = 5;
+printf("%d", *y);</script></pre>
+      <div class="sol small frag"><span class="lbl">Ayırmama</span><code>y</code> hiçbir bloğu göstermiyor (rastgele adres).<br><code>int *y = malloc(sizeof(int));</code> + sonda <code>free(y)</code></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · MEMORY API · SORU 2 -->
+<section class="slide qs fq" id="fApiS2" data-title="04 · Soru 2: sizeof tuzakları">
+  <div class="hd"><p class="eyebrow">04 · Soru 2 / 3 · sizeof <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:19px">64-bit Linux: <code>char</code> 1 B, <code>int</code> 4 B, <code>double</code> 8 B, işaretçi 8 B. Tablodaki her ifade kaç?</p>
+  <div class="qgrid" style="grid-template-columns:440px 1fr">
+    <div class="col" style="gap:9px">
+<pre class="code sm"><script type="text/x-c">int a[6];
+int *p = malloc(6 * sizeof(int));
+char s[] = "Antep";
+char *t = "Antep";
+double *d = malloc(3 * sizeof(double));
+int *q = malloc(6);</script></pre>
+      <div class="pan"><ul class="pl">
+        <li>Ek: <code>t</code>'yi kopyalamak için kaç byte ayırmalısın?</li>
+        <li>Ek: <code>q[1] = 0;</code> güvenli mi?</li>
+      </ul></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp">
+        <tr><th>İfade</th><th>Sonuç</th></tr>
+        <tr><td class="m">sizeof(a)</td><td><span class="frag" data-o="1"><b>24</b> · dizinin tamamı, 6 × 4</span></td></tr>
+        <tr><td class="m">sizeof(p)</td><td><span class="frag" data-o="1"><b>8</b> · yalnız işaretçi</span></td></tr>
+        <tr><td class="m">sizeof(*p)</td><td><span class="frag" data-o="1"><b>4</b> · bir int</span></td></tr>
+        <tr><td class="m">sizeof(s)</td><td><span class="frag" data-o="2"><b>6</b> · 5 harf + <code>\0</code>, dizi</span></td></tr>
+        <tr><td class="m">sizeof(t)</td><td><span class="frag" data-o="2"><b>8</b> · işaretçi</span></td></tr>
+        <tr><td class="m">strlen(t)</td><td><span class="frag" data-o="2"><b>5</b> · <code>\0</code> sayılmaz</span></td></tr>
+        <tr><td>d'nin gösterdiği blok (byte)</td><td><span class="frag" data-o="3"><b>24</b> · ama <code>sizeof(d)</code> = 8</span></td></tr>
+      </table>
+      <div class="sol small frag" data-o="4"><span class="lbl">Kopya</span><code>strlen(t) + 1</code> = <b>6</b>. <code>sizeof(t)</code> = 8 burada tesadüfen yeter; uzun string'de taşar.</div>
+      <div class="sol small frag" data-o="5"><span class="lbl">q[1]</span><b>Güvenli değil:</b> <code>q[1]</code> 4–7. byte'lara yazar, istenen 6 byte (0–5). Tam sığan tek int <code>q[0]</code>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · MEMORY API · SORU 3 -->
+<section class="slide qs fq" id="fApiS3" data-title="04 · Soru 3: realloc izi ve doğru çağrı">
+  <div class="hd"><p class="eyebrow">04 · Soru 3 / 3 · <span lang="en">calloc, realloc, sbrk, mmap</span> <span class="pill w">İz</span></p></div>
+  <p class="qtext" style="font-size:18px"><code>int</code> 4 B. <code>calloc</code> 0x5000 döndürüyor, <code>realloc</code> başarılı olup 0x5400 döndürüyor.</p>
+  <div class="qgrid" style="grid-template-columns:430px 1fr">
+    <div class="col" style="gap:8px">
+<pre class="code sm"><script type="text/x-c">int *p = calloc(3, sizeof(int));
+p[0] = 8;
+int *tmp = realloc(p, 5 * sizeof(int));</script></pre>
+      <div class="pan"><ul class="pl">
+        <li>a) <code>calloc</code> kaç byte ayırır, <code>tmp[0..4]</code> ne?</li>
+        <li>b) <code>p</code> hâlâ kullanılır mı? <code>realloc</code> NULL dönseydi?</li>
+        <li>c) Ayrı soru: break 0x20000 iken <code>sbrk(4096)</code> ne döndürür, yeni break?</li>
+        <li>d) Kütüphane mi, sistem çağrısı mı: <code>calloc, realloc, brk, sbrk, mmap</code>?</li>
+        <li>e) Bir dosyayı adres alanına eşlemek için hangisi?</li>
+      </ul></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="sol small frag"><span class="lbl">a · İçerik</span>3 × 4 = <b>12 B</b>, sıfırlı. <code>tmp</code>: <b>8, 0, 0</b> korunur; <code>tmp[3]</code>, <code>tmp[4]</code> <b>ilklenmemiş</b> (değer bilinmez). Yeni boy 20 B.</div>
+      <div class="sol small frag"><span class="lbl">b · Eski işaretçi</span>Blok taşındı, eskisi bırakıldı: <code>p</code> (0x5000) <b>geçersiz</b>. NULL dönseydi eski blok yerinde kalırdı, <code>p</code> geçerli olurdu.</div>
+      <div class="sol small frag"><span class="lbl">c · Break</span>4096 = 0x1000. <code>sbrk</code> <b>önceki</b> break'i döndürür: <b>0x20000</b>; yeni break <b>0x21000</b>.</div>
+      <div class="sol small frag"><span class="lbl">d · Katman</span><b>libc:</b> calloc, realloc. <b>Sistem çağrısı:</b> brk (mutlak adres), sbrk (artış), mmap.</div>
+      <div class="sol small frag"><span class="lbl">e · Dosya</span><b>mmap</b> (geçerli fd ile, file-backed); geri vermek için <code>munmap</code>.</div>
+      <div class="warn small frag"><b>Tuzak:</b> <code>p = realloc(p, n)</code> başarısız olursa eski bloğun adresi kaybolur (leak). <span class="pill i">Ek bilgi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · MEMORY API · D / Y -->
+<section class="slide" id="fApiDy" data-title="04 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">04 · <span lang="en">Memory API</span> · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fApiDyBox">
+    <div class="dyr" data-a="Y"><p>1 · <code>free(p)</code> bloğu bırakırken <code>p</code> değişkenini de NULL yapar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><code>p</code> eski adresi tutmaya devam eder; <code>p = NULL</code> yazmak sana kalır (iyi pratik).</div></div>
+    <div class="dyr" data-a="D"><p>2 · <code>p</code> NULL ise <code>free(p)</code> hiçbir şey yapmaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">C standardı garanti eder; bu yüzden free sonrası NULL atamak ikinci free'yi zararsız yapar. <span class="pill i">Ek bilgi</span></div></div>
+    <div class="dyr" data-a="Y"><p>3 · Az yer ayıran bir kod bir kez sorunsuz çalıştıysa o kod doğrudur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Taşma tanımsız davranıştır; bu sefer görünmemiş olabilir, sonra alakasız bir yerde çökebilir.</div></div>
+    <div class="dyr" data-a="D"><p>4 · Süreç sonlanınca OS, <code>free</code> edilmemiş heap belleğini de geri alır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Leak asıl uzun yaşayan programlarda (sunucu, OS) birikir.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · <code>mmap</code> başarısız olduğunda NULL döner; <code>p == NULL</code> kontrolü yeter.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><code>mmap</code> hata durumunda <code>MAP_FAILED</code> döner; onunla karşılaştırılır. <span class="pill i">Ek bilgi</span></div></div>
+  </div>
+</section>
+
 <!-- parça: 05-base-bounds.html -->
 <section class="slide" id="fCevirGiris" data-sec="05 · Adres çevirisi: base ve bounds" data-title="Çeviriyi donanım yapar">
   <div class="hd"><p class="eyebrow">05 · Adres çevirisi <span class="src">Hafta 9.2 · s.10–14</span> <span class="pill w">→ ile adım adım</span></p>
@@ -3816,6 +4238,93 @@ else p = tmp;                             // eski p geçersiz</script></pre>
         <p class="cap">Bu şekilde bounds <b>fiziksel bitiştir</b> (önceki slayt).</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- parça: 05s-sorular.html -->
+<!-- 05 · BASE & BOUNDS · SORU 1 -->
+<section class="slide qs fq" id="fBbS1" data-title="05 · Soru 1: base ve bounds’u bul">
+  <div class="hd"><p class="eyebrow">05 · Soru 1 / 3 · Base ve bounds <span class="pill w">Hesap</span></p></div>
+  <p class="qtext">Bir sürecin base ve bounds değerlerini bilmiyorsun, yalnız beş erişimin sonucunu görüyorsun. Bounds burada adres alanının <b>boyutu</b>: donanım önce 0 ≤ VA &lt; bounds koşuluna bakar, sonra PA = VA + base hesaplar.</p>
+  <div class="qgrid" style="grid-template-columns:400px 1fr">
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th>VA (bayt)</th><th>Sonuç</th></tr>
+        <tr><td class="m">300</td><td class="m">PA 20 780</td></tr>
+        <tr><td class="m">9000</td><td>fault</td></tr>
+        <tr><td class="m">2500</td><td class="m">PA 22 980</td></tr>
+        <tr><td class="m">7000</td><td>fault</td></tr>
+        <tr><td class="m">6100</td><td class="m">PA 26 580</td></tr>
+      </table>
+      <div class="pan"><ul class="pl">
+        <li>a) Base kaç?</li>
+        <li>b) Bounds hangi aralıkta olabilir?</li>
+        <li>c) Bounds’un tam KB olduğu biliniyorsa değeri kaç?</li>
+        <li>d) PA 26 000’e hangi VA ile erişilir? Sürecin erişebildiği en büyük PA kaç?</li>
+      </ul></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag"><span class="lbl">a · Base</span>base = PA − VA = 20 780 − 300 = <b>20 480 = 20 KB</b>. Öteki geçerli satırlar da aynı farkı verir: 22 980 − 2500 = 26 580 − 6100 = 20 480 ✓.</div>
+      <div class="sol small frag"><span class="lbl">b · Aralık</span>En büyük geçerli VA 6100 → bounds &gt; 6100. En küçük fault 7000 → bounds ≤ 7000. Yani <b>6101 ≤ bounds ≤ 7000</b>. 300, 2500 ve 9000 aralığı daraltmaz.</div>
+      <div class="sol small frag"><span class="lbl">c · Tam KB</span>5 KB = 5120 küçük, 7 KB = 7168 büyük kalır; aralıktaki tek değer <b>6 KB = 6144</b>.</div>
+      <div class="sol small frag"><span class="lbl">d · Ters çeviri</span>VA = PA − base = 26 000 − 20 480 = <b>5520</b> (&lt; 6144 ✓). En büyük geçerli VA 6143 → en büyük PA = 20 480 + 6143 = <b>26 623</b>.</div>
+      <div class="warn small frag"><b>Tuzak:</b> 7000’deki fault “bounds 7000’den küçük” demek değildir. Koşul kesin küçük olduğu için bounds = 7000 iken de VA 7000 fault verir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · BASE & BOUNDS · SORU 2 -->
+<section class="slide qs fq" id="fBbS2" data-title="05 · Soru 2: geçiş ve taşıma">
+  <div class="hd"><p class="eyebrow">05 · Soru 2 / 3 · Base ve bounds <span class="pill w">İz</span></p></div>
+  <p class="qtext" style="font-size:19px">Tek CPU, 64 KB fiziksel bellek, bounds = boyut. A: base 16 KB, bounds 8 KB. B: base 40 KB, bounds 12 KB. Sırayla: <b>(1)</b> A çalışır. <b>(2)</b> B’ye geçilir. <b>(3)</b> OS araya girer, çalışmayan A’yı boş olan 56–64 KB’ye kopyalar, sonra B sürer. <b>(4)</b> A’ya geçilir. a) Her adımda register’da ve A’nın PCB’sinde ne yazar? b) 1, 2 ve 4’te çalışan süreç <code>load 3 KB</code> yaparsa PA kaç? c) A ve B <code>load 10 KB</code> yaparsa? d) Taşıma için A’nın programındaki adresler değişir mi?</p>
+  <div class="col" style="gap:10px">
+    <table class="t cmp">
+      <tr><th>Adım</th><th lang="en">Register (base / bounds)</th><th>A’nın PCB’si</th><th>load 3 KB → PA</th></tr>
+      <tr><td>1 · A çalışıyor</td><td class="m frag" data-o="1">16 KB / 8 KB</td><td class="frag" data-o="1">güncel değer register’da</td><td class="m frag" data-o="1">3 + 16 = <b>19 KB</b> = 19 456</td></tr>
+      <tr><td>2 · B’ye geçiş</td><td class="m frag" data-o="2">40 KB / 12 KB</td><td class="m frag" data-o="2">16 KB / 8 KB <span class="soft" style="font-family:Inter,sans-serif">kaydedilir</span></td><td class="m frag" data-o="2">3 + 40 = <b>43 KB</b> = 44 032</td></tr>
+      <tr><td>3 · A taşınır</td><td class="m frag" data-o="3">40 KB / 12 KB <span class="soft" style="font-family:Inter,sans-serif">(aynı)</span></td><td class="m frag" data-o="3"><b>56 KB</b> / 8 KB</td><td class="soft">sorulmuyor</td></tr>
+      <tr><td>4 · A’ya geçiş</td><td class="m frag" data-o="4">56 KB / 8 KB</td><td class="frag" data-o="4">register’a yüklendi</td><td class="m frag" data-o="4">3 + 56 = <b>59 KB</b> = 60 416</td></tr>
+    </table>
+    <div class="g2" style="gap:10px 16px">
+      <div class="sol small frag" data-o="5"><span class="lbl">c · load 10 KB</span>B: 10 &lt; 12 → PA <b>50 KB</b>. A: 10 ≥ 8 → <b>fault</b>, A nerede durursa dursun. Aynı VA’nın geçerliliği sürecin kendi bounds’una bağlıdır.</div>
+      <div class="sol small frag" data-o="6"><span class="lbl">d · Taşıma</span><b>Hayır.</b> OS 8 KB’yi kopyalar ve PCB’deki base’i günceller; VA 3 KB yine 3 KB’dir. Çeviri çalışma anında yapıldığı için bu mümkündür (dynamic relocation). <span class="pill i">Ek bilgi</span></div>
+    </div>
+    <div class="warn small frag" data-o="6"><b>Tuzak:</b> 3. adımda register’a dokunulmaz, orada B’nin değerleri var. A’nın yeni base’i PCB’ye yazılır; bounds değişmez, çünkü boyut aynı.</div>
+  </div>
+</section>
+
+<!-- 05 · BASE & BOUNDS · SORU 3 -->
+<section class="slide qs fq" id="fBbS3" data-title="05 · Soru 3: donanım mı, OS mi?">
+  <div class="hd"><p class="eyebrow">05 · Soru 3 / 3 · Base ve bounds <span class="pill w">Kavram</span></p></div>
+  <p class="qtext" style="font-size:19px">a) Base ve bounds kullanan sistemde aşağıdaki işleri <b>donanım</b> mı, <b>OS</b> mi yapar ve ne zaman? b) Base/bounds’u yazan komutu user mode’daki bir süreç de çalıştırabilseydi ne olurdu? c) Gerçekte bir süreç bu komutu denerse ne olur?</p>
+  <div class="col" style="gap:10px">
+    <table class="t cmp">
+      <tr><th>İş</th><th>Kim?</th><th>Ne zaman?</th></tr>
+      <tr><td>1 · VA’ya base’i eklemek</td><td class="frag" data-o="1"><b class="tc0">Donanım</b></td><td class="frag" data-o="1">her bellek erişiminde</td></tr>
+      <tr><td>2 · Süreç için boş fiziksel yer bulmak</td><td class="frag" data-o="2"><b class="tc4">OS</b></td><td class="frag" data-o="2">süreç başlarken, free list’ten</td></tr>
+      <tr><td>3 · VA’yı bounds ile karşılaştırmak</td><td class="frag" data-o="3"><b class="tc0">Donanım</b></td><td class="frag" data-o="3">her bellek erişiminde</td></tr>
+      <tr><td>4 · Base/bounds register’larına değer yazdırmak</td><td class="frag" data-o="4"><b class="tc4">OS</b></td><td class="frag" data-o="4">süreç başlarken ve context switch’te, privileged komutla</td></tr>
+      <tr><td>5 · Sınır dışı erişimde exception üretmek</td><td class="frag" data-o="5"><b class="tc0">Donanım</b></td><td class="frag" data-o="5">kontrol başarısız olduğu anda</td></tr>
+      <tr><td>6 · Hatalı sürece ne yapılacağına karar vermek</td><td class="frag" data-o="6"><b class="tc4">OS</b></td><td class="frag" data-o="6">exception’dan sonra, handler kodunda (çoğunlukla sonlandırır)</td></tr>
+      <tr><td>7 · Handler’ın yerini donanıma bildirmek</td><td class="frag" data-o="7"><b class="tc4">OS</b></td><td class="frag" data-o="7">açılışta (boot) bir kez, privileged komutla</td></tr>
+    </table>
+    <div class="g2" style="gap:10px 16px">
+      <div class="sol small frag" data-o="8"><span class="lbl">b · Koruma çöker</span>Süreç base = 0, bounds = fiziksel belleğin boyutu yazar; kontrol her adreste geçer. OS’nin ve öteki süreçlerin belleğini <b>okur ve değiştirir</b>.</div>
+      <div class="sol small frag" data-o="9"><span class="lbl">c · Gerçekte</span>Komut privileged’dır: donanım user mode’da çalıştırmaz, <b>exception</b> üretir. OS’nin handler’ı devreye girer, süreci çoğunlukla sonlandırır.</div>
+    </div>
+    <div class="tip small frag" data-o="9"><span class="lbl">Ayırma kuralı</span>Her erişimde olan iş donanımındır (hızlı olmalı). Arada bir olan, karar isteyen iş OS’nindir.</div>
+  </div>
+</section>
+
+<!-- 05 · BASE & BOUNDS · D / Y -->
+<section class="slide" id="fBbDy" data-title="05 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">05 · Base ve bounds · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fBbDyBox">
+    <div class="dyr" data-a="D"><p>1 · Komut fetch’i de load ve store gibi adres çevirisinden ve sınır kontrolünden geçer.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Komutun adresi de sanaldır. Süreç bellekten ne isterse istesin donanım önce kontrol eder, sonra base ekler.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · VA + base fiziksel belleğin içinde kalıyorsa erişim geçerlidir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Ölçü fiziksel belleğin boyutu değil <b>bounds</b>’tur. Adres bellekte var olabilir ama başka bir sürece aittir.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · CPU’da her süreç için ayrı bir base/bounds register çifti bulunur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>CPU başına bir çift</b> vardır. Çalışmayan süreçlerin değerleri PCB’de durur, context switch’te yüklenir.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Bounds boyut olarak tutuluyorsa VA = bounds, sürecin erişebildiği son adrestir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Koşul 0 ≤ VA &lt; bounds. Son geçerli adres <b>bounds − 1</b>’dir, VA = bounds fault verir.</div></div>
+    <div class="dyr" data-a="D"><p>5 · Base ve bounds’ta heap ile stack arasındaki kullanılmayan alan da fiziksel bellekte yer kaplar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Adres alanı tek parça yerleştirilir. İsraf ayrılan bloğun <b>içindedir</b>: iç parçalanma. <span class="pill i">Ek bilgi</span></div></div>
   </div>
 </section>
 
@@ -3996,6 +4505,90 @@ else p = tmp;                             // eski p geçersiz</script></pre>
   </div>
 </section>
 
+<!-- parça: 06s-sorular.html -->
+<!-- 06 · SEGMENTASYON · SORU 1 -->
+<section class="slide qs fq" id="fSegS1" data-title="06 · Soru 1: sınır ve izin kontrolü">
+  <div class="hd"><p class="eyebrow">06 · Soru 1 / 3 · Segmentasyon <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:19px">VA <b>12 bit</b>: üst 2 bit segment, alt 10 bit offset. Donanım hem sınırı hem izni denetler. a) SEG_MASK, SEG_SHIFT, OFFSET_MASK ve en büyük segment boyutu? b) Beş erişimin her biri için segment, offset ve PA; geçersizse nedeni?</p>
+  <div class="qgrid" style="grid-template-columns:350px 1fr">
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th>Seg</th><th>Base</th><th>SIZE</th><th>İzin</th></tr>
+        <tr><td>Code 00</td><td class="m">4096</td><td class="m">800</td><td>Read-Execute</td></tr>
+        <tr><td>Heap 01</td><td class="m">10 240</td><td class="m">600</td><td>Read-Write</td></tr>
+      </table>
+      <p class="cap">Boyutlar bayt. İki segment de pozitif yönde büyür.</p>
+      <div class="sol small frag" data-o="1"><span class="lbl">a · Maskeler</span>SEG_MASK = 1100 0000 0000 = <b>0xC00</b> · SEG_SHIFT = <b>10</b> · OFFSET_MASK = <b>0x3FF</b> · en büyük segment 2<sup>10</sup> = <b>1024 bayt</b></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp">
+        <tr><th>Erişim</th><th>12 bit</th><th>Seg</th><th>Offset</th><th>Sınır</th><th>İzin</th><th>PA</th></tr>
+        <tr><td class="m">fetch 0x12C</td><td class="frag" data-o="2"><span class="fbin"><i>00</i> 01 0010 1100</span></td><td class="frag" data-o="2">Code</td><td class="m frag" data-o="2">300</td><td class="m frag" data-o="2">&lt; 800</td><td class="frag" data-o="2">X var</td><td class="m frag" data-o="2"><b>4396</b></td></tr>
+        <tr><td class="m">store 0x5F4</td><td class="frag" data-o="3"><span class="fbin"><i>01</i> 01 1111 0100</span></td><td class="frag" data-o="3">Heap</td><td class="m frag" data-o="3">500</td><td class="m frag" data-o="3">&lt; 600</td><td class="frag" data-o="3">W var</td><td class="m frag" data-o="3"><b>10 740</b></td></tr>
+        <tr><td class="m">load 0x6BC</td><td class="frag" data-o="4"><span class="fbin"><i>01</i> 10 1011 1100</span></td><td class="frag" data-o="4">Heap</td><td class="m frag" data-o="4">700</td><td class="m frag" data-o="4">≥ 600</td><td class="soft frag" data-o="4">–</td><td class="frag" data-o="4"><span class="pill no">segfault</span></td></tr>
+        <tr><td class="m">store 0x0C8</td><td class="frag" data-o="5"><span class="fbin"><i>00</i> 00 1100 1000</span></td><td class="frag" data-o="5">Code</td><td class="m frag" data-o="5">200</td><td class="m frag" data-o="5">&lt; 800</td><td class="frag" data-o="5"><b class="tc1">W yok</b></td><td class="frag" data-o="5"><span class="pill no">izin ihlali</span></td></tr>
+        <tr><td class="m">fetch 0x450</td><td class="frag" data-o="6"><span class="fbin"><i>01</i> 00 0101 0000</span></td><td class="frag" data-o="6">Heap</td><td class="m frag" data-o="6">80</td><td class="m frag" data-o="6">&lt; 600</td><td class="frag" data-o="6"><b class="tc1">X yok</b></td><td class="frag" data-o="6"><span class="pill no">izin ihlali</span></td></tr>
+      </table>
+      <div class="sol small frag" data-o="7"><span class="lbl">Sonuç</span>İki erişim geçerli, üçü exception. Son iki adres <b>sınırın içinde</b>; onları yalnız izin (protection) bitleri durdurur.</div>
+      <div class="warn small frag" data-o="7"><b>Tuzak:</b> 700 &lt; 1024 diye 0x6BC’yi geçerli sayma. 1024 offset bitlerinin izin verdiği üst sınırdır; kontrol segmentin gerçek boyutuyla (600) yapılır.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · SEGMENTASYON · SORU 2 -->
+<section class="slide qs fq" id="fSegS2" data-title="06 · Soru 2: stack ve büyümesi">
+  <div class="hd"><p class="eyebrow">06 · Soru 2 / 3 · Segmentasyon <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:19px">14 bit VA: üst 2 bit segment, alt 12 bit offset (en büyük segment 4 KB = 4096). Stack segmenti <code>10</code>: <b>base 40 KB = 40 960, size 3 KB = 3072, Grows Positive = 0</b> (aşağı büyür, base üst uçtur). Fiziksel 36–37 KB boş.</p>
+  <div class="qgrid" style="grid-template-columns:380px 1fr">
+    <div class="pan"><ul class="pl">
+      <li>a) VA 0x2F00, 9 KB ve 8704 hangi PA’ya gider?</li>
+      <li>b) PA 39 424’e hangi VA ile erişilir?</li>
+      <li>c) OS stack’i 4 KB’ye büyütürse tabloda ne değişir? VA 8704’ün sonucu ne olur?</li>
+    </ul></div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp">
+        <tr><th>VA</th><th>Offset</th><th>Offset − 4096</th><th>Kontrol</th><th>PA</th></tr>
+        <tr><td class="m">0x2F00 = 12 032</td><td class="m frag" data-o="1">0xF00 = 3840</td><td class="m frag" data-o="1">−256</td><td class="m frag" data-o="1">256 ≤ 3072</td><td class="m frag" data-o="1"><b>40 704</b></td></tr>
+        <tr><td class="m">9 KB = 9216</td><td class="m frag" data-o="2">0x400 = 1024</td><td class="m frag" data-o="2">−3072</td><td class="m frag" data-o="2">3072 ≤ 3072</td><td class="m frag" data-o="2"><b>37 888</b> = 37 KB</td></tr>
+        <tr><td class="m">8704</td><td class="m frag" data-o="3">0x200 = 512</td><td class="m frag" data-o="3">−3584</td><td class="m frag" data-o="3">3584 &gt; 3072</td><td class="frag" data-o="3"><span class="pill no">segfault</span></td></tr>
+      </table>
+      <div class="sol small frag" data-o="4"><span class="lbl">b · Ters yön</span>39 424 − 40 960 = −1536 → offset = 4096 − 1536 = 2560 → VA = 2 × 4096 + 2560 = <b>10 752</b> (1536 ≤ 3072 ✓).</div>
+      <div class="sol small frag" data-o="5"><span class="lbl">c · Büyüme</span>Yalnız <b>size</b> 3 KB → 4 KB olur, <b>base 40 KB kalır</b>: stack alt uçtan uzar. VA 8704: 3584 ≤ 4096 → geçerli, PA = 40 960 − 3584 = <b>37 376</b>.</div>
+      <div class="warn small frag" data-o="5"><b>Tuzak:</b> base + offset = 40 960 + 3840 = 44 800, stack’in fiziksel bölgesinin (37–40 KB) dışında. Aşağı büyüyen segmentte önce 4096 çıkarılır.</div>
+      <p class="cap frag" data-o="5"><span class="pill i">Ek bilgi</span> Negatif offset yöntemi OSTEP 16.3’tendir; ders slaytında yalnız yön biti var.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · SEGMENTASYON · SORU 3 -->
+<section class="slide qs fq" id="fSegS3" data-title="06 · Soru 3: parçalanma ve compaction">
+  <div class="hd"><p class="eyebrow">06 · Soru 3 / 3 · Segmentasyon <span class="pill w">Hesap ve kavram</span></p></div>
+  <p class="qtext" style="font-size:19px">64 KB fiziksel bellek, sayılar KB. A, B ve C yukarı doğru büyüyen birer segment. 12 KB’lik yeni bir D segmenti isteniyor. a) D yerleşir mi? b) Compaction segmentleri OS’nin hemen arkasına A, B, C sırasıyla dizerse yeni base’ler ne olur, kaç KB kopyalanır, D nereye konur? c) B’de offset 1 KB’deki verinin PA’sı önce ve sonra kaç? d) A, iki sürecin paylaştığı kod segmentiyse hangi tablolar güncellenir?</p>
+  <div class="col" style="gap:10px">
+    <div class="fcFl" style="grid-template-columns:16fr 6fr 8fr 10fr 4fr 6fr 10fr 4fr"><span class="os">OS<br>0–16</span><span class="e">boş<br>16–22</span><span class="p">A<br>22–30</span><span class="e">boş<br>30–40</span><span class="p">B<br>40–44</span><span class="e">boş<br>44–50</span><span class="p">C<br>50–60</span><span class="e">boş<br>60–64</span></div>
+    <div class="sol small frag" data-o="1"><span class="lbl">a · Dış parçalanma</span>Toplam boş 6 + 10 + 6 + 4 = <b>26 KB</b>, ama en büyük delik <b>10 KB</b> &lt; 12 KB → D <b>yerleşmez</b>. Toplam değil, bitişik boş alan önemlidir.</div>
+    <div class="fcFl frag" data-o="2" style="grid-template-columns:16fr 8fr 4fr 10fr 12fr 14fr"><span class="os">OS<br>0–16</span><span class="p">A<br>16–24</span><span class="p">B<br>24–28</span><span class="p">C<br>28–38</span><span class="w">D<br>38–50</span><span class="e">boş<br>50–64</span></div>
+    <div class="g2" style="gap:10px 16px">
+      <div class="sol small frag" data-o="2"><span class="lbl" lang="en">b · Compaction</span>Yeni base: <b>A 16, B 24, C 28</b>. Kopyalanan 8 + 4 + 10 = <b>22 KB</b>. Boş alan 38–64 = 26 KB tek parça; D <b>38–50</b>’ye konur, 14 KB kalır.</div>
+      <div class="sol small frag" data-o="3"><span class="lbl">c · Aynı offset</span>Önce 40 + 1 = <b>41 KB</b>, sonra 24 + 1 = <b>25 KB</b>. VA ve offset değişmez, yalnız base değişir.</div>
+      <div class="sol small frag" data-o="4"><span class="lbl">d · Paylaşım</span>Fiziksel kopya tektir, ama <b>iki sürecin de</b> segment tablosundaki A base’i 16 KB yapılır. Biri unutulursa o süreç eski yere (22 KB) gider. <span class="pill i">Ek bilgi</span></div>
+      <div class="warn small frag" data-o="4"><b>Tuzak:</b> compaction bedava değil: süreçler durdurulur, veri kopyalanır, segment register değerleri güncellenir. Boş alanı artırmaz, yalnız birleştirir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · SEGMENTASYON · D / Y -->
+<section class="slide" id="fSegDy" data-title="06 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">06 · Segmentasyon · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fSegDyBox">
+    <div class="dyr" data-a="Y"><p>1 · Coarse-grained segmentasyonda segment sayısı çoktur, bu yüzden bellekte segment table gerekir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Tersi: <b>coarse</b> = az segment (code, heap, stack). Çok sayıda küçük segment ve segment table <b>fine-grained</b>’dedir.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Kod segmenti Read-Execute ise birden çok süreç aynı fiziksel kopyayı güvenle paylaşabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Kimse yazamadığı için bir süreç ötekini etkileyemez. Yazma denemesi exception üretir.</div></div>
+    <div class="dyr" data-a="Y"><p>3 · İyi bir free list algoritması (örneğin best-fit) dış parçalanmayı tamamen yok eder.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yalnız <b>azaltır</b>. Segment boyutları değişken olduğu sürece delik kalır; kökten çözüm sabit boyutlu sayfalardır (paging). <span class="pill i">Ek bilgi</span></div></div>
+    <div class="dyr" data-a="D"><p>4 · Büyük ama az kullanılan bir heap, segmentasyonda da bütünüyle fiziksel bellekte durur.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Segmentasyon segmentler <b>arasındaki</b> boşluğu kurtarır, segmentin <b>içindekini</b> değil (seyrek segment). <span class="pill i">Ek bilgi</span></div></div>
+    <div class="dyr" data-a="Y"><p>5 · Segmentasyonda bütün adres alanı için tek bir base/bounds çifti yeterlidir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce"><b>Segment başına</b> bir çift gerekir; code, heap ve stack bu sayede belleğin farklı yerlerine konur.</div></div>
+  </div>
+</section>
+
 <!-- parça: 07-bos-alan.html -->
 <!-- 07 · FREE LIST: SPLIT / COALESCE -->
 <section class="slide" id="fFsSplit" data-sec="07 · Boş alan yönetimi" data-title="Free list: bölme ve birleştirme">
@@ -4152,6 +4745,101 @@ head->next = tmp;   // magic alanı artık next</script></pre>
       <div class="card" style="gap:5px"><h3>Segregated list ve slab</h3><p>Popüler boyut için <b>ayrı liste</b>: arama yok, parçalanma yok; gerisi genel allocator'a. Hangi havuza ne kadar bellek? Bonwick'in <b>slab allocator</b>'ı (Solaris) bunu çözer.</p></div>
       <div class="warn small"><b>Bedel iç parçalanma:</b> istek 2'nin kuvvetine yuvarlanır (7 → 8). En küçük blok <b>32 B</b>; her 32 B'lık parça bir <b>bitmap</b> ile izlenir.</div>
     </div>
+  </div>
+</section>
+
+<!-- parça: 07s-sorular.html -->
+<!-- 07 · SORU 1 -->
+<section class="slide qs fq" id="fFsS1" data-title="07 · Soru 1: free list izi">
+  <div class="hd"><p class="eyebrow">07 · Soru 1 / 3 · Boş alan yönetimi <span class="pill w">İz</span></p></div>
+  <p class="qtext" style="font-size:18.5px">100 baytlık heap (adres 0–99), başta tek boş parça <code>[0, 100]</code>; gösterim [adres, uzunluk]. Header yok sayılır. Strateji <b>first fit</b>; parça bölününce <b>baş kısmı</b> verilir, artık listede aynı yerde kalır. <code>free</code> parçayı listenin <b>başına</b> ekler, birleştirme yapmaz. a) Tabloyu doldur. b) 5. adımdan sonra <code>malloc(40)</code> olur mu? Önce coalescing yapılsa? c) 6. adımdan sonra coalescing yapılırsa <code>malloc(40)</code> ve onun yerine <code>malloc(60)</code>?</p>
+  <div class="qgrid" style="grid-template-columns:1fr 425px">
+    <table class="t cmp">
+      <tr><th>#</th><th>İşlem</th><th>Döner</th><th><span lang="en">Free list</span> (baştan sona)</th></tr>
+      <tr><td class="m">1</td><td class="m">p = malloc(30)</td><td class="m"><span class="frag" data-o="1">0</span></td><td class="m"><span class="frag" data-o="1">[30, 70]</span></td></tr>
+      <tr><td class="m">2</td><td class="m">q = malloc(20)</td><td class="m"><span class="frag" data-o="2">30</span></td><td class="m"><span class="frag" data-o="2">[50, 50]</span></td></tr>
+      <tr><td class="m">3</td><td class="m">r = malloc(25)</td><td class="m"><span class="frag" data-o="3">50</span></td><td class="m"><span class="frag" data-o="3">[75, 25]</span></td></tr>
+      <tr><td class="m">4</td><td class="m">free(q); s = malloc(15)</td><td class="m"><span class="frag" data-o="4">30</span></td><td class="m"><span class="frag" data-o="4">[45, 5] → [75, 25]</span></td></tr>
+      <tr><td class="m">5</td><td class="m">free(p)</td><td class="m">–</td><td class="m"><span class="frag" data-o="5">[0, 30] → [45, 5] → [75, 25]</span></td></tr>
+      <tr><td class="m">6</td><td class="m">free(r)</td><td class="m">–</td><td class="m"><span class="frag" data-o="6">[50, 25] → [0, 30] → [45, 5] → [75, 25]</span></td></tr>
+    </table>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag" data-o="7"><span class="lbl">b · 5. adımdan sonra</span>Toplam boş 30 + 5 + 25 = 60 ama en büyük parça 30 → <b>olmaz</b>. Coalescing de kurtarmaz: 0 + 30 ≠ 45, 45 + 5 ≠ 75; <b>komşu boş yok</b>.</div>
+      <div class="sol small frag" data-o="8"><span class="lbl">c · 6. adımdan sonra</span>45 + 5 = 50 ✓ ve 50 + 25 = 75 ✓ → üçü birleşir: <b>[45, 55]</b>. [0, 30] ayrı kalır (30–44'te s dolu).</div>
+      <div class="fHs frag" data-o="8"><i class="f" style="flex:30">0–29 boş</i><i class="u" style="flex:15">s</i><i class="f" style="flex:55">45–99 boş</i></div>
+      <div class="sol small frag" data-o="9"><span class="lbl">c · İstekler</span><code>malloc(40)</code> → <b>45 döner</b>, artık [85, 15]. <code>malloc(60)</code> → toplam boş 85 ama en büyük 55 → <b>başarısız</b> (dış parçalanma).</div>
+      <div class="warn small frag" data-o="9"><b>Tuzak:</b> komşuluğa liste sırası değil adres karar verir: [50, 25] ile [45, 5] listede yan yana değil ama birleşir.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · SORU 2 -->
+<section class="slide qs fq" id="fFsS2" data-title="07 · Soru 2: header'lı heap">
+  <div class="hd"><p class="eyebrow">07 · Soru 2 / 3 · Boş alan yönetimi <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:18.5px">Heap 8192 adresinde başlar, 2048 bayttır. Dolu parçanın başında 8 B header (<code>size</code>, <code>magic</code>), boş parçanın başında 8 B düğüm (<code>size</code>, <code>next</code>) durur; <code>size</code> bu 8 baytı saymaz. <code>malloc(N)</code> parçanın başından N + 8 bayt alır, listeyi baştan tarar (first fit), hizalama yapmaz. <code>free</code> parçayı listenin başına ekler, birleştirme yok.</p>
+  <div class="qgrid" style="grid-template-columns:350px 1fr">
+    <div class="col" style="gap:10px">
+<pre class="code sm"><script type="text/x-c">a = malloc(50);
+b = malloc(200);
+c = malloc(24);
+free(b);
+d = malloc(60);</script></pre>
+      <div class="pan"><ul class="pl">
+        <li>a) a, b, c kaç? Üç malloc'tan sonra boş parçanın adresi ve size'ı?</li>
+        <li>b) <code>free(b)</code> header'ı nerede bulur? Yeni head ve next?</li>
+        <li>c) d kaç? Son free list?</li>
+      </ul></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp">
+        <tr><th>Parça</th><th>Header</th><th>Dönen ptr</th><th>Tüketilen</th><th>Kalan size</th></tr>
+        <tr><td>başta</td><td class="m">–</td><td class="m">–</td><td class="m">–</td><td class="m"><span class="frag" data-o="1">2048 − 8 = 2040</span></td></tr>
+        <tr><td class="m">a</td><td class="m"><span class="frag" data-o="2">8192</span></td><td class="m"><span class="frag" data-o="2"><b>8200</b></span></td><td class="m"><span class="frag" data-o="2">58</span></td><td class="m"><span class="frag" data-o="2">1982</span></td></tr>
+        <tr><td class="m">b</td><td class="m"><span class="frag" data-o="3">8250</span></td><td class="m"><span class="frag" data-o="3"><b>8258</b></span></td><td class="m"><span class="frag" data-o="3">208</span></td><td class="m"><span class="frag" data-o="3">1774</span></td></tr>
+        <tr><td class="m">c</td><td class="m"><span class="frag" data-o="4">8458</span></td><td class="m"><span class="frag" data-o="4"><b>8466</b></span></td><td class="m"><span class="frag" data-o="4">32</span></td><td class="m"><span class="frag" data-o="4">1742</span></td></tr>
+      </table>
+      <div class="sol small frag" data-o="5"><span class="lbl">a · Boş parça</span>8458 + 32 = <b>8490</b>, size <b>1742</b>. Kontrol: 8490 + 8 + 1742 = 10 240 = 8192 + 2048 ✓</div>
+      <div class="sol small frag" data-o="6"><span class="lbl">b · free(b)</span>hptr = 8258 − 8 = <b>8250</b>, size 200. next = eski head = 8490, <b>head = 8250</b>. Liste: 8250 (200) → 8490 (1742).</div>
+      <div class="sol small frag" data-o="7"><span class="lbl">c · d = malloc(60)</span>İlk parça 200 ≥ 60 → 68 bayt alınır, <b>d = 8258</b> (b'nin eski adresi). Artık düğüm 8250 + 68 = <b>8318</b>, size 200 − 68 = <b>132</b>. Liste: <b>8318 (132) → 8490 (1742)</b>. Kontrol: 8318 + 8 + 132 = 8458, c'nin header'ı ✓</div>
+      <div class="warn small frag" data-o="7"><b>Tuzak:</b> <code>free(b)</code>'den sonra b hâlâ 8258'i tutar ama orada artık d'nin verisi var: b dangling pointer'dır.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · SORU 3 -->
+<section class="slide qs fq" id="fFsS3" data-title="07 · Soru 3: buddy izi">
+  <div class="hd"><p class="eyebrow">07 · Soru 3 / 3 · Boş alan yönetimi <span class="pill w">İz ve hesap</span></p></div>
+  <p class="qtext" style="font-size:18.5px">Buddy allocator, 256 KB'lık tek boş blok (adres 0). İstek en küçük yeterli 2'nin kuvvetine yuvarlanır; uygun boş bloklardan en küçüğü, eşitlikte küçük adresli olan kullanılır. Sırayla <b>A = 20, B = 50, C = 12, D = 33 KB</b> istenir. a) Kim hangi adreste, kaç KB blok alır? b) Toplam iç parçalanma? c) B free edilir, sonra E = 100 KB istenir: olur mu? d) Ardından C ve A free edilir: hangi birleşmeler olur, E artık sığar mı?</p>
+  <div class="qgrid" style="grid-template-columns:1fr 440px">
+    <div class="col" style="gap:10px">
+      <div class="fBd"><span>başlangıç</span><div><i class="fl" style="flex:1">256</i></div></div>
+      <div class="fBd frag" data-o="1"><span>A: 20 → 32</span><div><i style="flex:32;background:var(--ink);color:#fff">A 32</i><i class="fl" style="flex:32">32</i><i class="fl" style="flex:64">64</i><i class="fl" style="flex:128">128</i></div></div>
+      <div class="fBd frag" data-o="2"><span>B: 50 → 64</span><div><i style="flex:32;background:var(--ink);color:#fff">A 32</i><i class="fl" style="flex:32">32</i><i style="flex:64;background:var(--ink);color:#fff">B 64</i><i class="fl" style="flex:128">128</i></div></div>
+      <div class="fBd frag" data-o="3"><span>C: 12 → 16</span><div><i style="flex:32;background:var(--ink);color:#fff">A 32</i><i style="flex:16;background:var(--ink);color:#fff">C</i><i class="fl" style="flex:16">16</i><i style="flex:64;background:var(--ink);color:#fff">B 64</i><i class="fl" style="flex:128">128</i></div></div>
+      <div class="fBd frag" data-o="4"><span>D: 33 → 64</span><div><i style="flex:32;background:var(--ink);color:#fff">A 32</i><i style="flex:16;background:var(--ink);color:#fff">C</i><i class="fl" style="flex:16">16</i><i style="flex:64;background:var(--ink);color:#fff">B 64</i><i style="flex:64;background:var(--ink);color:#fff">D 64</i><i class="fl" style="flex:64">64</i></div></div>
+      <div class="fBd frag" data-o="6"><span>free(B)</span><div><i style="flex:32;background:var(--ink);color:#fff">A 32</i><i style="flex:16;background:var(--ink);color:#fff">C</i><i class="fl" style="flex:16">16</i><i class="fl" style="flex:64">64</i><i style="flex:64;background:var(--ink);color:#fff">D 64</i><i class="fl" style="flex:64">64</i></div></div>
+      <div class="fBd frag" data-o="7"><span>free(C)</span><div><i style="flex:32;background:var(--ink);color:#fff">A 32</i><i class="fl" style="flex:32">32</i><i class="fl" style="flex:64">64</i><i style="flex:64;background:var(--ink);color:#fff">D 64</i><i class="fl" style="flex:64">64</i></div></div>
+      <div class="fBd frag" data-o="8"><span>free(A)</span><div><i class="fl" style="flex:128">128</i><i style="flex:64;background:var(--ink);color:#fff">D 64</i><i class="fl" style="flex:64">64</i></div></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag" data-o="4"><span class="lbl">a · Yerleşim (KB)</span>A → adres 0, blok 32 · B → adres 64, blok 64 · C → adres 32, blok 16 · D → adres 128, blok 64.</div>
+      <div class="sol small frag" data-o="5"><span class="lbl">b · İç parçalanma</span>12 + 14 + 4 + 31 = <b>61 KB</b>. Kontrol: verilen 176 − istenen 115 = 61 ✓</div>
+      <div class="sol small frag" data-o="6"><span class="lbl">c · E = 100 → 128 KB</span>Boş toplam 16 + 64 + 64 = 144 KB ama 128'lik blok yok → <b>olmaz</b>. B'nin buddy'si 0–64 bloğu; içinde A ve C var, birleşemez.</div>
+      <div class="sol small frag" data-o="8"><span class="lbl">d · Birleşme</span>C: 16 + 16 → 32, buddy'si A dolu, durur. A: 32 + 32 → 64, + 64 → <b>128</b>; buddy'sinde D var, durur. E <b>sığar</b> (adres 0).</div>
+      <div class="warn small frag" data-o="8"><b>Tuzak:</b> free(B) sonrası 16'lık ve 64'lük boş bloklar bitişik ama <b>buddy değil</b> → birleşmez.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · D / Y -->
+<section class="slide" id="fFsDy" data-title="07 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">07 · Boş alan yönetimi · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fFsDyBox">
+    <div class="dyr" data-a="D"><p>1 · Toplam boş alan isteğe yettiği halde malloc başarısız olabilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Boş alan bitişik değilse tek parça yetmez: <b>dış parçalanma</b>.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · Free list'te art arda duran iki düğüm her zaman tek parçada birleştirilebilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Liste sırası değil <b>adres</b> komşuluğu gerekir: birinin bittiği yerde öteki başlamalı.</div></div>
+    <div class="dyr" data-a="D"><p>3 · Parça free edilip listeye girince header'daki magic alanının yerini next işaretçisi alır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Düğüm boş parçanın kendi içine yazılır: size kalır, ikinci alan artık <b>next</b>'tir.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · Best fit en küçük yeterli parçayı seçtiği için dış parçalanmayı her zaman en aza indirir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">İşe yaramayan <b>çok küçük artıklar</b> bırakabilir; ayrıca bütün listeyi tarar.</div></div>
+    <div class="dyr" data-a="D"><p>5 · Segregated list'te popüler boyuttaki istek, uygun parça aranmadan karşılanır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">O boyutun kendi listesi vardır, listedeki her parça uyar. Zor soru: bu havuza ne kadar bellek ayrılacağı.</div></div>
   </div>
 </section>
 
@@ -4316,6 +5004,111 @@ jne  0x1024                # döngü başı</script></pre>
       </table>
       <div class="tip small"><span class="lbl">Daha da kısası</span>iterasyon = 5 erişim → paging ile × 2 = 10 · 50 erişim = 5 iterasyon</div>
     </div>
+  </div>
+</section>
+
+<!-- parça: 08s-sorular.html -->
+<!-- 08 · SORU 1 -->
+<section class="slide qs fq" id="fPgS1" data-title="08 · Soru 1: VA → PA ve tersi">
+  <div class="hd"><p class="eyebrow">08 · Soru 1 / 3 · <span lang="en">Paging</span> <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:20px">Adres alanı 256 B, sayfa 32 B, fiziksel bellek 512 B. Page table aşağıda. a) VA, VPN, offset, PFN, PA kaçar bit? b) VA 45, 110, 150 ve 231'i çevir. c) PA 57'ye hangi VA karşılık gelir?</p>
+  <div class="qgrid" style="grid-template-columns:230px 1fr">
+    <table class="t cmp">
+      <tr><th>VPN</th><th>PFN</th><th lang="en">VALID</th></tr>
+      <tr><td class="m">0</td><td class="m">9</td><td class="m">1</td></tr>
+      <tr><td class="m">1</td><td class="m">4</td><td class="m">1</td></tr>
+      <tr><td class="m">2</td><td class="m">0</td><td class="m">0</td></tr>
+      <tr><td class="m">3</td><td class="m">12</td><td class="m">1</td></tr>
+      <tr><td class="m">4</td><td class="m">5</td><td class="m">0</td></tr>
+      <tr><td class="m">5</td><td class="m">0</td><td class="m">0</td></tr>
+      <tr><td class="m">6</td><td class="m">1</td><td class="m">1</td></tr>
+      <tr><td class="m">7</td><td class="m">14</td><td class="m">1</td></tr>
+    </table>
+    <div class="col" style="gap:9px">
+      <div class="sol small frag"><span class="lbl">a · Bitler</span>256 = 2⁸ → VA <b>8</b>; 32 = 2⁵ → offset <b>5</b>; VPN 8 − 5 = <b>3</b>. 512 = 2⁹ → PA <b>9</b>; PFN 9 − 5 = <b>4</b> (16 çerçeve).</div>
+      <table class="t cmp">
+        <tr><th>VA</th><th>VPN | offset</th><th>VPN</th><th>Offset</th><th>PFN</th><th>PA = PFN × 32 + offset</th></tr>
+        <tr><td class="m">45</td><td><span class="fbin frag" data-o="2"><i>001</i> 01101</span></td><td class="m"><span class="frag" data-o="2">1</span></td><td class="m"><span class="frag" data-o="2">13</span></td><td class="m"><span class="frag" data-o="2">4</span></td><td class="m"><span class="frag" data-o="2">128 + 13 = <b>141</b></span></td></tr>
+        <tr><td class="m">110</td><td><span class="fbin frag" data-o="3"><i>011</i> 01110</span></td><td class="m"><span class="frag" data-o="3">3</span></td><td class="m"><span class="frag" data-o="3">14</span></td><td class="m"><span class="frag" data-o="3">12</span></td><td class="m"><span class="frag" data-o="3">384 + 14 = <b>398</b></span></td></tr>
+        <tr><td class="m">150</td><td><span class="fbin frag" data-o="4"><i>100</i> 10110</span></td><td class="m"><span class="frag" data-o="4">4</span></td><td class="m"><span class="frag" data-o="4">22</span></td><td class="m"><span class="frag" data-o="4">–</span></td><td><span class="frag" data-o="4">valid = 0 → <b>segmentation fault</b></span></td></tr>
+        <tr><td class="m">231</td><td><span class="fbin frag" data-o="5"><i>111</i> 00111</span></td><td class="m"><span class="frag" data-o="5">7</span></td><td class="m"><span class="frag" data-o="5">7</span></td><td class="m"><span class="frag" data-o="5">14</span></td><td class="m"><span class="frag" data-o="5">448 + 7 = <b>455</b></span></td></tr>
+      </table>
+      <div class="sol small frag" data-o="6"><span class="lbl">c · Ters yön</span>57 = 1 × 32 + 25 → PFN 1, offset 25. PFN 1'i gösteren geçerli giriş VPN 6 → VA = 6 × 32 + 25 = <b>217</b>.</div>
+      <div class="warn small frag" data-o="6"><b>Tuzak:</b> VPN 4'te PFN 5 yazıyor diye 5 × 32 + 22 = 182 hesaplanmaz. Önce valid'e bakılır; 0 ise PFN'in anlamı yoktur.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · SORU 2 -->
+<section class="slide qs fq" id="fPgS2" data-title="08 · Soru 2: sayfa boyutu ve tablo">
+  <div class="hd"><p class="eyebrow">08 · Soru 2 / 3 · <span lang="en">Paging</span> <span class="pill w">Hesap</span></p></div>
+  <p class="qtext" style="font-size:20px">32 bit sanal adres, PTE 4 B, süreç başına bir linear page table (her VPN için bir PTE). Sayfa boyutu için üç seçenek var: 1 KB, 8 KB, 64 KB.</p>
+  <div class="qgrid" style="grid-template-columns:370px 1fr">
+    <div class="pan"><ul class="pl">
+      <li>a) Her seçenek için offset ve VPN biti, PTE sayısı, tablo boyutu?</li>
+      <li>b) 512 MB RAM'li makinede 40 süreç var. Tablolar 1 KB ve 8 KB sayfada toplam ne kadar yer tutar, RAM'e sığar mı?</li>
+      <li>c) Sayfa boyutu iki katına çıkınca tablo nasıl değişir?</li>
+      <li>d) Öyleyse neden hep 64 KB seçilmez? 100 KB'lık bir bölge üç seçenekte kaç sayfa tutar, kaç KB boşa gider?</li>
+    </ul></div>
+    <div class="col" style="gap:9px">
+      <table class="t cmp">
+        <tr><th>Sayfa</th><th>Offset</th><th>VPN</th><th>PTE sayısı</th><th>Tablo / süreç</th></tr>
+        <tr><td class="m">1 KB</td><td class="m"><span class="frag" data-o="1">10</span></td><td class="m"><span class="frag" data-o="1">22</span></td><td class="m"><span class="frag" data-o="1">2²² = 4 194 304</span></td><td class="m"><span class="frag" data-o="1"><b>16 MB</b></span></td></tr>
+        <tr><td class="m">8 KB</td><td class="m"><span class="frag" data-o="2">13</span></td><td class="m"><span class="frag" data-o="2">19</span></td><td class="m"><span class="frag" data-o="2">2¹⁹ = 524 288</span></td><td class="m"><span class="frag" data-o="2"><b>2 MB</b></span></td></tr>
+        <tr><td class="m">64 KB</td><td class="m"><span class="frag" data-o="3">16</span></td><td class="m"><span class="frag" data-o="3">16</span></td><td class="m"><span class="frag" data-o="3">2¹⁶ = 65 536</span></td><td class="m"><span class="frag" data-o="3"><b>256 KB</b></span></td></tr>
+      </table>
+      <div class="sol small frag" data-o="4"><span class="lbl">b · 40 süreç</span>1 KB: 40 × 16 = <b>640 MB</b> &gt; 512 MB, tablolar tek başına <b>sığmaz</b>. 8 KB: 40 × 2 = <b>80 MB</b>, sığar.</div>
+      <div class="sol small frag" data-o="5"><span class="lbl">c · Kural</span>Offset +1, VPN −1 → PTE sayısı ve tablo <b>yarıya iner</b>. Kontrol: 1 → 8 KB üç kat ikileme, 16 / 2³ = 2 MB ✓</div>
+      <div class="sol small frag" data-o="6"><span class="lbl">d · Bedel: iç parçalanma</span>1 KB: 100 sayfa, <b>0</b> boşa · 8 KB: 13 sayfa (104 KB), <b>4 KB</b> · 64 KB: 2 sayfa (128 KB), <b>28 KB</b>. Büyük sayfa tabloyu küçültür, son sayfada israfı artırır. <span class="pill i">Ek bilgi</span></div>
+      <div class="warn small frag" data-o="6"><b>Tuzak:</b> süreç az bellek kullansa da linear tablo küçülmez; boyut adres alanına ve sayfa boyutuna bağlıdır.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · SORU 3 -->
+<section class="slide qs fq" id="fPgS3" data-title="08 · Soru 3: PTE bitleri">
+  <div class="hd"><p class="eyebrow">08 · Soru 3 / 3 · <span lang="en">Paging</span> <span class="pill w">Kavram</span></p></div>
+  <p class="qtext" style="font-size:19px">Bir sürecin page table'ı solda (prot: r oku, w yaz, x çalıştır). Her erişim <b>tablonun bu ilk halinden</b> başlar, birbirini etkilemez. Her biri için: sorunsuz mu, segmentation fault mu, page fault mu, protection fault mu? Hangi bitler değişir?</p>
+  <div class="qgrid" style="grid-template-columns:450px 1fr">
+    <div class="col" style="gap:10px">
+      <table class="t cmp">
+        <tr><th>VPN</th><th lang="en">VALID</th><th lang="en">PRESENT</th><th lang="en">PROT</th><th lang="en">DIRTY</th><th lang="en">REF</th></tr>
+        <tr><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">r-x</td><td class="m">0</td><td class="m">0</td></tr>
+        <tr><td class="m">1</td><td class="m">1</td><td class="m">1</td><td class="m">rw-</td><td class="m">0</td><td class="m">0</td></tr>
+        <tr><td class="m">2</td><td class="m">1</td><td class="m">0</td><td class="m">rw-</td><td class="m">0</td><td class="m">0</td></tr>
+        <tr><td class="m">3</td><td class="m">0</td><td class="m">–</td><td class="m">–</td><td class="m">–</td><td class="m">–</td></tr>
+        <tr><td class="m">4</td><td class="m">1</td><td class="m">1</td><td class="m">rw-</td><td class="m">1</td><td class="m">1</td></tr>
+      </table>
+      <div class="pan"><ul class="pl">
+        <li>a) VPN 0'dan komut getirme</li>
+        <li>b) VPN 1'e yazma</li>
+        <li>c) VPN 0'a yazma</li>
+        <li>d) VPN 2'den okuma</li>
+        <li>e) VPN 3'ten okuma</li>
+        <li>f) OS, VPN 1 ve VPN 4'ü bellekten çıkarıyor: hangisi diske yazılır?</li>
+      </ul></div>
+    </div>
+    <div class="col" style="gap:8px">
+      <div class="sol small frag"><span class="lbl">a · Sorunsuz</span>Geçerli, bellekte, x izni var. <b>reference 0 → 1</b>; dirty 0 kalır.</div>
+      <div class="sol small frag"><span class="lbl">b · Sorunsuz</span>w izni var. <b>reference 0 → 1, dirty 0 → 1</b> (içerik değişti).</div>
+      <div class="sol small frag"><span class="lbl">c · <span lang="en">Protection fault</span></span>Sayfa geçerli ve bellekte ama w izni yok. Yazma yapılmaz, <b>dirty 0 kalır</b>.</div>
+      <div class="sol small frag"><span class="lbl">d · <span lang="en">Page fault</span></span>Adres sürecin ama sayfa diskte. OS sayfayı boş çerçeveye getirir, PFN'i yazar, <b>present 0 → 1</b>; komut yeniden çalışır, <b>reference 1</b> olur. Okuma olduğu için dirty 0.</div>
+      <div class="sol small frag"><span class="lbl">e · <span lang="en">Segmentation fault</span></span>valid = 0: adres sürecin değil. Getirilecek sayfa yok, OS süreci genelde sonlandırır.</div>
+      <div class="sol small frag"><span class="lbl">f · Yalnız VPN 4</span>dirty = 1 → diskteki kopya eski, <b>yazılır</b>. VPN 1 temiz, yazmadan bırakılır. İkisinde de <b>present 0</b> olur, <b>valid 1 kalır</b>.</div>
+      <div class="warn small frag"><b>Tuzak:</b> bellekten çıkarmak sayfayı geçersiz yapmaz; sonraki erişim segfault değil page fault'tur.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · D / Y -->
+<section class="slide" id="fPgDy" data-title="08 · Doğru mu, yanlış mı?">
+  <div class="hd"><p class="eyebrow">08 · <span lang="en">Paging</span> · Tekrar <span class="pill i">Etkileşimli</span></p><h2>Doğru mu, yanlış mı? Önce karar ver, sonra bas</h2></div>
+  <div class="g2" style="gap:9px 16px" id="fPgDyBox">
+    <div class="dyr" data-a="D"><p>1 · İki farklı süreçte aynı VPN farklı çerçevelere eşlenebilir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Page table <b>süreç başınadır</b>; aynı sanal adres her süreçte başka yere gidebilir.</div></div>
+    <div class="dyr" data-a="Y"><p>2 · Paging'de dış parçalanma olmadığı için bellek hiç boşa gitmez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Son sayfa tam dolmazsa <b>iç parçalanma</b> olur; page table da yer tutar. <span class="pill i">Ek bilgi</span></div></div>
+    <div class="dyr" data-a="Y"><p>3 · Linear page table'da kullanılmayan (valid = 0) sayfalar için PTE tutulmaz.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Tablo VPN ile indekslenen dizidir, <b>her VPN'in girişi vardır</b>. Ayrılmayan şey fiziksel çerçevedir.</div></div>
+    <div class="dyr" data-a="D"><p>4 · Başka bir sürece geçilince PTBR o sürecin page table'ını göstermelidir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">PTBR tablonun başlangıç adresidir; eski kalsa yeni süreç <b>öncekinin</b> çerçevelerine erişirdi.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · TLB yokken çeviri ek bellek erişimi gerektirmez, çünkü page table MMU'nun içindedir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Tablo MMU'ya sığmaz, <b>bellekte</b> durur: her erişimden önce bir PTE okunur (+1).</div></div>
   </div>
 </section>
 
