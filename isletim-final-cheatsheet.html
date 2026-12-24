@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İşletim Sistemleri · Final Cheat Sheet (A4 önlü arkalı)</title>
+<style>
+/* Yazı boyutunu değiştirmek için: ön yüz --fs, arka yüz #arka içindeki --fs */
+:root{--fs:7.05pt;--navy:#12326e;--red:#b3123a}
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#8a8f98;font-family:Calibri,Carlito,"Arial Narrow",Arial,sans-serif;color:#111}
+.bar{position:sticky;top:0;z-index:2;background:#12326e;color:#fff;padding:10px 16px;font-size:15px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar button{font:inherit;font-weight:700;padding:6px 16px;border:0;border-radius:6px;background:#fff;color:#12326e;cursor:pointer}
+.page{width:210mm;height:297mm;margin:14px auto;background:#fff;padding:5.5mm 6mm 5mm;overflow:hidden;font-size:var(--fs);line-height:1.13;break-after:page}
+.page:last-child{break-after:auto}
+#arka{--fs:7.15pt}
+.cols{height:100%;columns:3;column-gap:3.4mm;column-rule:.5pt solid #8b93a5;column-fill:auto}
+h2{font-size:1.14em;line-height:1.15;color:#fff;background:var(--navy);padding:.5pt 3pt;margin:2.4pt 0 1pt;break-after:avoid;border-radius:1.5pt}
+.cols>h2:first-child{margin-top:0}
+h3{font-size:1.03em;color:var(--navy);break-after:avoid;margin-top:1.2pt;line-height:1.12}
+p,li{orphans:2;widows:2}
+p{margin-bottom:.5pt}
+b{color:var(--navy)}
+i{font-style:normal;font-weight:700;color:var(--red)}
+code,pre{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}
+pre{font-size:.84em;line-height:1.1;background:#f1f3f8;border-left:1.4pt solid var(--navy);padding:.6pt 2pt;margin:.8pt 0;white-space:pre;overflow:hidden;break-inside:avoid}
+pre i{font-weight:400}
+table{border-collapse:collapse;width:100%;margin:.8pt 0;break-inside:avoid;font-size:.95em;line-height:1.08}
+td,th{border:.4pt solid #9aa3b5;padding:.2pt 1.8pt;text-align:left;vertical-align:top}
+th{background:#e4e9f4;color:var(--navy)}
+.q{border:.6pt solid var(--red);border-radius:1.5pt;padding:.6pt 2pt;margin:1pt 0;break-inside:avoid}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0}}
+</style>
+</head>
+<body>
+<div class="bar"><button onclick="print()">Yazdır</button><span>A4 · dikey · <b style="color:#fff">çift taraflı (uzun kenardan çevir)</b> · ölçek %100 · kenar boşluğu “Yok” · “Arka plan grafikleri” açık</span></div>
+
+<div class="page" id="on"><div class="cols">
+
+<h2>0 · Vizeden Temel Terimler</h2>
+<p><b>Turnaround</b> = <i>T_completion − T_arrival</i> (toplam ömür). <b>Response</b> = <i>T_firstrun − T_arrival</i> (ilk kez CPU alana dek). <b>Waiting</b> = <i>Turnaround − burst</i> (ready'de bekleme; I/O yoksa). <b>Throughput:</b> birim zamanda biten iş. <b>CPU utilization:</b> CPU'nun meşgul olma oranı.</p>
+<div class="q"><b>STCF:</b> A(0,100) B(10,20) C(10,10) (varış, burst) → A 0–10 | C 10–20 | B 20–40 | A 40–130. Turnaround 130,30,10 → ort. <i>56,67</i>; Response 0,10,0 → <i>3,33</i>; Waiting 30,10,0 → <i>13,33</i>.</div>
+<table><tr><th>Algoritma</th><th>Preempt</th><th>Güçlü</th><th>Zayıf</th></tr>
+<tr><td>FIFO/FCFS</td><td>hayır</td><td>basit</td><td>convoy effect</td></tr>
+<tr><td>SJF</td><td>hayır</td><td>turnaround (aynı anda gelirse optimal)</td><td>starvation, süre bilinmeli</td></tr>
+<tr><td>STCF/SRTF</td><td>evet</td><td>turnaround en iyi</td><td>response, starvation</td></tr>
+<tr><td>RR</td><td>evet</td><td>response, adil</td><td>turnaround</td></tr>
+<tr><td>Priority</td><td>ikisi</td><td>önem sırası</td><td>starvation → aging</td></tr></table>
+<p><b>Time slice:</b> çok küçük → context switch yükü; çok büyük → FIFO. <b>Burst tahmini:</b> τ<sub>n+1</sub> = α·t<sub>n</sub> + (1−α)·τ<sub>n</sub>.</p>
+<p><b>MLFQ:</b> (1) yüksek öncelik çalışır; (2) eşitse RR; (3) yeni iş en üste; (4) seviyedeki payını bitiren iner (I/O yapsa da: <i>gaming</i> engeli); (5) S sürede hepsi en üste: <i>boost</i>, starvation engeli.</p>
+<p><b>Durumlar:</b> New, Ready, Running, Blocked, Terminated, Zombie. Running→Ready: timer; Running→Blocked: I/O; Blocked→Ready: I/O bitti. <i>Blocked→Running ve Ready→Blocked olmaz</i>.</p>
+<p><b>Context switch:</b> register'ları PCB'ye kaydet, yenininkini yükle. <b>Trap:</b> user→kernel mode (system call); dönüş return-from-trap. <b>Timer interrupt:</b> OS CPU'yu geri alır. <b>Mechanism:</b> nasıl; <b>policy:</b> hangisi. <b>Concurrency:</b> iç içe ilerleme; <b>parallelism:</b> aynı anda (çok CPU).</p>
+<p><b>fork():</b> child'a 0, parent'a PID, hata &lt;0; n ardışık fork = 2<sup>n</sup> süreç. <b>exec():</b> programı değiştirir, başarılıysa dönmez. <b>wait():</b> child'ı bekler. <b>Zombie:</b> bitmiş, wait edilmemiş. <b>Orphan:</b> parent'ı bitmiş, init devralır.</p>
+
+<h2>1 · Orantılı Pay: Lottery ve Stride</h2>
+<p><b>Proportional share:</b> Amaç turnaround/response değil, her sürece <i>belli yüzde CPU</i>. Pay = bilet / toplam bilet.</p>
+<p><b>Lottery:</b> Her dilimde rastgele bilet çekilir, sahibi çalışır. A=75 → <i>0–74</i>, B=25 → <i>75–99</i> (bilet 75 B'nindir). Olasılıksal: kısa vadede sapar, uzun vadede orana yaklaşır. Süreç başına durum yok; yeni iş sorunsuz eklenir.</p>
+<pre>int counter=0, winner=getrandom(0,totaltickets);
+node_t *current = head;  // winner: 0..toplam-1
+while (current) {
+  counter += current-&gt;tickets;
+  if (counter &gt; winner) break;    // kazanan bu
+  current = current-&gt;next; }</pre>
+<p>A:100→B:50→C:250, winner=300: 100, 150, <i>400&gt;300 → C</i>. winner=120 → B. Listeyi büyükten küçüğe dizmek zorunlu değil, yalnız adımı azaltır.</p>
+<p><b>Currency:</b> global = kullanıcının global bileti × yerel/yerel toplam. UserA 100 (A1 500, A2 500) → 50+50; UserB 100 (B1 10) → 100. <b>Transfer:</b> bileti geçici devret (istemci→sunucu). <b>Inflation:</b> kendi biletini geçici artır/azalt (yalnız güvenen süreçler arasında).</p>
+<p><b>Unfairness U</b> = ilk bitenin süresi / ikinci bitenin süresi. 10/20=0,5 kötü; 19/20=0,95 iyi; <i>U=1 tam adil</i>. Kısa işte lottery U düşük, iş uzadıkça U→1.</p>
+<p><b>Stride:</b> Deterministik. <i>stride = BÜYÜK / bilet</i>; en küçük <b>pass</b> çalışır, sonra <i>pass += stride</i>. Her tur sonunda oran kesin tutar.</p>
+<pre>current = remove_min(queue);    // en küçük pass
+schedule(current);              // 1 quantum
+current-&gt;pass += current-&gt;stride;
+insert(queue, current);</pre>
+<div class="q"><b>Örnek:</b> BÜYÜK=10000; A100, B50, C250 bilet → stride <i>100, 200, 40</i>
+<table><tr><th>adım</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>son</td></tr>
+<tr><th>pass A</th><td>0</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>200</td><td>200</td><td>200</td></tr>
+<tr><th>pass B</th><td>0</td><td>0</td><td>200</td><td>200</td><td>200</td><td>200</td><td>200</td><td>200</td><td>200</td></tr>
+<tr><th>pass C</th><td>0</td><td>0</td><td>0</td><td>40</td><td>80</td><td>120</td><td>120</td><td>160</td><td>200</td></tr>
+<tr><th>çalışan</th><td><i>A</i></td><td><i>B</i></td><td><i>C</i></td><td><i>C</i></td><td><i>C</i></td><td><i>A</i></td><td><i>C</i></td><td><i>C</i></td><td>2:1:5</td></tr></table></div>
+<p><b>Stride zayıflığı:</b> <i>pass=0 ile giren yeni iş</i>, diğerlerine yetişene kadar CPU'yu tekeline alır.</p>
+
+<h2>2 · Linux CFS (Completely Fair Scheduler)</h2>
+<p>Sabit dilim yok; <i>en küçük vruntime</i> çalışır. Hazır süreçler <b>red-black tree</b>'de (ekle/sil/ara O(log n), en soldaki seçilir); uyuyan/I/O bekleyen ağaçta tutulmaz. nice −20…+19: <i>küçük nice = yüksek öncelik = büyük ağırlık</i>.</p>
+<p><b>Eşit ağırlık:</b> dilim = <i>max(sched_latency/n, min_granularity)</i> = max(48/n, 6) ms. n=4→12; n=2→24; n=10→4,8 değil <i>6</i>, tur 60 ms; n=16→6, tur 96. Alt sınır <b>n&gt;8</b>'de devrede (context switch yükünü sınırlar, adalet biraz azalır).</p>
+<p><b>Ağırlıklı:</b> <i>dilim<sub>k</sub> = w<sub>k</sub>/Σw · sched_latency</i> &nbsp; <i>vruntime += (1024/w) · runtime</i></p>
+<div class="q"><b>Örnek:</b> A nice −5 (3121), B nice 0 (1024). Σw=4145. A=3121/4145·48≈<i>36,14</i>; B=1024/4145·48≈<i>11,86</i> ms. Δvruntime: A 0,33·36,14≈11,86; B 1·11,86=11,86 → gerçek CPU 3:1, <i>sanal zaman 1:1 = tam adil</i>. Ağır süreçte vruntime yavaş artar.</div>
+<table><tr><th>nice</th><th>+0</th><th>+1</th><th>+2</th><th>+3</th><th>+4</th></tr>
+<tr><th>−20</th><td>88761</td><td>71755</td><td>56483</td><td>46273</td><td>36291</td></tr>
+<tr><th>−15</th><td>29154</td><td>23254</td><td>18705</td><td>14949</td><td>11916</td></tr>
+<tr><th>−10</th><td>9548</td><td>7620</td><td>6100</td><td>4904</td><td>3906</td></tr>
+<tr><th>−5</th><td><i>3121</i></td><td>2501</td><td>1991</td><td>1586</td><td>1277</td></tr>
+<tr><th>0</th><td><i>1024</i></td><td>820</td><td>655</td><td>526</td><td>423</td></tr>
+<tr><th>5</th><td>335</td><td>272</td><td>215</td><td>172</td><td>137</td></tr>
+<tr><th>10</th><td>110</td><td>87</td><td>70</td><td>56</td><td>45</td></tr>
+<tr><th>15</th><td>36</td><td>29</td><td>23</td><td>18</td><td>15</td></tr></table>
+<p><b>Uyanan süreç:</b> vruntime'ı ağaçtaki <i>en küçük değere</i> çekilir; yoksa uzun uyuyan CPU'yu tekeline alırdı. Bedel: sık ve kısa uyuyan süreç tam payını alamaz.</p>
+<table><tr><th></th><th>MLFQ</th><th>Lottery</th><th>Stride</th><th>CFS</th></tr>
+<tr><th>Seçim</th><td>en üst kuyruk, RR</td><td>rastgele bilet</td><td>min pass</td><td>min vruntime</td></tr>
+<tr><th>Adalet</th><td>hedef değil</td><td>uzun vadede</td><td>her tur kesin</td><td>ağırlıklı</td></tr>
+<tr><th>Durum</th><td>öncelik, pay</td><td>yok</td><td>pass</td><td>vruntime</td></tr>
+<tr><th>Yeni/uyanan</th><td>en üste</td><td>sorunsuz</td><td>pass=0 tekel</td><td>min vruntime</td></tr></table>
+
+<h2>3 · Adres Alanı (Address Space)</h2>
+<p><b>Fayda:</b> kolay programlama, verim, <i>izolasyon/koruma</i>. Her süreç belleğin tamamı kendisinin sanır. Çok süreç bellekte → verim ↑ ama koruma şart.</p>
+<p><b>Code</b> (statik, başta) · <b>Heap</b> (malloc/new, yüksek adrese büyür) · <b>Stack</b> (yerel değişken, argüman, dönüş adresi; düşük adrese büyür). Zıt uçlardalar ki ikisi de büyüyebilsin. Programın bastığı <i>her adres sanaldır</i>; Linux'ta code &lt; heap &lt; stack.</p>
+
+<h2>4 · Memory API</h2>
+<p><i>malloc/free/calloc/realloc = libc</i> (user mode, heap içi). <i>brk/sbrk/mmap = sistem çağrısı</i>. Yer varsa malloc kernel'e gitmez.</p>
+<p><code>malloc(size)</code> void* / NULL; belleği sıfırlamaz. <code>calloc(n,size)</code> ayır + <i>sıfırla</i>. <code>realloc(p,size)</code> içerik korunur, adres değişebilir; <code>tmp=realloc(p,n)</code> yaz (NULL dönerse p kaybolmasın). <code>free(p)</code> boyut almaz, p'yi sıfırlamaz → <code>p=NULL</code>.</p>
+<p><code>brk(addr)</code> break'i mutlak adrese taşır; <code>sbrk(inc)</code> inc kadar kaydırır, eski break'i döner; <code>mmap</code> yeni bölge (file-backed: fd≥0; anonymous: MAP_ANONYMOUS, fd=−1); geri ver: munmap.</p>
+<p><code>int *p=malloc(10*sizeof(int))</code>: 40 B. sizeof(p)=işaretçi boyu (32-bit 4, 64-bit 8); <code>int a[10]</code> için sizeof(a)=40.</p>
+<table><tr><th>Hata</th><th>Kod</th><th>Sonuç / çözüm</th></tr>
+<tr><td>Ayırmamak</td><td><code>char*d; strcpy(d,s)</code></td><td>segfault → malloc</td></tr>
+<tr><td>Az ayırmak</td><td><code>malloc(strlen(s))</code></td><td>overflow (\0) → <i>strlen+1</i></td></tr>
+<tr><td>İlklememek</td><td><code>x=malloc(4); *x oku</code></td><td>çöp değer → calloc</td></tr>
+<tr><td>Memory leak</td><td><code>while(1) p=malloc(4)</code></td><td>free edilmez, bellek biter</td></tr>
+<tr><td>Dangling ptr</td><td><code>free(b); b-&gt;val</code></td><td>kullanımdayken free</td></tr>
+<tr><td>Double free</td><td><code>free(x); free(x)</code></td><td>tanımsız → x=NULL</td></tr>
+<tr><td>Invalid free</td><td><code>free(x+12)</code></td><td>malloc'un vermediği adres</td></tr></table>
+
+<h2>5 · Adres Çevirisi: Base &amp; Bounds</h2>
+<p><i>Çeviriyi her erişimde donanım (MMU) yapar</i>; OS register'ları kurar, boş belleği yönetir. <i>PA = VA + base</i>, koşul <i>0 ≤ VA &lt; bounds</i> (eşitse de fault).</p>
+<p><b>İki bounds yorumu:</b> (1) boyut (16K) → <i>VA</i> ile, çeviriden önce; (2) fiziksel bitiş (48K) → <i>PA</i> ile, sonra. Sonuç aynı.</p>
+<div class="q"><b>Örnek:</b> base 32K, boyut 16K: VA 128→32896; 15K→47K; 16K→<i>fault</i>; 17K→<i>fault</i> (49K≥48K).</div>
+<p><b>x=x+3 kaç erişim?</b> 3 komut fetch + 1 load + 1 store = <i>5</i> (add belleğe gitmez).</p>
+<p><b>Donanım gerekleri:</b> kernel mode; CPU başına base/bounds; çeviri+kontrol devresi; bunları yazan privileged komut; handler kaydeden privileged komut; exception üretme.</p>
+<p><b>OS ne zaman araya girer:</b> süreç başlarken (free list'ten yer bul), biterken (belleği geri al), context switch'te (base/bounds ↔ <i>PCB</i>); boot'ta handler kurar. <b>Eksik:</b> heap–stack arası boşluk da yer kaplar → <i>iç parçalanma</i>.</p>
+
+<h2>6 · Segmentasyon</h2>
+<p>Segment (code, heap, stack) başına bir base+size çifti. <i>offset = VA − segmentin sanal başı</i>; <i>PA = base + offset</i>; offset ≥ size → <b>segfault</b> (donanım yakalar, OS süreci sonlandırır). <i>VA+base yazma!</i></p>
+<pre>seg    = (VA &amp; 0x3000) &gt;&gt; 12;  // 14 bit: üst 2
+offset =  VA &amp; 0xFFF;         // alt 12, max 4K
+if (offset &gt;= Size[seg])
+     RaiseException(PROTECTION_FAULT);
+else PA = Base[seg] + offset;</pre>
+<table><tr><th>Seg</th><th>Base</th><th>Size</th><th>Büyüme</th><th>Koruma</th></tr>
+<tr><td>00 Code</td><td>32K=32768</td><td>2K</td><td>1 (+)</td><td>Read-Execute</td></tr>
+<tr><td>01 Heap</td><td>34K=34816</td><td>2K</td><td>1 (+)</td><td>Read-Write</td></tr>
+<tr><td>10 Stack</td><td>28K=28672</td><td>2K</td><td><i>0 (−)</i></td><td>Read-Write</td></tr></table>
+<p><b>Stack:</b> <i>neg = offset − 4KB; PA = base + neg; |neg| ≤ size</i>.</p>
+<div class="q"><b>Örnek:</b> VA 100→Code, 32768+100=<i>32868</i>. VA 4200→Heap, 4200−4096=104→<i>34920</i>. VA 7K→Heap, offset 3072≥2048→<i>segfault</i>. VA 11K=10|1100 0000 0000→3K−4K=−1K→28K−1K=<i>27K</i>. 10K→26K. 9K→−3K→<i>segfault</i>. 15K→seg 11 kullanılmaz→<i>fault</i>.</div>
+<p><b>Paylaşım:</b> kod R-X ise süreçler aynı fiziksel kodu paylaşır. <b>Coarse/fine-grained:</b> az/çok sayıda segment. <b>+</b> seyrek adres alanı, hızlı, paylaşım. <b>−</b> <i>dış parçalanma</i>: toplam 24K boş ama bitişik değil, 20K verilemez → <b>compaction</b> (pahalı: durdur, kopyala, register güncelle). <b>Tarihçe:</b> Burroughs B5000 (ilk ticari), 8086/80286; 80386 paging ekledi; x86-64'te fiilen yok.</p>
+
+<h2>7 · Boş Alan Yönetimi (Free List)</h2>
+<p><b>Splitting:</b> büyük parçayı böl. <b>Coalescing:</b> adresçe komşu boşları birleştir (addr+len == sonraki addr; liste sırası değil). [20,10]'dan malloc(1) → 20 döner, kalan <i>[21, len 9]</i>.</p>
+<pre>typedef struct {int size, magic;} header_t; //8B
+void free(void *ptr) {
+  header_t *h = (header_t*)
+              ((char*)ptr - sizeof(header_t));
+  assert(h-&gt;magic==1234567); } // boyut: h-&gt;size</pre>
+<div class="q"><b>Örnek:</b> 4096 B heap @16384. Başta size=4096−8=<i>4088</i>. malloc(100) → <i>108 B</i> gider (100+8 header), çağırana 100 B; ptr=16392; kalan 3980. Üç kez: 324 gider, kalan <i>3764</i>, head=16708. ptr'ler 16392, 16500, 16608. Kontrol: 16708+8+3764=20480 ✓. free(16500): header 16492'de; parça listenin <i>başına</i> eklenir (next=eski head).</div>
+<table><tr><th>10→30→20, istek 15</th><th>Seçer</th><th>Kalan liste</th></tr>
+<tr><td><b>Best:</b> en küçük yeterli (tam tarar)</td><td>20</td><td>10→30→5</td></tr>
+<tr><td><b>Worst:</b> en büyük (tam tarar)</td><td>30</td><td>10→15→20</td></tr>
+<tr><td><b>First:</b> ilk yeterli</td><td>30</td><td>10→15→20</td></tr>
+<tr><td><b>Next:</b> son kalınan yerden ilk yeterli (20'den)</td><td>20</td><td>10→30→5</td></tr></table>
+<p><b>Buddy:</b> 2<sup>N</sup> blok, isteğe yetene kadar ikiye bölünür. 64K'dan 7K: 64→32→16→<i>8K</i> verilir, 1K <i>iç parçalanma</i>; boş: 32,16,8. Free'de buddy'si boşsa birleşir (adres XOR boyut). <b>Segregated list/slab:</b> popüler boyuta ayrı liste, arama yok.</p>
+
+<h2>8 · Paging</h2>
+<p>Sabit boy: sanal <b>page</b> → fiziksel <b>frame</b>. <i>Dış parçalanma yok</i>; iç olabilir (son sayfa). Süreç başına <b>page table</b>, <i>bellekte</i> durur (MMU'ya sığmaz).</p>
+<p><i>offset bit = log₂(sayfa); VPN bit = adres bit − offset bit; tablo = 2<sup>VPN</sup> × PTE; PA = PFN × sayfa + offset</i>. Offset değişmez.</p>
+<div class="q"><b>Örnek 1:</b> 64 B adres, 16 B sayfa, 128 B bellek, PT=[3,7,5,2]. VA 6 bit = VPN 2 + offset 4; PFN 3 bit. VA 21=01|0101→PFN 7→7·16+5=<i>117</i>. VA 50=11|0010→PFN 2→<i>34</i>.<br><b>Örnek 2:</b> 32-bit, 4KB sayfa, 4 B PTE: offset <i>12</i>, VPN <i>20</i>; 2²⁰×4 B=<i>4 MB/süreç</i>; 100 süreç 400 MB.</div>
+<table><tr><th>PTE biti</th><th>Anlamı</th></tr>
+<tr><td><b>valid</b></td><td>adres sürecin mi? 0 → <i>segmentation fault</i></td></tr>
+<tr><td><b>present</b></td><td>RAM'de mi? 0 → <i>page fault</i>, OS diskten getirir</td></tr>
+<tr><td><b>protection</b></td><td>r/w/x izni; ihlal → protection fault</td></tr>
+<tr><td><b>dirty</b> / <b>reference</b></td><td>yazıldı mı (çıkarken diske yaz) / erişildi mi</td></tr></table>
+<p><b>x86 PTE:</b> PFN 20 bit + G, PAT, D, A (reference), PCD, PWT, U/S (user/supervisor), R/W, P (present). Ayrı valid biti yok.</p>
+<pre>VPN = (VA &amp; VPN_MASK) &gt;&gt; SHIFT;
+PTE = AccessMemory(PTBR+VPN*sizeof(PTE)); // +1
+if (!PTE.Valid) RaiseException(SEGFAULT);
+else if (!CanAccess(PTE.ProtectBits))
+     RaiseException(PROTECTION_FAULT);
+else PA = (PTE.PFN &lt;&lt; PFN_SHIFT) | offset;</pre>
+<div class="q"><b>Bellek izi</b> array[i]=0 (movl, incl, cmpl, jne): 4 fetch + 1 yazma = 5; her birine +1 PTE → <i>10 erişim/iterasyon</i>; 1000 tur=10000. Sayfa 1K: kod VA 1024→VPN 1→PFN 4→4096; dizi VA 40000→VPN 39, offset 64→PFN 7→7232.</div>
+
+<h2>9 · TLB (Translation Lookaside Buffer)</h2>
+<p>MMU içindeki çeviri önbelleği. <b>Hit:</b> PFN TLB'den, tabloya gidilmez. <b>Miss:</b> PTE bellekten okunur, TLB'ye yazılır, <i>aynı komut yeniden denenir</i>. Miss ≠ hata.</p>
+<pre>VPN = (VA &amp; VPN_MASK) &gt;&gt; SHIFT;
+(Success, E) = TLB_Lookup(VPN);
+if (Success) {                          // hit
+  if (CanAccess(E.ProtectBits))
+    PA = (E.PFN &lt;&lt; SHIFT) | offset;
+  else RaiseException(PROTECTION_FAULT);
+} else {                                // miss
+  PTE = AccessMemory(PTBR + VPN*sizeof(PTE));
+  if (!PTE.Valid) RaiseException(SEGFAULT);
+  else {TLB_Insert(VPN,PTE.PFN,PTE.ProtectBits);
+        RetryInstruction(); } }</pre>
+<div class="q"><b>Dizi:</b> <i>miss = ⌈(offset₀ + N·4)/sayfa⌉</i>. 10 int, 16 B sayfa, offset 4: ⌈44/16⌉=3 miss (a0,a3,a7), 7 hit → <i>%70</i>. 20 int, 32 B sayfa, offset 8: ⌈88/32⌉=3 → %85; 2. tur %100.</div>
+<p><b>Spatial locality:</b> yakın adrese erişim (%70'in nedeni). <b>Temporal:</b> aynı yere yeniden erişim (2. tur).</p>
+<p><b>Miss'i kim çözer?</b> <i>Hardware-managed</i> (CISC, x86): donanım PTBR'den tabloyu yürür, biçim sabit. <i>Software-managed</i> (RISC, MIPS/SPARC): TLB_MISS trap → OS handler TLB'yi yazar → return-from-trap → aynı komut (syscall'da ise sonraki komut). Esnek.</p>
+<p><b>Girdi:</b> VPN | PFN | valid, prot, ASID, dirty. <i>Fully associative</i>: tüm satırlar paralel aranır (32/64/128). TLB valid=0: satır boş; PTE valid=0: segfault.</p>
+<p><b>Context switch:</b> A ve B'nin VPN 10'u karışır (PFN 100/170). Çözüm: <i>flush</i> (valid=0, pahalı) ya da <i>ASID</i> (VPN+ASID eşleşir). Farklı VPN → aynı PFN = paylaşım.</p>
+<div class="q"><b>LRU</b> (en uzun süredir kullanılmayan çıkar; hit yaşı sıfırlar), 3 girdi:
+<table><tr><th>ref</th><td>1</td><td>2</td><td>3</td><td>1</td><td>4</td><td>2</td><td>5</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><th></th><td>m</td><td>m</td><td>m</td><td><i>h</i></td><td>m</td><td>m</td><td>m</td><td>m</td><td><i>h</i></td><td>m</td></tr>
+<tr><th>çıkan</th><td></td><td></td><td></td><td></td><td>2</td><td>3</td><td>1</td><td>4</td><td></td><td>5</td></tr></table>
+8 miss, 2 hit=%20. Slayt dizisi 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 → <i>11 miss, 6 hit</i>. n girdide n+1 sayfalık döngü: hep miss (random daha iyi).</div>
+<p><b>MIPS R4000:</b> VPN 19 (adres alanının yarısı kernel'in), PFN 24, ASID 8, G (global: ASID'e bakma), C, D, V. 2²⁴ × 4KB = 2³⁶ = <i>64 GB</i>.</p>
+</div></div>
+
+<div class="page" id="arka"><div class="cols">
+
+<h2>10 · Thread ve Race Condition</h2>
+<p><b>Thread:</b> süreç içinde ayrı yürütme noktası. <i>Ortak:</i> code, global, heap. <i>Ayrı:</i> <b>stack</b>, PC, register (son ikisi switch'te <b>TCB</b>'ye kaydedilir). Thread switch'te adres alanı/page table/TLB <i>değişmez</i> → süreç switch'inden ucuz.</p>
+<p><b>Neden thread?</b> (1) çok CPU'da paralellik, (2) I/O beklerken başka thread çalışır.</p>
+<p><b>join sırayı belirlemez:</b> begin, create A, create B, join, join, end → begin ilk, end son, A/B her sırada: <i>2 çıktı</i>. İki create arasında "mid" varsa mid B'den önce: A mid B, mid A B, mid B A = <i>3 çıktı</i>.</p>
+<div class="q"><b>counter++ = 3 komut</b> (mov, add, mov); counter=50, beklenen 52, çıkan <i>51</i>
+<table><tr><th>Kim</th><th>Ne</th><th>PC</th><th>%eax</th><th>counter</th></tr>
+<tr><td>T1</td><td>mov 0x8049a1c,%eax</td><td>105</td><td>50</td><td>50</td></tr>
+<tr><td>T1</td><td>add $1,%eax</td><td>108</td><td>51</td><td>50</td></tr>
+<tr><td>OS</td><td>interrupt: T1 kaydet, T2 yükle</td><td>100</td><td>0</td><td>50</td></tr>
+<tr><td>T2</td><td>mov, add, mov</td><td>113</td><td>51</td><td><i>51</i></td></tr>
+<tr><td>OS</td><td>interrupt: T1'i geri yükle</td><td>108</td><td>51</td><td>51</td></tr>
+<tr><td>T1</td><td>mov %eax,0x8049a1c</td><td>113</td><td>51</td><td><i>51</i></td></tr></table>
+Switch yalnız register'ları kaydeder, belleği değil.</div>
+<p><b>Race condition:</b> sonuç zamanlamaya bağlı (indeterminate). <b>Critical section:</b> paylaşılan veriye erişen kod. <b>Mutual exclusion:</b> içeride en fazla 1 thread. <b>Atomik:</b> ya hep ya hiç.</p>
+
+<h2>11 · Thread API (pthread)</h2>
+<pre>int pthread_create(pthread_t *t,
+  const pthread_attr_t *attr,
+  void *(*start)(void*), void *arg);
+int pthread_join(pthread_t t, void **value_ptr);
+
+typedef struct {int a; int b;} myarg_t;
+typedef struct {int x; int y;} myret_t;
+void *mythread(void *arg) {
+  myarg_t *m = (myarg_t*)arg;   // m-&gt;a, m-&gt;b
+  myret_t *r = malloc(sizeof(myret_t)); // HEAP!
+  r-&gt;x = 1; r-&gt;y = 2;
+  return (void*)r; }
+// main:
+pthread_t p; myarg_t args={10,20}; myret_t *m;
+pthread_create(&amp;p, NULL, mythread, &amp;args);
+pthread_join(p, (void**)&amp;m);    // m-&gt;x, m-&gt;y</pre>
+<p><i>Thread'in stack'indeki değişkenin adresini döndürme</i> (dangling). Tek değer: <code>(void*)100</code> ile geçer, <code>return (void*)(arg+1)</code> → 101. 64-bit'te join'e <code>int m</code> verme (8 B yazar) → <code>long long m</code>.</p>
+<p><b>Mutex:</b> <code>PTHREAD_MUTEX_INITIALIZER</code> (statik) / <code>pthread_mutex_init(&amp;l,NULL)</code> (dinamik). <code>lock</code>: alana dek bekler. <code>trylock</code>: doluysa hemen hata döner. <code>timedlock</code>: alınca ya da süre dolunca döner (mutlak zaman).</p>
+<p><b>Kurallar:</b> koşulu <i>while</i> ile kontrol et; bayrakta spin etme; <code>gcc -o main main.c -Wall -pthread</code>.</p>
+
+<h2>12 · Lock'lar: Donanım Desteği</h2>
+<p>Lock değişkeni: <b>available</b> (free) / <b>acquired</b> (held; owner var). Ölçütler: <i>mutual exclusion, fairness, performance</i>. Fine-grained (farklı veri, farklı lock) daha paralel; coarse = tek büyük lock.</p>
+<p><b>Interrupt kapatma:</b> yalnız <i>tek CPU</i>. Sorun: programa aşırı güven, çok CPU'da çalışmaz, yavaş, interrupt kaybı.</p>
+<p><b>Flag ile lock (HATALI):</b> <code>while(flag==1); flag=1;</code> T1 0 görür → interrupt → T2 0 görür, girer → T1 de girer. Test ile set ayrı → <i>ikisi içeride</i> + spin israfı.</p>
+<pre>int TestAndSet(int *ptr, int new) {     // atomik
+  int old = *ptr; *ptr = new; return old; }
+void lock(lock_t *l) {
+  while (TestAndSet(&amp;l-&gt;flag, 1) == 1); }  // spin
+void unlock(lock_t *l){ l-&gt;flag = 0; }
+
+int CompareAndSwap(int *ptr,int expected,int new){
+  int actual = *ptr;                    // atomik
+  if (actual == expected) *ptr = new;
+  return actual; }
+// lock: while(CompareAndSwap(&amp;l-&gt;flag,0,1)==1);
+
+void lock(lock_t *l) {                  // LL/SC
+  while (LoadLinked(&amp;l-&gt;flag) ||
+         !StoreConditional(&amp;l-&gt;flag, 1)); }
+
+int FetchAndAdd(int *ptr) {             // atomik
+  int old = *ptr; *ptr = old+1; return old; }
+void lock(lock_t *l) {               // ticket lock
+  int myturn = FetchAndAdd(&amp;l-&gt;ticket);
+  while (l-&gt;turn != myturn); }
+void unlock(lock_t *l){ FetchAndAdd(&amp;l-&gt;turn); }</pre>
+<p><b>TAS:</b> eskiyi döner, koşulsuz yazar; <i>0 gören girer</i>, 1 gören spin eder. <b>CAS:</b> yalnız beklenen değerse yazar, eskiyi döner (x86: <code>lock cmpxchg</code>). <b>LL/SC:</b> SC, LL'den beri o adrese store olmadıysa yazar ve 1 döner; olduysa yazmaz, 0 döner.</p>
+<p><b>Spin lock:</b> doğru ✓, adil ✗ (starvation), tek CPU'da pahalı; tek CPU'da <i>preemptive scheduler şart</i>. <b>Ticket:</b> adil (FIFO) ama yine spin eder.</p>
+<div class="q"><b>Ticket izi:</b> <i>ticket − turn = içerideki + bekleyen</i>
+<table><tr><th>olay</th><th>myturn</th><th>ticket</th><th>turn</th><th>içeride · bekleyen</th></tr>
+<tr><td>T1 lock</td><td>0</td><td>1</td><td>0</td><td>T1</td></tr>
+<tr><td>T2 lock</td><td>1</td><td>2</td><td>0</td><td>T1 · T2</td></tr>
+<tr><td>T3 lock</td><td>2</td><td>3</td><td>0</td><td>T1 · T2,T3</td></tr>
+<tr><td>T1 unlock</td><td></td><td>3</td><td>1</td><td>T2 · T3</td></tr>
+<tr><td>T2 unlock</td><td></td><td>3</td><td>2</td><td>T3</td></tr>
+<tr><td>T1 lock</td><td>3</td><td>4</td><td>2</td><td>T3 · T1</td></tr></table></div>
+
+<h2>13 · Lock'lar: OS Desteği</h2>
+<p><b>yield:</b> <code>while(TestAndSet(&amp;flag,1)==1) yield();</code> running→<i>ready</i>. Spin'den iyi ama çok thread'de context switch pahalı (100 thread → 99 switch), starvation sürer.</p>
+<pre>void lock(lock_t *m) {              // park/unpark
+  while (TestAndSet(&amp;m-&gt;guard,1)==1); // kısa spin
+  if (m-&gt;flag == 0) { m-&gt;flag = 1; m-&gt;guard = 0; }
+  else { queue_add(m-&gt;q, gettid());
+         setpark();                 // yarışı çözer
+         m-&gt;guard = 0; park(); } }
+void unlock(lock_t *m) {
+  while (TestAndSet(&amp;m-&gt;guard,1)==1);
+  if (queue_empty(m-&gt;q)) m-&gt;flag = 0;
+  else unpark(queue_remove(m-&gt;q)); // flag 1 kalır
+  m-&gt;guard = 0; }</pre>
+<p>flag=lock alındı mı; guard=flag ve kuyruğu korur. unpark'ta <i>flag=0 yapılmaz</i>, lock doğrudan devredilir. guard park'tan önce bırakılır (yoksa kimse uyandıramaz). <b>Wakeup/waiting race:</b> guard=0 ile park() arasında unlock gelirse unpark boşa gider, thread sonsuza dek uyur → <i>setpark()</i>: araya unpark girdiyse park hemen döner.</p>
+<pre>void mutex_lock(int *mutex) {       // Linux futex
+  if (atomic_bit_test_set(mutex,31)==0) return;
+  atomic_increment(mutex);          // bekleyen+1
+  while (1) {
+    if (atomic_bit_test_set(mutex,31)==0) {
+      atomic_decrement(mutex); return; }
+    int v = *mutex;
+    if (v &gt;= 0) continue;           // bırakılmış
+    futex_wait(mutex, v); } }     // hâlâ v ise uyu
+void mutex_unlock(int *mutex) {
+  if (atomic_add_zero(mutex,0x80000000)) return;
+  futex_wake(mutex); }            // birini uyandır</pre>
+<p><i>Bit 31 = kilit, alt 31 bit = bekleyen sayısı</i>. Çekişme yoksa syscall yok. <code>futex_wait(adr,beklenen)</code>: değer farklıysa uyumadan döner.</p>
+<div class="q"><b>Futex izi:</b> T1 lock 0x80000000 → T2 uyur 0x80000001 → T3 uyur 0x80000002 → T1 unlock 0x00000002 (<i>≠0: wake</i>) → T2 alır 0x80000001 → T2 unlock 0x00000001 (wake) → T3 alır 0x80000000 → T3 unlock 0 (<i>wake yok</i>).</div>
+<p><b>Two-phase lock:</b> önce kısa spin, alamazsa uyu.</p>
+<table><tr><th>Yöntem</th><th>Doğru</th><th>Adil</th><th>Spin</th><th>Örnek</th></tr>
+<tr><td>Interrupt kapatma</td><td>tek CPU</td><td>✗</td><td>–</td><td></td></tr>
+<tr><td>TAS</td><td>✓</td><td>✗</td><td>✓</td><td>x86 xchg</td></tr>
+<tr><td>CAS / LL-SC</td><td>✓</td><td>✗</td><td>✓</td><td>x86 cmpxchg / MIPS</td></tr>
+<tr><td>Ticket (FAA)</td><td>✓</td><td><i>✓</i></td><td>✓</td><td></td></tr>
+<tr><td>yield</td><td>✓</td><td>✗</td><td>switch</td><td></td></tr>
+<tr><td>park/unpark</td><td>✓</td><td><i>✓</i></td><td>guard</td><td>Solaris</td></tr>
+<tr><td>futex</td><td>✓</td><td>–</td><td>✗</td><td>Linux</td></tr></table>
+
+<h2>14 · Condition Variable (CV)</h2>
+<p>CV = <i>bekleyen thread kuyruğu</i>; değer tutmaz. Üçlü paket: <b>CV + durum değişkeni (done) + lock</b>. <code>wait(&amp;c,&amp;m)</code>: lock'u <i>atomik bırakıp uyur, dönmeden önce geri alır</i>. <code>signal</code>: bekleyen birini uyandırır; bekleyen yoksa <i>kaybolur</i>. <code>broadcast</code>: hepsini.</p>
+<pre>int done = 0;
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+pthread_cond_t  c = PTHREAD_COND_INITIALIZER;
+void thr_exit() {                   // child
+  pthread_mutex_lock(&amp;m); done = 1;
+  pthread_cond_signal(&amp;c);
+  pthread_mutex_unlock(&amp;m); }
+void thr_join() {                   // parent
+  pthread_mutex_lock(&amp;m);
+  while (done == 0) pthread_cond_wait(&amp;c, &amp;m);
+  pthread_mutex_unlock(&amp;m); }</pre>
+<p><b>done yoksa:</b> child önce biterse signal kaybolur, parent sonsuza dek uyur. <b>lock yoksa:</b> parent done==0 görür → kesilir → child done=1, signal (kimse yok) → parent wait → <i>sonsuz uyku</i>. <b>Spin</b> (<code>while(done==0);</code>) doğru ama CPU israfı.</p>
+
+<h2>15 · Producer / Consumer (CV)</h2>
+<p>Bounded buffer: producer <i>doluysa</i>, consumer <i>boşsa</i> bekler. Örn. web sunucusu, <code>grep foo f | wc -l</code>.</p>
+<pre>int buffer[MAX], fill=0, use=0, count=0;
+void put(int v) { buffer[fill] = v;
+  fill = (fill+1) % MAX; count++; }
+int get() { int tmp = buffer[use];
+  use = (use+1) % MAX; count--; return tmp; }
+cond_t empty, fill_cv; mutex_t mutex; // DOĞRU
+void *producer(void *arg) {
+  for (int i=0; i&lt;loops; i++) {
+    lock(&amp;mutex);                           // p1
+    while (count==MAX) wait(&amp;empty,&amp;mutex);//p2-3
+    put(i);                                 // p4
+    signal(&amp;fill_cv); unlock(&amp;mutex); } }  // p5-6
+void *consumer(void *arg) {
+  while (1) {
+    lock(&amp;mutex);                           // c1
+    while (count==0) wait(&amp;fill_cv,&amp;mutex);//c2-3
+    int tmp = get();                        // c4
+    signal(&amp;empty); unlock(&amp;mutex); } }    // c5-6</pre>
+<table><tr><th>Sürüm</th><th>Ne olur?</th></tr>
+<tr><td><b>tek CV + if</b></td><td>Tc1 uyur → Tp put, Tc1 Ready → Tc2 araya girip alır → Tc1 kontrol etmeden get → <i>assert, boş buffer</i></td></tr>
+<tr><td><b>tek CV + while</b></td><td>Tc1,Tc2 uyur → Tp put, uyur → Tc1 alır, signal <i>Tc2'yi</i> uyandırır → buffer boş, Tc2 uyur → <i>herkes uyur</i></td></tr>
+<tr><td><b>iki CV + while</b></td><td><i>doğru</i>: producer empty'de bekler fill'e signal; consumer tersi</td></tr></table>
+<p><b>Mesa:</b> uyanan yalnız <i>Ready</i> olur, durum değişebilir → <i>while şart</i> (pthread böyle). <b>Hoare:</b> uyanan hemen çalışır. <b>Spurious wakeup</b> da while ister.</p>
+<div class="q"><b>MAX=3:</b> put A, put B, get→A, put C, put D → fill=1, use=1, count=3, buffer [D,B,C]; bir put daha → uyur.</div>
+<p><b>Covering condition:</b> bytesLeft=0; Ta allocate(100), Tb allocate(10) uyur; free(50) + signal Ta'yı seçerse Tb boşuna bekler → <i>broadcast + while</i> (Tb ilerler, bytesLeft=40). Bedel: thundering herd.</p>
+<pre>void *allocate(int size) { lock(&amp;m);
+  while (bytesLeft &lt; size) wait(&amp;c, &amp;m);
+  void *p = ...; bytesLeft -= size;
+  unlock(&amp;m); return p; }
+void free(void *p, int size) { lock(&amp;m);
+  bytesLeft += size; broadcast(&amp;c); unlock(&amp;m); }</pre>
+
+<h2>16 · Semaphore</h2>
+<pre>#include &lt;semaphore.h&gt;
+sem_t s; sem_init(&amp;s, 0, X); // 0: thread'ler arası
+sem_wait(&amp;s); // değer--; &lt;0 ise uyu
+sem_post(&amp;s); // değer++; bekleyen birini uyandır</pre>
+<p><i>Negatif değerin mutlak değeri = bekleyen sayısı</i>. Son değer = <i>başlangıç + post − wait</i>. Uyanan thread değeri tekrar azaltmaz. post beklemez ve <i>hatırlanır</i> (CV signal'i kaybolur). Dijkstra: wait=<b>P</b>, post=<b>V</b>.</p>
+<table><tr><th>Kullanım</th><th>Başlangıç X</th><th>Yanlış seçilirse</th></tr>
+<tr><td>Lock (binary)</td><td><i>1</i></td><td>0: kimse giremez; 2: iki thread içeride</td></tr>
+<tr><td>Sıralama (parent wait, child post)</td><td><i>0</i></td><td>1: parent beklemeden geçer</td></tr>
+<tr><td>Bounded buffer</td><td>empty <i>MAX</i>, full <i>0</i>, mutex <i>1</i></td><td>empty 0: producer hiç başlayamaz</td></tr>
+<tr><td>rwlock / forks[i]</td><td>lock <i>1</i>, writelock <i>1</i> / <i>1</i></td><td></td></tr></table>
+<p><b>Kural:</b> X = başta uyumadan geçebilecek thread sayısı.</p>
+<div class="q"><b>X=0:</b> 3 wait → −1, −2, <i>−3</i> (3 uyuyan); 1 post → <i>−2</i>. <b>X=2:</b> 4 wait → 1, 0, −1, −2 (T3, T4 uyur); 4 post → −1, 0, 1, 2.<br><b>Lock X=1:</b> T0 wait 0 (girer) → T1 wait −1 (uyur) → T0 post 0 (T1 uyanır) → T1 post 1.<br><b>Sıralama X=0:</b> parent önce: −1 uyur → child post 0 → uyanır. Child önce: post 1 → parent wait 0, <i>uyumaz</i>. İkisinde de begin, child, end.</div>
+
+<h2>17 · Bounded Buffer (Semaphore)</h2>
+<pre>sem_init(&amp;empty,0,MAX); sem_init(&amp;full,0,0);
+sem_init(&amp;mutex,0,1);
+// producer               // consumer
+sem_wait(&amp;empty);         sem_wait(&amp;full);
+sem_wait(&amp;mutex);         sem_wait(&amp;mutex);
+put(i);                   tmp = get();
+sem_post(&amp;mutex);         sem_post(&amp;mutex);
+sem_post(&amp;full);          sem_post(&amp;empty);</pre>
+<p><b>mutex yoksa</b> (MAX&gt;1, çok producer): iki producer aynı fill'e yazar → veri ezilir, bir yer boş kalır.</p>
+<p><b>wait(mutex) en dıştaysa DEADLOCK:</b> consumer mutex'i alır (1→0), full'da uyur (0→−1, mutex elinde); producer mutex'te uyur (0→−1). <i>Hold and wait</i>. Kural: <i>önce koşul, sonra mutex</i>. post sırası deadlock yapmaz, yalnız performans.</p>
+<div class="q"><b>empty=4, consumer yok, 5 producer:</b> empty 3,2,1,0,<i>−1</i>; full 1,2,3,4,4; P5 empty'de uyur; mutex=1.</div>
+
+<h2>18 · Reader-Writer, Dining Philosophers, Zemaphore</h2>
+<pre>typedef struct { sem_t lock, writelock;  // 1, 1
+                 int readers; } rwlock_t; // 0
+void acquire_readlock(rwlock_t *rw) {
+  sem_wait(&amp;rw-&gt;lock); rw-&gt;readers++;
+  if (rw-&gt;readers == 1) sem_wait(&amp;rw-&gt;writelock);
+  sem_post(&amp;rw-&gt;lock); }     // ilk reader kilitler
+void release_readlock(rwlock_t *rw) {
+  sem_wait(&amp;rw-&gt;lock); rw-&gt;readers--;
+  if (rw-&gt;readers == 0) sem_post(&amp;rw-&gt;writelock);
+  sem_post(&amp;rw-&gt;lock); }     // son reader açar
+// writer: sem_wait / sem_post(&amp;rw-&gt;writelock)</pre>
+<p>Çok reader <i>ya da</i> tek writer. lock yalnız readers sayacını korur. Reader sürekli gelirse <i>writer starvation</i>.</p>
+<div class="q"><table><tr><th></th><th>R1 al</th><th>R2 al</th><th>W</th><th>R3 al</th><th>R1 bır.</th><th>R2 bır.</th><th>R3 bır.</th></tr>
+<tr><th>readers</th><td>1</td><td>2</td><td>2</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><th>writelock</th><td>0</td><td>0</td><td>−1 uyur</td><td>−1</td><td>−1</td><td>−1</td><td>0, W uyanır</td></tr></table></div>
+<pre>int left(int p)  { return p; }
+int right(int p) { return (p+1) % 5; }
+void getforks(int p) {
+  if (p == 4) { sem_wait(&amp;forks[right(p)]); // ters
+                sem_wait(&amp;forks[left(p)]); }
+  else { sem_wait(&amp;forks[left(p)]);
+         sem_wait(&amp;forks[right(p)]); } }
+void putforks(int p) { sem_post(&amp;forks[left(p)]);
+                       sem_post(&amp;forks[right(p)]); }</pre>
+<p>Herkes önce solu alırsa herkes sağı bekler → <i>deadlock</i>. P4 ters alınca <i>circular wait kırılır</i>. <b>Deadlock'un 4 koşulu:</b> mutual exclusion, hold and wait, no preemption, circular wait; biri kırılırsa deadlock olmaz.</p>
+<pre>void Zem_wait(Zem_t *s) {   // lock + CV
+  Mutex_lock(&amp;s-&gt;lock);
+  while (s-&gt;value &lt;= 0) 
+    Cond_wait(&amp;s-&gt;cond, &amp;s-&gt;lock);
+  s-&gt;value--; Mutex_unlock(&amp;s-&gt;lock); }
+void Zem_post(Zem_t *s) {
+  Mutex_lock(&amp;s-&gt;lock); s-&gt;value++;
+  Cond_signal(&amp;s-&gt;cond); Mutex_unlock(&amp;s-&gt;lock); }</pre>
+<p>Zemaphore (Linux gibi): önce bekler sonra azaltır, <i>değer hiç negatif olmaz</i>.</p>
+
+<h2>Sık Karıştırılanlar</h2>
+<p><b>signal ≠ sem_post:</b> signal kaybolur, post değerde saklanır. <b>yield ≠ park:</b> ready / blocked. <b>TAS ≠ CAS:</b> koşulsuz / koşullu yazar. <b>while tek başına yetmez:</b> iki CV de gerekir. <b>Deadlock ≠ starvation:</b> kimse ilerlemez / biri hep bekler. <b>Critical section ≠ race:</b> kod parçası / hata durumu. <b>Lock varken interrupt gelebilir:</b> yalnız aynı lock'u isteyen giremez.</p>
+</div></div>
+</body>
+</html>
