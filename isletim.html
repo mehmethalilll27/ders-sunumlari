@@ -928,6 +928,8 @@ ol.steps.fCvPn.on{display:flex}
 #fBkTez h2{font-size:32px}
 #fBkTzT td,#fBkTzT th{padding:4px 8px;font-size:15px}
 #fBkTez .n3{display:inline-flex;gap:3px}
+#fBkTez .tr{text-transform:none;letter-spacing:0;font-weight:600;color:var(--soft);white-space:nowrap}
+#fBkTez h2 .tr{font-size:.62em}
 #fBkTez .n3 input{width:36px;padding:3px 0;text-align:center;font:700 15px var(--mono);border:1.5px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
 #fBkTzT tr.ok td{background:var(--green-bg)}
 #fBkTzT tr.no td{background:var(--red-bg)}
@@ -948,6 +950,17 @@ ol.steps.fCvPn.on{display:flex}
 .fSwT .p td{color:var(--red);font-weight:800} .fSwT .e td{color:var(--blue)} .fSwT .i td{color:var(--violet)}
 .fSwT small{font-size:13px;line-height:0;font-weight:700;color:var(--violet);vertical-align:5px;margin-left:3px}
 .fSwT td.cur{background:var(--red)}
+#fSwGrid .o th,#fSwGrid .o td{height:20px;background:#eef1f6;color:var(--soft);font-size:12px;font-weight:700}
+#fSwGrid .o td.cur{background:var(--red-bg,#fbe9e6);color:var(--red);font-weight:800}
+#fSwGrid .r td{font-size:18px;height:32px} #fSwGrid .r td.past{color:#8d95a8}
+.fSwQ{display:flex;align-items:center;gap:7px;min-height:46px;font-size:14px;color:var(--soft)}
+.fSwQ .qt{width:178px;flex:none;line-height:1.25} .fSwQ .qt b{color:var(--ink);display:block}
+.fSwQ .qc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;height:46px;padding:0 9px;border:1.5px solid var(--line);border-radius:9px;background:var(--card)}
+.fSwQ .qc b{font:800 18px/1.1 var(--mono);color:var(--ink)} .fSwQ .qc small{font-size:12px;line-height:1.2;white-space:nowrap}
+.fSwQ .qc.out{border-color:var(--red);background:#fbe9e6} .fSwQ .qc.out b,.fSwQ .qc.out small{color:var(--red)}
+.fSwQ .qe{margin-left:6px;line-height:1.25;min-width:0}
+.fSwQ .qn{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;white-space:nowrap} .fSwQ .qn .qc{border:2px dashed #c98a1b;background:var(--amber-bg)} .fSwQ .qn .qc b,.fSwQ .qn .qc small{color:#80500b}
+#fSwGrid .o td.next{background:var(--amber-bg);color:#80500b;font-weight:800} #fSwGrid .r td.next{box-shadow:inset 0 0 0 2.5px #f0b445}
 .fSwSt li{font-size:14.5px;line-height:1.38} ol.fSwSt{gap:8px}
 .fSwK{display:flex;gap:16px;font-size:14px;color:var(--soft);align-items:center} .fSwK i{display:inline-block;width:16px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid var(--line)}
 .fSwG{width:100%;display:block} .fSwG text{font:600 14px Inter,sans-serif;fill:var(--soft)}
@@ -8212,31 +8225,31 @@ buf[0] = 'a';
 <!-- 20 · BANKER · TEZGÂH -->
 <section class="slide" id="fBkTez" data-title="Tezgâh: Banker güvenlik kontrolü">
   <div class="hd"><p class="eyebrow">20 · Banker algoritması <span class="src">Sistemin Başlangıç Durumu · s.1</span> <span class="pill w">Hoca soracak</span> <span class="pill i">Etkileşimli</span></p>
-    <h2>En baştan tara, Need ≤ Available olanı bitir, elindekini geri al</h2></div>
+    <h2>En baştan tara, Need <span class="tr" lang="tr">(eksiği)</span> ≤ Available <span class="tr" lang="tr">(boştaki)</span> olanı bitir, elindekini geri al</h2></div>
   <div class="row" style="gap:8px">
     <div class="seg" id="fBkTzSeg"><button class="btn ghost sel-on" data-v="hoca">Hocanın örneği</button><button class="btn ghost" data-v="bad">Güvensiz örnek</button><button class="btn ghost" data-v="rnd">Rastgele soru</button></div>
     <button class="btn" id="fBkTzStep">Adım</button><button class="btn ghost" id="fBkTzPlay">Oynat</button><button class="btn ghost" id="fBkTzRst">Sıfırla</button>
-    <button class="btn ghost" id="fBkTzNeed">Need'i gizle</button>
+    <button class="btn ghost" id="fBkTzNeed">Need'i (eksiği) gizle</button>
   </div>
   <div class="split" style="grid-template-columns:1fr 480px;gap:16px">
     <div class="col" style="gap:9px">
       <table class="t" id="fBkTzT"></table>
       <div class="row" style="gap:14px">
-        <span class="lab">Başlangıç Available <span class="n3" id="fBkTzAv"></span></span>
+        <span class="lab">Başlangıç Available (boşta) <span class="n3" id="fBkTzAv"></span></span>
         <span class="lab">Şu an <b id="fBkTzA"></b></span>
       </div>
     </div>
     <div class="col" style="gap:9px">
       <table class="t" id="fBkTzH"></table>
-      <p class="cap">Sınav kâğıdına bu satırları yaz: süreç, karşılaştırma, yeni Available.</p>
+      <p class="cap">Sınav kâğıdına bu satırları yaz: süreç, karşılaştırma, yeni Available (boştaki).</p>
     </div>
   </div>
   <div class="msg sans inf" id="fBkTzMsg"></div>
   <div class="g2" style="gap:12px">
-    <div class="warn small"><b>Hocanın dosyasında eksik:</b> P5'ten sonraki Available yazılmamış: (10, 5, 5) + (0, 0, 2) = <b>(10, 5, 7)</b>, yani toplam kaynak.</div>
+    <div class="warn small"><b>Hocanın dosyasında eksik:</b> P5'ten sonraki Available (boştaki) yazılmamış: (10, 5, 5) + (0, 0, 2) = <b>(10, 5, 7)</b>, yani toplam kaynak.</div>
     <div class="note small"><b>Güvenli sıra tek değildir:</b> hocanın örneğinde P2 → P4 → P5 → P1 → P3 de doğrudur. Sınavda baştan tarayıp hocanınkini yaz.</div>
   </div>
-  <div class="tip small"><span class="lbl">Daha da kısası</span>Üç sayı da sığıyorsa ✓ → Allocation'ı Available'a ekle → P1'den yeniden tara · hiç kimse sığmıyorsa GÜVENSİZ</div>
+  <div class="tip small"><span class="lbl">Daha da kısası</span>Üç sayı da sığıyorsa ✓ → Allocation'ı (elindekini) Available'a (boştakine) ekle → P1'den yeniden tara · hiç kimse sığmıyorsa GÜVENSİZ</div>
 </section>
 
 <!-- 20 · BANKER · İSTEK -->
@@ -8549,6 +8562,7 @@ buf[0] = 'a';
       <button class="btn ghost sm" id="fSwBack">◂ Geri</button><button class="btn sm" id="fSwStep">Adım ▸</button><button class="btn ghost sm" id="fSwPlay">Oynat</button><button class="btn ghost sm" id="fSwAll">Hepsi</button><button class="btn ghost sm" id="fSwReset">Sıfırla</button>
     </div>
     <table class="fSwT" id="fSwGrid"></table>
+    <div class="fSwQ" id="fSwQue"></div>
     <div class="msg sans inf" id="fSwMsg"></div>
     <div class="row" style="gap:10px;align-items:stretch">
       <div class="stat" style="min-width:110px;padding:6px 12px"><b id="fSwMiss" style="font-size:24px">0</b><span>page fault</span></div>
@@ -12430,8 +12444,8 @@ const mcNf = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
     cur = D.av.slice(); done = [0,0,0,0,0]; order = []; hist = []; scan = 0; tried = 0; over = false; chk = {};
     draw(-1);
     const b = bad();
-    if (b >= 0) { over = true; setMsg('fBkTzMsg', 'err', '<b>Geçersiz tablo:</b> P' + (b + 1) + ' için Allocation, Max\'tan büyük. Need negatif olamaz.'); }
-    else setMsg('fBkTzMsg', 'inf', 'Available ' + tup(cur) + '. <b>Adım</b> her basışta bir süreci kontrol eder; biten olunca tarama yeniden P1\'den başlar.');
+    if (b >= 0) { over = true; setMsg('fBkTzMsg', 'err', '<b>Geçersiz tablo:</b> P' + (b + 1) + ' için Allocation (elindeki), Max\'tan (en fazladan) büyük. Need (eksik) negatif olamaz.'); }
+    else setMsg('fBkTzMsg', 'inf', 'Available (boştaki): ' + tup(cur) + '. <b>Adım</b> her basışta bir süreci kontrol eder; biten olunca tarama yeniden P1\'den başlar.');
   }
   function step(){
     if (over) return;
@@ -12445,7 +12459,7 @@ const mcNf = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
       hist.push([i, nd, old, al, cur]);
       chk[i] = ['ok', '✓ bitti'];
       scan = 0; tried = 0;
-      let m = '<b>P' + (i + 1) + ':</b> ' + tup(nd) + ' ≤ ' + tup(old) + ' ✓ tamamlanır. Yeni Available: (' + old.map((x, j) => x + ' + ' + al[j]).join(', ') + ') = <b>' + tup(cur) + '</b>.';
+      let m = '<b>P' + (i + 1) + ':</b> ' + tup(nd) + ' ≤ ' + tup(old) + ' ✓ tamamlanır. Yeni Available (boştaki): (' + old.map((x, j) => x + ' + ' + al[j]).join(', ') + ') = <b>' + tup(cur) + '</b>.';
       if (order.length === 5) { over = true; m += ' Güvenli sıra: <b>' + order.join(' → ') + '</b>. Sistem <b>GÜVENLİ</b>.'; }
       setMsg('fBkTzMsg', 'ok', m);
     } else {
@@ -12454,7 +12468,7 @@ const mcNf = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
       const kalan = done.map((d, j) => d ? '' : 'P' + (j + 1)).filter(Boolean);
       if (tried === kalan.length) {
         over = true;
-        setMsg('fBkTzMsg', 'err', 'Kalan ' + kalan.join(', ') + ' için Need ≤ Available ' + tup(cur) + ' sağlanmıyor. Güvenli sıra yok: sistem <b>GÜVENSİZ</b>. Deadlock olabilir ama kesin değildir.');
+        setMsg('fBkTzMsg', 'err', 'Kalan ' + kalan.join(', ') + ' için Need (eksik) ≤ Available (boştaki) ' + tup(cur) + ' sağlanmıyor. Güvenli sıra yok: sistem <b>GÜVENSİZ</b>. Deadlock (kilitlenme) olabilir ama kesin değildir.');
       } else setMsg('fBkTzMsg', 'wr', '<b>P' + (i + 1) + ':</b> ' + tup(nd) + ' ≤ ' + tup(cur) + ' değil, çünkü ' + 'ABC'[k] + ' için ' + nd[k] + ' > ' + cur[k] + '. Bekler, sıradaki sürece geç.');
     }
     if (over) stop();
@@ -12462,16 +12476,16 @@ const mcNf = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
   }
   const inp = (t, i, v) => '<span class="n3">' + v.map((x, k) => '<input inputmode="numeric" maxlength="2" aria-label="' + t + ' ' + (i < 0 ? '' : 'P' + (i + 1) + ' ') + 'ABC'[k] + '" data-t="' + t + '" data-i="' + i + '" data-k="' + k + '" value="' + x + '">').join('') + '</span>';
   function draw(act){
-    $('fBkTzT').innerHTML = '<tr><th></th><th>Max</th><th lang="en">Allocation</th><th>Need</th><th lang="en">Need ≤ Available?</th></tr>' +
+    $('fBkTzT').innerHTML = '<tr><th></th><th>Max <span class="tr" lang="tr">(en fazla)</span></th><th lang="en">Allocation <span class="tr" lang="tr">(elinde)</span></th><th>Need <span class="tr" lang="tr">(eksik)</span></th><th lang="en">Need ≤ Available? <span class="tr" lang="tr">(yetiyor mu?)</span></th></tr>' +
       D.max.map((m, i) => { const c = chk[i]; const cls = done[i] ? 'ok' : c ? 'no' : '';
         return '<tr class="' + cls + (i === act ? ' cur' : '') + '"><td><b>P' + (i + 1) + '</b></td><td>' + inp('max', i, m) + '</td><td>' + inp('al', i, D.al[i]) + '</td><td class="m" style="color:var(--blue)">' + (hide ? '( ?, ?, ? )' : tup(need(i))) + '</td><td class="m">' + (done[i] ? '✓ bitti' : c ? c[1] : '') + '</td></tr>'; }).join('');
     $('fBkTzAv').innerHTML = inp('av', -1, D.av);
     $('fBkTzA').textContent = tup(cur);
-    let h = '<tr><th>sıra</th><th lang="en">Need ≤ Available</th><th lang="en">+ Allocation = yeni</th></tr>';
+    let h = '<tr><th>sıra</th><th lang="en">Need ≤ Available <span class="tr" lang="tr">(eksik ≤ boşta)</span></th><th lang="en">+ Allocation = yeni <span class="tr" lang="tr">(+ elindeki)</span></th></tr>';
     for (let r = 0; r < 5; r++) { const x = hist[r];
       h += x ? '<tr><td class="m">' + (r + 1) + '. P' + (x[0] + 1) + '</td><td class="m">(' + x[1] + ') ≤ (' + x[2] + ')</td><td class="m">+(' + x[3] + ') = <b>(' + x[4] + ')</b></td></tr>' : '<tr><td class="m">' + (r + 1) + '.</td><td></td><td></td></tr>'; }
     $('fBkTzH').innerHTML = h;
-    $('fBkTzNeed').textContent = hide ? "Need'i göster" : "Need'i gizle";
+    $('fBkTzNeed').textContent = hide ? "Need'i (eksiği) göster" : "Need'i (eksiği) gizle";
   }
   function random(){
     const al = [], max = [];
@@ -12483,8 +12497,8 @@ const mcNf = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
     D = v === 'rnd' ? random() : copy(HOCA);
     if (v === 'bad') D.av = [1,2,2];
     reset();
-    if (v === 'bad') setMsg('fBkTzMsg', 'inf', 'Aynı tablo, yalnız Available <b>(1, 2, 2)</b>. Bazı süreçler biter; hepsi bitebilecek mi?');
-    if (v === 'rnd') setMsg('fBkTzMsg', 'inf', 'Önce kâğıtta çöz: <b>Need</b> gizli. Hazırsan "Need\'i göster", sonra <b>Adım</b> ile karşılaştır.');
+    if (v === 'bad') setMsg('fBkTzMsg', 'inf', 'Aynı tablo, yalnız Available (boştaki) <b>(1, 2, 2)</b>. Bazı süreçler biter; hepsi bitebilecek mi?');
+    if (v === 'rnd') setMsg('fBkTzMsg', 'inf', 'Önce kâğıtta çöz: <b>Need</b> (eksik) gizli. Hazırsan "Need\'i (eksiği) göster", sonra <b>Adım</b> ile karşılaştır.');
   }
   $('fBkTez').addEventListener('change', e => {
     const t = e.target; if (!t.dataset || !t.dataset.t) return;
@@ -12535,8 +12549,26 @@ const mcNf = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
     cut = a.length > 20; refs = a.slice(0, 20); H = sim(refs, cap, alg); k = 0;
   }
   function row(cls, head, f){ return '<tr class="' + cls + '"><th>' + head + '</th>' + H.map((s, j) => f(s, j)).join('') + '</tr>'; }
+  /* bellekteki sayfalar, atılma sırasıyla: soldaki ilk çıkar */
+  function queue(){
+    const T = {FIFO: ['Geliş sırası', 'önce gelen → son gelen'], LRU: ['Kullanım sırası', 'en eski → en yeni'], OPT: ['Sonraki kullanım', 'en uzak → en yakın']}[alg];
+    let h = '<span class="qt"><b>' + T[0] + '</b>' + T[1] + '</span>';
+    const nx = k < refs.length ? '<span class="qn">Sıradaki<span class="qc"><b>' + refs[k] + '</b><small>' + (k + 1) + '. sırada gelecek</small></span></span>' : '';
+    const fr = k ? H[k - 1].fr.filter(x => x !== null) : [];
+    if (!fr.length) { $('fSwQue').innerHTML = h + '<span>bellek boş</span>' + nx; return; }
+    const load = {}, use = {};
+    H.slice(0, k).forEach((s, j) => { if (!s.hit) load[s.p] = j; use[s.p] = j; });
+    const nxt = x => { const j = refs.indexOf(x, k); return j < 0 ? Infinity : j; };
+    const q = fr.map(p => ({p, t: alg === 'FIFO' ? load[p] : alg === 'LRU' ? use[p] : nxt(p)}));
+    q.sort((a, b) => alg !== 'OPT' ? a.t - b.t : a.t === b.t ? load[a.p] - load[b.p] : b.t > a.t ? 1 : -1);
+    const full = fr.length === cap;
+    h += q.map((x, i) => '<span class="qc' + (full && !i ? ' out' : '') + '"><b>' + x.p + '</b><small>' + (x.t === Infinity ? 'bir daha yok' : (x.t + 1) + '. sırada') + '</small></span>').join('<span>→</span>');
+    $('fSwQue').innerHTML = h + '<span class="qe">' + (full ? 'Yeni sayfa gelirse <b style="color:var(--red)">' + q[0].p + '</b> çıkar.' : (cap - fr.length) + ' çerçeve boş, kimse çıkmaz.') + '</span>' + nx;
+  }
   function draw(){
-    let h = row('r', 'referans', (s, j) => '<td class="' + (j === k - 1 ? 'cur' : '') + '">' + s.p + '</td>');
+    queue();
+    let h = row('o', 'geliş sırası', (s, j) => '<td class="' + (j === k - 1 ? 'cur' : j === k ? 'next' : '') + '">' + (j + 1) + '</td>') +
+      row('r', 'referans', (s, j) => '<td class="' + (j === k - 1 ? 'cur' : j === k ? 'next' : j < k ? 'past' : '') + '">' + s.p + '</td>');
     for (let r = 0; r < cap; r++) h += row('', 'çerçeve ' + (r + 1), (s, j) => {
       if (j >= k) return '<td></td>';
       const me = s.i === r, c = s.hit ? (me ? 'hh' : 'h') : (me ? 'n' : '');
