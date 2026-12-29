@@ -4833,22 +4833,30 @@ SELECT Sinif,
        COUNT(*)       AS OgrenciSayisi,
        AVG(Ortalama)  AS SinifOrtalamasi
 FROM Ogrenciler GROUP BY Sinif;</pre>
-      <p class="cap">Labta yarım kalan satır (“devamını idk”). Doğru tamamı bu; yazım doğru, ama komut <b>başarısız</b>:</p>
+      <p class="cap">Labta yarım kalan satır (“devamını idk”). Yazım doğru, ama bu view ile komut <b>başarısız</b>:</p>
 <pre class="code sql sm" style="font-size:13.5px"><span class="hl">create unique clustered index ix_v_sinif_ozet
   on v_sinif_ozet(Sinif);</span></pre>
       <div class="msg err" lang="en" style="font-size:13px">Msg 1939, Level 16 · Cannot create index on view 'v_sinif_ozet' because the view is not schema bound.</div>
       <div class="note" style="font-size:14px"><span class="lbl">Bağlantı</span>Kalıp ve OLAP / OLTP. <button class="btn ghost back" data-goto="fViewIdx">↩ 03 · İndeksli view</button></div>
     </div>
     <div class="col" style="gap:8px">
-      <p class="cap" style="font-weight:700">Her düzeltme bir sonraki engele çıkar <span class="pill i">Ek bilgi: 4512, 10138, 10125, 8662</span></p>
-      <ol class="steps" style="gap:8px">
-        <li class="frag" style="font-size:15px"><code>with schemabinding</code> yok → <b>Msg 1939</b>.</li>
-        <li class="frag" style="font-size:15px">Eklenip <code>from Ogrenciler</code> kalırsa → Msg 4512: iki parçalı ad şart, <code>dbo.Ogrenciler</code>.</li>
-        <li class="frag" style="font-size:15px">GROUP BY'lı indeksli view'de <code>COUNT(*)</code> olmaz → <code>COUNT_BIG(*)</code> (Msg 10138).</li>
-        <li class="frag" style="font-size:15px"><code>AVG</code> yasak (Msg 10125) → <b>SUM + COUNT_BIG sakla</b>, ortalamayı sorguda böl.</li>
-        <li class="frag" style="font-size:15px">Ortalama NULL alabilir → <code>sum(Ortalama)</code> Msg 8662 → <code>sum(isnull(…,0))</code>.</li>
+      <p class="cap" style="font-weight:700">Doğru hâli: dört düzeltme <span class="pill i">Ek bilgi: 4512, 10138, 10125, 8662</span></p>
+<pre class="code sql sm" style="font-size:13px;line-height:1.5">drop view v_sinif_ozet;
+GO
+create view dbo.v_sinif_ozet <span class="hl">with schemabinding</span> as
+select Sinif, <span class="hl">COUNT_BIG(*)</span> as OgrenciSayisi,
+       <span class="hl">SUM(isnull(Ortalama,0))</span> as ToplamPuan
+from <span class="hl">dbo.</span>Ogrenciler group by Sinif;
+GO
+create unique clustered index ix_v_sinif_ozet
+  on dbo.v_sinif_ozet(Sinif);</pre>
+      <ol class="steps" style="gap:5px">
+        <li class="frag" style="font-size:14px"><code>with schemabinding</code> yoksa → <b>Msg 1939</b>.</li>
+        <li class="frag" style="font-size:14px"><code>dbo.</code> yoksa → Msg 4512: iki parçalı ad şart.</li>
+        <li class="frag" style="font-size:14px"><code>COUNT(*)</code> kalırsa → Msg 10138, <code>COUNT_BIG(*)</code> yaz.</li>
+        <li class="frag" style="font-size:14px"><code>AVG</code> yasak (Msg 10125) → <code>SUM</code>; NULL olabildiği için <code>isnull</code> (yoksa Msg 8662).</li>
       </ol>
-      <div class="sol frag" style="font-size:15px"><span class="lbl">Sonuç</span>Beş düzeltmenin hepsi = labtaki <b>v_sehir_ozet</b> (sonraki slayt). Gruplama Sinif yerine Sehir.</div>
+      <div class="sol frag" style="font-size:14px"><span class="lbl">Ortalama</span>Okurken böl: <code>ToplamPuan*1.0 / OgrenciSayisi</code>. NULL not 0 sayılır, AVG'den düşük çıkabilir. Aynı kalıp: <b>v_sehir_ozet</b> (sonraki slayt).</div>
     </div>
   </div>
   <div class="tip" style="font-size:15.5px"><span class="lbl">Daha da kısası</span>indeksli view = schemabinding + dbo. + COUNT_BIG(*) + AVG yok + SUM'da NULL yok</div>
