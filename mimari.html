@@ -3133,7 +3133,7 @@ z++;</pre>
 <!-- parça: 06-datapath-r-i-ls.html -->
 <!-- 06 · Tek çevrim datapath: R, I, LW, SW -->
 <section class="slide" id="fRtype" data-sec="06 · Tek çevrim datapath: R, I, LW, SW" data-title="R-type: ADD" data-cikmis="fZK3">
-  <div class="hd"><p class="eyebrow">06 · Tek çevrim datapath <span class="src">Bil. Mim. 04 · s.19–22</span> <span class="pill w">★ Sınavda</span></p>
+  <div class="hd"><p class="eyebrow">06 · Tek çevrim datapath <span class="src">Bil. Mim. 04 · s.19–22</span> <span class="pill w">★ Sınavda</span> <span class="pill no">★ Hoca dedi</span></p>
     <h2>ADD rd, rs, rt: iki register oku, topla, rd'ye yaz</h2></div>
   <table class="t">
     <tr><th>31–26</th><th>25–21</th><th>20–16</th><th>15–11</th><th>10–6</th><th>5–0</th></tr>
@@ -3160,7 +3160,7 @@ PC ← PC + 4</pre>
 </section>
 
 <section class="slide" id="fItype" data-title="I-type: ADDI">
-  <div class="hd"><p class="eyebrow">06 · Tek çevrim datapath <span class="src">Bil. Mim. 04 · s.23–25</span> <span class="src">defter</span> <span class="pill w">★ Sınavda</span></p>
+  <div class="hd"><p class="eyebrow">06 · Tek çevrim datapath <span class="src">Bil. Mim. 04 · s.23–25</span> <span class="src">defter</span> <span class="pill w">★ Sınavda</span> <span class="pill no">★ Hoca dedi</span></p>
     <h2>ADDI rt, rs, imm: rt hedef, 2. operand sext(imm)</h2></div>
   <table class="t">
     <tr><th>31–26</th><th>25–21</th><th>20–16</th><th>15–0</th></tr>
@@ -3186,7 +3186,7 @@ PC ← PC + 4</pre>
 </section>
 
 <section class="slide" id="fLwSw" data-title="LW ve SW" data-cikmis="fZK3">
-  <div class="hd"><p class="eyebrow">06 · Tek çevrim datapath <span class="src">Bil. Mim. 04 · s.26–32</span> <span class="src">defter</span> <span class="pill w">★ Sınavda</span></p>
+  <div class="hd"><p class="eyebrow">06 · Tek çevrim datapath <span class="src">Bil. Mim. 04 · s.26–32</span> <span class="src">defter</span> <span class="pill w">★ Sınavda</span> <span class="pill no">★ Hoca dedi</span></p>
     <h2>LW/SW: EA = GPR[base] + sext(offset)</h2></div>
   <div class="g2" style="gap:20px">
     <div class="card col" style="gap:8px;padding:14px 18px"><h3>LW rt, offset(base) · opcode 35 (100011)</h3>
@@ -3300,7 +3300,7 @@ PC ← PC + 4</pre>
 <!-- parça: 07-kontrol.html -->
 <!-- 07 · Kontrol akışı ve kontrol birimi (datapath tezgâhının JS'i 06 parçasında) -->
 <section class="slide" id="fJmp" data-sec="07 · Kontrol akışı ve kontrol birimi" data-title="J: koşulsuz atlama">
-  <div class="hd"><p class="eyebrow">07 · Kontrol akışı <span class="src">Bil. Mim. 04 · s.35–38, 54</span> <span class="pill w">★ Sınavda</span></p>
+  <div class="hd"><p class="eyebrow">07 · Kontrol akışı <span class="src">Bil. Mim. 04 · s.35–38, 54</span> <span class="pill w">★ Sınavda</span> <span class="pill no">★ Hoca dedi</span></p>
     <h2>J: PC ← {PC+4[31:28], imm26, 00}</h2></div>
   <div class="g2" style="grid-template-columns:1.1fr 1fr;gap:22px">
     <div class="col" style="gap:10px">
@@ -3327,7 +3327,7 @@ PC ← PC + 4</pre>
 </section>
 
 <section class="slide" id="fBeq" data-title="BEQ: koşullu dallanma">
-  <div class="hd"><p class="eyebrow">07 · Kontrol akışı <span class="src">Bil. Mim. 04 · s.39–40</span> <span class="pill w">★ Sınavda</span> <span class="pill i">Son ders notu: BEQ yok</span></p>
+  <div class="hd"><p class="eyebrow">07 · Kontrol akışı <span class="src">Bil. Mim. 04 · s.39–40</span> <span class="pill w">★ Sınavda</span> <span class="pill no">Hoca dedi: BEQ yok</span></p>
     <h2>BEQ: hedef = PC+4 + sext(imm)×4, PCSrc = Branch AND Zero</h2></div>
   <div class="g2" style="grid-template-columns:1.1fr 1fr;gap:22px">
     <div class="col" style="gap:10px">
@@ -5756,7 +5756,7 @@ else:                  PC ← PC + 4</pre>
 
 <!-- parça: 97-son-ders.html -->
 <section class="slide sd-n" id="fSon" data-sec="17 · Son ders: sınav ipuçları" data-title="Son derste ne dendi?" style="gap:12px">
-  <div class="hd"><p class="eyebrow">17 · Son ders <span class="src">defter · 30.12</span> <span class="pill i">Tıklanır</span></p>
+  <div class="hd"><p class="eyebrow">17 · Son ders <span class="src">defter · 30.12</span> <span class="pill i">Tıklanır</span> <span class="pill no">★ Hoca dedi</span></p>
     <h2 style="font-size:34px">Son dersin ipuçları: cache tasarımı, süre hesabı, komut tipleri</h2></div>
   <div class="g2" style="gap:16px">
     <div class="card za-c a"><h3>Cache tasarımı <span class="pill w">★ Sınavda</span></h3>
@@ -5786,7 +5786,7 @@ else:                  PC ← PC + 4</pre>
 </section>
 
 <section class="slide sd-n" id="fN64" data-title="64 / 16 / 4: adres RAM'e nasıl gider?" style="gap:12px">
-  <div class="hd"><p class="eyebrow">17 · 64 / 16 / 4 <span class="src">defter · 30.12</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Deftere yaz</span></p>
+  <div class="hd"><p class="eyebrow">17 · 64 / 16 / 4 <span class="src">defter · 30.12</span> <span class="pill no">★ Hoca dedi</span> <span class="pill ok">✎ Deftere yaz</span></p>
     <h2>Sol 4 bit satırı, sağ 2 bit sütunu seçer</h2></div>
   <svg class="ch-svg" viewBox="0 0 1104 372" role="img" aria-label="64 byte RAM: 010011 adresi satır 4 ve sütun 3'ü seçer">
 <defs><marker id="mk17ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--green)"/></marker><marker id="mk17ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker></defs>
@@ -5818,7 +5818,7 @@ else:                  PC ← PC + 4</pre>
 </section>
 
 <section class="slide sd-n" id="fN64b" data-title="64 / 16 / 4: aynı adres cache'te" style="gap:11px">
-  <div class="hd"><p class="eyebrow">17 · 64 / 16 / 4 <span class="src">defter · 30.12</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Deftere yaz</span></p>
+  <div class="hd"><p class="eyebrow">17 · 64 / 16 / 4 <span class="src">defter · 30.12</span> <span class="pill no">★ Hoca dedi</span> <span class="pill ok">✎ Deftere yaz</span></p>
     <h2>Aynı 6 bit, üç yöntemde üç ayrı bölünme</h2></div>
   <p style="font-size:17px">Cache 16 byte, blok 4 byte → 16 / 4 = <b>4 line</b>. Adres yine <b class="mono">010011</b>.</p>
   <div class="col" style="gap:7px">
@@ -5839,7 +5839,7 @@ else:                  PC ← PC + 4</pre>
 </section>
 
 <section class="slide sd-n" id="fNTag" data-title="Cache verilmemiş, tag verilmiş" data-cikmis="fZM3 fZM4" style="gap:11px">
-  <div class="hd"><p class="eyebrow">17 · Cache boyutu yok <span class="src">defter · 30.12</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Deftere yaz</span></p>
+  <div class="hd"><p class="eyebrow">17 · Cache boyutu yok <span class="src">defter · 30.12</span> <span class="pill no">★ Hoca dedi</span> <span class="pill ok">✎ Deftere yaz</span></p>
     <h2>Cache verilmemişse onu tag'den bulursun</h2></div>
   <div class="sd-q">Main memory 4 GB, blok 2 KB, direct mapping tag = 10 bit. Cache boyutu kaçtır?</div>
   <div class="split" style="grid-template-columns:1fr 1fr;gap:18px">
@@ -5864,7 +5864,7 @@ else:                  PC ← PC + 4</pre>
 </section>
 
 <section class="slide sd-n" id="fNDes1" data-title="Tasarla: tag 8, line 6, blok 1 KB (1/2)" data-cikmis="fZM1" style="gap:12px">
-  <div class="hd"><p class="eyebrow">17 · Cache tasarla <span class="src">defter · 30.12</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Deftere yaz</span></p>
+  <div class="hd"><p class="eyebrow">17 · Cache tasarla <span class="src">defter · 30.12</span> <span class="pill no">★ Hoca dedi</span> <span class="pill ok">✎ Deftere yaz</span></p>
     <h2>Önce hesap: üç alan, cache ve main memory (1/2)</h2></div>
   <div class="sd-q">Tag biti 8, blok boyutu 1 KB, set değeri 4 way, line 6 bit. Bu bilgilere göre cache tasarlayınız (Direct).</div>
   <div class="g3" style="gap:12px">
@@ -5885,7 +5885,7 @@ else:                  PC ← PC + 4</pre>
 </section>
 
 <section class="slide sd-n" id="fNDes2" data-title="Tasarla: çizim (2/2)" style="gap:10px">
-  <div class="hd"><p class="eyebrow">17 · Cache tasarla <span class="src">defter · 30.12</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Deftere yaz</span></p>
+  <div class="hd"><p class="eyebrow">17 · Cache tasarla <span class="src">defter · 30.12</span> <span class="pill no">★ Hoca dedi</span> <span class="pill ok">✎ Deftere yaz</span></p>
     <h2>Sonra çizim: line seçer, tag onaylar, offset alır (2/2)</h2></div>
   <div style="display:grid;grid-template-columns:770px 1fr;gap:18px;align-items:start">
     <svg class="ch-svg" viewBox="40 0 800 440" role="img" aria-label="Direct cache devresi: tag 8, line 6, offset 10 bit">
@@ -6117,7 +6117,7 @@ else:                  PC ← PC + 4</pre>
 </section>
 
 <section class="slide pf-n" id="fPcpi" data-title="Ortalama CPI ve süre: sınav yolu" data-cikmis="fZP1" style="gap:11px">
-  <div class="hd"><p class="eyebrow">18 · CPI <span class="src">Performas · s.5–6</span> <span class="src">defter · 30.12</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Deftere yaz</span></p>
+  <div class="hd"><p class="eyebrow">18 · CPI <span class="src">Performas · s.5–6</span> <span class="src">defter · 30.12</span> <span class="pill no">★ Hoca dedi</span> <span class="pill ok">✎ Deftere yaz</span></p>
     <h2>Üç adım: toplam cycle, CPI, süre</h2></div>
   <div class="g3" style="gap:12px">
     <div class="card" style="padding:11px 16px"><h3>1 · Toplam cycle</h3><p style="font-size:16px">Σ (komut adedi × cycle)</p></div>
