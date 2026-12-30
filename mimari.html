@@ -5882,12 +5882,70 @@ else:                  PC ← PC + 4</pre>
   </div>
 </section>
 
-<section class="slide qs" id="fZM1" data-sec="Çıkmış · 1 · Cache mapping" data-title="1 · 4 GB / 4 MB / 1 KB / 4-way" style="gap:11px">
+<section class="slide" id="fZMa" data-sec="Çıkmış · 1 · Cache mapping" data-title="1 · Mapping'in mantığı: otopark" style="gap:12px">
+  <div class="hd"><p class="eyebrow">Çıkmış · 1 · Önce mantığı <span class="pill w">Sorudan önce oku</span></p>
+    <h2 style="font-size:32px">Soru aslında tek şey soruyor: blok cache’te nereye konur, nasıl bulunur?</h2></div>
+  <p style="font-size:17px"><b>Otopark gibi düşün:</b> cache = 4096 park yeri (<b>line</b>), RAM’deki bloklar = arabalar. <b>Mapping</b> = “hangi araba nereye park edebilir?” kuralı.</p>
+  <div class="g3" style="gap:14px">
+    <div class="card frag" style="padding:12px 16px"><h3 style="font-size:20px">Direct <small class="soft" style="font-size:15px;font-weight:600">plakasına göre tek yer</small></h3>
+      <div class="mg" style="grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0"><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div></div>
+      <p style="font-size:16px;line-height:1.4">Yeri baştan belli: <b>1 yere</b> bakılır. Ucuz ve basit, ama aynı yere düşen çok araba var: <b>çakışma çok</b>.</p></div>
+    <div class="card frag" style="padding:12px 16px"><h3 style="font-size:20px">Associative <small class="soft" style="font-size:15px;font-weight:600">istediği boş yer</small></h3>
+      <div class="mg" style="grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0"><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div></div>
+      <p style="font-size:16px;line-height:1.4">Her yere park edebilir: ararken <b>4096 yere</b> aynı anda bakılır. Esnek, ama <b>pahalı</b>.</p></div>
+    <div class="card frag" style="padding:12px 16px"><h3 style="font-size:20px">4-way set <small class="soft" style="font-size:15px;font-weight:600">tek sıra, 4 yerden biri</small></h3>
+      <div class="mg" style="grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0"><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc vw" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div><div class="mc" style="height:24px"></div></div>
+      <p style="font-size:16px;line-height:1.4">Sırası (<b>set</b>) belli, sıradaki yeri serbest: <b>4 yere</b> bakılır. <b>İkisinin ortası</b>.</p></div>
+  </div>
+  <p class="cap" style="font-size:14px">Yeşil = arabanın park edebileceği yer. Şemada 16 yer çizildi, soruda 4096 yer var. 4-way’de her satır bir set: 4096 / 4 = 1024 set.</p>
+  <table class="t" style="font-size:16px">
+    <tr class="frag"><td colspan="3"><b>Örnek: 5000 numaralı blok nereye gider?</b> <span class="soft">mod = bölümden kalan (yeri verir), bölüm = tag (o yerde kimin durduğunu söyler)</span></td></tr>
+    <tr class="frag"><td><b>Direct</b></td><td>5000 mod 4096 = 904 → <b>904. line</b>, tag <b>1</b></td><td class="m">1 × 4096 + 904 = 5000 ✓</td></tr>
+    <tr class="frag"><td><b>Associative</b></td><td><b>herhangi bir line</b>, tag <b>5000</b></td><td>yer bilgisi yok, numaranın tamamı tag</td></tr>
+    <tr class="frag"><td><b>4-way set</b></td><td>5000 mod 1024 = 904 → <b>904. set</b>, 4 line’dan biri, tag <b>4</b></td><td class="m">4 × 1024 + 904 = 5000 ✓</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="fZMb" data-title="1 · Adres neden bölünür, bitler nereden?" style="gap:9px">
+  <div class="hd"><p class="eyebrow">Çıkmış · 1 · Önce mantığı <span class="pill w">Bitler nereden geliyor?</span></p>
+    <h2 style="font-size:32px">Adresin her parçası bir soruyu cevaplar</h2></div>
+  <div class="g3" style="gap:14px">
+    <div class="card frag" style="padding:10px 16px"><h3 style="color:var(--green)">line / set</h3><p style="font-size:16px"><b>Hangi yere bakayım?</b> Park yerinin ya da sıranın numarası.</p></div>
+    <div class="card frag" style="padding:10px 16px"><h3 style="color:var(--amber)">tag</h3><p style="font-size:16px"><b>Oradaki gerçekten benim bloğum mu?</b> Aynı yere çok blok gelebilir, plakaya bakılır.</p></div>
+    <div class="card frag" style="padding:10px 16px"><h3 style="color:var(--blue)">BO (block offset)</h3><p style="font-size:16px"><b>Bloğun içinde kaçıncı byte?</b> Blok bulundu, istenen byte seçilir.</p></div>
+  </div>
+  <p class="frag" style="font-size:17px"><b>Bit sayısı için hep aynı soru:</b> “Kaç tane var, 2’nin kaçıncı kuvveti?” Üs = bit sayısı.</p>
+  <table class="t za-t" style="font-size:16px">
+    <tr class="frag"><td><b>Adres</b></td><td>bellekte 4 GB = 2<sup>32</sup> byte var</td><td><b>32 bit</b></td></tr>
+    <tr class="frag"><td><b>BO</b></td><td>blokta 1 KB = 2<sup>10</sup> byte var</td><td><b>10 bit</b></td></tr>
+    <tr class="frag"><td><b>line</b></td><td>cache / blok = 2<sup>22</sup> / 2<sup>10</sup> = 2<sup>12</sup> = 4096 line var</td><td><b>12 bit</b></td></tr>
+    <tr class="frag"><td><b>set</b></td><td>line / way = 4096 / 4 = 1024 = 2<sup>10</sup> set var</td><td><b>10 bit</b></td></tr>
+    <tr class="frag"><td><b>tag</b></td><td>sayılmaz, <b>geriye kalandır</b>: 32 − (line ya da set) − BO</td><td><b>yönteme göre</b></td></tr>
+  </table>
+  <div class="col" style="gap:7px">
+    <div class="za-r frag"><b>Direct</b><div class="ab-s"><i class="ab-t" style="--n:10">tag 10</i><i class="ab-l" style="--n:12">line 12</i><i class="ab-b" style="--n:10">BO 10</i></div><span>32 − 12 − 10 = <b>10</b> bit tag</span></div>
+    <div class="za-r frag"><b>Associative</b><div class="ab-s"><i class="ab-t" style="--n:22">tag 22</i><i class="ab-b" style="--n:10">BO 10</i></div><span>32 − 10 = <b>22</b> bit tag · line alanı yok</span></div>
+    <div class="za-r frag"><b>4-way set</b><div class="ab-s"><i class="ab-t" style="--n:12">tag 12</i><i class="ab-l" style="--n:10">set 10</i><i class="ab-b" style="--n:10">BO 10</i></div><span>32 − 10 − 10 = <b>12</b> bit tag</span></div>
+  </div>
+  <div class="note frag" style="font-size:16px;padding:9px 14px"><b>Associative’de line alanı neden yok?</b> Blok her yere girebilir, bu yüzden adres yer söyleyemez. Yer bitleri de tag’e katılır.</div>
+</section>
+
+<section class="slide" id="fZMc" data-title="1 · “Açıklayınız” kısmına ne yazılır?" style="gap:14px">
+  <div class="hd"><p class="eyebrow">Çıkmış · 1 · Önce mantığı <span class="pill ok">Sınava yaz</span></p>
+    <h2 style="font-size:32px">“Açıklayınız” = nereye gider, kaç karşılaştırma, artısı eksisi</h2></div>
+  <p style="font-size:17px">Her yöntem için adres çubuğunu çiz, altına bu cümleleri yaz (j = blok numarası):</p>
+  <div class="tip frag"><div style="display:grid;grid-template-columns:230px 520px;gap:14px;align-items:center;margin-bottom:8px"><b style="font-size:19px">Direct</b><div class="ab-s"><i class="ab-t" style="flex:10 1 0">tag 10</i><i class="ab-l" style="flex:12 1 0">line 12</i><i class="ab-b" style="flex:10 1 0">BO 10</i></div></div>Her blok <b>tek bir line’a</b> gider: j mod 4096. O line’ın tag’iyle <b>1 karşılaştırma</b> yapılır. Ucuz ve basittir, ama aynı line’a düşen bloklar birbirini atar: çakışma çoktur.</div>
+  <div class="tip frag"><div style="display:grid;grid-template-columns:230px 520px;gap:14px;align-items:center;margin-bottom:8px"><b style="font-size:19px">Associative</b><div class="ab-s"><i class="ab-t" style="flex:22 1 0">tag 22</i><i class="ab-b" style="flex:10 1 0">BO 10</i></div></div>Blok <b>herhangi bir line’a</b> gider. Nerede olduğu bilinmediği için <b>4096 tag aynı anda</b> karşılaştırılır. Esnektir, çakışma azdır, ama donanımı pahalıdır.</div>
+  <div class="tip frag"><div style="display:grid;grid-template-columns:230px 520px;gap:14px;align-items:center;margin-bottom:8px"><b style="font-size:19px">4-way set associative</b><div class="ab-s"><i class="ab-t" style="flex:12 1 0">tag 12</i><i class="ab-l" style="flex:10 1 0">set 10</i><i class="ab-b" style="flex:10 1 0">BO 10</i></div></div>Blok <b>tek bir sete</b> gider: j mod 1024. Setteki <b>4 line’dan birine</b> yerleşir, <b>4 karşılaştırma</b> yapılır. Maliyeti ve çakışması ikisinin ortasıdır.</div>
+  <div class="sol frag"><span class="lbl">Üçünde de son adım</span>Tag eşleşirse <b>hit</b>: BO, bloğun içindeki byte’ı seçer. Eşleşmezse <b>miss</b>: blok RAM’den getirilir. &nbsp;<button class="btn ghost" style="font-size:14px;padding:4px 10px" data-goto="fZM1">şimdi soruyu çöz →</button></div>
+</section>
+
+<section class="slide qs" id="fZM1" data-title="1 · 4 GB / 4 MB / 1 KB / 4-way" style="gap:11px">
 <div class="hd"><p class="eyebrow">Çıkmış · 1 · <span lang="en">Cache mapping</span> <span class="pill no">6 sınavda 6 kez çıktı</span> <span class="pill w">aynı sayılarla 2 kez (2017, 2019)</span><br><span class="src" style="margin:0 10px 0 0">Final 2017 · S5B · 20p</span> <span class="src" style="margin:0 10px 0 0">Final 2019 · S3 · 15p</span></p></div>
   <p class="qtext za-q">Bellek boyutu = 4 GB, önbellek (cache) boyutu = 4 MB, blok boyutu (block size) = 1 KB ve set değeri = 4 way. Bu bilgilere göre Direct, Associative ve Set Associative Mapping adresleme işlemlerini açıklayınız.</p>
   <div class="sol frag" style="font-size:16px;padding:9px 14px"><span class="lbl">1 · Üslere çevir</span>4 GB = 2<sup>32</sup> → adres <b>32 bit</b> · blok 1 KB = 2<sup>10</sup> → BO <b>10 bit</b> · cache 4 MB = 2<sup>22</sup> · 4 way = 2<sup>2</sup> <span class="soft">(byte adreslenebilir)</span></div>
   <div class="sol frag" style="font-size:16px;padding:9px 14px"><span class="lbl">2 · Say</span>line = cache / blok = 2<sup>22</sup> / 2<sup>10</sup> = <b>2<sup>12</sup></b> = 4096 · set = line / way = 2<sup>12</sup> / 2<sup>2</sup> = <b>2<sup>10</sup></b> = 1024</div>
-  <p class="frag" style="font-size:16px"><b>3 · Böl.</b> Tag = adres − (line ya da set) − BO. <b>Sınava bu dört satırı yaz</b> (j = blok no):</p>
+  <p class="frag" style="font-size:16px"><b>3 · Böl.</b> Tag = adres − (line ya da set) − BO. <b>Sınava bu dört satırı yaz</b> (j = blok no): &nbsp;<button class="btn ghost" style="font-size:14px;padding:4px 10px" data-goto="fZMa">← mantığı</button></p>
   <div class="col" style="gap:8px">
     <div class="za-r frag"><b>Physical</b><div class="ab-s"><i class="ab-t" style="--n:22">blok no 22</i><i class="ab-b" style="--n:10">BO 10</i></div><span>32 bit = blok no + blok içi yer (BO)</span></div>
     <div class="za-r frag"><b>Direct</b><div class="ab-s"><i class="ab-t" style="--n:10">tag 10</i><i class="ab-l" style="--n:12">line 12</i><i class="ab-b" style="--n:10">BO 10</i></div><span>Blok <b>tek line’a</b> gider: j mod 4096. Karşılaştırıcı <b>1 × 10 bit</b></span></div>
