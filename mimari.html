@@ -621,6 +621,30 @@ tr.frag,span.frag{transform:none}
 .zd-tight.slide{gap:13px}
 .zd-tight .t td{padding:6px 12px;font-size:15.5px}
 .zd-tight .qtext{font-size:23px}
+
+/* ---------- final ekleri ---------- */
+/* 17 · son ders (.sd-) */
+.sd-q{font-size:20px;line-height:1.4;font-weight:600;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:11px 16px}
+.sd-4{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sd-n .sol,.sd-n .warn,.sd-n .tip,.sd-n .note{font-size:16px;padding:9px 14px}
+.sd-n .za-r{grid-template-columns:112px 440px 1fr}
+.sd-b{font-size:14px!important;padding:4px 10px!important}
+.sd-n svg .t{font-size:15px}
+/* 18 · performans (.pf-) ve CPI tezgâhı (.pt-) */
+.pf-n .sol,.pf-n .warn,.pf-n .tip,.pf-n .note{font-size:16px;padding:9px 14px}
+.pf-n .btn.sm{font-size:14px;padding:4px 10px}
+.pf-i{display:grid;grid-template-columns:150px 30px 1fr 30px 1fr 30px 1fr;align-items:center;text-align:center}
+.pf-i>i{font:800 26px var(--mono);color:var(--muted)}
+.pf-i>div{border:2px solid var(--ink);border-radius:12px;background:var(--card);padding:10px 8px;font-size:18px;font-weight:700;line-height:1.35}
+.pf-i>div b{display:block;border-bottom:2px solid currentColor;width:max-content;margin:0 auto;padding:0 10px}
+.pf-i>div small{display:block;font-size:14.5px;font-weight:600;margin-top:4px;color:var(--soft)}
+.pf-i .g{border-color:var(--green);background:var(--green-bg);color:var(--green)}.pf-i .a{border-color:var(--amber);background:var(--amber-bg);color:var(--amber)}.pf-i .b{border-color:var(--blue);background:var(--blue-bg);color:var(--blue)}
+.pf-w td,.pf-w th{text-align:right}#fPmips .t td{padding:4px 14px}#fPmips .t th{padding:5px 14px}.pf-w td:first-child,.pf-w th:first-child{text-align:left}
+.pt-g{display:grid;grid-template-columns:84px repeat(3,1fr);gap:8px 10px;align-items:center;font-size:15px;font-weight:700}
+.pt-g .numin{width:100%;font-size:17px;padding:5px 8px}.pt-g span{color:var(--soft)}
+.pt-p{display:flex;flex-direction:column;gap:6px}.pt-p .btn{text-align:left;font-size:14px;padding:6px 10px}
+#fPtz .msg{font-size:15.5px;line-height:1.4;padding:10px 14px;border-radius:10px;background:var(--blue-bg);color:#1f449f;min-height:64px}
+#fPtz .msg.ok{background:var(--green-bg);color:var(--green)}#fPtz .msg.err{background:var(--red-bg);color:var(--red)}#fPtz .msg.wr{background:var(--amber-bg);color:#7a4b00}
 </style>
 </head>
 <body>
@@ -2069,7 +2093,7 @@ z++;</pre>
 <!-- F · FİNAL KAPAĞI -->
 <section class="slide cover final" id="fKapak" data-exam="final" data-sec="Final · Giriş" data-title="Final kapağı">
   <div class="cover-text">
-    <p class="eyebrow">Bilgisayar Organizasyonu ve Mimarisi · Final hazırlık · Bil. Mim. 03 · 04 · Memory · <span lang="en">Cache</span></p>
+    <p class="eyebrow">Bilgisayar Organizasyonu ve Mimarisi · Final hazırlık · Bil. Mim. 03 · 04 · Memory · <span lang="en">Cache</span> · Performas</p>
     <h1>ISA ilkeleri, tradeoff’lar ve tek çevrim datapath <em>· final</em></h1>
     <p class="lead">Vizeden sonraki konu: bir ISA’yı oluşturan 10 eleman ve RISC ↔ CISC. <span class="pill no">★ Sınavda · 25P</span> işaretli slaytlar: defterdeki 25 puanlık soru listesi. Vizeyle bağlantılı yerler “Bağlantı” kutusuyla işaretli; M → Vize sekmesinden eski konulara dönülebilir. Memory ve Memory Organization: adres hesabı, ROM/RAM türleri, okuma/yazma ve RAM iç yapısı (decoding tezgâhı). Bil. Mim. 04: komut işleme döngüsü, single/multi-cycle ve MIPS datapath tezgâhı (komut seç, yolu boya). Cache: hafıza karakteristikleri, hiyerarşi, direct / associative / set associative mapping, cache simülatörü ve adres bölme tezgâhı.</p>
     <div class="kh"><span><kbd>→</kbd>ilerlet</span><span><kbd>M</kbd>konu listesi (← → ile Vize/Final)</span></div>
@@ -2122,7 +2146,7 @@ z++;</pre>
 
 <section class="slide" id="fYol2" data-title="Final yol haritası (2/2)">
   <div class="hd"><p class="eyebrow">Final · Yol haritası <span class="src"><span lang="en">Memory · Memory Organization · Cache</span> · 2 / 2</span></p>
-    <h2>Dokuz bölüm daha: bellek organizasyonu ve cache</h2></div>
+    <h2>On bir bölüm daha: bellek, cache ve performans</h2></div>
   <div class="recap">
     <div class="rc frag"><h3>08 · Bellek temelleri ve adres hesabı</h3><p>word · 2^k · adres biti · primary/secondary · logical/physical · 30/22/12</p></div>
     <div class="rc frag with"><h3>09 · ROM ve RAM türleri</h3><p>mask/OTP/EPROM/EEPROM · DRAM ↔ SRAM · PSRAM</p></div>
@@ -2135,6 +2159,10 @@ z++;</pre>
     <div class="rc frag with"><h3>14 · <span lang="en">Direct mapping</span></h3><p>i = j mod m · tag | line | BO · simülatör · örnek A</p></div>
     <div class="rc frag with"><h3>15 · <span lang="en">Associative</span> ve <span lang="en">set</span></h3><p>k-way · karşılaştırma · örnek B çizimi ★ · adres bölme tezgâhı</p></div>
     <div class="rc frag with"><h3>16 · <span lang="en">Replacement</span> ve <span lang="en">write</span></h3><p>LRU/FIFO/LFU · write through/back · line size · split</p></div>
+  </div>
+  <div class="recap" style="margin-top:8px;grid-template-columns:repeat(2,1fr)">
+    <div class="rc frag"><h3>17 · Son ders: sınav ipuçları</h3><p>cache tasarla ★ · cache verilmemiş, tag verilmiş · PC mi buffer mı</p></div>
+    <div class="rc frag with"><h3>18 · Performans</h3><p>cycle time · iron law · ortalama CPI ve süre ★ · MIPS · tezgâh</p></div>
   </div>
   <div class="col frag">
     <p class="cap">Vizeden bağlanan bellek konuları (tıkla → vize slaytı):</p>
@@ -3299,7 +3327,7 @@ PC ← PC + 4</pre>
 </section>
 
 <section class="slide" id="fBeq" data-title="BEQ: koşullu dallanma">
-  <div class="hd"><p class="eyebrow">07 · Kontrol akışı <span class="src">Bil. Mim. 04 · s.39–40</span> <span class="pill w">★ Sınavda</span></p>
+  <div class="hd"><p class="eyebrow">07 · Kontrol akışı <span class="src">Bil. Mim. 04 · s.39–40</span> <span class="pill w">★ Sınavda</span> <span class="pill i">Son ders notu: BEQ yok</span></p>
     <h2>BEQ: hedef = PC+4 + sext(imm)×4, PCSrc = Branch AND Zero</h2></div>
   <div class="g2" style="grid-template-columns:1.1fr 1fr;gap:22px">
     <div class="col" style="gap:10px">
@@ -5726,9 +5754,485 @@ else:                  PC ← PC + 4</pre>
   </div>
 </section>
 
+<!-- parça: 97-son-ders.html -->
+<section class="slide sd-n" id="fSon" data-sec="17 · Son ders: sınav ipuçları" data-title="Son derste ne dendi?" style="gap:12px">
+  <div class="hd"><p class="eyebrow">17 · Son ders <span class="src">defter · 30.12</span> <span class="pill i">Tıklanır</span></p>
+    <h2 style="font-size:34px">Son dersin ipuçları: cache tasarımı, süre hesabı, komut tipleri</h2></div>
+  <div class="g2" style="gap:16px">
+    <div class="card za-c a"><h3>Cache tasarımı <span class="pill w">★ Sınavda</span></h3>
+      <button class="za-i" data-goto="fN64"><em>1</em><span>“Sınava benzer soru: 64 MM, 16 cache, 4 blok”<small>adres RAM'de ve cache'te nasıl aranır?</small></span></button>
+      <button class="za-i" data-goto="fNTag"><em>2</em><span>Main memory var, cache boyutu yok<small>tag'lerden biri verilir, line'ı sen bulursun</small></span></button>
+      <button class="za-i" data-goto="fNDes1"><em>3</em><span>“Tag 8, blok 1 KB, 4-way, line 6: cache tasarlayınız”<small>hesapla, adresi böl, devreyi çiz</small></span></button>
+      <h3 style="margin-top:8px">Performans <span class="pill w">★ Sınavda</span></h3>
+      <button class="za-i" data-goto="fPiron"><em>4</em><span>Komut sayısı ve frekans verilir<small>ortalama cycle'ı bul, frekansa böl</small></span></button>
+    </div>
+    <div class="col" style="gap:12px">
+      <div class="card za-c b"><h3>Datapath <span class="pill w">★ Sınavda</span></h3>
+        <p style="font-size:15.5px">Derste “bunlara bak” denen beş konu: her birinde verinin izlediği yolu çizebil.</p>
+        <div class="sd-4">
+          <button class="za-i" data-goto="fRtype"><em>R</em><span>R-type</span></button>
+          <button class="za-i" data-goto="fItype"><em>I</em><span>I-type</span></button>
+          <button class="za-i" data-goto="fLwSw"><em>L/S</em><span>Load ve Store</span></button>
+          <button class="za-i" data-goto="fJmp"><em>J</em><span>Jump</span></button>
+        </div>
+      </div>
+      <div class="card za-c c"><h3>“BEQ yok” <small>derste alınan not</small></h3>
+        <p style="font-size:15.5px">Bu konuyu silme, vaktin azsa en sona bırak. <button class="btn ghost sd-b" data-goto="fBeq">→ BEQ</button></p>
+      </div>
+    </div>
+  </div>
+  <div class="note"><span class="lbl">Çıkmışlarla uyumlu</span>Tag verilip cache ya da main memory istenen soru daha önce çıktı: <button class="btn ghost sd-b" data-goto="fZM3">tag 7 bit</button> <button class="btn ghost sd-b" data-goto="fZM4">tag 10, 4-way</button> Süre hesabı 6 sınavın 4'ünde var: <button class="btn ghost sd-b" data-goto="fZP1">100 MHz</button></div>
+  <p class="cap">Bunları hoca derste söyledi, kaynağımız defter notu. Yön gösterir ama garanti değildir; diğer konuları da çalış.</p>
+</section>
+
+<section class="slide sd-n" id="fN64" data-title="64 / 16 / 4: adres RAM'e nasıl gider?" style="gap:12px">
+  <div class="hd"><p class="eyebrow">17 · 64 / 16 / 4 <span class="src">defter · 30.12</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Deftere yaz</span></p>
+    <h2>Sol 4 bit satırı, sağ 2 bit sütunu seçer</h2></div>
+  <svg class="ch-svg" viewBox="0 0 1104 372" role="img" aria-label="64 byte RAM: 010011 adresi satır 4 ve sütun 3'ü seçer">
+<defs><marker id="mk17ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--green)"/></marker><marker id="mk17ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker></defs>
+<text x="20" y="28" class="t" style="font-weight:700">İşlemciden gelen adres (6 bit)</text>
+<rect class="ch-ln" x="20" y="40" width="160" height="44"/><rect class="ch-bo" x="180" y="40" width="80" height="44"/>
+<text x="100" y="69" class="m" text-anchor="middle" style="font-size:22px;letter-spacing:.3em;fill:var(--green)">0100</text>
+<text x="222" y="69" class="m" text-anchor="middle" style="font-size:22px;letter-spacing:.3em;fill:var(--blue)">11</text>
+<text x="126" y="126" class="t">MM 64 byte = 2<tspan dy="-6" style="font-size:12px">6</tspan><tspan dy="6">&#8203;</tspan> → adres <tspan style="font-weight:700">6 bit</tspan></text>
+<text x="126" y="152" class="t">blok 4 byte = 2<tspan dy="-6" style="font-size:12px">2</tspan><tspan dy="6">&#8203;</tspan> → sütun <tspan style="font-weight:700">2 bit</tspan></text>
+<text x="126" y="178" class="t">64 / 4 = 16 satır = 2<tspan dy="-6" style="font-size:12px">4</tspan><tspan dy="6">&#8203;</tspan> → <tspan style="font-weight:700">4 bit</tspan></text>
+<rect class="ch-b" x="560" y="24" width="400" height="30" rx="4"/><text x="760" y="45" class="m" text-anchor="middle">2 × 4 decoder</text>
+<rect class="ch-b" x="430" y="90" width="50" height="252" rx="4"/><text class="m" text-anchor="middle" transform="translate(461 216) rotate(-90)">4 × 16 decoder</text>
+<rect class="ch-b" x="560" y="90" width="400" height="252"/>
+<path class="ch-g" d="M560 132H960M560 174H960M560 216H960M560 258H960M560 300H960M660 90V342M760 90V342M860 90V342"/>
+<g class="m" text-anchor="middle"><text x="519" y="106">0000</text><text x="519" y="148">0001</text><text x="519" y="190">⋮</text><text x="519" y="232">0100</text><text x="519" y="274">⋮</text><text x="519" y="316">1111</text></g>
+<path class="ch-g" style="stroke:var(--muted)" d="M480 112H558M480 154H558M480 238H558M480 322H558M610 54V88M710 54V88M810 54V88M910 54V88"/>
+<g class="m" style="fill:var(--blue)"><text x="616" y="76">00</text><text x="716" y="76">01</text><text x="816" y="76">10</text><text x="916" y="76">11</text></g>
+<g class="t" text-anchor="middle"><text x="610" y="116">0</text><text x="710" y="116">1</text><text x="810" y="116">2</text><text x="910" y="116">3</text><text x="610" y="158">4</text><text x="710" y="158">5</text><text x="810" y="158">6</text><text x="910" y="158">7</text><text x="610" y="200">⋮</text><text x="710" y="200">⋮</text><text x="810" y="200">⋮</text><text x="910" y="200">⋮</text><text x="610" y="242">16</text><text x="710" y="242">17</text><text x="810" y="242">18</text><text x="610" y="284">⋮</text><text x="710" y="284">⋮</text><text x="810" y="284">⋮</text><text x="910" y="284">⋮</text><text x="610" y="326">60</text><text x="710" y="326">61</text><text x="810" y="326">62</text><text x="910" y="326">63</text></g>
+<g class="t"><text x="972" y="116">satır 0</text><text x="972" y="158">satır 1</text><text x="972" y="242" style="font-weight:700">satır 4</text><text x="972" y="326">satır 15</text></g>
+<text x="760" y="364" class="t" text-anchor="middle" style="font-weight:700">RAM: 16 satır (blok) × 4 sütun (byte)</text>
+<g class="frag"><path class="ch-wl" d="M100 84V237H428" marker-end="url(#mk17ag)"/><path class="ch-wl" d="M480 238H558" marker-end="url(#mk17ag)"/><rect x="560" y="216" width="400" height="42" style="fill:rgba(47,125,79,.16);stroke:var(--green);stroke-width:2.6"/><text x="126" y="228" class="t" style="fill:var(--green);font-weight:700">0100 = 4 → satır 4 seçilir</text><circle class="ch-n" cx="100" cy="104" r="11"/><text class="ch-nt" x="100" y="108.5">1</text></g>
+<g class="frag"><path class="ch-wb" d="M260 62H400V39H558" marker-end="url(#mk17ab)"/><path class="ch-wb" d="M910 54V88" marker-end="url(#mk17ab)"/><rect x="860" y="90" width="100" height="252" style="fill:rgba(50,95,200,.12);stroke:var(--blue);stroke-width:2.6"/><text x="272" y="95" class="t" style="fill:var(--blue);font-weight:700">11 = 3 → sütun 3</text><circle class="ch-n" cx="330" cy="62" r="11"/><text class="ch-nt" x="330" y="66.5">2</text></g>
+<g class="frag"><circle class="ch-n" cx="910" cy="237" r="18"/><text x="910" y="242" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:15px">19</text><rect class="ch-sel" x="20" y="272" width="380" height="68" rx="8"/><text x="38" y="300" class="t" style="font-weight:700">Aranan byte: 4 × 4 + 3 = 19</text><text x="38" y="326" class="t">Kontrol: 010011 = 16 + 2 + 1 = 19 ✓</text></g>
+</svg>
+  <div class="g2" style="gap:14px">
+    <div class="tip"><span class="lbl">Daha da kısası</span>adres = satır biti · sütun biti → iki decoder → kesişimdeki byte. Satır = blok no, sütun = <b>block offset</b>.</div>
+    <div class="note"><span class="lbl">Bağlantı</span>Adresi satır ve sütun diye iki decoder'a bölmek coincident decoding'dir. <button class="btn ghost sd-b" data-goto="fCoin">↩ 11 · Coincident</button></div>
+  </div>
+</section>
+
+<section class="slide sd-n" id="fN64b" data-title="64 / 16 / 4: aynı adres cache'te" style="gap:11px">
+  <div class="hd"><p class="eyebrow">17 · 64 / 16 / 4 <span class="src">defter · 30.12</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Deftere yaz</span></p>
+    <h2>Aynı 6 bit, üç yöntemde üç ayrı bölünme</h2></div>
+  <p style="font-size:17px">Cache 16 byte, blok 4 byte → 16 / 4 = <b>4 line</b>. Adres yine <b class="mono">010011</b>.</p>
+  <div class="col" style="gap:7px">
+    <div class="za-r"><b>Direct</b><div class="ab-s"><i class="ab-t" style="--n:2">tag 01</i><i class="ab-l" style="--n:2">line 00</i><i class="ab-b" style="--n:2">word 11</i></div><span>4 line = 2<sup>2</sup> → line 2 bit, tag 6 − 2 − 2 = 2</span></div>
+    <div class="za-r"><b>Associative</b><div class="ab-s"><i class="ab-t" style="--n:4">tag 0100</i><i class="ab-b" style="--n:2">word 11</i></div><span>line alanı yok, tag 6 − 2 = 4</span></div>
+    <div class="za-r"><b>2-way set</b><div class="ab-s"><i class="ab-t" style="--n:3">tag 010</i><i class="ab-l" style="--n:1">set 0</i><i class="ab-b" style="--n:2">word 11</i></div><span>4 / 2 = 2 set → set 1 bit, tag 6 − 1 − 2 = 3</span></div>
+  </div>
+  <div class="g3" style="gap:12px">
+    <div class="sol frag"><span class="lbl" lang="en">1 · Direct: line</span><br>Line biti 00 → yalnız line 0'a bakılır. Defterde bu satırın tag'i <b>11</b>.</div>
+    <div class="note frag"><span class="lbl" lang="en">2 · Miss</span><br>Adresin tag'i 01, satırınki 11. 01 ≠ 11 → <b>miss</b>, veri RAM'den istenir.</div>
+    <div class="sol frag"><span class="lbl">3 · Blok gelir</span><br>Blok 4 (byte 16–19) line 0'a yazılır, tag <b>01</b> olur. Aynı adres tekrar istenirse <b>hit</b>.</div>
+  </div>
+  <div class="warn frag"><b>Defterdeki şema iki yöntemi karıştırıyor.</b> “2 bit tag” yazıyor (direct) ama dört tag'in dördü de Compare'e gidiyor (associative). Doğrusu: direct'te line biti tek satır seçer, <b>1 karşılaştırma</b> yapılır. Dördü birden karşılaştırılacaksa tag <b>4 bit</b> olur. Şemadaki “Tag'e bağlı” oku da şu demek: block offset, hit olursa satırdan byte'ı seçer; miss'te kullanılmaz.</div>
+  <div class="g2" style="gap:12px">
+    <div class="tip"><span class="lbl">Daha da kısası</span>line seç → tag karşılaştır → eşitse offset, değilse RAM. 4 line'da 4-way = 1 set = associative.</div>
+    <div class="note"><span class="lbl">Bağlantı</span><button class="btn ghost sd-b" data-goto="fDirHw">↩ 14 · Aynı adresin devresi</button> <button class="btn ghost sd-b" data-goto="fMapWhy">↩ 14 · 64 word RAM</button></div>
+  </div>
+</section>
+
+<section class="slide sd-n" id="fNTag" data-title="Cache verilmemiş, tag verilmiş" data-cikmis="fZM3 fZM4" style="gap:11px">
+  <div class="hd"><p class="eyebrow">17 · Cache boyutu yok <span class="src">defter · 30.12</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Deftere yaz</span></p>
+    <h2>Cache verilmemişse onu tag'den bulursun</h2></div>
+  <div class="sd-q">Main memory 4 GB, blok 2 KB, direct mapping tag = 10 bit. Cache boyutu kaçtır?</div>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:18px">
+    <div class="col" style="gap:9px">
+      <div class="sol frag"><span class="lbl">1 · Üsler</span>4 GB = 2<sup>32</sup> → adres 32 bit · 2 KB = 2<sup>11</sup> → BO 11</div>
+      <div class="sol frag"><span class="lbl" lang="en">2 · Line</span>32 − (11 + 10) = <b>11 bit</b></div>
+      <div class="ab-s frag"><i class="ab-t" style="flex:10">tag 10</i><i class="ab-l" style="flex:11">line 11</i><i class="ab-b" style="flex:11">BO 11</i></div>
+      <div class="sol frag"><span class="lbl">3 · Cache</span>2<sup>line + BO</sup> = 2<sup>11 + 11</sup> = 2<sup>22</sup> = <b>4 MB</b></div>
+      <div class="regbox" style="font-size:18px">cache = 2<sup>adres biti − tag</sup> × way<br><span style="font-size:15px;font-weight:600">direct'te way = 1</span></div>
+    </div>
+    <div class="col" style="gap:9px">
+      <p style="font-size:16px"><b>Hangi yöntemin tag'i verildi?</b> Main memory ve blok aynı:</p>
+      <table class="t" style="font-size:15px"><tr><th>Verilen</th><th>Hesap</th><th>Cache</th></tr>
+        <tr class="frag"><td><b>Direct</b> tag 10</td><td class="m">2<sup>32 − 10</sup> × 1</td><td><b>4 MB</b></td></tr>
+        <tr class="frag"><td><b>4-way</b> tag 10</td><td class="m">set 11 bit<br>2<sup>22</sup> × 4</td><td><b>16 MB</b></td></tr>
+        <tr class="frag"><td><b>Associative</b> tag</td><td class="m">32 − 11 = 21<br>hep aynı</td><td><b class="op">bulunamaz</b></td></tr></table>
+      <div class="warn frag"><b>Aynı “tag 10”, farklı cache.</b> Önce tag'in hangi yönteme ait olduğunu oku. Associative tag'i cache boyutuna bağlı olmadığı için tek başına yetmez.</div>
+    </div>
+  </div>
+  <div class="warn">Defterde “cache <b>verilmişse</b> tag'lerden biri verilir” yazıyor → doğrusu “cache <b>verilmemişse</b>”. Altındaki örnekte de cache boyutu yok, biz buluyoruz (4 MB sonucu doğru).</div>
+  <div class="row" style="gap:8px"><b style="font-size:15px">Bağlantı:</b><button class="btn ghost sd-b" data-goto="fZM3">çıkmış: tag 7 bit</button><button class="btn ghost sd-b" data-goto="fZM4">çıkmış: tag 10, 4-way</button><button class="btn ghost sd-b" data-goto="fSplitTz">tezgâhta dene</button></div>
+</section>
+
+<section class="slide sd-n" id="fNDes1" data-title="Tasarla: tag 8, line 6, blok 1 KB (1/2)" data-cikmis="fZM1" style="gap:12px">
+  <div class="hd"><p class="eyebrow">17 · Cache tasarla <span class="src">defter · 30.12</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Deftere yaz</span></p>
+    <h2>Önce hesap: üç alan, cache ve main memory (1/2)</h2></div>
+  <div class="sd-q">Tag biti 8, blok boyutu 1 KB, set değeri 4 way, line 6 bit. Bu bilgilere göre cache tasarlayınız (Direct).</div>
+  <div class="g3" style="gap:12px">
+    <div class="sol frag"><span class="lbl">1 · Blok</span><br>1 KB = 2<sup>10</sup> byte → BO <b>10 bit</b></div>
+    <div class="sol frag"><span class="lbl">2 · Cache</span><br>2<sup>6</sup> line × 2<sup>10</sup> byte = 2<sup>16</sup> = <b>64 KB</b></div>
+    <div class="sol frag"><span class="lbl">3 · Main memory</span><br>8 + 6 + 10 = 24 bit → 2<sup>24</sup> = <b>16 MB</b></div>
+  </div>
+  <div class="col" style="gap:7px">
+    <div class="za-r frag"><b>Direct</b><div class="ab-s"><i class="ab-t" style="--n:8">tag 8</i><i class="ab-l" style="--n:6">line 6</i><i class="ab-b" style="--n:10">BO 10</i></div><span>soruda verilen bölünme</span></div>
+    <div class="za-r frag"><b>4-way set</b><div class="ab-s"><i class="ab-t" style="--n:10">tag 10</i><i class="ab-l" style="--n:4">set 4</i><i class="ab-b" style="--n:10">BO 10</i></div><span>64 line / 4 = 16 set = 2<sup>4</sup>; tag 24 − 4 − 10 = 10</span></div>
+    <div class="za-r frag"><b>Associative</b><div class="ab-s"><i class="ab-t" style="--n:14">tag 14</i><i class="ab-b" style="--n:10">BO 10</i></div><span>24 − 10 = 14</span></div>
+  </div>
+  <div class="g2" style="gap:12px">
+    <div class="warn frag"><b>Üsler toplanır, boyutlar çarpılır.</b> Defterdeki “line + block size = cache boyutu” bitler için doğrudur: 6 + 10 = 16 bit. Boyut olarak 64 line × 1 KB = 64 KB.</div>
+    <div class="warn frag"><b>Line verilmemiş, set verilmişse:</b> set + way biti + BO = 4 + 2 + 10 = 16 ✓. 4-way için <b>2</b> eklenir (log<sub>2</sub> 4 = 2), 4 değil.</div>
+  </div>
+  <div class="tip"><span class="lbl">Daha da kısası</span>blok → BO · line + BO → cache · tag + line + BO → main memory · way yalnız set'i ve tag'i değiştirir.</div>
+</section>
+
+<section class="slide sd-n" id="fNDes2" data-title="Tasarla: çizim (2/2)" style="gap:10px">
+  <div class="hd"><p class="eyebrow">17 · Cache tasarla <span class="src">defter · 30.12</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Deftere yaz</span></p>
+    <h2>Sonra çizim: line seçer, tag onaylar, offset alır (2/2)</h2></div>
+  <div style="display:grid;grid-template-columns:770px 1fr;gap:18px;align-items:start">
+    <svg class="ch-svg" viewBox="40 0 800 440" role="img" aria-label="Direct cache devresi: tag 8, line 6, offset 10 bit">
+<defs><marker id="mk17ba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--amber)"/></marker><marker id="mk17bg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--green)"/></marker><marker id="mk17bb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker><marker id="mk17br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker></defs>
+<text x="60" y="47" class="t" style="font-weight:700">Adres</text><text x="60" y="66" class="t">24 bit</text>
+<rect class="ch-tag" x="150" y="26" width="140" height="34"/><text x="220" y="49" class="m" text-anchor="middle" style="fill:var(--amber)">tag 8</text>
+<rect class="ch-ln" x="290" y="26" width="110" height="34"/><text x="345" y="49" class="m" text-anchor="middle" style="fill:var(--green)">line 6</text>
+<rect class="ch-bo" x="400" y="26" width="160" height="34"/><text x="480" y="49" class="m" text-anchor="middle" style="fill:var(--blue)">offset 10</text>
+<text x="318" y="113" class="t" text-anchor="middle" style="fill:var(--amber);font-weight:700">Tag'ler</text>
+<text x="446" y="113" class="m" text-anchor="middle">0</text><text x="675" y="113" class="m" text-anchor="middle">2<tspan dy="-6" style="font-size:12px">10</tspan><tspan dy="6">&#8203;−1</tspan></text><text x="560" y="113" class="t" text-anchor="middle" style="font-weight:700">Veri: satırda 1 blok</text>
+<rect class="ch-b" x="290" y="120" width="80" height="240"/><rect class="ch-b" x="440" y="120" width="260" height="240"/>
+<path class="ch-g" d="M290 154H370M290 222H370M290 256H370M290 326H370M440 154H700M440 222H700M440 256H700M440 326H700M480 120V360M600 120V360M640 120V360"/>
+<g class="m" text-anchor="middle"><text x="330" y="143">0</text><text x="330" y="349">2<tspan dy="-6" style="font-size:12px">6</tspan><tspan dy="6">&#8203;−1</tspan></text><text x="330" y="194">⋮</text><text x="330" y="297">⋮</text><text x="540" y="194">⋮</text><text x="540" y="297">⋮</text></g>
+<rect class="ch-b" x="60" y="205" width="120" height="68" rx="6"/><text x="120" y="245" class="t" text-anchor="middle" style="font-weight:700">Compare</text>
+<rect class="ch-b" x="50" y="334" width="80" height="36" rx="6"/><text x="90" y="357" class="t" text-anchor="middle" style="font-weight:700">RAM</text>
+<path class="ch-b" d="M470 384H498A18 18 0 0 1 498 420H470Z"/><text x="491" y="407" class="t" text-anchor="middle" style="font-weight:700">&amp;</text>
+<rect class="ch-b" x="772" y="221" width="62" height="36" rx="6"/><text x="803" y="244" class="t" text-anchor="middle" style="font-weight:700">CPU</text>
+<g class="frag"><rect class="ch-sel" x="290" y="222" width="80" height="34"/><rect class="ch-sel" x="440" y="222" width="260" height="34"/><path class="ch-wl" d="M345 60V88H405V239H373" marker-end="url(#mk17bg)"/><path class="ch-wl" d="M405 239H438" marker-end="url(#mk17bg)"/><circle class="ch-n" cx="345" cy="76" r="11"/><text class="ch-nt" x="345" y="80.5">1</text></g>
+<g class="frag"><path class="ch-wt" d="M220 60V90H120V203" marker-end="url(#mk17ba)"/><path class="ch-wt" d="M290 239H182" marker-end="url(#mk17ba)"/><text x="130" y="150" class="t" style="fill:var(--amber);font-weight:700">adresin tag'i</text><text x="188" y="230" class="t" style="fill:var(--amber);font-weight:700">satırın tag'i</text><circle class="ch-n" cx="220" cy="78" r="11"/><text class="ch-nt" x="220" y="82.5">2</text></g>
+<g class="frag"><path class="ch-hit" d="M155 273V394H468" marker-end="url(#mk17bg)"/><text x="180" y="386" class="t" style="fill:var(--green);font-weight:700">hit: tag'ler eşit</text><path class="ch-wb" d="M480 60V84H735V432H440V411H468" marker-end="url(#mk17bb)"/><path class="ch-wb" d="M516 402H620V362" marker-end="url(#mk17bb)"/><rect x="600" y="222" width="40" height="34" style="fill:var(--blue);stroke:var(--blue)"/><text x="620" y="244" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:14px">byte</text><path class="ch-wb" d="M640 239H770" marker-end="url(#mk17bb)"/><circle class="ch-n" cx="480" cy="76" r="11"/><text class="ch-nt" x="480" y="80.5">3</text></g>
+<g class="frag"><path class="ch-mis" d="M90 273V332" marker-end="url(#mk17br)"/><text x="50" y="392" class="t" style="fill:var(--red);font-weight:700">miss</text><circle class="ch-n" cx="90" cy="298" r="11"/><text class="ch-nt" x="90" y="302.5">4</text></g>
+</svg>
+    <div class="col" style="gap:10px">
+      <div class="sol"><span class="lbl">Sınava yaz</span>
+        <ul class="pl" style="margin-top:4px"><li style="font-size:15.5px"><b>Line</b> biti (6), 2<sup>6</sup> satırdan birini hem tag hem veri dizisinde seçer.</li><li style="font-size:15.5px">O satırın tag'i adresin <b>tag</b>'iyle (8 bit) tek karşılaştırıcıda karşılaştırılır.</li><li style="font-size:15.5px">Eşitse <b>hit</b>: offset (10) satırdan byte'ı seçer, CPU'ya gider. Değilse <b>miss</b>: blok RAM'den aynı satıra gelir.</li></ul></div>
+      <div class="tip" style="font-size:15px"><span class="pill i">Ek bilgi</span> Gerçek donanımda her satırda bir de <b>valid</b> biti vardır: hit = valid 1 <b>ve</b> tag eşit.</div>
+      <div class="row" style="gap:8px"><button class="btn ghost sd-b" data-goto="fDirHw">↩ 14 · Direct devresi</button><button class="btn ghost sd-b" data-goto="fExA2">↩ 14 · Örnek A çizimi</button></div>
+    </div>
+  </div>
+  <div class="warn">Defterde “her satırda 2<sup>10</sup> block var” yazıyor → doğrusu her satırda <b>1 blok = 2<sup>10</sup> byte</b> var.</div>
+</section>
+
+<section class="slide sd-n" id="fNPc" data-title="Adres nereden gelir: PC mi, buffer mı?" style="gap:12px">
+  <div class="hd"><p class="eyebrow">17 · Okuma devresi <span class="src">defter · 30.12</span> <span class="pill ok">✎ Deftere yaz: yalnız tablo</span></p>
+    <h2>PC komutu gösterir, değişkeni göstermez</h2></div>
+  <div class="split" style="grid-template-columns:500px 1fr;gap:24px">
+    <div class="col" style="gap:10px">
+      <svg class="ch-svg" viewBox="0 0 500 262" role="img" aria-label="Bellek adresi PC'den ya da adres buffer'ından gelir">
+<defs><marker id="mk17cg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--green)"/></marker><marker id="mk17cb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker><marker id="mk17ci" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect class="ch-b" x="6" y="24" width="170" height="232" rx="16"/><text x="91" y="17" class="t" text-anchor="middle" style="font-weight:700">CPU</text>
+<rect class="ch-ln" x="26" y="56" width="130" height="52" rx="6"/><text x="91" y="88" class="m" text-anchor="middle" style="fill:var(--green)">PC</text>
+<rect class="ch-bo" x="26" y="164" width="130" height="52" rx="6"/><text x="91" y="196" class="t" text-anchor="middle" style="fill:var(--blue);font-weight:700">adres buffer'ı</text>
+<path class="ch-b" d="M250 88L286 108V166L250 186Z"/><text x="268" y="206" class="t" text-anchor="middle">mux</text>
+<path class="ch-wl" d="M156 82H206V116H248" marker-end="url(#mk17cg)"/><path class="ch-wb" d="M156 190H206V158H248" marker-end="url(#mk17cb)"/><path class="ch-w" d="M286 137H338" marker-end="url(#mk17ci)"/><text x="311" y="128" class="t" text-anchor="middle">adres</text>
+<text x="416" y="17" class="t" text-anchor="middle" style="font-weight:700">Bellek</text>
+<rect class="ch-ln" x="340" y="24" width="152" height="30"/><text x="416" y="44" class="t" text-anchor="middle">komut · 2 byte</text><rect class="ch-ln" x="340" y="54" width="152" height="60"/><text x="416" y="89" class="t" text-anchor="middle">komut · 4 byte</text><rect class="ch-b" x="340" y="114" width="152" height="52"/><text x="416" y="145" class="t" text-anchor="middle">⋮</text><rect class="ch-bo" x="340" y="166" width="152" height="38"/><text x="416" y="190" class="t" text-anchor="middle">değişken x</text><rect class="ch-b" x="340" y="204" width="152" height="52"/><text x="416" y="235" class="t" text-anchor="middle">⋮</text>
+</svg>
+      <p style="font-size:16px">Komutlar bellekte <b>sıralıdır</b>: PC, komutun boyu kadar artınca sıradakini gösterir (MIPS'te hep 4). Değişkenler sıralı <b>değildir</b>; adresleri komutun içindedir ya da komuttaki alanlardan hesaplanır (LW/SW: base + offset).</p>
+    </div>
+    <div class="col" style="gap:10px">
+      <table class="t"><tr><th>İşlem</th><th>Adres nereden?</th></tr>
+        <tr class="frag"><td>Komut okuma</td><td><b class="ad">PC</b></td></tr>
+        <tr class="frag"><td>Veri okuma</td><td><b class="rg">adres buffer'ı</b></td></tr>
+        <tr class="frag"><td>Veri yazma</td><td><b class="rg">yalnız buffer</b></td></tr></table>
+      <p class="cap">Defterdeki okuma cümlesinde bir sözcük boş kalmış (“PC'den ya da … 'dan”). Cümlenin devamına göre “buffer” diye tamamlandı.</p>
+      <div class="sol frag"><b>Yazmada PC neden olmaz?</b> Yazılan şey veridir. PC bir komutu gösterir; oraya yazmak programın kendisini bozar.</div>
+      <div class="sol frag"><b>32 bit veri yolunda double:</b> 8 byte iki parçada okunur, önce A, sonra A + 4 → <b>2 okuma</b>.</div>
+      <div class="tip" style="font-size:15px"><span class="pill i">Ek bilgi</span> Kitaplarda bu buffer'ın adı <b>MAR</b> (memory address register) ya da address buffer'dır.</div>
+    </div>
+  </div>
+  <div class="g2" style="gap:12px">
+    <div class="tip"><span class="lbl">Daha da kısası</span>komut → PC · veri → buffer · yazma → hep buffer.</div>
+    <div class="note"><span class="lbl">Bağlantı</span><button class="btn ghost sd-b" data-goto="fLwSw">↩ 06 · Load, Store</button> <button class="btn ghost sd-b" data-goto="fRwStep">↩ 10 · Okuma, yazma adımları</button></div>
+  </div>
+</section>
+
+<section class="slide qs sd-n" id="fQ17a" data-title="17 · Soru 1 · Tag'den cache boyutu" style="gap:14px">
+  <div class="hd"><p class="eyebrow">17 · Soru 1 / 3 · Tag'den cache boyutu <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Defterde çöz</span></p></div>
+  <p class="qtext" style="font-size:23px">Main memory = 1 GB, blok = 4 KB, 4-way set associative tag = 10 bit. Cache boyutunu bulun; direct ve associative bölünmelerini de yazın.</p>
+  <div class="sol frag"><span class="lbl">1 · Üsler</span>1 GB = 2<sup>30</sup> → adres <b>30 bit</b> · 4 KB = 2<sup>12</sup> → BO <b>12</b></div>
+  <div class="sol frag"><span class="lbl" lang="en">2 · Set</span>30 − 10 − 12 = <b>8 bit</b> → 2<sup>8</sup> = 256 set</div>
+  <div class="sol frag"><span class="lbl">3 · Cache</span>set × way × blok = 2<sup>8</sup> × 2<sup>2</sup> × 2<sup>12</sup> = 2<sup>22</sup> = <b>4 MB</b> · line sayısı 2<sup>8</sup> × 4 = 2<sup>10</sup></div>
+  <div class="col" style="gap:7px">
+    <div class="za-r frag"><b>4-way set</b><div class="ab-s"><i class="ab-t" style="--n:10">tag 10</i><i class="ab-l" style="--n:8">set 8</i><i class="ab-b" style="--n:12">BO 12</i></div><span>tag soruda verildi</span></div>
+    <div class="za-r frag"><b>Direct</b><div class="ab-s"><i class="ab-t" style="--n:8">tag 8</i><i class="ab-l" style="--n:10">line 10</i><i class="ab-b" style="--n:12">BO 12</i></div><span>30 − 10 − 12 = 8</span></div>
+    <div class="za-r frag"><b>Associative</b><div class="ab-s"><i class="ab-t" style="--n:18">tag 18</i><i class="ab-b" style="--n:12">BO 12</i></div><span>30 − 12 = 18</span></div>
+  </div>
+  <div class="sol frag"><span class="lbl">Kontrol</span>2<sup>30 − 10</sup> × 4 = 2<sup>20</sup> × 2<sup>2</sup> = 2<sup>22</sup> ✓ <button class="btn ghost sd-b" data-goto="fNTag">↩ konu: cache verilmemiş</button></div>
+</section>
+
+<section class="slide qs sd-n" id="fQ17b" data-title="17 · Soru 2 · Cache tasarla" style="gap:12px">
+  <div class="hd"><p class="eyebrow">17 · Soru 2 / 3 · Cache tasarla <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Defterde çöz</span></p></div>
+  <p class="qtext" style="font-size:22px">Direct mapping tag = 9 bit, line = 7 bit, blok = 512 byte, set değeri 2-way. Cache ve main memory boyutunu, üç bölünmeyi yazın; direct cache'i çizin.</p>
+  <div class="sol frag"><span class="lbl">1 · Boyutlar</span>512 = 2<sup>9</sup> → BO 9 · cache 2<sup>7 + 9</sup> = 2<sup>16</sup> = <b>64 KB</b> · adres 9 + 7 + 9 = 25 bit → main memory 2<sup>25</sup> = <b>32 MB</b></div>
+  <div class="col" style="gap:7px">
+    <div class="za-r frag"><b>Direct</b><div class="ab-s"><i class="ab-t" style="--n:9">tag 9</i><i class="ab-l" style="--n:7">line 7</i><i class="ab-b" style="--n:9">BO 9</i></div><span>soruda verildi</span></div>
+    <div class="za-r frag"><b>2-way set</b><div class="ab-s"><i class="ab-t" style="--n:10">tag 10</i><i class="ab-l" style="--n:6">set 6</i><i class="ab-b" style="--n:9">BO 9</i></div><span>2<sup>7</sup> / 2 = 2<sup>6</sup> set; tag 25 − 6 − 9 = 10</span></div>
+    <div class="za-r frag"><b>Associative</b><div class="ab-s"><i class="ab-t" style="--n:16">tag 16</i><i class="ab-b" style="--n:9">BO 9</i></div><span>25 − 9 = 16</span></div>
+  </div>
+  <div class="sol frag"><span class="lbl">Çizimini kontrol et</span>
+    <div class="g2" style="gap:4px 20px;margin-top:4px"><ul class="pl">
+      <li style="font-size:15.5px">Adres üstte: 9 | 7 | 9.</li><li style="font-size:15.5px">Satırlar 0 … 2<sup>7</sup> − 1, tag'ler 9 bit.</li><li style="font-size:15.5px">Her satırda byte'lar 0 … 2<sup>9</sup> − 1.</li></ul><ul class="pl">
+      <li style="font-size:15.5px">Line hem tag hem veri satırını seçiyor.</li><li style="font-size:15.5px">Tek Compare'e iki tag giriyor: adresinki, satırınki.</li><li style="font-size:15.5px">Hit + offset → byte → CPU; miss → RAM.</li></ul></div></div>
+  <div><button class="btn ghost sd-b" data-goto="fQ17bC">→ çizimi gör</button></div>
+</section>
+
+<section class="slide qs sd-n" id="fQ17bC" data-title="17 · Soru 2 · Çizim" style="gap:12px">
+  <div class="hd"><p class="eyebrow">17 · Soru 2 / 3 · Çizim <span class="pill w">★ Sınavda</span></p></div>
+  <p class="qtext" style="font-size:22px">Direct mapping: tag = 9 bit, line = 7 bit, blok = 512 byte. Direct cache'i çizin.</p>
+  <div style="display:grid;grid-template-columns:770px 1fr;gap:18px;align-items:start">
+    <svg class="ch-svg" viewBox="40 0 800 440" role="img" aria-label="Direct cache devresi: tag 9, line 7, offset 9 bit">
+<defs><marker id="mk17da" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--amber)"/></marker><marker id="mk17dg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--green)"/></marker><marker id="mk17db" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker><marker id="mk17dr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker></defs>
+<text x="60" y="47" class="t" style="font-weight:700">Adres</text><text x="60" y="66" class="t">25 bit</text>
+<rect class="ch-tag" x="150" y="26" width="140" height="34"/><text x="220" y="49" class="m" text-anchor="middle" style="fill:var(--amber)">tag 9</text>
+<rect class="ch-ln" x="290" y="26" width="110" height="34"/><text x="345" y="49" class="m" text-anchor="middle" style="fill:var(--green)">line 7</text>
+<rect class="ch-bo" x="400" y="26" width="160" height="34"/><text x="480" y="49" class="m" text-anchor="middle" style="fill:var(--blue)">offset 9</text>
+<text x="318" y="113" class="t" text-anchor="middle" style="fill:var(--amber);font-weight:700">Tag (9 bit)</text>
+<text x="446" y="113" class="m" text-anchor="middle">0</text><text x="675" y="113" class="m" text-anchor="middle">2<tspan dy="-6" style="font-size:12px">9</tspan><tspan dy="6">&#8203;−1</tspan></text><text x="560" y="113" class="t" text-anchor="middle" style="font-weight:700">satırda 512 byte</text>
+<rect class="ch-b" x="290" y="120" width="80" height="240"/><rect class="ch-b" x="440" y="120" width="260" height="240"/>
+<path class="ch-g" d="M290 154H370M290 222H370M290 256H370M290 326H370M440 154H700M440 222H700M440 256H700M440 326H700M480 120V360M600 120V360M640 120V360"/>
+<g class="m" text-anchor="middle"><text x="330" y="143">0</text><text x="330" y="349">2<tspan dy="-6" style="font-size:12px">7</tspan><tspan dy="6">&#8203;−1</tspan></text><text x="330" y="194">⋮</text><text x="330" y="297">⋮</text><text x="540" y="194">⋮</text><text x="540" y="297">⋮</text></g>
+<rect class="ch-b" x="60" y="205" width="120" height="68" rx="6"/><text x="120" y="236" class="t" text-anchor="middle" style="font-weight:700">Compare</text><text x="120" y="257" class="t" text-anchor="middle">9 bit ↔ 9 bit</text>
+<rect class="ch-b" x="50" y="334" width="80" height="36" rx="6"/><text x="90" y="357" class="t" text-anchor="middle" style="font-weight:700">RAM</text><text x="90" y="388" class="t" text-anchor="middle">32 MB</text>
+<path class="ch-b" d="M470 384H498A18 18 0 0 1 498 420H470Z"/><text x="491" y="407" class="t" text-anchor="middle" style="font-weight:700">&amp;</text>
+<rect class="ch-b" x="772" y="221" width="62" height="36" rx="6"/><text x="803" y="244" class="t" text-anchor="middle" style="font-weight:700">CPU</text>
+<g class="frag"><rect class="ch-sel" x="290" y="222" width="80" height="34"/><rect class="ch-sel" x="440" y="222" width="260" height="34"/><path class="ch-wl" d="M345 60V88H405V239H373" marker-end="url(#mk17dg)"/><path class="ch-wl" d="M405 239H438" marker-end="url(#mk17dg)"/><circle class="ch-n" cx="345" cy="76" r="11"/><text class="ch-nt" x="345" y="80.5">1</text></g>
+<g class="frag"><path class="ch-wt" d="M220 60V90H120V203" marker-end="url(#mk17da)"/><path class="ch-wt" d="M290 239H182" marker-end="url(#mk17da)"/><text x="130" y="150" class="t" style="fill:var(--amber);font-weight:700">adresin tag'i</text><text x="188" y="230" class="t" style="fill:var(--amber);font-weight:700">satırın tag'i</text><circle class="ch-n" cx="220" cy="78" r="11"/><text class="ch-nt" x="220" y="82.5">2</text></g>
+<g class="frag"><path class="ch-hit" d="M155 273V394H468" marker-end="url(#mk17dg)"/><text x="180" y="386" class="t" style="fill:var(--green);font-weight:700">hit: tag'ler eşit</text><path class="ch-wb" d="M480 60V84H735V432H440V411H468" marker-end="url(#mk17db)"/><path class="ch-wb" d="M516 402H620V362" marker-end="url(#mk17db)"/><rect x="600" y="222" width="40" height="34" style="fill:var(--blue);stroke:var(--blue)"/><text x="620" y="244" text-anchor="middle" style="fill:#fff;font-weight:800;font-size:14px">byte</text><path class="ch-wb" d="M640 239H770" marker-end="url(#mk17db)"/><circle class="ch-n" cx="480" cy="76" r="11"/><text class="ch-nt" x="480" y="80.5">3</text></g>
+<g class="frag"><path class="ch-mis" d="M90 273V332" marker-end="url(#mk17dr)"/><text x="50" y="410" class="t" style="fill:var(--red);font-weight:700">miss</text><circle class="ch-n" cx="90" cy="298" r="11"/><text class="ch-nt" x="90" y="302.5">4</text></g>
+</svg>
+    <div class="col" style="gap:10px">
+      <div class="sol"><span class="lbl">Boyut</span>128 satır × 512 byte = 2<sup>7</sup> × 2<sup>9</sup> = 2<sup>16</sup> = <b>64 KB</b></div>
+      <div class="sol frag"><span class="lbl">Sınava yaz</span>
+        <ul class="pl" style="margin-top:4px"><li style="font-size:15.5px"><b>Line</b> (7 bit), 128 satırdan birini hem tag hem veri dizisinde seçer.</li><li style="font-size:15.5px">O satırın 9 bitlik tag'i, adresin <b>tag</b>'iyle tek Compare'de karşılaştırılır.</li><li style="font-size:15.5px">Eşitse <b>hit</b>: offset (9 bit) byte'ı seçer, CPU'ya gider. Değilse <b>miss</b>: blok RAM'den aynı satıra gelir.</li></ul></div>
+      <div class="row" style="gap:8px"><button class="btn ghost sd-b" data-goto="fQ17b">↩ hesap</button><button class="btn ghost sd-b" data-goto="fNDes2">↩ konu: çizim</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs sd-n" id="fQ17c" data-title="17 · Soru 3 · 101101 hit mi, miss mi?" style="gap:14px">
+  <div class="hd"><p class="eyebrow">17 · Soru 3 / 3 · <span lang="en">Hit / miss</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Defterde çöz</span></p></div>
+  <p class="qtext" style="font-size:23px">Main memory 64 byte, cache 16 byte, blok 4 byte, direct mapping. İşlemci <span class="mono">101101</span> adresini istiyor. RAM'de hangi satır ve sütun? Cache'te hit mi, miss mi?</p>
+  <div class="split" style="grid-template-columns:260px 1fr;gap:24px">
+    <table class="t"><tr><th lang="en">Line</th><th>Cache'teki tag</th></tr><tr><td class="m">0 (00)</td><td class="m">11</td></tr><tr><td class="m">1 (01)</td><td class="m">00</td></tr><tr><td class="m">2 (10)</td><td class="m">01</td></tr><tr><td class="m">3 (11)</td><td class="m">10</td></tr></table>
+    <div class="col">
+      <div class="sol frag"><span class="lbl">1 · RAM</span>1011 = 11 → <b>satır 11</b> · 01 = 1 → <b>sütun 1</b>. Kontrol: 11 × 4 + 1 = 45 = 101101 ✓</div>
+      <div class="ab-s frag"><i class="ab-t" style="flex:1">tag 10</i><i class="ab-l" style="flex:1">line 11</i><i class="ab-b" style="flex:1">word 01</i></div>
+      <div class="sol frag"><span class="lbl">2 · Satırı seç</span>line 11 = 3 → yalnız line 3'ün tag'ine bakılır: <b>10</b></div>
+      <div class="sol frag"><span class="lbl">3 · Karşılaştır</span>10 = 10 → <b>hit</b>. Word 01, satırdan byte'ı seçer; RAM'e gidilmez.</div>
+    </div>
+  </div>
+  <div class="warn frag"><b>Önce line, sonra tag.</b> Tag'i 10 olan satırı arama; line biti hangi satırı gösteriyorsa yalnız onu kontrol et. <button class="btn ghost sd-b" data-goto="fN64b">↩ konu</button></div>
+</section>
+
+<section class="slide" id="fDY17" data-title="17 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">17 · Doğru / Yanlış · Cache tasarımı ve adres</p></div>
+  <div class="col">
+    <div class="dyr" data-a="Y"><p>1 · Direct mapping'te gelen adresin tag'i bütün satırların tag'iyle karşılaştırılır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: line biti tek satır seçer, yalnız onun tag'i karşılaştırılır. Hepsiyle karşılaştırma associative'dedir.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Main memory ve blok boyutu biliniyorsa associative tag'i vermek cache boyutunu bulmaya yetmez.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: associative tag = adres biti − BO. Cache kaç line olursa olsun değişmez.</div></div>
+    <div class="dyr" data-a="D"><p>3 · Direct mapping'te cache boyutunun üssü = line biti + block offset biti.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: 2<sup>line</sup> satır × 2<sup>BO</sup> byte = 2<sup>line + BO</sup> byte.</div></div>
+    <div class="dyr" data-a="Y"><p>4 · 4-way set associative'te way, adreste 4 bitlik bir alan kaplar.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: adreste way alanı yoktur (tag | set | BO). log<sub>2</sub> 4 = 2 bit yalnız set ile line arasında geçerken kullanılır.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · Belleğe veri yazılırken adres PC'den alınır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: PC sıradaki komutu gösterir. Yazılacak verinin adresi buffer'dan gelir.</div></div>
+  </div>
+</section>
+
+<!-- parça: 98-performans.html -->
+<section class="slide pf-n" id="fPclk" data-sec="18 · Performans" data-title="Frekans ve cycle time" style="gap:14px">
+  <div class="hd"><p class="eyebrow">18 · Performans <span class="src">Performas · s.2–4</span></p>
+    <h2>Cycle time, frekansın tersidir</h2></div>
+  <div class="g2" style="gap:20px">
+    <div class="col">
+      <div class="regbox">T = 1 / f</div>
+      <p style="font-size:17px">Frekans (f), saniyedeki cycle sayısıdır. Cycle time (T), bir cycle'ın süresidir. Frekans artınca cycle kısalır.</p>
+      <table class="t"><tr><th>Frekans</th><th>Hesap</th><th lang="en">Cycle time</th></tr>
+        <tr class="frag"><td class="m">100 Hz</td><td class="m">1 / 100</td><td><b>0,01 s</b></td></tr>
+        <tr class="frag"><td class="m">500 MHz</td><td class="m">1 / (5 · 10<sup>8</sup>)</td><td><b>2 ns</b></td></tr>
+        <tr class="frag"><td class="m">3 GHz</td><td class="m">1 / (3 · 10<sup>9</sup>)</td><td><b>0,333 ns = 333 ps</b></td></tr></table>
+    </div>
+    <div class="col">
+      <div class="regbox" style="font-size:22px">süre = cycle × T = cycle / f</div>
+      <p style="font-size:17px">Programın kaç cycle sürdüğünü biliyorsan frekansa bölmen yeter.</p>
+      <table class="t"><tr><th lang="en">Cycle</th><th>Frekans</th><th>CPU time</th></tr>
+        <tr class="frag"><td class="m">200</td><td class="m">100 Hz</td><td>200 / 100 = <b>2 s</b></td></tr>
+        <tr class="frag"><td class="m">4,5 milyon</td><td class="m">1 MHz</td><td>4,5 / 1 = <b>4,5 s</b></td></tr>
+        <tr class="frag"><td class="m">45 milyon</td><td class="m">500 MHz</td><td>45 / 500 = <b>0,09 s</b></td></tr></table>
+    </div>
+  </div>
+  <div class="warn frag">Slaytta 3 GHz için “333 <b>femto</b>seconds” ve ışığın bu sürede aldığı yol için “0.1 mm” yazıyor → doğrusu 333 <b>piko</b>saniye ve yaklaşık <b>10 cm</b>.</div>
+  <div class="g2" style="gap:12px">
+    <div class="tip"><span class="lbl">Daha da kısası</span>f ↑ → T ↓ · süre = cycle / f · MHz ile milyon cycle sadeleşir, sonuç saniye çıkar.</div>
+    <div class="note"><span class="lbl">Bağlantı</span>Clock'un ne olduğu vizede vardı. <button class="btn ghost sm" data-goto="vClk">↩ vize: clock</button></div>
+  </div>
+</section>
+
+<section class="slide pf-n" id="fPiron" data-title="Iron law" style="gap:14px">
+  <div class="hd"><p class="eyebrow">18 · <span lang="en">Iron law</span> <span class="src">Performas · s.8</span> <span class="src">defter · 30.12</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Deftere yaz: yalnız formül</span></p>
+    <h2>Program süresi üç çarpandan oluşur</h2></div>
+  <div class="pf-i">
+    <div><b>süre</b>program</div><i>=</i>
+    <div class="g"><b>komut</b>program<small>code size (N)</small></div><i>×</i>
+    <div class="a"><b>cycle</b>komut<small>CPI</small></div><i>×</i>
+    <div class="b"><b>süre</b>cycle<small>cycle time (T)</small></div>
+  </div>
+  <div class="sol frag"><span class="lbl">Birimler sadeleşir</span>“komut” ile “komut”, “cycle” ile “cycle” gider; geriye süre / program kalır → <b>süre = N × CPI × T = N × CPI / f</b></div>
+  <div class="g3" style="gap:12px">
+    <div class="card frag" style="padding:12px 16px"><h3 lang="en">Architecture</h3><p style="font-size:16px">Komut seti ve derleyici komut sayısını belirler → <b>compiler designer</b></p></div>
+    <div class="card frag" style="padding:12px 16px"><h3 lang="en">Implementation</h3><p style="font-size:16px">İşlemcinin iç düzeni CPI'ı belirler → <b>processor designer</b></p></div>
+    <div class="card frag" style="padding:12px 16px"><h3 lang="en">Realization</h3><p style="font-size:16px">Çipin üretimi cycle time'ı belirler → <b>chip designer</b></p></div>
+  </div>
+  <div class="warn frag">Defterde “Instruction/Program = code size × Cycle/Instruction” yazıyor → formül kaymış. Code size zaten Instruction/Program'dır. İkisinin çarpımı <b>toplam cycle</b> verir; süre için bir de T ile çarpılır.</div>
+  <div class="tip"><span class="pill i">Ek bilgi</span> Buradaki code size, <b>çalıştırılan</b> komut sayısıdır. 10 kez dönen döngüdeki komut 10 kez sayılır; dosyadaki satır sayısı değildir.</div>
+  <div class="g2" style="gap:12px">
+    <div class="tip"><span class="lbl">Daha da kısası</span>süre = N × CPI × T; birini düşürmek ancak öbürleri artmazsa hızlandırır.</div>
+    <div class="note"><span class="lbl">Bağlantı</span><button class="btn ghost sm" data-goto="fCpi">↩ 05 · N × CPI × T</button></div>
+  </div>
+</section>
+
+<section class="slide pf-n" id="fPsm" data-title="4 komutluk program: single ↔ multi" data-cikmis="fZS1" style="gap:11px">
+  <div class="hd"><p class="eyebrow">18 · <span lang="en">Single ↔ multi-cycle</span> <span class="src">defter · 30.12</span> <span class="pill ok">✎ Deftere yaz</span></p>
+    <h2>Kısa cycle tek başına hız garantisi değil</h2></div>
+  <svg class="ch-svg" viewBox="0 0 1104 176" role="img" aria-label="Aynı ölçekte: single-cycle 4 saniye, multi-cycle 10 saniye">
+<text x="0" y="38" class="t" style="font-weight:700">Single-cycle</text><text x="0" y="58" class="t">T = 1 s</text>
+<text x="0" y="108" class="t" style="font-weight:700">Multi-cycle</text><text x="0" y="128" class="t">T = 0,5 s</text>
+<g class="frag"><rect class="ch-ln" x="110" y="22" width="90" height="42"/><rect class="ch-ln" x="200" y="22" width="90" height="42"/><rect class="ch-ln" x="290" y="22" width="90" height="42"/><rect class="ch-ln" x="380" y="22" width="90" height="42"/><g class="t" text-anchor="middle"><text x="155" y="48">komut 1</text><text x="245" y="48">komut 2</text><text x="335" y="48">komut 3</text><text x="425" y="48">komut 4</text></g><text x="482" y="48" class="t" style="fill:var(--green);font-weight:700">biter: 4 s</text></g>
+<g class="frag"><rect class="ch-bo" x="110" y="92" width="180" height="42"/><rect class="ch-bo" x="290" y="92" width="180" height="42"/><rect class="ch-bo" x="470" y="92" width="270" height="42"/><rect class="ch-bo" x="740" y="92" width="270" height="42"/><path style="stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 3;fill:none" d="M155 122V134M200 122V134M245 122V134M335 122V134M380 122V134M425 122V134M515 122V134M560 122V134M605 122V134M650 122V134M695 122V134M785 122V134M830 122V134M875 122V134M920 122V134M965 122V134"/><g class="t" text-anchor="middle"><text x="200" y="114">komut 1 · 4 cycle</text><text x="380" y="114">komut 2 · 4 cycle</text><text x="605" y="114">komut 3 · 6 cycle</text><text x="875" y="114">komut 4 · 6 cycle</text></g><text x="1020" y="118" class="t" style="fill:var(--blue);font-weight:700">biter: 10 s</text></g>
+<path class="ch-w" style="stroke-width:1.4" d="M110 148H1010M110 144V152M200 144V152M290 144V152M380 144V152M470 144V152M560 144V152M650 144V152M740 144V152M830 144V152M920 144V152M1010 144V152"/>
+<g class="t" text-anchor="middle"><text x="110" y="170">0</text><text x="200" y="170">1</text><text x="290" y="170">2</text><text x="380" y="170">3</text><text x="470" y="170">4</text><text x="560" y="170">5</text><text x="650" y="170">6</text><text x="740" y="170">7</text><text x="830" y="170">8</text><text x="920" y="170">9</text><text x="1010" y="170">10 s</text></g>
+</svg>
+  <div class="split" style="grid-template-columns:1fr 1.7fr;gap:14px">
+    <div class="sol frag"><span class="lbl" lang="en">Single</span><br>Her komut 1 cycle.<br>Süre = komut sayısı × T = 4 × 1 = <b>4 s</b></div>
+    <div class="sol frag"><span class="lbl" lang="en">Multi</span> fetch, decode, execute ayrı cycle'lardadır.<br>Cycle = 2 × 4 + 2 × 6 = 20 · CPI = 20 / 4 = 5 · komut başına 5 × 0,5 = 2,5 s<br>Program = 4 × 2,5 = 20 × 0,5 = <b>10 s</b></div>
+  </div>
+  <div class="warn frag">Defterde “5 · 0,5 → programın ortalama çalışma süresi” yazıyor → 2,5 s bir <b>komutun</b> ortalama süresidir. Program için komut sayısıyla çarp.</div>
+  <div class="tip frag"><b>Bu sayılarla multi-cycle yavaş</b> (10 s &gt; 4 s). Kazanması için T &lt; 4 / 20 = <b>0,2 s</b> olmalıydı. Basit komutun az cycle'da bitmesi ve clock'un kısalması ancak toplam süre düşerse işe yarar.</div>
+  <div class="g2" style="gap:12px;grid-template-columns:1.4fr 1fr">
+    <div class="tip"><span class="lbl">Daha da kısası</span>single: N × T · multi: toplam cycle × T · küçük olan kazanır.</div>
+    <div class="note"><span class="lbl">Bağlantı</span><button class="btn ghost sm" data-goto="fSvM">↩ 05 · Single ↔ multi</button></div>
+  </div>
+</section>
+
+<section class="slide pf-n" id="fPcpi" data-title="Ortalama CPI ve süre: sınav yolu" data-cikmis="fZP1" style="gap:11px">
+  <div class="hd"><p class="eyebrow">18 · CPI <span class="src">Performas · s.5–6</span> <span class="src">defter · 30.12</span> <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Deftere yaz</span></p>
+    <h2>Üç adım: toplam cycle, CPI, süre</h2></div>
+  <div class="g3" style="gap:12px">
+    <div class="card" style="padding:11px 16px"><h3>1 · Toplam cycle</h3><p style="font-size:16px">Σ (komut adedi × cycle)</p></div>
+    <div class="card" style="padding:11px 16px"><h3>2 · CPI</h3><p style="font-size:16px">toplam cycle / komut sayısı</p></div>
+    <div class="card" style="padding:11px 16px"><h3>3 · Süre</h3><p style="font-size:16px">N × CPI / f</p></div>
+  </div>
+  <div class="split" style="grid-template-columns:1.15fr 1fr;gap:18px">
+    <table class="t pf-w"><tr><th>100 komut</th><th>Adet</th><th lang="en">Cycle</th><th>Çarpım</th></tr>
+      <tr class="frag"><td>load / store</td><td class="m">25</td><td class="m">2</td><td class="m">50</td></tr>
+      <tr class="frag"><td>add</td><td class="m">50</td><td class="m">1</td><td class="m">50</td></tr>
+      <tr class="frag"><td>square root</td><td class="m">25</td><td class="m">100</td><td class="m op">2500</td></tr>
+      <tr class="frag"><td><b>Toplam</b></td><td class="m">100</td><td></td><td class="m"><b>2600</b></td></tr></table>
+    <div class="col" style="gap:9px">
+      <div class="sol frag"><span class="lbl">CPI</span>2600 / 100 = <b>26</b>. Cycle'ların 2500'ü karekökten gelir.</div>
+      <div class="sol frag"><span class="lbl">Süre</span>İşlemci 100 MHz olsaydı T = 10 ns → 2600 × 10 ns = <b>26 µs</b></div>
+      <p class="cap" style="font-size:15px">Komutların cycle'ı farklıdır: çarpma toplamadan, bellek erişimi register'dan, floating point integer'dan uzun sürer.</p>
+    </div>
+  </div>
+  <div class="warn frag"><b>Ortalama / frekans neyi verir?</b> Hoca derste “komut sayısı ve frekans verilir, ortalamayı bul, frekansa böl” dedi (defter). CPI / f <b>bir komutun</b> süresidir; program süresi için N ile çarp.</div>
+  <div class="warn frag">Slayt s.5'te “CPI = CPU <b>time</b> / #instructions” yazıyor → doğrusu CPU <b>cycles</b> / #instructions (s.9'da da böyle).</div>
+  <div class="g2" style="gap:12px;grid-template-columns:1.3fr 1fr">
+    <div class="tip"><span class="lbl">Daha da kısası</span>adet × cycle topla → N'ye böl: CPI → N × CPI / f: süre.</div>
+    <div class="note"><span class="lbl">Çıkmış</span><button class="btn ghost sm" data-goto="fZP1">komut tablosu, 100 MHz →</button></div>
+  </div>
+</section>
+
+<section class="slide pf-n" id="fPmips" data-title="MIPS yanıltabilir" style="gap:9px">
+  <div class="hd"><p class="eyebrow">18 · MIPS <span class="src">Performas · s.7, s.9–11</span> <span class="pill ok">✎ Deftere yaz: formül + sonuç</span></p>
+    <h2 style="font-size:36px">MIPS'i yüksek olan program daha yavaş olabilir</h2></div>
+  <div class="split" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div class="regbox" style="font-size:17px;line-height:1.6">MIPS = komut sayısı / (süre × 10<sup>6</sup>)<br>= f / (CPI × 10<sup>6</sup>)</div>
+    <p style="font-size:16px">MIPS, saniyede kaç <b>milyon komut</b> çalıştığını söyler (Millions of Instructions per Second). Burada bir ölçüttür; MIPS işlemcisiyle ilgisi yoktur.</p>
+  </div>
+  <p style="font-size:16.5px"><b>Örnek:</b> 100 MHz. A komutu 1, B komutu 2, C komutu 3 cycle. Aynı programı iki derleyici çeviriyor:</p>
+  <table class="t pf-w" style="font-size:15.5px"><tr><th></th><th>Derleyici 1</th><th>Derleyici 2</th></tr>
+    <tr><td>A, B, C adedi (milyon)</td><td class="m">5, 1, 1</td><td class="m">10, 1, 1</td></tr>
+    <tr class="frag"><td>Toplam cycle</td><td class="m">5 + 2 + 3 = 10 M</td><td class="m">10 + 2 + 3 = 15 M</td></tr>
+    <tr class="frag"><td>CPI</td><td class="m">10 / 7 = 1,43</td><td class="m">15 / 12 = 1,25</td></tr>
+    <tr class="frag"><td>MIPS</td><td class="m">7 / 0,10 = 70</td><td class="m ad">12 / 0,15 = 80</td></tr>
+    <tr class="frag"><td><b>Süre</b> (cycle / f)</td><td class="m ad"><b>10 / 100 = 0,10 s</b></td><td class="m"><b>15 / 100 = 0,15 s</b></td></tr></table>
+  <div class="sol frag"><span class="lbl">Sonuç</span>Derleyici 2'nin MIPS'i yüksek ama programı <b>daha yavaş</b>. Çok sayıda ucuz komut üretti: CPI düştü, toplam cycle arttı. Ölçüt <b>süredir</b>. (Slaytta 70 yerine 69,9 yazar: yuvarlama.)</div>
+  <div class="warn frag"><b>Tersi de olur:</b> 100 cycle süren özel karekök komutu MIPS'i düşürür ama aynı işi yüzlerce basit komutla yapmaktan hızlı olabilir. MIPS ancak aynı instruction set'te, o da bazen, adil bir karşılaştırmadır.</div>
+  <div class="tip"><span class="lbl">Daha da kısası</span>MIPS = f / CPI (milyon) · komut sayısını görmez → hız için N × CPI × T'ye bak.</div>
+</section>
+
+<section class="slide pf-n" id="fPtz" data-title="Tezgâh · CPI, süre, MIPS" style="gap:14px">
+  <div class="hd"><p class="eyebrow">18 · Tezgâh <span class="pill i">Etkileşimli</span></p>
+    <h2>Sayıları gir, CPI'ı, süreyi ve MIPS'i gör</h2></div>
+  <div class="split" style="grid-template-columns:490px 1fr;gap:20px">
+    <div class="card col" style="padding:14px 16px;gap:12px">
+      <div class="pt-g">
+        <span></span><span>Cycle</span><span>P1 adet</span><span>P2 adet</span>
+        <span>A komutu</span><input class="numin" id="ptC0" aria-label="A cycle" autocomplete="off"><input class="numin" id="ptA0" aria-label="P1 A adedi" autocomplete="off"><input class="numin" id="ptB0" aria-label="P2 A adedi" autocomplete="off">
+        <span>B komutu</span><input class="numin" id="ptC1" aria-label="B cycle" autocomplete="off"><input class="numin" id="ptA1" aria-label="P1 B adedi" autocomplete="off"><input class="numin" id="ptB1" aria-label="P2 B adedi" autocomplete="off">
+        <span>C komutu</span><input class="numin" id="ptC2" aria-label="C cycle" autocomplete="off"><input class="numin" id="ptA2" aria-label="P1 C adedi" autocomplete="off"><input class="numin" id="ptB2" aria-label="P2 C adedi" autocomplete="off">
+      </div>
+      <div class="row" style="gap:8px"><label for="ptF" style="font-size:15px;font-weight:700">Frekans</label><input class="numin" id="ptF" style="width:80px;font-size:17px" autocomplete="off"><select class="sel" id="ptFu" style="font-size:16px" aria-label="Frekans birimi"><option value="1">Hz</option><option value="1000">kHz</option><option value="1000000">MHz</option><option value="1000000000">GHz</option></select><label for="ptU" style="font-size:15px;font-weight:700;margin-left:6px">Adet</label><select class="sel" id="ptU" style="font-size:16px"><option value="1">tane</option><option value="1000000">milyon</option></select></div>
+      <div class="pt-p" id="ptPre">
+        <button class="btn ghost" data-v="1,2,3|5,1,1|10,1,1|100|1000000|1000000">Slayt: iki derleyici, 100 MHz</button>
+        <button class="btn ghost" data-v="3,2,4|3,4,3|,,|100|1000000|1">Çıkmış 2020-21: 3 ADD, 4 INC, 3 MOV, 100 MHz</button>
+        <button class="btn ghost" data-v="4,6,|2,2,|,,|2|1|1">Defter: 2 × 4 + 2 × 6 cycle, T = 0,5 s (2 Hz)</button>
+      </div>
+      <p class="cap">Tek program için P2'yi boş bırak. Boş kutu 0 sayılır.</p>
+    </div>
+    <div class="col" style="gap:12px">
+      <table class="t pf-w"><tr><th></th><th>P1</th><th>P2</th></tr>
+        <tr><td>Toplam cycle</td><td class="m" id="ptR00"></td><td class="m" id="ptR10"></td></tr>
+        <tr><td>Komut sayısı (N)</td><td class="m" id="ptR01"></td><td class="m" id="ptR11"></td></tr>
+        <tr><td>CPI = cycle / N</td><td class="m" id="ptR02"></td><td class="m" id="ptR12"></td></tr>
+        <tr><td><b>Süre</b> = cycle / f</td><td class="m" id="ptR03"></td><td class="m" id="ptR13"></td></tr>
+        <tr><td>MIPS = f / (CPI × 10<sup>6</sup>)</td><td class="m" id="ptR04"></td><td class="m" id="ptR14"></td></tr></table>
+      <div class="msg" id="ptMsg" aria-live="polite"></div>
+      <div class="tip"><b>Dene:</b> slayt örneğinde P2'nin A adedini 10'dan 5'e indir. İki program eşitlenir. Sonra frekansı iki katına çıkar: süre yarıya iner, CPI değişmez.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide qs pf-n" id="fQ18a" data-title="18 · Soru 1 · CPI ve süre" style="gap:14px">
+  <div class="hd"><p class="eyebrow">18 · Soru 1 / 2 · CPI ve süre <span class="pill w">★ Sınavda</span> <span class="pill ok">✎ Defterde çöz</span></p></div>
+  <p class="qtext" style="font-size:22px">8 komutluk bir programda 4 komut 3, 2 komut 5, 2 komut 4 cycle sürüyor. İşlemci multi-cycle ve 2 GHz.<br>a) CPI kaçtır? b) Program ne kadar sürer? c) Aynı program, cycle time'ı 2,5 ns olan single-cycle işlemcide ne kadar sürer; hangisi hızlı?</p>
+  <div class="sol frag"><span class="lbl">Toplam cycle</span>4 × 3 + 2 × 5 + 2 × 4 = 12 + 10 + 8 = <b>30</b></div>
+  <div class="sol frag"><span class="lbl">a · CPI</span>30 / 8 = <b>3,75</b></div>
+  <div class="sol frag"><span class="lbl">b · Süre</span>T = 1 / 2 GHz = 0,5 ns → 30 × 0,5 = <b>15 ns</b>. Kontrol: 8 × 3,75 × 0,5 = 15 ✓</div>
+  <div class="sol frag"><span class="lbl">c · Karşılaştır</span>Single-cycle'da her komut 1 cycle: 8 × 2,5 = <b>20 ns</b> → multi-cycle hızlı, 20 / 15 ≈ <b>1,33 kat</b></div>
+  <div class="warn frag"><b>Tuzak:</b> CPI × T = 1,875 ns yalnız bir komutun ortalama süresidir. Soru programı soruyorsa 8 ile çarpmayı unutma. <button class="btn ghost sm" data-goto="fPsm">↩ konu: single ↔ multi</button></div>
+</section>
+
+<section class="slide qs pf-n" id="fQ18b" data-title="18 · Soru 2 · İki derleyici, MIPS" style="gap:14px">
+  <div class="hd"><p class="eyebrow">18 · Soru 2 / 2 · İki derleyici, MIPS <span class="pill ok">✎ Defterde çöz</span></p></div>
+  <p class="qtext" style="font-size:22px">200 MHz işlemcide A komutu 1, B komutu 2, C komutu 4 cycle. Derleyici 1 sırasıyla 4, 2, 1 milyon; derleyici 2 ise 8, 2, 1 milyon komut üretiyor. İkisi için CPI, süre ve MIPS'i bulun. Hangisi hızlı?</p>
+  <div class="sol"><span class="lbl">Çözüm</span>
+    <table class="t t2 pf-w"><tr><th></th><th>Derleyici 1</th><th>Derleyici 2</th></tr>
+      <tr class="frag"><td>Toplam cycle</td><td class="m">4 + 4 + 4 = 12 M</td><td class="m">8 + 4 + 4 = 16 M</td></tr>
+      <tr class="frag"><td>Komut sayısı</td><td class="m">7 M</td><td class="m">11 M</td></tr>
+      <tr class="frag"><td>CPI</td><td class="m">12 / 7 ≈ 1,71</td><td class="m">16 / 11 ≈ 1,45</td></tr>
+      <tr class="frag"><td>Süre</td><td class="m"><b>12 / 200 = 0,06 s</b></td><td class="m"><b>16 / 200 = 0,08 s</b></td></tr>
+      <tr class="frag"><td>MIPS</td><td class="m">7 / 0,06 ≈ 116,7</td><td class="m">11 / 0,08 = 137,5</td></tr></table></div>
+  <div class="sol frag"><span class="lbl">Sonuç</span><b>Derleyici 1 hızlı</b> (0,06 s &lt; 0,08 s). MIPS'i ve CPI'ı daha kötü görünür ama 4 milyon cycle daha az harcar.</div>
+  <div class="row"><button class="btn ghost sm" data-goto="fPmips">↩ konu: MIPS</button><button class="btn ghost sm" data-goto="fPtz">→ tezgâhta dene</button></div>
+</section>
+
+<section class="slide" id="fDY18" data-title="18 · Doğru / Yanlış">
+  <div class="hd"><p class="eyebrow">18 · Doğru / Yanlış · Performans</p></div>
+  <div class="col">
+    <div class="dyr" data-a="Y"><p>1 · MIPS'i yüksek olan program her zaman daha kısa sürede biter.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: MIPS komut sayısını hesaba katmaz. Çok sayıda ucuz komut MIPS'i yükseltirken süreyi uzatabilir.</div></div>
+    <div class="dyr" data-a="D"><p>2 · Ortalama CPI / frekans, bir komutun ortalama süresini verir.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: CPI / f = CPI × T. Program süresi için komut sayısıyla çarpılır.</div></div>
+    <div class="dyr" data-a="D"><p>3 · Single-cycle işlemcide program süresi = komut sayısı × cycle süresi.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: her komut tam 1 cycle sürer, yani CPI = 1.</div></div>
+    <div class="dyr" data-a="D"><p>4 · Frekans iki katına çıkarsa, CPI ve komut sayısı sabitken süre yarıya iner.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Doğru: süre = N × CPI / f; pay sabitken payda iki katına çıkar.</div></div>
+    <div class="dyr" data-a="Y"><p>5 · CPI, işlemcinin bir saniyede çalıştırdığı komut sayısıdır.</p><div class="dyb"><button>D</button><button>Y</button></div><div class="mce">Yanlış: CPI komut başına düşen ortalama <b>cycle</b> sayısıdır. Saniyedeki komut sayısını MIPS (milyon olarak) verir.</div></div>
+  </div>
+</section>
+
 <!-- parça: 90-dikkat.html -->
-<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/8)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 8</p><h2>Defter ve slayt: kontrol edilecek noktalar</h2></div>
+<section class="slide" id="fRev1" data-sec="Final · Tekrar" data-title="Dikkat (1/9)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 1 / 9</p><h2>Defter ve slayt: kontrol edilecek noktalar</h2></div>
   <div class="wg2">
     <div class="warn"><b>1 · Hedef operand</b>Defterde "RISC add ax,bx,cx ⇒ cx = ax + bx" yazıyor → doğrusu (ARM/MIPS): ilk operand hedef, <code>add r1,r2,r3</code> → r1 = r2 + r3. Hedefi sona yazan yazım (Alpha, AT&amp;T) istisna.</div>
     <div class="warn"><b>2 · Kod boyu</b>Defterde "code size → CISC'te fazla" yazıyor → doğrusu: CISC kodu daha <b>küçük</b> (dense/compact encoding); büyük olan RISC kodu.</div>
@@ -5739,8 +6243,8 @@ else:                  PC ← PC + 4</pre>
   </div>
 </section>
 
-<section class="slide" id="fRev2" data-title="Dikkat (2/8)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 8</p><h2>Terimler, yönler ve numaralar</h2></div>
+<section class="slide" id="fRev2" data-title="Dikkat (2/9)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 2 / 9</p><h2>Terimler, yönler ve numaralar</h2></div>
   <div class="wg2">
     <div class="warn"><b>7 · x86 "memory/memory"</b>x86 2-adresli memory makinesi ama iki operand birden bellek olamaz: <code>mov [100],[200]</code> ✗ (vize MOV kuralı).</div>
     <div class="warn"><b>8 · Compiler kimin tarafında?</b>Slayt: compiler/programmer ↔ microarchitect; çok veri türü compiler'ı rahatlatır. "Az veri türü → compiler sever" RISC'in optimizasyon argümanı, slaytın eşleşmesi değil.</div>
@@ -5753,8 +6257,8 @@ else:                  PC ← PC + 4</pre>
 
 <!-- parça: 91-dikkat-04.html -->
 <!-- parça: 91-dikkat-04.html (Final · Tekrar devamı; data-sec yok) -->
-<section class="slide" id="fRev3" data-title="Dikkat (3/8)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 3 / 8</p><h2>Datapath: yönler, X'ler, kullanılmayan yollar</h2></div>
+<section class="slide" id="fRev3" data-title="Dikkat (3/9)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 3 / 9</p><h2>Datapath: yönler, X'ler, kullanılmayan yollar</h2></div>
   <div class="wg2">
     <div class="warn"><b>13 · RegDst yönü</b>1 → rd (R-type), 0 → rt (ADDI, LW). Slayttaki "RegDest = isItype" ancak mux girişleri ters çizilirse tutar; sınavda s.45 kuralı: RegDst = !isItype.</div>
     <div class="warn"><b>14 · "I-type → Read data 2 yok"</b>Yalnız ADDI ve LW için doğru. SW (saklanacak değer → data memory) ve BEQ (karşılaştırma) Read data 2'yi <b>kullanır</b>.</div>
@@ -5765,8 +6269,8 @@ else:                  PC ← PC + 4</pre>
   </div>
 </section>
 
-<section class="slide" id="fRev4" data-title="Dikkat (4/8)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 4 / 8</p><h2>Kontrol, ALU control, zamanlama</h2></div>
+<section class="slide" id="fRev4" data-title="Dikkat (4/9)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 4 / 9</p><h2>Kontrol, ALU control, zamanlama</h2></div>
   <div class="wg2">
     <div class="warn"><b>19 · Hedef adresler</b>BEQ → PC+4 + sext(imm) × 4 (PC'ye değil); J → {PC+4[31:28], imm26, 00}. Slaytta s.36'da PC[31:28] yazıyor, doğrusu PC+4[31:28].</div>
     <div class="warn"><b>20 · ALUOp ≠ ALU operation</b>ALUOp 2 bit (Control → ALU control): LW/SW/ADDI 00, BEQ 01, R 10. ALU operation 4 bit: add 0010, sub 0110, AND 0000, OR 0001, slt 0111. s.21–40'taki "3 bit" eski baskı.</div>
@@ -5778,8 +6282,8 @@ else:                  PC ← PC + 4</pre>
 </section>
 
 <!-- parça: 92-dikkat-05.html (Final · Tekrar devamı; data-sec yok) -->
-<section class="slide" id="fRev5" data-title="Dikkat (5/8)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 5 / 8</p><h2>Bellek: adres, terim, ROM</h2></div>
+<section class="slide" id="fRev5" data-title="Dikkat (5/9)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 5 / 9</p><h2>Bellek: adres, terim, ROM</h2></div>
   <div class="wg2">
     <div class="warn"><b>25 · 2^k, 2^k − 1 değil</b>Memory s.1 "number of words = 2^k − 1" yanlış; k hat → 2^k word, adresler 0 … 2^k − 1 (Mem. Org. s.3 doğru).</div>
     <div class="warn"><b>26 · Adres biti neyi sayar?</b>log2(adreslenen birim): byte-adr'de byte, word-adr'de word sayısı. 16 MB / 4 B word → 24 ya da 22. "32 bit işlemci → 32 adres hattı" otomatik değil; veri hattı = word uzunluğu.</div>
@@ -5790,8 +6294,8 @@ else:                  PC ← PC + 4</pre>
   </div>
 </section>
 
-<section class="slide" id="fRev6" data-title="Dikkat (6/8)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 6 / 8</p><h2>RAM, okuma/yazma, decoding</h2></div>
+<section class="slide" id="fRev6" data-title="Dikkat (6/9)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 6 / 9</p><h2>RAM, okuma/yazma, decoding</h2></div>
   <div class="wg2">
     <div class="warn"><b>31 · Transistör sayıları</b>DRAM 1 transistör + 1 kapasitör; SRAM flip-flop: Memory s.11 "4 ya da 5", Mem. Org. s.7 "≈ 6" → standart 6T. PSRAM = içi DRAM, dışı SRAM.</div>
     <div class="warn"><b>32 · DRAM güç çelişkisi</b>Memory s.10: refresh → DRAM yüksek akım, SRAM beklemede çok az; Mem. Org. s.7: "DRAM saves power". Bit başına/büyük kapasite ↔ bekleme akımı; hangi slayttan sorulursa onun cümlesi.</div>
@@ -5803,8 +6307,8 @@ else:                  PC ← PC + 4</pre>
 </section>
 
 <!-- parça: 93-dikkat-06.html -->
-<section class="slide" id="fRev7" data-title="Dikkat (7/8)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 7 / 8</p><h2>Cache: terimler ve erişim yöntemleri</h2></div>
+<section class="slide" id="fRev7" data-title="Dikkat (7/9)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 7 / 9</p><h2>Cache: terimler ve erişim yöntemleri</h2></div>
   <div class="wg2">
     <div class="warn"><b>37 · Word size ≠ number of words</b>Word size bir satırın boyutu (bit), number of words satır sayısı. Kapasite = number of words × word size.</div>
     <div class="warn"><b>38 · CD sequential değil</b>Sequential örneği <strong>tape</strong>; CD ve HDD <strong>direct access</strong>. Direct access (disk) ile direct mapping (cache) ayrı konular.</div>
@@ -5815,8 +6319,8 @@ else:                  PC ← PC + 4</pre>
   </div>
 </section>
 
-<section class="slide" id="fRev8" data-title="Dikkat (8/8)">
-  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 8 / 8</p><h2>Cache: hesap, donanım, politikalar</h2></div>
+<section class="slide" id="fRev8" data-title="Dikkat (8/9)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 8 / 9</p><h2>Cache: hesap, donanım, politikalar</h2></div>
   <div class="wg2">
     <div class="warn"><b>43 · Üs mü, sayı mı?</b>2<sup>6</sup> / 2<sup>2</sup> = 2<sup>4</sup> = <strong>16 blok</strong>, 4 bit. 8 GB → adres 33 bit; 128 byte blokta 26 yalnız blok no. Son blok 2<sup>26</sup> − 1.</div>
     <div class="warn"><b>44 · Line mı, word mü?</b>Line sayısı = cache boyutu / blok boyutu: 16 word'lük cache, 4 word'lük blok → <strong>4 line</strong> (16 değil).</div>
@@ -5824,6 +6328,21 @@ else:                  PC ← PC + 4</pre>
     <div class="warn"><b>46 · Way ≠ set</b>16-way = her sette 16 line; set sayısı = line / way. Cache ve blok sabitken way iki katına çıkınca set biti 1 azalır, tag 1 bit uzar.</div>
     <div class="warn"><b>47 · LRU ↔ LFU ↔ FIFO</b>Son kullanım zamanı ↔ kullanım sayısı ↔ geliş sırası. Direct mapping'te hiçbiri gerekmez.</div>
     <div class="warn"><b>48 · Write through ↔ write back</b>Through her yazmada belleğe gider, trafik fazla; back yalnız değişmiş satır atılırken (UPDATE field), bellek bir süre eski kalır. Write once: ilki hemen, sonrakiler back gibi.</div>
+  </div>
+</section>
+
+<!-- parça: 99-dikkat-08.html -->
+<section class="slide" id="fRev9" data-title="Dikkat (9/9)">
+  <div class="hd"><p class="eyebrow" style="color:var(--amber)">Dikkat · 9 / 9 <span class="pill ok">✎ Deftere yaz: birer satır</span></p><h2>Son ders: cache tasarımı ve performans</h2></div>
+  <div class="wg2">
+    <div class="warn"><b>49 · 4-way kaç bit?</b>log<sub>2</sub> 4 = <strong>2 bit</strong>, 4 değil. set 4 + way 2 + BO 10 = 16 → cache 2<sup>16</sup>. Adreste way alanı yoktur.</div>
+    <div class="warn"><b>50 · Topla mı, çarp mı?</b>Üsler toplanır, boyutlar çarpılır: 6 + 10 = 16 bit ↔ 64 line × 1 KB = <strong>64 KB</strong>.</div>
+    <div class="warn"><b>51 · Hangi yöntemin tag'i?</b>Tag, yöntemin adıyla anlam kazanır. Cache = 2<sup>adres biti − tag</sup> × way. Associative tag'inden cache boyutu <strong>bulunamaz</strong>.</div>
+    <div class="warn"><b>52 · Satırda ne var?</b>Cache'in her satırında 1 blok vardır. BO 10 bitse bu <strong>2<sup>10</sup> byte</strong> demektir, 2<sup>10</sup> blok değil.</div>
+    <div class="warn"><b>53 · Komut süresi ↔ program süresi</b>CPI × T bir komutun ortalama süresidir. Program için komut sayısıyla çarp: <strong>N × CPI × T</strong>.</div>
+    <div class="warn"><b>54 · MIPS yüksek ≠ hızlı</b>Çok sayıda ucuz komut MIPS'i yükseltir ama program uzayabilir. Karşılaştırmanın ölçütü <strong>süredir</strong>.</div>
+    <div class="warn"><b>55 · 3 GHz'in cycle time'ı</b>1 / (3 × 10<sup>9</sup>) = 0,333 ns = <strong>333 ps</strong> (pikosaniye), femtosaniye değil.</div>
+    <div class="warn"><b>56 · Yazmada adres</b>Veri yazarken adres <strong>PC'den gelmez</strong>, buffer'dan gelir. PC yalnız sıradaki komutu gösterir.</div>
   </div>
 </section>
 
@@ -5855,10 +6374,10 @@ else:                  PC ← PC + 4</pre>
     <h2 style="font-size:34px">Önce A’yı bitir: sık, güncel ve puanı yüksek 5 konu</h2></div>
   <div class="g3" style="gap:14px">
     <div class="card za-c a"><h3>A · Mutlaka <small>kâğıtta çöz</small></h3>
-      <button class="za-i" data-goto="fZM1"><em>×6</em><span>Cache mapping: adres bölme<small>her sınavda, 15–20 puan</small></span></button>
+      <button class="za-i" data-goto="fZM1"><em>×6</em><span>Cache mapping: adres bölme<small>her sınavda, 15–20 puan · son derste de söylendi</small></span></button>
       <button class="za-i" data-goto="fZR1"><em>×4</em><span>RISC ↔ CISC<small>2020-21’de 30 puan · + tarihsiz kâğıt</small></span></button>
       <button class="za-i" data-goto="fZB1"><em>×4</em><span>Bellek kurma, adres biti, çizim<small>adet, bit, blok diyagramı</small></span></button>
-      <button class="za-i" data-goto="fZP1"><em>×4</em><span>Program çalışma süresi<small>kısa hesap, kolay puan</small></span></button>
+      <button class="za-i" data-goto="fZP1"><em>×4</em><span>Program çalışma süresi<small>kısa hesap, kolay puan · son derste de söylendi</small></span></button>
       <button class="za-i" data-goto="fZK1"><em>×3</em><span>z = x + y’nin işlenişi<small>son 3 finalde · + vize 2020-21 (15p)</small></span></button>
     </div>
     <div class="card za-c b"><h3>B · Güçlü <small>anlatabil</small></h3>
@@ -5998,7 +6517,7 @@ else:                  PC ← PC + 4</pre>
     <div class="za-r frag"><b>Blok 1 KB</b><div class="ab-s"><i class="ab-t" style="--n:10">tag 10</i><i class="ab-l" style="--n:6">set 6</i><i class="ab-b" style="--n:10">BO 10</i></div><span>64 set, 256 line · 64 × 4 × 1 KB = <b>256 KB</b> ✓</span></div>
     <div class="za-r frag"><b>Blok 64 B</b><div class="ab-s"><i class="ab-t" style="--n:10">tag 10</i><i class="ab-l" style="--n:10">set 10</i><i class="ab-b" style="--n:6">BO 6</i></div><span>1024 set, 4096 line · 1024 × 4 × 64 B = <b>256 KB</b> ✓</span></div>
   </div>
-  <div class="sol frag" style="font-size:16px;padding:9px 14px"><span class="lbl">Sınava yaz</span>“PA = 26 bit, cache = 256 KB. Blok boyutunu 1 KB kabul edersem adres 10 | 6 | 10 olur. Set biti seti seçer, setteki 4 line’ın tag’i aynı anda karşılaştırılır; eşleşen varsa hit, BO blok içindeki byte’ı seçer.” &nbsp;<button class="btn ghost" style="font-size:14px;padding:4px 10px" data-goto="fSet">→ konu: set associative</button></div>
+  <div class="sol frag" style="font-size:16px;padding:9px 14px"><span class="lbl">Sınava yaz</span>“PA = 26 bit, cache = 256 KB. Blok boyutunu 1 KB kabul edersem adres 10 | 6 | 10 olur. Set biti seti seçer, setteki 4 line’ın tag’i aynı anda karşılaştırılır; eşleşen varsa hit, BO blok içindeki byte’ı seçer.” &nbsp;<button class="btn ghost" style="font-size:14px;padding:4px 10px" data-goto="fSet">→ konu: set associative</button> <button class="btn ghost" style="font-size:14px;padding:4px 10px" data-goto="fNTag">→ konu: cache verilmemiş</button></div>
 </section>
 
 <section class="slide qs" id="fZM5" data-title="1 · Direct mapping neden karmaşık?" style="gap:11px">
@@ -6296,7 +6815,7 @@ else:                  PC ← PC + 4</pre>
     <div class="col">
       <table class="t"><tr><th>Komut sayısı</th><th>Tür</th><th lang="en">Cycle</th></tr><tr><td class="m">3</td><td class="m">ADD</td><td class="m">3</td></tr><tr><td class="m">4</td><td class="m">INC</td><td class="m">2</td></tr><tr><td class="m">3</td><td class="m">MOV</td><td class="m">4</td></tr></table>
       <div class="regbox frag" style="font-size:17px;line-height:1.6">Süre = toplam cycle / f<br>= N × CPI × T</div>
-      <div><button class="btn ghost back" data-goto="fCpi">↩ 05 · N × CPI × T</button></div>
+      <div><button class="btn ghost back" data-goto="fCpi">↩ 05 · N × CPI × T</button> <button class="btn ghost back" data-goto="fPcpi">↩ 18 · Sınav yolu</button></div>
     </div>
     <div class="col">
       <div class="sol"><span class="lbl">Çözüm</span><table class="t t2"><tr class="frag"><td style="white-space:nowrap"><b>1 · Cycle</b></td><td>3 · 3 + 4 · 2 + 3 · 4 = 9 + 8 + 12 = <b>29 cycle</b></td></tr><tr class="frag"><td style="white-space:nowrap"><b>2 · T</b></td><td>100 MHz = 10<sup>8</sup> Hz → T = 1 / 10<sup>8</sup> s = <b>10 ns</b></td></tr><tr class="frag"><td style="white-space:nowrap"><b>3 · Süre</b></td><td>29 × 10 ns = <b>290 ns</b> = 0,29 µs</td></tr><tr class="frag"><td style="white-space:nowrap"><b>Kontrol</b></td><td>CPI = 29 / 10 = 2,9 → 10 × 2,9 × 10 ns = 290 ns ✓</td></tr></table></div>
@@ -6585,6 +7104,7 @@ Y <span class="d">dword</span> <span class="n">0FFh</span>
     <div class="warn"><b>8 · Öncülü ters sorular</b>“Direct mapping neden daha karmaşık?”, “DRAM neden SDRAM'dan hızlı?” → <strong>önce düzelt, sonra cevapla</strong>. <button class="btn ghost back" data-goto="fZM5">→ 2017</button> <button class="btn ghost back" data-goto="fZD2">→ 2018</button></div>
   </div>
 </section>
+
 
 <!-- SON -->
 <section class="slide cover" data-title="Son">
@@ -6930,6 +7450,8 @@ Y <span class="d">dword</span> <span class="n">0FFh</span>
   /* konu slaytı -> çıkmış soru rozeti: section'daki data-cikmis="fZ.." listesinden kurulur */
   var CIKMIS = {
     fZM1: ['Cache mapping', 6, 'Final 2017, Bütünleme 2017, Final 2018, 2019, 2020, 2020-21'],
+    fZM3: ['Tag verilmiş, MM yok', 2, 'Final 2018, 2020-21'],
+    fZM4: ['Tag verilmiş, cache = ?', 1, 'Bütünleme 2017'],
     fZM5: ['Direct neden karmaşık?', 1, 'Final 2017'],
     fZM6: ['Hit / miss izi', 0, 'Tarihsiz kâğıt; 6 sınavda yok'],
     fZR1: ['RISC ↔ CISC', 4, 'Final 2017, 2018, 2019, 2020-21 (+ tarihsiz kâğıt)'],
@@ -7580,6 +8102,73 @@ Y <span class="d">dword</span> <span class="n">0FFh</span>
   each('#fReplEx .mq', function(c){
     c.addEventListener('click', function(e){ if (e.target.closest('[data-goto]')) return; c.classList.toggle('open'); });
   });
+})();
+
+
+/* ================= final tezgâhları ================= */
+/* 18 · CPI, süre, MIPS tezgâhı (fPtz, pt) */
+(function(){
+  if (!$('fPtz')) return;
+  var msg = $('ptMsg'), inputs = document.querySelectorAll('#fPtz input');
+  /* boş = 0; sayı değilse ya da negatifse null */
+  function num(id){
+    var s = $(id).value.trim().replace(',', '.');
+    if (s === '') return 0;
+    return /^\d{1,12}(\.\d{1,6})?$/.test(s) ? +s : null;
+  }
+  function tr(x){ return (+x.toPrecision(4)).toLocaleString('tr-TR', {maximumFractionDigits: 6}); }
+  function say(c, h){ msg.className = 'msg ' + c; msg.innerHTML = h; }
+  function put(p, a){ for (var k = 0; k < 5; k++) $('ptR' + p + k).innerHTML = a ? a[k] : '—'; }
+  function big(x){ return x >= 1e6 ? tr(x / 1e6) + ' milyon' : tr(x); }
+  function time(t){
+    if (t >= 0.01) return tr(t) + ' s';
+    if (t >= 1e-3) return tr(t * 1e3) + ' ms';
+    if (t >= 1e-6) return tr(t * 1e6) + ' µs';
+    if (t >= 1e-9) return tr(t * 1e9) + ' ns';
+    return tr(t * 1e12) + ' ps';
+  }
+  function mips(m){
+    if (m >= 0.001) return tr(m);
+    var e = m.toExponential(1).split('e');
+    return e[0].replace('.', ',').replace(',0', '') + ' × 10<sup>' + (+e[1]) + '</sup>';
+  }
+  function fail(h){ put(0); put(1); say('err', h); }
+  function render(){
+    var c = [], f = num('ptF'), u = +$('ptU').value, R = [], k, p, bad = false;
+    each('#fPtz input', function(i){ var b = num(i.id) === null; i.style.borderColor = b ? 'var(--red)' : ''; bad = bad || b; });
+    if (bad) return fail('Kırmızı kutuya 0 ya da pozitif bir sayı yaz (ondalık için virgül olur).');
+    if (!f) return fail('Frekans 0 ya da boş olamaz: süre = cycle / f.');
+    f *= +$('ptFu').value;
+    for (k = 0; k < 3; k++) c.push(num('ptC' + k));
+    for (p = 0; p < 2; p++) {
+      var N = 0, C = 0;
+      for (k = 0; k < 3; k++) {
+        var a = num((p ? 'ptB' : 'ptA') + k) * u;
+        if (a && !c[k]) return fail('ABC'[k] + ' komutundan ' + big(a) + ' tane var ama cycle değeri yok. Cycle kutusunu doldur.');
+        N += a; C += a * c[k];
+      }
+      R.push(N ? {N: N, C: C, t: C / f, m: N / (C / f) / 1e6} : null);
+      put(p, N ? [big(C), big(N), tr(C / N), '<b>' + time(C / f) + '</b>', mips(N / (C / f) / 1e6)] : null);
+    }
+    var x = R[0], y = R[1];
+    if (!x && !y) return say('inf', 'En az bir programın komut adedini gir.');
+    if (!x || !y) { x = x || y; return say('inf', 'Tek program: ' + big(x.C) + ' cycle / f = <b>' + time(x.t) + '</b>. Komut başına ortalama ' + time(x.t / x.N) + '.'); }
+    if (Math.abs(x.t - y.t) < 1e-9 * x.t) return say('inf', 'İki program aynı sürede biter: <b>' + time(x.t) + '</b>.');
+    var w = x.t < y.t ? 0 : 1, H = R[w], S = R[1 - w], hiz = '<b>P' + (w + 1) + ' daha hızlı</b>: ' + tr(S.t / H.t) + ' kat (' + time(H.t) + ' ↔ ' + time(S.t) + ').';
+    if (S.m > H.m * (1 + 1e-9)) say('wr', hiz + ' MIPS ise P' + (2 - w) + '’yi üstün gösteriyor: <b>MIPS yanıltıyor</b>, ölçüt süredir.');
+    else say('ok', hiz + ' Bu örnekte MIPS süreyle çelişmiyor.');
+  }
+  function unsel(){ each('#ptPre .btn', function(b){ b.classList.remove('sel-on'); }); }
+  function load(b){
+    var v = b.dataset.v.split('|');
+    ['ptC', 'ptA', 'ptB'].forEach(function(id, g){ v[g].split(',').forEach(function(s, k){ $(id + k).value = s; }); });
+    $('ptF').value = v[3]; $('ptFu').value = v[4]; $('ptU').value = v[5];
+    unsel(); b.classList.add('sel-on'); render();
+  }
+  Array.prototype.forEach.call(inputs, function(i){ i.addEventListener('input', function(){ unsel(); render(); }); });
+  [$('ptFu'), $('ptU')].forEach(function(s){ s.addEventListener('change', function(){ unsel(); render(); }); });
+  each('#ptPre .btn', function(b){ b.addEventListener('click', function(){ load(b); }); });
+  load(document.querySelector('#ptPre .btn'));
 })();
 
 /* ---------- gezinme ---------- */
